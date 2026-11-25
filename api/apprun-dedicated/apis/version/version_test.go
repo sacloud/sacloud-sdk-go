@@ -114,7 +114,12 @@ func TestCreate(t *testing.T) {
 		expected := apprun_test.Fake400Error()
 		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-		actual, err := api.Create(t.Context(), CreateParams{})
+		actual, err := api.Create(t.Context(), CreateParams{
+			CPU:                    1000,
+			Memory:                 512,
+			ScalingMode:            v1.ScalingModeManual,
+			RegistryPasswordAction: v1.RegistryPasswordActionKeep,
+		})
 
 		assert.Error(err)
 		assert.Nil(actual)

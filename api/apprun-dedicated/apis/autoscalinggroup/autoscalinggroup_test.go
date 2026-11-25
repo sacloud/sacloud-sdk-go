@@ -95,7 +95,16 @@ func TestCreate(t *testing.T) {
 		expected := apprun_test.Fake400Error()
 		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-		actual, err := api.Create(t.Context(), CreateParams{})
+		actual, err := api.Create(t.Context(), CreateParams{
+			Name:                   "test-asg",
+			WorkerServiceClassPath: "/is1a/server/1/core-2-2",
+			MinNodes:               1,
+			MaxNodes:               3,
+			Interfaces: []NodeInterface{{
+				InterfaceIndex: 0,
+				Upstream:       "shared",
+			}},
+		})
 
 		assert.Error(err)
 		assert.Nil(actual)

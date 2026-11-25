@@ -95,7 +95,13 @@ func TestCreate(t *testing.T) {
 		expected := apprun_test.Fake400Error()
 		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-		actual, err := api.Create(t.Context(), CreateParams{})
+		actual, err := api.Create(t.Context(), CreateParams{
+			Name:             "test-lb",
+			ServiceClassPath: "/is1a/load-balancer/1/core-2-2",
+			Interfaces: []LoadBalancerInterface{{
+				InterfaceIndex: 0,
+			}},
+		})
 
 		assert.Error(err)
 		assert.Nil(actual)
