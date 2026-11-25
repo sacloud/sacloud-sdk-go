@@ -94,6 +94,7 @@ func TestCreate(t *testing.T) {
 		params := CreateParams{
 			Name:               "test-cluster",
 			ServicePrincipalID: "sp-123456789", // 12 chars
+			Ports:              []v1.ClusterLoadBalancerPort{},
 		}
 		actual, err := api.Create(t.Context(), params)
 

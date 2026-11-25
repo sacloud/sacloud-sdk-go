@@ -77,7 +77,7 @@ func TestCreate(t *testing.T) {
 		expected := apprun_test.Fake400Error()
 		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-		actual, err := api.Create(t.Context(), "", v1.ClusterID{})
+		actual, err := api.Create(t.Context(), "qwerty", v1.ClusterID{})
 
 		assert.Error(err)
 		assert.Nil(actual)
