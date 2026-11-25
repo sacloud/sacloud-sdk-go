@@ -5,57 +5,67 @@
 
 package eventbus
 
-import v1 "github.com/sacloud/sacloud-sdk-go/api/eventbus/apis/v1"
+import (
+	"net/http"
 
-func asError(p any) (*v1.Error, bool) {
+	v1 "github.com/sacloud/sacloud-sdk-go/api/eventbus/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/packages/httperror"
+)
+
+func asError(p any) (*v1.Error, int, bool) {
+	if p == nil {
+		return nil, 0, false
+	} else if httperror.IsTypedNil(p) {
+		return nil, 0, false
+	}
 	switch p := p.(type) {
 	case *v1.CreateCommonServiceItemBadRequest:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusBadRequest, true
 	case *v1.CreateCommonServiceItemConflict:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusConflict, true
 	case *v1.CreateCommonServiceItemInternalServerError:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusInternalServerError, true
 	case *v1.CreateCommonServiceItemUnauthorized:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusUnauthorized, true
 	case *v1.DeleteCommonServiceItemBadRequest:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusBadRequest, true
 	case *v1.DeleteCommonServiceItemInternalServerError:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusInternalServerError, true
 	case *v1.DeleteCommonServiceItemNotFound:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusNotFound, true
 	case *v1.DeleteCommonServiceItemUnauthorized:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusUnauthorized, true
 	case *v1.ListCommonServiceItemsBadRequest:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusBadRequest, true
 	case *v1.ListCommonServiceItemsInternalServerError:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusInternalServerError, true
 	case *v1.ListCommonServiceItemsUnauthorized:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusUnauthorized, true
 	case *v1.ReadCommonServiceItemBadRequest:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusBadRequest, true
 	case *v1.ReadCommonServiceItemInternalServerError:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusInternalServerError, true
 	case *v1.ReadCommonServiceItemNotFound:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusNotFound, true
 	case *v1.ReadCommonServiceItemUnauthorized:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusUnauthorized, true
 	case *v1.SetProcessConfigurationSecretBadRequest:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusBadRequest, true
 	case *v1.SetProcessConfigurationSecretInternalServerError:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusInternalServerError, true
 	case *v1.SetProcessConfigurationSecretNotFound:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusNotFound, true
 	case *v1.SetProcessConfigurationSecretUnauthorized:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusUnauthorized, true
 	case *v1.UpdateCommonServiceItemBadRequest:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusBadRequest, true
 	case *v1.UpdateCommonServiceItemInternalServerError:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusInternalServerError, true
 	case *v1.UpdateCommonServiceItemNotFound:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusNotFound, true
 	case *v1.UpdateCommonServiceItemUnauthorized:
-		return (*v1.Error)(p), true
+		return (*v1.Error)(p), http.StatusUnauthorized, true
 	default:
-		return nil, false
+		return nil, 0, false
 	}
 }
