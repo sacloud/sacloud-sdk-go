@@ -75,10 +75,13 @@ func TestCloudHSMClientOp_Create(t *testing.T) {
 		api, err := clientOp(t, expected, http.StatusUnprocessableEntity)
 		require.NoError(t, err)
 
-		clientObj, err := api.Create(t.Context(), CloudHSMClientCreateParams{})
+		clientObj, err := api.Create(t.Context(), CloudHSMClientCreateParams{
+			Name:        "test client",
+			Certificate: "test certificate",
+		})
 		require.Nil(t, clientObj)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -126,10 +129,10 @@ func TestCloudHSMClientOp_Update(t *testing.T) {
 		api, err := clientOp(t, expected, http.StatusUnprocessableEntity)
 		require.NoError(t, err)
 
-		res, err := api.Update(t.Context(), "client-1", "")
+		res, err := api.Update(t.Context(), "client-1", "test client")
 		require.Nil(t, res)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -149,7 +152,7 @@ func TestCloudHSMClientOp_Delete(t *testing.T) {
 
 		err = api.Delete(t.Context(), "0")
 		require.Error(t, err)
-		require.ErrorContains(t, err, "not found")
+		require.ErrorContains(t, err, "Not found")
 	})
 }
 

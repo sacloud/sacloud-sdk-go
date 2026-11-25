@@ -64,9 +64,12 @@ func TestCloudHSMPeerOp_Create(t *testing.T) {
 		api, err := peerOp(t, expected, http.StatusUnprocessableEntity)
 		require.NoError(t, err)
 
-		err = api.Create(t.Context(), CloudHSMPeerCreateParams{})
+		err = api.Create(t.Context(), CloudHSMPeerCreateParams{
+			RouterID:  "test peer",
+			SecretKey: "test key",
+		})
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -86,7 +89,7 @@ func TestCloudHSMPeerOp_Delete(t *testing.T) {
 
 		err = api.Delete(t.Context(), "0")
 		require.Error(t, err)
-		require.ErrorContains(t, err, "not found")
+		require.ErrorContains(t, err, "Not found")
 	})
 }
 

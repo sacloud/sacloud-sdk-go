@@ -63,7 +63,7 @@ func TestLicenseOp_Read(t *testing.T) {
 		license, err := api.Read(t.Context(), "99999")
 		require.Nil(t, license)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "not found")
+		require.ErrorContains(t, err, "No License matches the given query")
 	})
 }
 
@@ -88,10 +88,12 @@ func TestLicenseOp_Create(t *testing.T) {
 		expected := newErrorResponse("Invalid request body.")
 		api := licenseOp(t, expected, http.StatusUnprocessableEntity)
 
-		license, err := api.Create(t.Context(), CloudHSMSoftwareLicenseCreateParams{})
+		license, err := api.Create(t.Context(), CloudHSMSoftwareLicenseCreateParams{
+			Name: "test license",
+		})
 		require.Nil(t, license)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -116,10 +118,12 @@ func TestLicenseOp_Update(t *testing.T) {
 		expected := newErrorResponse("Invalid update parameters.")
 		api := licenseOp(t, expected, http.StatusUnprocessableEntity)
 
-		license, err := api.Update(t.Context(), "0", CloudHSMSoftwareLicenseUpdateParams{})
+		license, err := api.Update(t.Context(), "0", CloudHSMSoftwareLicenseUpdateParams{
+			Name: "test license",
+		})
 		require.Nil(t, license)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.ErrorContains(t, err, "Invalid update parameters")
 	})
 }
 
@@ -137,7 +141,7 @@ func TestLicenseOp_Delete(t *testing.T) {
 
 		err := api.Delete(t.Context(), "0")
 		require.Error(t, err)
-		require.ErrorContains(t, err, "not found")
+		require.ErrorContains(t, err, "Not found")
 	})
 }
 
