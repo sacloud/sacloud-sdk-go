@@ -208,10 +208,10 @@ func TestEncrypt(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := op(t, fakeBadRequest, http.StatusBadRequest).ScheduleDestruction(t.Context(), "", 9)
+		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Encrypt(t.Context(), "foo", []byte{}, v1.EncryptionRequestAlgoAes256Cbc)
 
 		require.Error(t, err)
-		assert.ErrorContains(t, err, "unexpected status code")
+		assert.ErrorContains(t, err, "<<details redacted>>")
 	})
 }
 
@@ -232,10 +232,10 @@ func TestDecrypt(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := op(t, fakeBadRequest, http.StatusBadRequest).ScheduleDestruction(t.Context(), "", 9)
+		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Decrypt(t.Context(), "foo", "bar")
 
 		require.Error(t, err)
-		assert.ErrorContains(t, err, "unexpected status code")
+		assert.ErrorContains(t, err, "<<details redacted>>")
 	})
 }
 
