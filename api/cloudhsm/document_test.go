@@ -39,7 +39,7 @@ func TestDocumentOp_List(t *testing.T) {
 		documents, err := api.List(t.Context(), nil, nil)
 		require.Nil(t, documents)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "not found")
+		require.ErrorContains(t, err, "No documents found")
 	})
 }
 
@@ -64,6 +64,6 @@ func TestDocumentOp_Download(t *testing.T) {
 		document, err := api.Download(t.Context(), "invalid-document")
 		require.Nil(t, document)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid parameter")
+		require.ErrorContains(t, err, "Invalid document")
 	})
 }
