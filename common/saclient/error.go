@@ -27,13 +27,6 @@ type Error struct {
 	err  error
 }
 
-// :TODO: shim for golang 1.26+
-func asType[T error](e error) (T, bool) {
-	var t T
-	ok := errors.As(e, &t)
-	return t, ok
-}
-
 func compose(code int, msg string, err error) Error { return Error{code: code, msg: msg, err: err} }
 func (e *Error) decompose() (int, string, error)    { return e.code, e.msg, e.err }
 func (e *Error) codeIs(code int) bool               { return e.code == code }
@@ -105,7 +98,7 @@ func (e *Error) Unwrap() error {
 // Returns whether the given error is an Error with a 404 status code.
 // Provided here for compatibility with sacloud/api-client-go.
 func IsNotFoundError(err error) bool {
-	if e, ok := asType[*Error](err); ok {
+	if e, ok := errors.AsType[*Error](err); ok {
 		return e.codeIs(404)
 	} else {
 		return false
@@ -114,9 +107,17 @@ func IsNotFoundError(err error) bool {
 
 // Returns whether the given error is an Error with a 409 status code.
 func IsConflictError(err error) bool {
-	if e, ok := asType[*Error](err); ok {
+	if e, ok := errors.AsType[*Error](err); ok {
 		return e.codeIs(409)
 	} else {
 		return false
 	}
+}
+
+// Returns the status code (handy for tests).
+func StatusCodeOf(err error) (code int) {
+	if e, ok := errors.AsType[*Error](err); ok {
+		code, _, _ = e.decompose()
+	}
+	return
 }
