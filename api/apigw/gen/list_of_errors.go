@@ -12,6 +12,7 @@ import (
 	"go/token"
 	"os"
 	"slices"
+	"strings"
 )
 
 const (
@@ -74,16 +75,29 @@ func generate() error {
 	fmt.Fprintln(&source)
 	fmt.Fprintln(&source, "package apigw")
 	fmt.Fprintln(&source)
-	fmt.Fprintln(&source, `import v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"`)
+	fmt.Fprintln(&source, "import (")
+	fmt.Fprintln(&source, `	"net/http"`)
+	fmt.Fprintln(&source, `	v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"`)
+	fmt.Fprintln(&source, `	"github.com/sacloud/sacloud-sdk-go/common/packages/httperror"`)
+	fmt.Fprintln(&source, ")")
 	fmt.Fprintln(&source)
-	fmt.Fprintf(&source, "func %s(p any) (*v1.%s, bool) {\n", outputFunc, schemaName)
+	fmt.Fprintf(&source, "func %s(p any) (*v1.%s, int, bool) {\n", outputFunc, schemaName)
+	fmt.Fprintln(&source, "\tif p == nil {")
+	fmt.Fprintln(&source, "\t\treturn nil, 0, false")
+	fmt.Fprintln(&source, "\t} else if httperror.IsTypedNil(p) {")
+	fmt.Fprintln(&source, "\t\treturn nil, 0, false")
+	fmt.Fprintln(&source, "\t}")
 	fmt.Fprintln(&source, "\tswitch p := p.(type) {")
 	for _, name := range types {
+		statusCode, err := statusCode(name)
+		if err != nil {
+			return err
+		}
 		fmt.Fprintf(&source, "\tcase *v1.%s:\n", name)
-		fmt.Fprintf(&source, "\t\treturn (*v1.%s)(p), true\n", schemaName)
+		fmt.Fprintf(&source, "\t\treturn (*v1.%s)(p), %s, true\n", schemaName, statusCode)
 	}
 	fmt.Fprintln(&source, "\tdefault:")
-	fmt.Fprintln(&source, "\t\treturn nil, false")
+	fmt.Fprintln(&source, "\t\treturn nil, 0, false")
 	fmt.Fprintln(&source, "\t}")
 	fmt.Fprintln(&source, "}")
 
@@ -94,4 +108,24 @@ func generate() error {
 	} else {
 		return nil
 	}
+}
+
+func statusCode(name string) (string, error) {
+	for _, status := range []struct {
+		suffix string
+		value  string
+	}{
+		{"BadRequest", "http.StatusBadRequest"},
+		{"Unauthorized", "http.StatusUnauthorized"},
+		{"NotFound", "http.StatusNotFound"},
+		{"Conflict", "http.StatusConflict"},
+		{"UnprocessableEntity", "http.StatusUnprocessableEntity"},
+		{"TooManyRequests", "http.StatusTooManyRequests"},
+		{"InternalServerError", "http.StatusInternalServerError"},
+	} {
+		if strings.HasSuffix(name, status.suffix) {
+			return status.value, nil
+		}
+	}
+	return "", fmt.Errorf("unknown HTTP status in error type %s", name)
 }
