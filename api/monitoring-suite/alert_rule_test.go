@@ -105,10 +105,13 @@ func TestAlertRuleOp_Create(t *testing.T) {
 		client := newTestClient(t, expected, http.StatusBadRequest)
 		api := NewAlertRuleOp(client)
 		ctx := t.Context()
-		actual, err := api.Create(ctx, "12345", AlertRuleCreateParams{MetricsStorageID: "56789"})
+		actual, err := api.Create(ctx, "12345", AlertRuleCreateParams{
+			MetricsStorageID: "56789",
+			Query:            "test query",
+		})
 		require.Nil(t, actual)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.ErrorContains(t, err, "Invalid request body.")
 	})
 }
 
