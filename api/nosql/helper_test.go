@@ -65,8 +65,10 @@ func IntegratedClient(t *testing.T) *v1.Client {
 }
 
 var fakeBadRequest = map[string]any{
-	"serial":     "111111111111",
-	"error_code": "BadRequest",
+	"is_fatal":   true,
+	"serial":     "3a5a51fdxxxxx5f6794e82cc8d00d3xx",
+	"status":     "400 Bad Request",
+	"error_code": "bad_request",
 	"error_msg":  "bad request",
 }
 
