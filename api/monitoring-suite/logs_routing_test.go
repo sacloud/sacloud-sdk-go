@@ -102,11 +102,15 @@ func TestLogRoutingOp_Create(t *testing.T) {
 		api := NewLogRoutingOp(client)
 		ctx := t.Context()
 
-		createReq := LogsRoutingCreateParams{}
+		createReq := LogsRoutingCreateParams{
+			PublisherCode: "test code",
+			Variant:       "test variant",
+			LogStorageID:  "876543",
+		}
 		routing, err := api.Create(ctx, createReq)
 		require.Nil(t, routing)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 

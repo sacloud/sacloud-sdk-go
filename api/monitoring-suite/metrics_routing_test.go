@@ -113,11 +113,13 @@ func TestMetricsRoutingOp_Create(t *testing.T) {
 
 		createReq := MetricsRoutingCreateParams{
 			MetricsStorageID: "0",
+			PublisherCode:    "32768",
+			Variant:          "test variant",
 		}
 		routing, err := api.Create(ctx, createReq)
 		require.Nil(t, routing)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
