@@ -56,8 +56,8 @@ func TestSiteList(t *testing.T) {
 		assert.Equal(t, expected, res)
 	})
 
-	t.Run("401", func(t *testing.T) {
-		_, err := siteOp(t, fakeBadRequest, http.StatusUnauthorized).List(t.Context())
+	t.Run("400", func(t *testing.T) {
+		_, err := siteOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
 		assert.ErrorContains(t, err, "bad request")
