@@ -2,6 +2,7 @@ package eventbus_test
 
 import (
 	"context"
+	"net/http"
 	"os"
 	"testing"
 	"time"
@@ -9,20 +10,152 @@ import (
 	eventbus "github.com/sacloud/sacloud-sdk-go/api/eventbus"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/eventbus/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
+func TestNewScheduleOp(t *testing.T) {
+	c := MockedClient(t, nil, http.StatusAccepted)
+	op := eventbus.NewScheduleOp(c)
+	require.NotNil(t, op)
+}
+
+func schedOp(t *testing.T, v any, s ...int) eventbus.ScheduleAPI {
+	return eventbus.NewScheduleOp(MockedClient(t, &v, s...))
+}
+
+func fakeScheduleItem() v1.CommonServiceItem {
+	var item v1.CommonServiceItem
+	item.SetFake()
+	item.Provider.Class = v1.ProviderClassEventbusschedule
+	item.Settings = schedSettings
+	item.Tags = []string{"tag1", "tag2"}
+	return truncateTime(item)
+}
+
+func TestScheduleList(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		expected := jsonify(t, fakeScheduleItem())
+
+		res, err := schedOp(t, listResponse(expected)).List(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.NotEmpty(t, res)
+		assert.Len(t, res, 1)
+		assert.Equal(t, expected, res[0])
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := schedOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestScheduleRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		expected := jsonify(t, fakeScheduleItem())
+
+		actual, err := schedOp(t, readResponse(expected)).Read(t.Context(), expected.ID)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := schedOp(t, fakeBadRequest(), http.StatusBadRequest).Read(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestScheduleCreate(t *testing.T) {
+	t.Run("201", func(t *testing.T) {
+		expected := jsonify(t, fakeScheduleItem())
+
+		actual, err := schedOp(t, createResponse(expected), http.StatusCreated).Create(t.Context(), createRequest(schedSettings))
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := schedOp(t, fakeBadRequest(), http.StatusBadRequest).
+			Create(t.Context(), createRequest(schedSettings))
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("invalid settings as Schedule", func(t *testing.T) {
+		_, err := schedOp(t, nil).Create(t.Context(), createRequest(pcSettings))
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "invalid settings as Schedule")
+	})
+}
+
+func TestScheduleUpdate(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		expected := jsonify(t, fakeScheduleItem())
+
+		actual, err := schedOp(t, updateResponse(expected)).Update(t.Context(), expected.ID, updateRequest(schedSettings))
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := schedOp(t, fakeBadRequest(), http.StatusBadRequest).
+			Update(t.Context(), "", updateRequest(schedSettings))
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("invalid settings as Schedule", func(t *testing.T) {
+		_, err := schedOp(t, nil).
+			Update(t.Context(), "", updateRequest(pcSettings))
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "invalid settings as Schedule")
+	})
+
+	t.Run("unset settings", func(t *testing.T) {
+		expected := jsonify(t, fakeScheduleItem())
+
+		actual, err := schedOp(t, updateResponse(expected)).Update(t.Context(), expected.ID, v1.UpdateCommonServiceItemRequest{})
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+}
+
+func TestScheduleDelete(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		err := schedOp(t, deleteResponse(jsonify(t, fakeScheduleItem()))).Delete(t.Context(), "")
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := schedOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
 func TestScheduleAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN",
-		"SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_SIMPLE_NOTIFICATION_GROUP_ID")(t)
-
-	var theClient saclient.Client
-	client, err := eventbus.NewClient(&theClient)
-	require.NoError(t, err)
-
-	ctx := context.Background()
+	client := IntegratedClient(t)
+	ctx := t.Context()
 	pcOp := eventbus.NewProcessConfigurationOp(client)
 	schedOp := eventbus.NewScheduleOp(client)
 	groupId := os.Getenv("SAKURA_SIMPLE_NOTIFICATION_GROUP_ID")
@@ -35,9 +168,10 @@ func TestScheduleAPI(t *testing.T) {
 	})
 	require.NoError(t, err)
 	pcId := pc.ID
-	defer func() {
-		_ = pcOp.Delete(ctx, pcId)
-	}()
+	testutil.Cleanup(t, func(c context.Context) {
+		err = pcOp.Delete(c, pcId)
+		assert.NoError(t, err)
+	})
 
 	resCreate, err := schedOp.Create(ctx, v1.CreateCommonServiceItemRequest{
 		CommonServiceItem: v1.CreateCommonServiceItemRequestCommonServiceItem{
@@ -52,6 +186,10 @@ func TestScheduleAPI(t *testing.T) {
 	})
 	require.NoError(t, err)
 	schedId := resCreate.ID
+	testutil.Cleanup(t, func(c context.Context) {
+		err = schedOp.Delete(c, schedId)
+		assert.NoError(t, err)
+	})
 
 	resList, err := schedOp.List(ctx)
 	assert.NoError(t, err)
@@ -83,7 +221,4 @@ func TestScheduleAPI(t *testing.T) {
 	assert.Equal(t, "SDK Test 2", resRead.Name)
 	assert.Equal(t, v1.NewOptScheduleSettingsRecurringUnit(v1.ScheduleSettingsRecurringUnitHour), resRead.Settings.ScheduleSettings.RecurringUnit)
 	assert.Equal(t, []string{"tag1", "tag2"}, resRead.Tags)
-
-	err = schedOp.Delete(ctx, schedId)
-	require.NoError(t, err)
 }
