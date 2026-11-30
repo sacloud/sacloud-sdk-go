@@ -15,190 +15,190 @@
 package addon_test
 
 import (
+	"context"
 	"net/http"
 	"testing"
 
 	. "github.com/sacloud/sacloud-sdk-go/api/addon"
+	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
-func setupETL(t *testing.T, v encodable, s ...int) (*require.Assertions, ETLAPI) {
-	assert := require.New(t)
-	client := newTestClient(v, s...)
-	api := NewETLOp(client)
-	return assert, api
+func etlOp(t *testing.T, v encodable, s ...int) ETLAPI {
+	return NewETLOp(newTestClient(t, v, s...))
 }
 
 func TestNewETLOp(t *testing.T) {
-	assert, api := setupETL(t, nil, http.StatusAccepted)
-	assert.NotNil(api)
+	api := etlOp(t, nil, http.StatusAccepted)
+	require.NotNil(t, api)
 }
 
-func TestETLOp_List_200(t *testing.T) {
-	assert, api := setupETL(t, &MockListResourcesResponse)
+func TestETLOp_List(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		api := etlOp(t, &MockListResourcesResponse)
 
-	result, err := api.List(t.Context())
-	assert.NoError(err)
-	assert.NotNil(result)
-	assert.Len(result, 1)
-	assert.Equal(&MockResourceGroupResource, &result[0])
+		result, err := api.List(t.Context())
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Len(t, result, 1)
+		require.Equal(t, &MockResourceGroupResource, &result[0])
+	})
+	t.Run("400", func(t *testing.T) {
+		api := etlOp(t, &MockErrorResponse, http.StatusBadRequest)
+
+		result, err := api.List(t.Context())
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
+	t.Run("404", func(t *testing.T) {
+		api := etlOp(t, nil, http.StatusNotFound)
+
+		result, err := api.List(t.Context())
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.True(t, saclient.IsNotFoundError(err))
+	})
 }
 
-func TestETLOp_List_400(t *testing.T) {
-	assert, api := setupETL(t, &MockErrorResponse, http.StatusBadRequest)
+func TestETLOp_Create(t *testing.T) {
+	t.Run("202", func(t *testing.T) {
+		api := etlOp(t, &MockPostDeploymentResponse, http.StatusAccepted)
 
-	result, err := api.List(t.Context())
-	assert.Error(err)
-	assert.Nil(result)
-	assert.False(saclient.IsNotFoundError(err))
+		result, err := api.Create(t.Context(), "japaneast")
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, &MockPostDeploymentResponse, result)
+	})
+	t.Run("400", func(t *testing.T) {
+		api := etlOp(t, &MockErrorResponse, http.StatusBadRequest)
+
+		result, err := api.Create(t.Context(), "japaneast")
+		require.Error(t, err)
+		require.Contains(t, err.Error(), `"errors"`)
+		require.Nil(t, result)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
 }
 
-func TestETLOp_List_404(t *testing.T) {
-	assert, api := setupETL(t, nil, http.StatusNotFound)
+func TestETLOp_Read(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		api := etlOp(t, &MockResourceResponse)
 
-	result, err := api.List(t.Context())
-	assert.Error(err)
-	assert.Nil(result)
-	assert.True(saclient.IsNotFoundError(err))
+		result, err := api.Read(t.Context(), "test-rg")
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, &MockResourceResponse, result)
+	})
+	t.Run("400", func(t *testing.T) {
+		api := etlOp(t, &MockErrorResponse, http.StatusBadRequest)
+
+		result, err := api.Read(t.Context(), "invalid-location")
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
+	t.Run("404", func(t *testing.T) {
+		api := etlOp(t, nil, http.StatusNotFound)
+
+		result, err := api.Read(t.Context(), "nonexistent-rg")
+		require.Error(t, err)
+		require.Nil(t, result)
+	})
 }
 
-func TestETLOp_Create_202(t *testing.T) {
-	assert, api := setupETL(t, &MockPostDeploymentResponse, http.StatusAccepted)
+func TestETLOp_Delete(t *testing.T) {
+	t.Run("204", func(t *testing.T) {
+		api := etlOp(t, nil, http.StatusNoContent)
 
-	result, err := api.Create(t.Context(), "japaneast")
-	assert.NoError(err)
-	assert.NotNil(result)
-	assert.Equal(&MockPostDeploymentResponse, result)
+		err := api.Delete(t.Context(), "test-rg")
+		require.NoError(t, err)
+	})
+	t.Run("400", func(t *testing.T) {
+		api := etlOp(t, &MockErrorResponse, http.StatusBadRequest)
+
+		err := api.Delete(t.Context(), "nonexistent-rg")
+		require.Error(t, err)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
+	t.Run("404", func(t *testing.T) {
+		api := etlOp(t, nil, http.StatusNotFound)
+
+		err := api.Delete(t.Context(), "nonexistent-rg")
+		require.Error(t, err)
+		require.True(t, saclient.IsNotFoundError(err))
+	})
 }
 
-func TestETLOp_Create_400(t *testing.T) {
-	assert, api := setupETL(t, &MockErrorResponse, http.StatusBadRequest)
+func TestETLOp_Status(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		api := etlOp(t, &MockDeploymentStatus)
 
-	result, err := api.Create(t.Context(), "japaneast")
-	assert.Error(err)
-	assert.Contains(err.Error(), `"errors"`)
-	assert.Nil(result)
-	assert.False(saclient.IsNotFoundError(err))
-}
+		result, err := api.Status(t.Context(), "test-rg", "test-deployment")
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, &MockDeploymentStatus, result)
+	})
+	t.Run("400", func(t *testing.T) {
+		api := etlOp(t, &MockErrorResponse, http.StatusBadRequest)
 
-func TestETLOp_Read_200(t *testing.T) {
-	assert, api := setupETL(t, &MockResourceResponse)
+		result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
+	t.Run("404", func(t *testing.T) {
+		api := etlOp(t, nil, http.StatusNotFound)
 
-	result, err := api.Read(t.Context(), "test-rg")
-	assert.NoError(err)
-	assert.NotNil(result)
-	assert.Equal(&MockResourceResponse, result)
-}
-
-func TestETLOp_Read_400(t *testing.T) {
-	assert, api := setupETL(t, &MockErrorResponse, http.StatusBadRequest)
-
-	result, err := api.Read(t.Context(), "invalid-location")
-	assert.Error(err)
-	assert.Nil(result)
-	assert.False(saclient.IsNotFoundError(err))
-}
-
-func TestETLOp_Read_404(t *testing.T) {
-	assert, api := setupETL(t, nil, http.StatusNotFound)
-
-	result, err := api.Read(t.Context(), "nonexistent-rg")
-	assert.Error(err)
-	assert.Nil(result)
-}
-
-func TestETLOp_Delete_204(t *testing.T) {
-	assert, api := setupETL(t, nil, http.StatusNoContent)
-
-	err := api.Delete(t.Context(), "test-rg")
-	assert.NoError(err)
-}
-
-func TestETLOp_Delete_400(t *testing.T) {
-	assert, api := setupETL(t, &MockErrorResponse, http.StatusBadRequest)
-
-	err := api.Delete(t.Context(), "nonexistent-rg")
-	assert.Error(err)
-	assert.False(saclient.IsNotFoundError(err))
-}
-
-func TestETLOp_Delete_404(t *testing.T) {
-	assert, api := setupETL(t, nil, http.StatusNotFound)
-
-	err := api.Delete(t.Context(), "nonexistent-rg")
-	assert.Error(err)
-	assert.True(saclient.IsNotFoundError(err))
-}
-
-func TestETLOp_Status_200(t *testing.T) {
-	assert, api := setupETL(t, &MockDeploymentStatus)
-
-	result, err := api.Status(t.Context(), "test-rg", "test-deployment")
-	assert.NoError(err)
-	assert.NotNil(result)
-	assert.Equal(&MockDeploymentStatus, result)
-}
-
-func TestETLOp_Status_400(t *testing.T) {
-	assert, api := setupETL(t, &MockErrorResponse, http.StatusBadRequest)
-
-	result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
-	assert.Error(err)
-	assert.Nil(result)
-	assert.False(saclient.IsNotFoundError(err))
-}
-
-func TestETLOp_Status_404(t *testing.T) {
-	assert, api := setupETL(t, nil, http.StatusNotFound)
-
-	result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
-	assert.Error(err)
-	assert.Nil(result)
-	assert.True(saclient.IsNotFoundError(err))
+		result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.True(t, saclient.IsNotFoundError(err))
+	})
 }
 
 func TestETLOp_Integrated(t *testing.T) {
-	assert, client := IntegraetdClient(t)
+	client := IntegratedClient(t)
 	api := NewETLOp(client)
 
 	// Create
 	result, err := api.Create(t.Context(), "japaneast")
-	assert.NoError(err)
-	assert.NotNil(result)
+	require.NoError(t, err)
+	require.NotNil(t, result)
 
 	rg, ok := result.ResourceGroupName.Get()
-	assert.True(ok)
-	assert.NotEmpty(rg)
+	require.True(t, ok)
+	require.NotEmpty(t, rg)
 
 	dn, ok := result.DeploymentName.Get()
-	assert.True(ok)
-	assert.NotEmpty(dn)
+	require.True(t, ok)
+	require.NotEmpty(t, dn)
 
-	defer func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		// Delete
-		err := api.Delete(t.Context(), rg)
-		assert.NoError(err)
-	}()
+		err := api.Delete(ctx, rg)
+		require.NoError(t, err)
+	})
 
 	// List
 	list, err := api.List(t.Context())
-	assert.NoError(err)
-	assert.NotEmpty(list)
+	require.NoError(t, err)
+	require.NotEmpty(t, list)
 
 	// Status
 	status, err := api.Status(t.Context(), rg, dn)
-	assert.NoError(err)
-	assert.NotNil(status)
+	require.NoError(t, err)
+	require.NotNil(t, status)
 
 	// Read
 	// このレスポンスはタイミング依存
 	// プロビジョニングが完了していたりしていなかったりする
 	read, err := api.Read(t.Context(), rg)
 	if saclient.IsNotFoundError(err) {
-		assert.Nil(read)
+		require.Nil(t, read)
 	} else {
-		assert.NoError(err)
-		assert.NotNil(read)
+		require.NoError(t, err)
+		require.NotNil(t, read)
 	}
 }

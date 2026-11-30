@@ -15,162 +15,162 @@
 package addon_test
 
 import (
+	"context"
 	"net/http"
 	"testing"
 
 	. "github.com/sacloud/sacloud-sdk-go/api/addon"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/addon/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
-func setupDDoS(t *testing.T, v encodable, s ...int) (*require.Assertions, DDoSAPI) {
-	assert := require.New(t)
-	client := newTestClient(v, s...)
-	api := NewDDoSOp(client)
-	return assert, api
+func ddosOp(t *testing.T, v encodable, s ...int) DDoSAPI {
+	return NewDDoSOp(newTestClient(t, v, s...))
 }
 
 func TestNewDDoSOp(t *testing.T) {
-	assert, api := setupDDoS(t, nil, http.StatusAccepted)
-	assert.NotNil(api)
+	api := ddosOp(t, nil, http.StatusAccepted)
+	require.NotNil(t, api)
 }
 
-func TestDDoSOp_List_200(t *testing.T) {
-	assert, api := setupDDoS(t, &MockListResourcesResponse)
+func TestDDoSOp_List(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		api := ddosOp(t, &MockListResourcesResponse)
 
-	result, err := api.List(t.Context())
-	assert.NoError(err)
-	assert.NotNil(result)
-	assert.Len(result, 1)
-	assert.Equal(&MockResourceGroupResource, &result[0])
-}
-
-func TestDDoSOp_List_400(t *testing.T) {
-	assert, api := setupDDoS(t, &MockErrorResponse, http.StatusBadRequest)
-
-	result, err := api.List(t.Context())
-	assert.Error(err)
-	assert.Nil(result)
-	assert.False(saclient.IsNotFoundError(err))
-}
-
-func TestDDoSOp_List_404(t *testing.T) {
-	assert, api := setupDDoS(t, nil, http.StatusNotFound)
-
-	result, err := api.List(t.Context())
-	assert.Error(err)
-	assert.Nil(result)
-	assert.True(saclient.IsNotFoundError(err))
-}
-
-func TestDDoSOp_Create_202(t *testing.T) {
-	assert, api := setupDDoS(t, &MockPostDeploymentResponse, http.StatusAccepted)
-
-	result, err := api.Create(t.Context(), DDoSCreateParams{
-		Location:     "japaneast",
-		PricingLevel: v1.PricingLevel1,
-		Patterns:     []string{"/*"},
-		Origin:       MockFrontDoorOrigin,
+		result, err := api.List(t.Context())
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Len(t, result, 1)
+		require.Equal(t, &MockResourceGroupResource, &result[0])
 	})
-	assert.NoError(err)
-	assert.NotNil(result)
-	assert.Equal(&MockPostDeploymentResponse, result)
-}
+	t.Run("400", func(t *testing.T) {
+		api := ddosOp(t, &MockErrorResponse, http.StatusBadRequest)
 
-func TestDDoSOp_Create_400(t *testing.T) {
-	assert, api := setupDDoS(t, &MockErrorResponse, http.StatusBadRequest)
-
-	result, err := api.Create(t.Context(), DDoSCreateParams{
-		Location:     "japaneast",
-		PricingLevel: v1.PricingLevel1,
-		Patterns:     []string{"/*"},
-		Origin:       MockFrontDoorOrigin,
+		result, err := api.List(t.Context())
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.False(t, saclient.IsNotFoundError(err))
 	})
-	assert.Error(err)
-	assert.Contains(err.Error(), `"errors"`)
-	assert.Nil(result)
-	assert.False(saclient.IsNotFoundError(err))
+	t.Run("404", func(t *testing.T) {
+		api := ddosOp(t, nil, http.StatusNotFound)
+
+		result, err := api.List(t.Context())
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.True(t, saclient.IsNotFoundError(err))
+	})
 }
 
-func TestDDoSOp_Read_200(t *testing.T) {
-	assert, api := setupDDoS(t, &MockResourceResponse)
+func TestDDoSOp_Create(t *testing.T) {
+	t.Run("202", func(t *testing.T) {
+		api := ddosOp(t, &MockPostDeploymentResponse, http.StatusAccepted)
 
-	result, err := api.Read(t.Context(), "test-rg")
-	assert.NoError(err)
-	assert.NotNil(result)
-	assert.Equal(&MockResourceResponse, result)
+		result, err := api.Create(t.Context(), DDoSCreateParams{
+			Location:     "japaneast",
+			PricingLevel: v1.PricingLevel1,
+			Patterns:     []string{"/*"},
+			Origin:       MockFrontDoorOrigin,
+		})
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, &MockPostDeploymentResponse, result)
+	})
+	t.Run("400", func(t *testing.T) {
+		api := ddosOp(t, &MockErrorResponse, http.StatusBadRequest)
+
+		result, err := api.Create(t.Context(), DDoSCreateParams{
+			Location:     "japaneast",
+			PricingLevel: v1.PricingLevel1,
+			Patterns:     []string{"/*"},
+			Origin:       MockFrontDoorOrigin,
+		})
+		require.Error(t, err)
+		require.Contains(t, err.Error(), `"errors"`)
+		require.Nil(t, result)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
 }
 
-func TestDDoSOp_Read_400(t *testing.T) {
-	assert, api := setupDDoS(t, &MockErrorResponse, http.StatusBadRequest)
+func TestDDoSOp_Read(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		api := ddosOp(t, &MockResourceResponse)
 
-	result, err := api.Read(t.Context(), "invalid-location")
-	assert.Error(err)
-	assert.Nil(result)
-	assert.False(saclient.IsNotFoundError(err))
+		result, err := api.Read(t.Context(), "test-rg")
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, &MockResourceResponse, result)
+	})
+	t.Run("400", func(t *testing.T) {
+		api := ddosOp(t, &MockErrorResponse, http.StatusBadRequest)
+
+		result, err := api.Read(t.Context(), "invalid-location")
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
+	t.Run("404", func(t *testing.T) {
+		api := ddosOp(t, nil, http.StatusNotFound)
+
+		result, err := api.Read(t.Context(), "nonexistent-rg")
+		require.Error(t, err)
+		require.Nil(t, result)
+	})
 }
 
-func TestDDoSOp_Read_404(t *testing.T) {
-	assert, api := setupDDoS(t, nil, http.StatusNotFound)
+func TestDDoSOp_Delete(t *testing.T) {
+	t.Run("204", func(t *testing.T) {
+		api := ddosOp(t, nil, http.StatusNoContent)
 
-	result, err := api.Read(t.Context(), "nonexistent-rg")
-	assert.Error(err)
-	assert.Nil(result)
+		err := api.Delete(t.Context(), "test-rg")
+		require.NoError(t, err)
+	})
+	t.Run("400", func(t *testing.T) {
+		api := ddosOp(t, &MockErrorResponse, http.StatusBadRequest)
+
+		err := api.Delete(t.Context(), "nonexistent-rg")
+		require.Error(t, err)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
+	t.Run("404", func(t *testing.T) {
+		api := ddosOp(t, nil, http.StatusNotFound)
+
+		err := api.Delete(t.Context(), "nonexistent-rg")
+		require.Error(t, err)
+		require.True(t, saclient.IsNotFoundError(err))
+	})
 }
 
-func TestDDoSOp_Delete_204(t *testing.T) {
-	assert, api := setupDDoS(t, nil, http.StatusNoContent)
+func TestDDoSOp_Status(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		api := ddosOp(t, &MockDeploymentStatus)
 
-	err := api.Delete(t.Context(), "test-rg")
-	assert.NoError(err)
-}
+		result, err := api.Status(t.Context(), "test-rg", "test-deployment")
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, &MockDeploymentStatus, result)
+	})
+	t.Run("400", func(t *testing.T) {
+		api := ddosOp(t, &MockErrorResponse, http.StatusBadRequest)
 
-func TestDDoSOp_Delete_400(t *testing.T) {
-	assert, api := setupDDoS(t, &MockErrorResponse, http.StatusBadRequest)
+		result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.False(t, saclient.IsNotFoundError(err))
+	})
+	t.Run("404", func(t *testing.T) {
+		api := ddosOp(t, nil, http.StatusNotFound)
 
-	err := api.Delete(t.Context(), "nonexistent-rg")
-	assert.Error(err)
-	assert.False(saclient.IsNotFoundError(err))
-}
-
-func TestDDoSOp_Delete_404(t *testing.T) {
-	assert, api := setupDDoS(t, nil, http.StatusNotFound)
-
-	err := api.Delete(t.Context(), "nonexistent-rg")
-	assert.Error(err)
-	assert.True(saclient.IsNotFoundError(err))
-}
-
-func TestDDoSOp_Status_200(t *testing.T) {
-	assert, api := setupDDoS(t, &MockDeploymentStatus)
-
-	result, err := api.Status(t.Context(), "test-rg", "test-deployment")
-	assert.NoError(err)
-	assert.NotNil(result)
-	assert.Equal(&MockDeploymentStatus, result)
-}
-
-func TestDDoSOp_Status_400(t *testing.T) {
-	assert, api := setupDDoS(t, &MockErrorResponse, http.StatusBadRequest)
-
-	result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
-	assert.Error(err)
-	assert.Nil(result)
-	assert.False(saclient.IsNotFoundError(err))
-}
-
-func TestDDoSOp_Status_404(t *testing.T) {
-	assert, api := setupDDoS(t, nil, http.StatusNotFound)
-
-	result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
-	assert.Error(err)
-	assert.Nil(result)
-	assert.True(saclient.IsNotFoundError(err))
+		result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
+		require.Error(t, err)
+		require.Nil(t, result)
+		require.True(t, saclient.IsNotFoundError(err))
+	})
 }
 
 func TestDDoSOp_Integrated(t *testing.T) {
-	assert, client := IntegraetdClient(t)
+	client := IntegratedClient(t)
 	api := NewDDoSOp(client)
 
 	// Create
@@ -183,41 +183,41 @@ func TestDDoSOp_Integrated(t *testing.T) {
 			HostHeader: "azure.microsoft.com",
 		},
 	})
-	assert.NoError(err)
-	assert.NotNil(result)
+	require.NoError(t, err)
+	require.NotNil(t, result)
 
 	rg, ok := result.ResourceGroupName.Get()
-	assert.True(ok)
-	assert.NotEmpty(rg)
+	require.True(t, ok)
+	require.NotEmpty(t, rg)
 
 	dn, ok := result.DeploymentName.Get()
-	assert.True(ok)
-	assert.NotEmpty(dn)
+	require.True(t, ok)
+	require.NotEmpty(t, dn)
 
-	defer func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		// Delete
-		err := api.Delete(t.Context(), rg)
-		assert.NoError(err)
-	}()
+		err := api.Delete(ctx, rg)
+		require.NoError(t, err)
+	})
 
 	// List
 	list, err := api.List(t.Context())
-	assert.NoError(err)
-	assert.NotEmpty(list)
+	require.NoError(t, err)
+	require.NotEmpty(t, list)
 
 	// Status
 	status, err := api.Status(t.Context(), rg, dn)
-	assert.NoError(err)
-	assert.NotNil(status)
+	require.NoError(t, err)
+	require.NotNil(t, status)
 
 	// Read
 	// このレスポンスはタイミング依存
 	// プロビジョニングが完了していたりしていなかったりする
 	read, err := api.Read(t.Context(), rg)
 	if saclient.IsNotFoundError(err) {
-		assert.Nil(read)
+		require.Nil(t, read)
 	} else {
-		assert.NoError(err)
-		assert.NotNil(read)
+		require.NoError(t, err)
+		require.NotNil(t, read)
 	}
 }
