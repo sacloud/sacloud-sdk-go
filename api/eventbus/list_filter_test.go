@@ -9,19 +9,12 @@ import (
 	eventbus "github.com/sacloud/sacloud-sdk-go/api/eventbus"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/eventbus/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestListFilterByProviderClass(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN",
-		"SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_SIMPLE_NOTIFICATION_GROUP_ID")(t)
-
-	var theClient saclient.Client
-	client, err := eventbus.NewClient(&theClient)
-	require.NoError(t, err)
-
+	client := IntegratedClient(t)
 	ctx := context.Background()
 	pcOp := eventbus.NewProcessConfigurationOp(client)
 	schedOp := eventbus.NewScheduleOp(client)
@@ -37,9 +30,10 @@ func TestListFilterByProviderClass(t *testing.T) {
 		},
 	})
 	require.NoError(t, err)
-	defer func() {
-		_ = pcOp.Delete(ctx, pc.ID)
-	}()
+	testutil.Cleanup(t, func(c context.Context) {
+		err = pcOp.Delete(c, pc.ID)
+		require.NoError(t, err)
+	})
 
 	schedule, err := schedOp.Create(ctx, v1.CreateCommonServiceItemRequest{
 		CommonServiceItem: v1.CreateCommonServiceItemRequestCommonServiceItem{
@@ -54,9 +48,10 @@ func TestListFilterByProviderClass(t *testing.T) {
 		},
 	})
 	require.NoError(t, err)
-	defer func() {
-		_ = schedOp.Delete(ctx, schedule.ID)
-	}()
+	testutil.Cleanup(t, func(c context.Context) {
+		err = schedOp.Delete(c, schedule.ID)
+		require.NoError(t, err)
+	})
 
 	trigger, err := triggerOp.Create(ctx, v1.CreateCommonServiceItemRequest{
 		CommonServiceItem: v1.CreateCommonServiceItemRequestCommonServiceItem{
@@ -77,9 +72,10 @@ func TestListFilterByProviderClass(t *testing.T) {
 		},
 	})
 	require.NoError(t, err)
-	defer func() {
-		_ = triggerOp.Delete(ctx, trigger.ID)
-	}()
+	testutil.Cleanup(t, func(c context.Context) {
+		err = triggerOp.Delete(c, trigger.ID)
+		require.NoError(t, err)
+	})
 
 	pcList, err := pcOp.List(ctx)
 	require.NoError(t, err)
