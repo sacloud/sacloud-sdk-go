@@ -33,176 +33,162 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestCloudHSMClientOp_List(t *testing.T) {
-	assert := require.New(t)
-	expected := v1.PaginatedCloudHSMClientList{
-		Count:   1,
-		From:    0,
-		Total:   1,
-		Clients: []v1.CloudHSMClient{TemplateCloudHSMClient},
-	}
-	client := newTestClient(expected)
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
-	clients, err := api.List(ctx, nil, nil)
+func clientOp(t *testing.T, resp any, status ...int) (ClientAPI, error) {
+	return NewClientOp(newTestClient(t, resp, status...), &TemplateCloudHSM)
+}
 
-	assert.NoError(err)
-	assert.NotNil(clients)
-	assert.Equal(1, len(clients))
+func TestCloudHSMClientOp_List(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedCloudHSMClientList{
+			Count:   1,
+			From:    0,
+			Total:   1,
+			Clients: []v1.CloudHSMClient{TemplateCloudHSMClient},
+		}
+		api, err := clientOp(t, expected)
+		require.NoError(t, err)
+
+		clients, err := api.List(t.Context(), nil, nil)
+		require.NoError(t, err)
+		require.NotNil(t, clients)
+		require.Len(t, clients, 1)
+	})
 }
 
 func TestCloudHSMClientOp_Create(t *testing.T) {
-	assert := require.New(t)
-	client := newTestClient(TemplateWrappedCreateCloudHSMClient, http.StatusCreated)
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("201", func(t *testing.T) {
+		api, err := clientOp(t, TemplateWrappedCreateCloudHSMClient, http.StatusCreated)
+		require.NoError(t, err)
 
-	res, err := api.Create(ctx, CloudHSMClientCreateParams{
-		Name:        "client-name",
-		Certificate: "cert-1",
+		res, err := api.Create(t.Context(), CloudHSMClientCreateParams{
+			Name:        "client-name",
+			Certificate: "cert-1",
+		})
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateCreateCloudHSMClient.GetName(), res.GetName())
+		require.Equal(t, TemplateCreateCloudHSMClient.GetCertificate(), res.GetCertificate())
 	})
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal(TemplateCreateCloudHSMClient.GetName(), res.GetName())
-	assert.Equal(TemplateCreateCloudHSMClient.GetCertificate(), res.GetCertificate())
-}
 
-func TestCloudHSMClientOp_Create_422(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Invalid request body.")
-	client := newTestClient(expected, http.StatusUnprocessableEntity)
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("422", func(t *testing.T) {
+		expected := newErrorResponse("Invalid request body.")
+		api, err := clientOp(t, expected, http.StatusUnprocessableEntity)
+		require.NoError(t, err)
 
-	clientObj, err := api.Create(ctx, CloudHSMClientCreateParams{})
-	assert.Nil(clientObj)
-	assert.Error(err)
-	assert.ErrorContains(err, "invalid")
+		clientObj, err := api.Create(t.Context(), CloudHSMClientCreateParams{})
+		require.Nil(t, clientObj)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestCloudHSMClientOp_Read(t *testing.T) {
-	assert := require.New(t)
-	client := newTestClient(&v1.WrappedCloudHSMClient{Client: TemplateCloudHSMClient})
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		api, err := clientOp(t, &v1.WrappedCloudHSMClient{Client: TemplateCloudHSMClient})
+		require.NoError(t, err)
 
-	res, err := api.Read(ctx, "client-1")
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal(TemplateCloudHSMClient.ID, res.ID)
-	assert.Equal(TemplateCloudHSMClient.Name, res.Name)
-}
+		res, err := api.Read(t.Context(), "client-1")
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateCloudHSMClient.ID, res.ID)
+		require.Equal(t, TemplateCloudHSMClient.Name, res.Name)
+	})
 
-func TestCloudHSMClientOp_Read_Error(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("not found")
-	client := newTestClient(expected, http.StatusNotFound)
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse("not found")
+		api, err := clientOp(t, expected, http.StatusNotFound)
+		require.NoError(t, err)
 
-	res, err := api.Read(ctx, "client-1")
-	assert.Nil(res)
-	assert.Error(err)
-	assert.ErrorContains(err, "not found")
+		res, err := api.Read(t.Context(), "client-1")
+		require.Nil(t, res)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "not found")
+	})
 }
 
 func TestCloudHSMClientOp_Update(t *testing.T) {
-	assert := require.New(t)
-	updated := TemplateCloudHSMClient
-	updated.Name = "updated-name"
-	updated.Certificate = "updated-cert"
-	client := newTestClient(&v1.WrappedCloudHSMClient{Client: updated})
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		updated := TemplateCloudHSMClient
+		updated.Name = "updated-name"
+		updated.Certificate = "updated-cert"
+		api, err := clientOp(t, &v1.WrappedCloudHSMClient{Client: updated})
+		require.NoError(t, err)
 
-	res, err := api.Update(ctx, "client-1", "updated-name")
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal("updated-name", res.Name)
-	assert.Equal("updated-cert", res.Certificate)
-}
+		res, err := api.Update(t.Context(), "client-1", "updated-name")
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, "updated-name", res.Name)
+		require.Equal(t, "updated-cert", res.Certificate)
+	})
 
-func TestCloudHSMClientOp_Update_422(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Invalid request body.")
-	client := newTestClient(expected, http.StatusUnprocessableEntity)
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("422", func(t *testing.T) {
+		expected := newErrorResponse("Invalid request body.")
+		api, err := clientOp(t, expected, http.StatusUnprocessableEntity)
+		require.NoError(t, err)
 
-	res, err := api.Update(ctx, "client-1", "")
-	assert.Nil(res)
-	assert.Error(err)
-	assert.ErrorContains(err, "invalid")
+		res, err := api.Update(t.Context(), "client-1", "")
+		require.Nil(t, res)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestCloudHSMClientOp_Delete(t *testing.T) {
-	assert := require.New(t)
-	client := newTestClient(nil, http.StatusNoContent)
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("204", func(t *testing.T) {
+		api, err := clientOp(t, nil, http.StatusNoContent)
+		require.NoError(t, err)
 
-	err = api.Delete(ctx, "12345")
-	assert.NoError(err)
-}
+		err = api.Delete(t.Context(), "12345")
+		require.NoError(t, err)
+	})
 
-func TestCloudHSMClientOp_Delete_400(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Not found")
-	client := newTestClient(expected, http.StatusNotFound)
-	api, err := NewClientOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse("Not found")
+		api, err := clientOp(t, expected, http.StatusNotFound)
+		require.NoError(t, err)
 
-	err = api.Delete(ctx, "0")
-	assert.Error(err)
-	assert.ErrorContains(err, "not found")
+		err = api.Delete(t.Context(), "0")
+		require.Error(t, err)
+		require.ErrorContains(t, err, "not found")
+	})
 }
 
 func TestCloudHSMClientIntegrated(t *testing.T) {
-	assert := require.New(t)
 	client := newIntegratedClient(t)
 
 	testutil.PreCheckEnvsFunc("SAKURA_CLOUDHSM_ID")(t)
 
-	ctx := context.Background()
+	ctx := t.Context()
 	hsm, err := NewCloudHSMOp(client).Read(ctx, os.Getenv("SAKURA_CLOUDHSM_ID"))
-	assert.NoError(err)
-	assert.NotNil(hsm)
-	assert.Equal(v1.CloudHSMAvailabilityAvailable, hsm.GetAvailability())
+	require.NoError(t, err)
+	require.NotNil(t, hsm)
+	require.Equal(t, v1.CloudHSMAvailabilityAvailable, hsm.GetAvailability())
 	api, err := NewClientOp(client, hsm)
-	assert.NoError(err)
+	require.NoError(t, err)
 
 	cn := testutil.RandomName("client-integrated-", 16, testutil.CharSetAlphaNum)
 	pem, _, err := certpem(cn)
-	assert.NoError(err)
+	require.NoError(t, err)
 
 	// Create
 	created, err := api.Create(ctx, CloudHSMClientCreateParams{
 		Name:        cn,
 		Certificate: string(pem),
 	})
-	assert.NoError(err)
-	assert.NotNil(created)
+	require.NoError(t, err)
+	require.NotNil(t, created)
 
 	// Delete
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		err := api.Delete(ctx, created.GetID())
-		assert.NoError(err)
+		require.NoError(t, err)
 	})
 
 	// List
 	clients, err := api.List(ctx, new(10), new(0))
-	assert.NoError(err)
-	assert.NotNil(clients)
-	assert.NotEmpty(clients)
+	require.NoError(t, err)
+	require.NotNil(t, clients)
+	require.NotEmpty(t, clients)
 }
 
 func certpem(cn string) (certPEM, keyPEM []byte, err error) {

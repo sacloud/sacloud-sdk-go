@@ -25,173 +25,155 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func newTestLicenseClient(resp any, status ...int) *v1.Client {
-	return newTestClient(resp, status...)
+func licenseOp(t *testing.T, resp any, status ...int) LicenseAPI {
+	return NewLicenseOp(newTestClient(t, resp, status...))
 }
 
 func TestLicenseOp_List(t *testing.T) {
-	assert := require.New(t)
-	expected := v1.PaginatedCloudHSMSoftwareLicenseList{
-		Count:    1,
-		From:     0,
-		Total:    1,
-		Licenses: []v1.CloudHSMSoftwareLicense{TemplateLicense},
-	}
-	client := newTestLicenseClient(expected)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
-	licenses, err := api.List(ctx, nil, nil)
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedCloudHSMSoftwareLicenseList{
+			Count:    1,
+			From:     0,
+			Total:    1,
+			Licenses: []v1.CloudHSMSoftwareLicense{TemplateLicense},
+		}
+		api := licenseOp(t, expected)
 
-	assert.NoError(err)
-	assert.NotNil(licenses)
-	assert.Equal(1, len(licenses))
+		licenses, err := api.List(t.Context(), nil, nil)
+		require.NoError(t, err)
+		require.NotNil(t, licenses)
+		require.Len(t, licenses, 1)
+	})
 }
 
 func TestLicenseOp_Read(t *testing.T) {
-	assert := require.New(t)
-	client := newTestLicenseClient(TemplateWrappedLicense)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		api := licenseOp(t, TemplateWrappedLicense)
 
-	res, err := api.Read(ctx, "12345")
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal(TemplateWrappedLicense.GetLicense(), *res)
-}
+		res, err := api.Read(t.Context(), "12345")
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedLicense.GetLicense(), *res)
+	})
 
-func TestLicenseOp_Read_404(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("No License matches the given query.")
-	client := newTestLicenseClient(expected, http.StatusNotFound)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse("No License matches the given query.")
+		api := licenseOp(t, expected, http.StatusNotFound)
 
-	license, err := api.Read(ctx, "99999")
-	assert.Nil(license)
-	assert.Error(err)
-	assert.ErrorContains(err, "not found")
+		license, err := api.Read(t.Context(), "99999")
+		require.Nil(t, license)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "not found")
+	})
 }
 
 func TestLicenseOp_Create(t *testing.T) {
-	assert := require.New(t)
-	client := newTestLicenseClient(TemplateWrappedCreateLicense, http.StatusCreated)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
+	t.Run("201", func(t *testing.T) {
+		api := licenseOp(t, TemplateWrappedCreateLicense, http.StatusCreated)
 
-	res, err := api.Create(ctx, CloudHSMSoftwareLicenseCreateParams{
-		Name:        "Test License",
-		Description: new("This is a test license"),
-		Tags: []string{
-			"tag1",
-			"tag2",
-		},
+		res, err := api.Create(t.Context(), CloudHSMSoftwareLicenseCreateParams{
+			Name:        "Test License",
+			Description: new("This is a test license"),
+			Tags: []string{
+				"tag1",
+				"tag2",
+			},
+		})
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedCreateLicense.GetLicense(), *res)
 	})
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal(TemplateWrappedCreateLicense.GetLicense(), *res)
-}
 
-func TestLicenseOp_Create_422(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Invalid request body.")
-	client := newTestLicenseClient(expected, http.StatusUnprocessableEntity)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
+	t.Run("422", func(t *testing.T) {
+		expected := newErrorResponse("Invalid request body.")
+		api := licenseOp(t, expected, http.StatusUnprocessableEntity)
 
-	license, err := api.Create(ctx, CloudHSMSoftwareLicenseCreateParams{})
-	assert.Nil(license)
-	assert.Error(err)
-	assert.ErrorContains(err, "invalid")
+		license, err := api.Create(t.Context(), CloudHSMSoftwareLicenseCreateParams{})
+		require.Nil(t, license)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestLicenseOp_Update(t *testing.T) {
-	assert := require.New(t)
-	client := newTestLicenseClient(TemplateWrappedLicense)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		api := licenseOp(t, TemplateWrappedLicense)
 
-	res, err := api.Update(ctx, "12345", CloudHSMSoftwareLicenseUpdateParams{
-		Description: new("Updated Description"),
-		Name:        "Updated Name",
-		Tags: []string{
-			"tag1",
-			"tag2",
-		},
+		res, err := api.Update(t.Context(), "12345", CloudHSMSoftwareLicenseUpdateParams{
+			Description: new("Updated Description"),
+			Name:        "Updated Name",
+			Tags: []string{
+				"tag1",
+				"tag2",
+			},
+		})
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedLicense.GetLicense(), *res)
 	})
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal(TemplateWrappedLicense.GetLicense(), *res)
-}
 
-func TestLicenseOp_Update_400(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Invalid update parameters.")
-	client := newTestLicenseClient(expected, http.StatusUnprocessableEntity)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse("Invalid update parameters.")
+		api := licenseOp(t, expected, http.StatusUnprocessableEntity)
 
-	license, err := api.Update(ctx, "0", CloudHSMSoftwareLicenseUpdateParams{})
-	assert.Nil(license)
-	assert.Error(err)
-	assert.ErrorContains(err, "invalid")
+		license, err := api.Update(t.Context(), "0", CloudHSMSoftwareLicenseUpdateParams{})
+		require.Nil(t, license)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestLicenseOp_Delete(t *testing.T) {
-	assert := require.New(t)
-	client := newTestLicenseClient(nil, http.StatusNoContent)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
+	t.Run("204", func(t *testing.T) {
+		api := licenseOp(t, nil, http.StatusNoContent)
 
-	err := api.Delete(ctx, "12345")
-	assert.NoError(err)
-}
+		err := api.Delete(t.Context(), "12345")
+		require.NoError(t, err)
+	})
 
-func TestLicenseOp_Delete_400(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Not found")
-	client := newTestLicenseClient(expected, http.StatusNotFound)
-	api := NewLicenseOp(client)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse("Not found")
+		api := licenseOp(t, expected, http.StatusNotFound)
 
-	err := api.Delete(ctx, "0")
-	assert.Error(err)
-	assert.ErrorContains(err, "not found")
+		err := api.Delete(t.Context(), "0")
+		require.Error(t, err)
+		require.ErrorContains(t, err, "not found")
+	})
 }
 
 func TestLicenseIntegrated(t *testing.T) {
-	assert := require.New(t)
 	client := newIntegratedClient(t)
 	api := NewLicenseOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 
 	// Create
 	created, err := api.Create(ctx, CloudHSMSoftwareLicenseCreateParams{
 		Name:        testutil.RandomName("test-license-", 16, testutil.CharSetAlphaNum),
 		Description: new(testutil.Random(128, testutil.CharSetAlphaNum)),
 	})
-	assert.NoError(err)
-	assert.NotNil(created)
+	require.NoError(t, err)
+	require.NotNil(t, created)
 	id, ok := created.GetID().Get()
-	assert.True(ok)
+	require.True(t, ok)
 
 	// Delete
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		err := api.Delete(ctx, id)
-		assert.NoError(err)
+		require.NoError(t, err)
 	})
 
 	// Read
 	read, err := api.Read(ctx, id)
-	assert.NoError(err)
-	assert.NotNil(read)
-	assert.Equal(created.GetID(), read.GetID())
-	assert.Equal(created.GetName(), read.GetName())
+	require.NoError(t, err)
+	require.NotNil(t, read)
+	require.Equal(t, created.GetID(), read.GetID())
+	require.Equal(t, created.GetName(), read.GetName())
 
 	// List
 	licenses, err := api.List(ctx, new(10), new(0))
-	assert.NoError(err)
-	assert.NotNil(licenses)
-	assert.NotEmpty(licenses)
+	require.NoError(t, err)
+	require.NotNil(t, licenses)
+	require.NotEmpty(t, licenses)
 
 	// Update
 	newDesc := "updated integration test License"
@@ -200,7 +182,7 @@ func TestLicenseIntegrated(t *testing.T) {
 		Name:        read.GetName(),
 	}
 	updated, err := api.Update(ctx, id, updateReq)
-	assert.NoError(err)
-	assert.NotNil(updated)
-	assert.Equal(newDesc, updated.GetDescription())
+	require.NoError(t, err)
+	require.NotNil(t, updated)
+	require.Equal(t, newDesc, updated.GetDescription())
 }
