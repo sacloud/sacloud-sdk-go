@@ -16,29 +16,31 @@ import (
 
 func setup(t *testing.T, response interface{ Encode(*jx.Encoder) }, status ...int) (*require.Assertions, LimitAPI) {
 	assert := require.New(t)
-	client, err := apprun_test.NewTestClient(response, status...)
+	client, err := apprun_test.NewTestClient(t, response, status...)
 	assert.NoError(err)
 	return assert, NewLimitOp(client)
 }
 
 func TestRead(t *testing.T) {
-	var expected v1.ReadLimitsResponse
-	expected.SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadLimitsResponse
+		expected.SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.Read(t.Context())
+		actual, err := api.Read(t.Context())
 
-	assert.NoError(err)
-	assert.Equal(expected.GetLimit(), *actual)
-}
+		assert.NoError(err)
+		assert.Equal(expected.GetLimit(), *actual)
+	})
 
-func TestRead_failed(t *testing.T) {
-	expected := apprun_test.Fake403Error()
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("403", func(t *testing.T) {
+		expected := apprun_test.Fake403Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	actual, err := api.Read(t.Context())
+		actual, err := api.Read(t.Context())
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.False(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.False(saclient.IsNotFoundError(err))
+	})
 }
