@@ -27,149 +27,131 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func newTestCloudHSMClient(resp any, status ...int) *v1.Client {
-	return newTestClient(resp, status...)
+func cloudHSMOp(t *testing.T, resp any, status ...int) CloudHSMAPI {
+	return NewCloudHSMOp(newTestClient(t, resp, status...))
 }
 
 func TestCloudHSMOp_List(t *testing.T) {
-	assert := require.New(t)
-	expected := v1.PaginatedCloudHSMList{
-		Count:     1,
-		From:      0,
-		Total:     1,
-		CloudHSMs: []v1.CloudHSM{TemplateCloudHSM},
-	}
-	client := newTestCloudHSMClient(expected)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
-	cloudhsms, err := api.List(ctx, nil, nil)
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedCloudHSMList{
+			Count:     1,
+			From:      0,
+			Total:     1,
+			CloudHSMs: []v1.CloudHSM{TemplateCloudHSM},
+		}
+		api := cloudHSMOp(t, expected)
 
-	assert.NoError(err)
-	assert.NotNil(cloudhsms)
-	assert.Equal(1, len(cloudhsms))
+		cloudhsms, err := api.List(t.Context(), nil, nil)
+		require.NoError(t, err)
+		require.NotNil(t, cloudhsms)
+		require.Len(t, cloudhsms, 1)
+	})
 }
 
 func TestCloudHSMOp_Read(t *testing.T) {
-	assert := require.New(t)
-	client := newTestCloudHSMClient(TemplateWrappedCloudHSM)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		api := cloudHSMOp(t, TemplateWrappedCloudHSM)
 
-	res, err := api.Read(ctx, "12345")
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal(TemplateWrappedCloudHSM.GetCloudHSM(), *res)
-}
+		res, err := api.Read(t.Context(), "12345")
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedCloudHSM.GetCloudHSM(), *res)
+	})
 
-func TestCloudHSMOp_Read_404(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("No CloudHSM matches the given query.")
-	client := newTestCloudHSMClient(expected, http.StatusNotFound)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse("No CloudHSM matches the given query.")
+		api := cloudHSMOp(t, expected, http.StatusNotFound)
 
-	cloudhsm, err := api.Read(ctx, "99999")
-	assert.Nil(cloudhsm)
-	assert.Error(err)
-	assert.ErrorContains(err, "not found")
+		cloudhsm, err := api.Read(t.Context(), "99999")
+		require.Nil(t, cloudhsm)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "not found")
+	})
 }
 
 func TestCloudHSMOp_Create(t *testing.T) {
-	assert := require.New(t)
-	client := newTestCloudHSMClient(TemplateWrappedCreateCloudHSM, http.StatusCreated)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	t.Run("201", func(t *testing.T) {
+		api := cloudHSMOp(t, TemplateWrappedCreateCloudHSM, http.StatusCreated)
 
-	res, err := api.Create(ctx, CloudHSMCreateParams{
-		Name:        "Test HSM",
-		Description: new("This is a test HSM"),
-		Tags: []string{
-			"tag1",
-			"tag2",
-		},
-		IPv4NetworkAddress: "192.168.100.0",
-		IPv4PrefixLength:   24,
+		res, err := api.Create(t.Context(), CloudHSMCreateParams{
+			Name:        "Test HSM",
+			Description: new("This is a test HSM"),
+			Tags: []string{
+				"tag1",
+				"tag2",
+			},
+			IPv4NetworkAddress: "192.168.100.0",
+			IPv4PrefixLength:   24,
+		})
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedCreateCloudHSM.GetCloudHSM(), *res)
 	})
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal(TemplateWrappedCreateCloudHSM.GetCloudHSM(), *res)
-}
 
-func TestCloudHSMOp_Create_422(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Invalid request body.")
-	client := newTestCloudHSMClient(expected, http.StatusUnprocessableEntity)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	t.Run("422", func(t *testing.T) {
+		expected := newErrorResponse("Invalid request body.")
+		api := cloudHSMOp(t, expected, http.StatusUnprocessableEntity)
 
-	cloudhsm, err := api.Create(ctx, CloudHSMCreateParams{})
-	assert.Nil(cloudhsm)
-	assert.Error(err)
-	assert.ErrorContains(err, "invalid")
+		cloudhsm, err := api.Create(t.Context(), CloudHSMCreateParams{})
+		require.Nil(t, cloudhsm)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestCloudHSMOp_Update(t *testing.T) {
-	assert := require.New(t)
-	client := newTestCloudHSMClient(TemplateWrappedCloudHSM)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		api := cloudHSMOp(t, TemplateWrappedCloudHSM)
 
-	res, err := api.Update(ctx, "12345", CloudHSMUpdateParams{
-		Description: new("Updated Description"),
-		Name:        "Updated Name",
-		Tags: []string{
-			"tag1",
-			"tag2",
-		},
-		IPv4NetworkAddress: "192.168.100.0",
-		IPv4PrefixLength:   24,
+		res, err := api.Update(t.Context(), "12345", CloudHSMUpdateParams{
+			Description: new("Updated Description"),
+			Name:        "Updated Name",
+			Tags: []string{
+				"tag1",
+				"tag2",
+			},
+			IPv4NetworkAddress: "192.168.100.0",
+			IPv4PrefixLength:   24,
+		})
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedCloudHSM.GetCloudHSM(), *res)
 	})
-	assert.NoError(err)
-	assert.NotNil(res)
-	assert.Equal(TemplateWrappedCloudHSM.GetCloudHSM(), *res)
-}
 
-func TestCloudHSMOp_Update_400(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Invalid update parameters.")
-	client := newTestCloudHSMClient(expected, http.StatusUnprocessableEntity)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse("Invalid update parameters.")
+		api := cloudHSMOp(t, expected, http.StatusUnprocessableEntity)
 
-	cloudhsm, err := api.Update(ctx, "0", CloudHSMUpdateParams{})
-	assert.Nil(cloudhsm)
-	assert.Error(err)
-	assert.ErrorContains(err, "invalid")
+		cloudhsm, err := api.Update(t.Context(), "0", CloudHSMUpdateParams{})
+		require.Nil(t, cloudhsm)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestCloudHSMOp_Delete(t *testing.T) {
-	assert := require.New(t)
-	client := newTestCloudHSMClient(nil, http.StatusNoContent)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	t.Run("204", func(t *testing.T) {
+		api := cloudHSMOp(t, nil, http.StatusNoContent)
 
-	err := api.Delete(ctx, "12345")
-	assert.NoError(err)
-}
+		err := api.Delete(t.Context(), "12345")
+		require.NoError(t, err)
+	})
 
-func TestCloudHSMOp_Delete_400(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Not found")
-	client := newTestCloudHSMClient(expected, http.StatusNotFound)
-	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse("Not found")
+		api := cloudHSMOp(t, expected, http.StatusNotFound)
 
-	err := api.Delete(ctx, "0")
-	assert.Error(err)
-	assert.ErrorContains(err, "not found")
+		err := api.Delete(t.Context(), "0")
+		require.Error(t, err)
+		require.ErrorContains(t, err, "not found")
+	})
 }
 
 //nolint:gosec // no security issue here
 func TestCloudHSMIntegrated(t *testing.T) {
-	assert := require.New(t)
 	client := newIntegratedClient(t)
 	api := NewCloudHSMOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 
 	// Create
 	created, err := api.Create(ctx, CloudHSMCreateParams{
@@ -179,29 +161,29 @@ func TestCloudHSMIntegrated(t *testing.T) {
 		IPv4NetworkAddress: fmt.Sprintf("172.%d.%d.0", rand.Uint32N(31), rand.Uint32N(255)),
 		IPv4PrefixLength:   28,
 	})
-	assert.NoError(err)
-	assert.NotNil(created)
+	require.NoError(t, err)
+	require.NotNil(t, created)
 	id, ok := created.GetID().Get()
-	assert.True(ok)
+	require.True(t, ok)
 
 	// Delete
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		err := api.Delete(ctx, id)
-		assert.NoError(err)
+		require.NoError(t, err)
 	})
 
 	// Read
 	read, err := api.Read(ctx, id)
-	assert.NoError(err)
-	assert.NotNil(read)
-	assert.Equal(id, read.GetID())
-	assert.Equal(created.GetName(), read.GetName())
+	require.NoError(t, err)
+	require.NotNil(t, read)
+	require.Equal(t, id, read.GetID())
+	require.Equal(t, created.GetName(), read.GetName())
 
 	// List
 	cloudhsms, err := api.List(ctx, new(10), new(0))
-	assert.NoError(err)
-	assert.NotNil(cloudhsms)
-	assert.NotEmpty(cloudhsms)
+	require.NoError(t, err)
+	require.NotNil(t, cloudhsms)
+	require.NotEmpty(t, cloudhsms)
 
 	// Update
 	newDesc := "updated integration test CloudHSM"
@@ -212,7 +194,7 @@ func TestCloudHSMIntegrated(t *testing.T) {
 		IPv4PrefixLength:   read.IPv4PrefixLength,
 	}
 	updated, err := api.Update(ctx, id, updateReq)
-	assert.NoError(err)
-	assert.NotNil(updated)
-	assert.Equal(newDesc, updated.GetDescription())
+	require.NoError(t, err)
+	require.NotNil(t, updated)
+	require.Equal(t, newDesc, updated.GetDescription())
 }

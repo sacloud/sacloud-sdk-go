@@ -27,98 +27,88 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func newTestCloudHSMPeerClient(resp any, status ...int) *v1.Client {
-	return newTestClient(resp, status...)
+func peerOp(t *testing.T, resp any, status ...int) (PeerAPI, error) {
+	return NewPeerOp(newTestClient(t, resp, status...), &TemplateCloudHSM)
 }
 
 func TestCloudHSMPeerOp_List(t *testing.T) {
-	assert := require.New(t)
-	expected := v1.WrappedPeerList{
-		Peers: []v1.CloudHSMPeer{TemplateCloudHSMPeer},
-		IsOk:  true,
-	}
-	client := newTestCloudHSMPeerClient(expected)
-	api, err := NewPeerOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
-	peers, err := api.List(ctx)
+	t.Run("200", func(t *testing.T) {
+		expected := v1.WrappedPeerList{
+			Peers: []v1.CloudHSMPeer{TemplateCloudHSMPeer},
+			IsOk:  true,
+		}
+		api, err := peerOp(t, expected)
+		require.NoError(t, err)
 
-	assert.NoError(err)
-	assert.NotNil(peers)
-	assert.Equal(1, len(peers))
+		peers, err := api.List(t.Context())
+		require.NoError(t, err)
+		require.NotNil(t, peers)
+		require.Len(t, peers, 1)
+	})
 }
 
 func TestCloudHSMPeerOp_Create(t *testing.T) {
-	assert := require.New(t)
-	client := newTestCloudHSMPeerClient(nil, http.StatusNoContent)
-	api, err := NewPeerOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("204", func(t *testing.T) {
+		api, err := peerOp(t, nil, http.StatusNoContent)
+		require.NoError(t, err)
 
-	err = api.Create(ctx, CloudHSMPeerCreateParams{
-		RouterID:  "peer-2",
-		SecretKey: "secret-key-2",
+		err = api.Create(t.Context(), CloudHSMPeerCreateParams{
+			RouterID:  "peer-2",
+			SecretKey: "secret-key-2",
+		})
+		require.NoError(t, err)
 	})
-	assert.NoError(err)
-}
 
-func TestCloudHSMPeerOp_Create_422(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Invalid request body.")
-	client := newTestCloudHSMPeerClient(expected, http.StatusUnprocessableEntity)
-	api, err := NewPeerOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("422", func(t *testing.T) {
+		expected := newErrorResponse("Invalid request body.")
+		api, err := peerOp(t, expected, http.StatusUnprocessableEntity)
+		require.NoError(t, err)
 
-	err = api.Create(ctx, CloudHSMPeerCreateParams{})
-	assert.Error(err)
-	assert.ErrorContains(err, "invalid")
+		err = api.Create(t.Context(), CloudHSMPeerCreateParams{})
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestCloudHSMPeerOp_Delete(t *testing.T) {
-	assert := require.New(t)
-	client := newTestCloudHSMPeerClient(nil, http.StatusNoContent)
-	api, err := NewPeerOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("204", func(t *testing.T) {
+		api, err := peerOp(t, nil, http.StatusNoContent)
+		require.NoError(t, err)
 
-	err = api.Delete(ctx, "12345")
-	assert.NoError(err)
-}
+		err = api.Delete(t.Context(), "12345")
+		require.NoError(t, err)
+	})
 
-func TestCloudHSMPeerOp_Delete_400(t *testing.T) {
-	assert := require.New(t)
-	expected := newErrorResponse("Not found")
-	client := newTestCloudHSMPeerClient(expected, http.StatusNotFound)
-	api, err := NewPeerOp(client, &TemplateCloudHSM)
-	assert.NoError(err)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse("Not found")
+		api, err := peerOp(t, expected, http.StatusNotFound)
+		require.NoError(t, err)
 
-	err = api.Delete(ctx, "0")
-	assert.Error(err)
-	assert.ErrorContains(err, "not found")
+		err = api.Delete(t.Context(), "0")
+		require.Error(t, err)
+		require.ErrorContains(t, err, "not found")
+	})
 }
 
 func TestCloudHSMPeerIntegrated(t *testing.T) {
-	assert := require.New(t)
 	client := newIntegratedClient(t)
 
 	testutil.PreCheckEnvsFunc("SAKURA_CLOUDHSM_ID")(t)
 
-	ctx := context.Background()
+	ctx := t.Context()
 	hsm, err := NewCloudHSMOp(client).Read(ctx, os.Getenv("SAKURA_CLOUDHSM_ID"))
-	assert.NoError(err)
-	assert.NotNil(hsm)
-	assert.Equal(v1.CloudHSMAvailabilityAvailable, hsm.GetAvailability())
+	require.NoError(t, err)
+	require.NotNil(t, hsm)
+	require.Equal(t, v1.CloudHSMAvailabilityAvailable, hsm.GetAvailability())
 	api, err := NewPeerOp(client, hsm)
-	assert.NoError(err)
+	require.NoError(t, err)
 
 	// There is no way to know what ID is assigned to the created peer,
 	// unless we list them all.
 	// First save the existing peers...
 	peers, err := api.List(ctx)
-	assert.NoError(err)
-	assert.NotNil(peers)
+	require.NoError(t, err)
+	require.NotNil(t, peers)
 	existingPeerIDs := []string{}
 	for _, p := range peers {
 		existingPeerIDs = append(existingPeerIDs, p.GetID())
@@ -129,13 +119,13 @@ func TestCloudHSMPeerIntegrated(t *testing.T) {
 		RouterID:  "peer-integrated",
 		SecretKey: "secret-integrated",
 	})
-	assert.NoError(err)
+	require.NoError(t, err)
 
 	// List again
 	peers, err = api.List(ctx)
-	assert.NoError(err)
-	assert.NotNil(peers)
-	assert.NotEmpty(peers)
+	require.NoError(t, err)
+	require.NotNil(t, peers)
+	require.NotEmpty(t, peers)
 	newPeerIDs := []string{}
 	for _, p := range peers {
 		newPeerIDs = append(newPeerIDs, p.GetID())
@@ -151,11 +141,11 @@ func TestCloudHSMPeerIntegrated(t *testing.T) {
 		}
 	}
 
-	assert.NotEmpty(createdPeerID)
+	require.NotEmpty(t, createdPeerID)
 
 	// Delete
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		err := api.Delete(ctx, createdPeerID)
-		assert.NoError(err)
+		require.NoError(t, err)
 	})
 }
