@@ -60,29 +60,42 @@ func TestAddressesAPI(t *testing.T) {
 	}()
 
 	addrOp := networkingsuite.NewAddressesOp(client)
-	address, err := addrOp.Create(ctx, networkingsuite.CreateAddressParams{SubnetSRN: subnetSRN})
+	address, err := addrOp.Create(ctx, networkingsuite.AddressCreateParams{SubnetSRN: subnetSRN})
 	require.NoError(t, err)
 	assert.Equal(t, "SERVICE_ENDPOINT_GATEWAY_ADDRESS", address.AddressType)
 	assert.Equal(t, "IPv4", address.IPVersion)
 	assert.NotEmpty(t, address.IPAddress)
 	assert.Equal(t, subnet.SRN, address.Subnet.SRN)
 
-	addressSRN, err := srn.Parse(address.SRN)
+	sa := "192.168.10.12"
+	specifiedAddress, err := addrOp.Create(ctx, networkingsuite.AddressCreateParams{
+		SubnetSRN: subnetSRN,
+		IPAddress: &sa,
+	})
 	require.NoError(t, err)
+	assert.Equal(t, "SERVICE_ENDPOINT_GATEWAY_ADDRESS", specifiedAddress.AddressType)
+	assert.Equal(t, "IPv4", specifiedAddress.IPVersion)
+	assert.Equal(t, sa, specifiedAddress.IPAddress)
+	assert.Equal(t, subnet.SRN, specifiedAddress.Subnet.SRN)
+
+	addressSRN := srn.MustParse(address.SRN)
 
 	defer func() {
 		if err := addrOp.Delete(ctx, addressSRN); err != nil {
 			t.Errorf("failed to delete test address: %v", err)
 		}
-		require.NoError(t, err)
+		if err := addrOp.Delete(ctx, srn.MustParse(specifiedAddress.SRN)); err != nil {
+			t.Errorf("failed to delete test specified address: %v", err)
+		}
 	}()
 
 	read, err := addrOp.Read(ctx, addressSRN)
 	require.NoError(t, err)
 	assert.Equal(t, address.SRN, read.SRN)
 
-	list, err := addrOp.List(ctx, networkingsuite.ListAddressesParams{SubnetSRN: subnetSRN})
+	list, err := addrOp.List(ctx, networkingsuite.AddressesListParams{SubnetSRN: subnetSRN})
 	require.NoError(t, err)
+	require.Len(t, list, 2)
 	found := false
 	for _, listedAddress := range list {
 		if listedAddress.SRN == address.SRN {

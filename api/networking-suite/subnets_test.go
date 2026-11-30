@@ -215,7 +215,7 @@ func TestInterfaceConnectionAPI(t *testing.T) {
 	require.Equal(t, types.StringID(connectionSRN.ID), connectedInterface.NetworkingSuiteInterfaceConnectionID)
 
 	aOp := networkingsuite.NewAddressesOp(client)
-	listRes, err := aOp.List(ctx, networkingsuite.ListAddressesParams{
+	listRes, err := aOp.List(ctx, networkingsuite.AddressesListParams{
 		SubnetSRN: srn.MustParse(subnet.SRN),
 	})
 	require.NoError(t, err)

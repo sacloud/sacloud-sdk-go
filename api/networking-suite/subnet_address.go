@@ -13,8 +13,8 @@ import (
 )
 
 type AddressesAPI interface {
-	List(ctx context.Context, params ListAddressesParams) ([]v1.Address, error)
-	Create(ctx context.Context, params CreateAddressParams) (*v1.Address, error)
+	List(ctx context.Context, params AddressesListParams) ([]v1.Address, error)
+	Create(ctx context.Context, params AddressCreateParams) (*v1.Address, error)
 	Read(ctx context.Context, addr srn.SRN) (*v1.Address, error)
 	Delete(ctx context.Context, addr srn.SRN) error
 }
@@ -29,17 +29,17 @@ func NewAddressesOp(client *v1.Client) AddressesAPI {
 	return &addressesOp{client: client}
 }
 
-type ListAddressesParams struct {
+type AddressesListParams struct {
 	SubnetSRN              srn.SRN
 	InterfaceConnectionSRN *srn.SRN
 }
 
-type CreateAddressParams struct {
+type AddressCreateParams struct {
 	SubnetSRN srn.SRN
 	IPAddress *string
 }
 
-func (op *addressesOp) List(ctx context.Context, params ListAddressesParams) ([]v1.Address, error) {
+func (op *addressesOp) List(ctx context.Context, params AddressesListParams) ([]v1.Address, error) {
 	const methodName = "Addresses.List"
 
 	var icParam v1.OptString
@@ -57,7 +57,7 @@ func (op *addressesOp) List(ctx context.Context, params ListAddressesParams) ([]
 	return res.Addresses, nil
 }
 
-func (op *addressesOp) Create(ctx context.Context, params CreateAddressParams) (*v1.Address, error) {
+func (op *addressesOp) Create(ctx context.Context, params AddressCreateParams) (*v1.Address, error) {
 	const methodName = "Addresses.Create"
 
 	res, err := op.client.CreateAddress(ctx, &v1.CreateAddress{
