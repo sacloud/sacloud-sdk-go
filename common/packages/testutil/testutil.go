@@ -15,8 +15,10 @@
 package testutil
 
 import (
+	"context"
 	"math/rand"
 	"os"
+	"testing"
 	"time"
 )
 
@@ -78,4 +80,37 @@ func PreCheckEnvsFunc(envs ...string) func(TestT) {
 			}
 		}
 	}
+}
+
+// PreCheckTestAcc special case TESTACC
+func PreCheckTestAcc(t TestT) {
+	switch os.Getenv("TESTACC") {
+	case "1", "true", "TRUE", "True":
+		return
+	default:
+		t.Skip("environment variable TESTACC is not truthy. skip")
+	}
+}
+
+// これはなにか
+// t.Cleanup()はt.Context()がcancelledになった *後* に実行
+// なのでt.Cleanup()の中でt.Context()を使っても無意味
+// とはいえcontext.Background()は無限に生きるので、それはそれで困る
+func Cleanup(t *testing.T, cleanupFunc func(context.Context), extra ...time.Duration) {
+	const runway = 500 * time.Millisecond // test framework自身が走る余裕
+	extra = append(extra, 5*time.Second)
+	timeout := extra[0]
+
+	t.Cleanup(func() {
+		var deadline time.Time
+		if d, ok := t.Deadline(); ok {
+			deadline = d.Add(-runway)
+		} else {
+			deadline = time.Now().Add(timeout + runway)
+		}
+
+		ctx, cancel := context.WithDeadline(context.Background(), deadline)
+		defer cancel()
+		cleanupFunc(ctx)
+	})
 }
