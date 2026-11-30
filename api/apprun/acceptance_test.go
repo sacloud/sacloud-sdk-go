@@ -132,11 +132,11 @@ func TestApplicationAPI(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	defer func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		// Delete
 		err = appOp.Delete(ctx, created.ID)
 		require.NoError(t, err)
-	}()
+	})
 
 	// Read
 	application, err := appOp.Read(ctx, created.ID)
