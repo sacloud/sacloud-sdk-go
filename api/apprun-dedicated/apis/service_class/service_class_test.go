@@ -17,7 +17,7 @@ import (
 
 func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *require.Assertions, api ServiceClassAPI) {
 	assert = require.New(t)
-	c, e := apprun_test.NewTestClient(v, s...)
+	c, e := apprun_test.NewTestClient(t, v, s...)
 	assert.NoError(e)
 	api = NewServiceClassOp(c)
 
@@ -25,59 +25,63 @@ func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *
 }
 
 func TestListLB(t *testing.T) {
-	var expected v1.ListLoadBalancerServiceClassesResponse
-	expected.SetFake()
-	expected.SetLbServiceClasses(make([]v1.LoadBalancerServiceClass, 2))
-	for i := 0; i < len(expected.GetLbServiceClasses()); i++ {
-		expected.LbServiceClasses[i].SetFake()
-	}
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListLoadBalancerServiceClassesResponse
+		expected.SetFake()
+		expected.SetLbServiceClasses(make([]v1.LoadBalancerServiceClass, 2))
+		for i := 0; i < len(expected.GetLbServiceClasses()); i++ {
+			expected.LbServiceClasses[i].SetFake()
+		}
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ListLB(t.Context())
+		actual, err := api.ListLB(t.Context())
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Len(actual, 2)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Len(actual, 2)
+	})
 
-func TestListLB_failed(t *testing.T) {
-	expected := apprun_test.Fake403Error()
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("403", func(t *testing.T) {
+		expected := apprun_test.Fake403Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	actual, err := api.ListLB(t.Context())
+		actual, err := api.ListLB(t.Context())
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.False(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.False(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestListWorker(t *testing.T) {
-	var expected v1.ListWorkerServiceClassesResponse
-	expected.SetFake()
-	expected.SetWorkerServiceClasses(make([]v1.WorkerServiceClass, 3))
-	for i := 0; i < len(expected.GetWorkerServiceClasses()); i++ {
-		expected.WorkerServiceClasses[i].SetFake()
-	}
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListWorkerServiceClassesResponse
+		expected.SetFake()
+		expected.SetWorkerServiceClasses(make([]v1.WorkerServiceClass, 3))
+		for i := 0; i < len(expected.GetWorkerServiceClasses()); i++ {
+			expected.WorkerServiceClasses[i].SetFake()
+		}
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ListWorker(t.Context())
+		actual, err := api.ListWorker(t.Context())
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Len(actual, 3)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Len(actual, 3)
+	})
 
-func TestListWorker_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	actual, err := api.ListWorker(t.Context())
+		actual, err := api.ListWorker(t.Context())
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestIntegrated(t *testing.T) {

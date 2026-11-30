@@ -18,7 +18,7 @@ import (
 
 func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *require.Assertions, api WorkerNodeAPI) {
 	assert = require.New(t)
-	c, e := apprun_test.NewTestClient(v, s...)
+	c, e := apprun_test.NewTestClient(t, v, s...)
 	assert.NoError(e)
 	api = NewWorkerNodeOp(c, v1.ClusterID(uuid.New()), v1.AutoScalingGroupID(uuid.New()))
 
@@ -26,90 +26,96 @@ func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *
 }
 
 func TestList(t *testing.T) {
-	next := v1.WorkerNodeID(uuid.New())
-	var expected v1.ListWorkerNodesResponse
-	expected.SetFake()
-	expected.NextCursor.SetTo(next)
-	expected.SetWorkerNodes(make([]v1.WorkerNodeSummary, 3))
-	for i := 0; i < len(expected.GetWorkerNodes()); i++ {
-		var node v1.WorkerNodeSummary
-		node.SetFake()
-		node.SetNetworkInterfaces([]v1.WorkerNodeNetworkInterface{})
-		expected.WorkerNodes[i] = node
-	}
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		next := v1.WorkerNodeID(uuid.New())
+		var expected v1.ListWorkerNodesResponse
+		expected.SetFake()
+		expected.NextCursor.SetTo(next)
+		expected.SetWorkerNodes(make([]v1.WorkerNodeSummary, 3))
+		for i := 0; i < len(expected.GetWorkerNodes()); i++ {
+			var node v1.WorkerNodeSummary
+			node.SetFake()
+			node.SetNetworkInterfaces([]v1.WorkerNodeNetworkInterface{})
+			expected.WorkerNodes[i] = node
+		}
+		assert, api := setup(t, &expected)
 
-	actual, cursor, err := api.List(t.Context(), 10, nil)
+		actual, cursor, err := api.List(t.Context(), 10, nil)
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.NotNil(cursor)
-	assert.Len(actual, 3)
-	assert.Equal(expected.GetWorkerNodes(), actual)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.NotNil(cursor)
+		assert.Len(actual, 3)
+		assert.Equal(expected.GetWorkerNodes(), actual)
+	})
 
-func TestList_failed(t *testing.T) {
-	expected := apprun_test.Fake403Error()
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("403", func(t *testing.T) {
+		expected := apprun_test.Fake403Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	actual, cursor, err := api.List(t.Context(), 0, nil)
+		actual, cursor, err := api.List(t.Context(), 0, nil)
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Nil(cursor)
-	assert.False(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Nil(cursor)
+		assert.False(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestRead(t *testing.T) {
-	var expected v1.ReadWorkerNodeResponse
-	var node v1.WorkerNode
-	node.SetFake()
-	id := node.GetWorkerNodeID()
-	expected.SetWorkerNode(node)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadWorkerNodeResponse
+		var node v1.WorkerNode
+		node.SetFake()
+		id := node.GetWorkerNodeID()
+		expected.SetWorkerNode(node)
 
-	assert, api := setup(t, &expected)
+		assert, api := setup(t, &expected)
 
-	actual, err := api.Read(t.Context(), id)
+		actual, err := api.Read(t.Context(), id)
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(id, actual.WorkerNodeID)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(id, actual.WorkerNodeID)
+	})
 
-func TestRead_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.WorkerNodeID(uuid.New())
-	actual, err := api.Read(t.Context(), id)
+		id := v1.WorkerNodeID(uuid.New())
+		actual, err := api.Read(t.Context(), id)
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestUpdate(t *testing.T) {
-	assert, api := setup(t, nil, http.StatusNoContent)
+	t.Run("204", func(t *testing.T) {
+		assert, api := setup(t, nil, http.StatusNoContent)
 
-	id := v1.WorkerNodeID(uuid.New())
-	err := api.Update(t.Context(), id, true)
+		id := v1.WorkerNodeID(uuid.New())
+		err := api.Update(t.Context(), id, true)
 
-	assert.NoError(err)
-}
+		assert.NoError(err)
+	})
 
-func TestUpdate_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.WorkerNodeID(uuid.New())
-	err := api.Update(t.Context(), id, false)
+		id := v1.WorkerNodeID(uuid.New())
+		err := api.Update(t.Context(), id, false)
 
-	assert.Error(err)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 // There is no TestIntegrated()
