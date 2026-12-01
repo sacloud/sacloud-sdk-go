@@ -23,157 +23,168 @@ import (
 	"github.com/google/uuid"
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/stretchr/testify/require"
 )
 
 func TestMetricsRoutingOp_List(t *testing.T) {
-	expected := v1.PaginatedMetricsRoutingList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.MetricsRouting{TemplateMetricsRouting},
-	}
-	client := newTestClient(expected)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedMetricsRoutingList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.MetricsRouting{TemplateMetricsRouting},
+		}
+		client := newTestClient(t, expected)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	routings, err := api.List(ctx, MetricsRoutingsListParams{})
-	require.NoError(t, err)
-	require.NotNil(t, routings)
-	require.Equal(t, 1, len(routings))
+		routings, err := api.List(ctx, MetricsRoutingsListParams{})
+		require.NoError(t, err)
+		require.NotNil(t, routings)
+		require.Equal(t, 1, len(routings))
+	})
 }
 
 func TestMetricsRoutingOp_Read(t *testing.T) {
-	client := newTestClient(TemplateWrappedMetricsRouting)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedMetricsRouting)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	res, err := api.Read(ctx, uuid.New())
-	require.NoError(t, err)
-	require.NotNil(t, res)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetID(), res.GetID())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher(), res.GetPublisher())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher().Code, res.GetPublisher().Code)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage(), res.GetMetricsStorage())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage().ID, res.GetMetricsStorage().ID)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetResourceID(), res.GetResourceID())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetVariant(), res.GetVariant())
-}
+		res, err := api.Read(ctx, uuid.New())
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetID(), res.GetID())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher(), res.GetPublisher())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher().Code, res.GetPublisher().Code)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage(), res.GetMetricsStorage())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage().ID, res.GetMetricsStorage().ID)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetResourceID(), res.GetResourceID())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetVariant(), res.GetVariant())
+	})
 
-func TestMetricsRoutingOp_Read_404(t *testing.T) {
-	expected := newErrorResponse(404, "No MetricsRouting matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No MetricsRouting matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	routing, err := api.Read(ctx, uuid.New())
-	require.Nil(t, routing)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No MetricsRouting matches the given query.")
+		routing, err := api.Read(ctx, uuid.New())
+		require.Nil(t, routing)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No MetricsRouting matches the given query.")
+	})
 }
 
 func TestMetricsRoutingOp_Create(t *testing.T) {
-	client := newTestClient(TemplateWrappedMetricsRouting, http.StatusCreated)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("201", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedMetricsRouting, http.StatusCreated)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	createReq := MetricsRoutingCreateParams{
-		PublisherCode:    "appliance",
-		Variant:          "variant",
-		MetricsStorageID: "12355",
-	}
-	res, err := api.Create(ctx, createReq)
-	require.NoError(t, err)
-	require.NotNil(t, res)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetID(), res.GetID())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher(), res.GetPublisher())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher().Code, res.GetPublisher().Code)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage(), res.GetMetricsStorage())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage().ID, res.GetMetricsStorage().ID)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetResourceID(), res.GetResourceID())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetVariant(), res.GetVariant())
-}
+		createReq := MetricsRoutingCreateParams{
+			PublisherCode:    "appliance",
+			Variant:          "variant",
+			MetricsStorageID: "12355",
+		}
+		res, err := api.Create(ctx, createReq)
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetID(), res.GetID())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher(), res.GetPublisher())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher().Code, res.GetPublisher().Code)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage(), res.GetMetricsStorage())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage().ID, res.GetMetricsStorage().ID)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetResourceID(), res.GetResourceID())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetVariant(), res.GetVariant())
+	})
 
-func TestMetricsRoutingOp_Create_400(t *testing.T) {
-	expected := ErrorResponse{
-		Code:    "bad_request",
-		Message: "Invalid request body.",
-		IsOk:    false,
-		Status:  400,
-	}
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := ErrorResponse{
+			Code:    "bad_request",
+			Message: "Invalid request body.",
+			IsOk:    false,
+			Status:  400,
+		}
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	createReq := MetricsRoutingCreateParams{
-		MetricsStorageID: "0",
-	}
-	routing, err := api.Create(ctx, createReq)
-	require.Nil(t, routing)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "invalid")
+		createReq := MetricsRoutingCreateParams{
+			MetricsStorageID: "0",
+		}
+		routing, err := api.Create(ctx, createReq)
+		require.Nil(t, routing)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestMetricsRoutingOp_Update(t *testing.T) {
-	client := newTestClient(TemplateWrappedMetricsRouting)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedMetricsRouting)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	updateReq := MetricsRoutingUpdateParams{
-		PublisherCode:    new("appliance"),
-		Variant:          new("variant"),
-		MetricsStorageID: new("12355"),
-	}
-	res, err := api.Update(ctx, uuid.New(), updateReq)
-	require.NoError(t, err)
-	require.NotNil(t, res)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetID(), res.GetID())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher(), res.GetPublisher())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher().Code, res.GetPublisher().Code)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage(), res.GetMetricsStorage())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage().ID, res.GetMetricsStorage().ID)
-	require.Equal(t, TemplateWrappedMetricsRouting.GetResourceID(), res.GetResourceID())
-	require.Equal(t, TemplateWrappedMetricsRouting.GetVariant(), res.GetVariant())
-}
+		updateReq := MetricsRoutingUpdateParams{
+			PublisherCode:    new("appliance"),
+			Variant:          new("variant"),
+			MetricsStorageID: new("12355"),
+		}
+		res, err := api.Update(ctx, uuid.New(), updateReq)
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetID(), res.GetID())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher(), res.GetPublisher())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetPublisher().Code, res.GetPublisher().Code)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage(), res.GetMetricsStorage())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetMetricsStorage().ID, res.GetMetricsStorage().ID)
+		require.Equal(t, TemplateWrappedMetricsRouting.GetResourceID(), res.GetResourceID())
+		require.Equal(t, TemplateWrappedMetricsRouting.GetVariant(), res.GetVariant())
+	})
 
-func TestMetricsRoutingOp_Update_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid update parameters.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid update parameters.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	updateReq := MetricsRoutingUpdateParams{}
-	routing, err := api.Update(ctx, uuid.New(), updateReq)
-	require.Nil(t, routing)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid update parameters.")
+		updateReq := MetricsRoutingUpdateParams{}
+		routing, err := api.Update(ctx, uuid.New(), updateReq)
+		require.Nil(t, routing)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid update parameters.")
+	})
 }
 
 func TestMetricsRoutingOp_Delete(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, uuid.New())
-	require.NoError(t, err)
-}
+		err := api.Delete(ctx, uuid.New())
+		require.NoError(t, err)
+	})
 
-func TestMetricsRoutingOp_Delete_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid delete request.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewMetricsRoutingOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid delete request.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewMetricsRoutingOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid delete request.")
+		err := api.Delete(ctx, uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid delete request.")
+	})
 }
 
 func TestMetricsRoutingIntegrated(t *testing.T) {
 	client, err := IntegratedClient(t)
 	require.NoError(t, err)
 	api := NewMetricsRoutingOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 
 	// obtain a sane publisher object
 	publisherOp := NewPublisherOp(client)
@@ -235,7 +246,7 @@ func TestMetricsRoutingIntegrated(t *testing.T) {
 	rid := created.GetUID()
 
 	// Delete
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		err := api.Delete(ctx, rid)
 		require.NoError(t, err)
 	})

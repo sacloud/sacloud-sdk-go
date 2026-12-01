@@ -50,42 +50,36 @@ func newErrorResponse(status int, message string) ErrorResponse {
 	}
 }
 
-func newTestClient(v any, s ...int) *v1.Client {
-	s = append(s, http.StatusOK)
-	j, e := json.Marshal(v)
-	if e != nil {
-		panic(e)
-	}
-
-	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+func mocker(t *testing.T, v any, s int) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		st := s[0]
 
-		w.WriteHeader(st)
-		if st == http.StatusNoContent {
+		w.WriteHeader(s)
+		if s == http.StatusNoContent {
 			return
 		}
-		if _, e = w.Write(j); e != nil {
-			panic(e)
-		}
-	})
-	sv := httptest.NewServer(h)
+		j, e := json.Marshal(v)
+		require.NoError(t, e)
+		_, e = w.Write(j)
+		require.NoError(t, e)
+	}
+}
+
+func newTestClient(t *testing.T, v any, s ...int) *v1.Client {
+	t.Helper()
+	s = append(s, http.StatusOK)
+	m := mocker(t, v, s[0])
+	sv := httptest.NewServer(m)
+	t.Cleanup(sv.Close)
 	api, e := theClient.DupWith(saclient.WithTestServer(sv))
-	if e != nil {
-		panic(e)
-	}
+	require.NoError(t, e)
 	c, e := NewClientWithApiUrl(sv.URL, api)
-	if e != nil {
-		panic(e)
-	}
+	require.NoError(t, e)
 	return c
 }
 
 func IntegratedClient(t *testing.T) (*v1.Client, error) {
-	testutil.PreCheckEnvsFunc(
-		"SAKURA_ACCESS_TOKEN",
-		"SAKURA_ACCESS_TOKEN_SECRET",
-	)(t)
+	testutil.PreCheckTestAcc(t)
 
 	apiUrl := DefaultAPIRootURL
 	if root, ok := os.LookupEnv("SAKURA_LOCAL_ENDPOINT_MONITORINGSUITE"); ok {
@@ -111,9 +105,9 @@ func WithAlertProject(t *testing.T, cli *v1.Client, ctx context.Context) *v1.Ale
 	id, ok := ret.GetResourceID().Get()
 	require.True(t, ok)
 
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		aid := fmt.Sprintf("%d", id)
-		err := op.Delete(ctx, aid)
+		err := op.Delete(c, aid)
 		require.NoError(t, err)
 	})
 	return ret
@@ -133,9 +127,9 @@ func WithMetricsStorage(t *testing.T, cli *v1.Client, ctx context.Context) *v1.M
 	id, ok := ret.GetResourceID().Get()
 	require.True(t, ok)
 
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		mid := fmt.Sprintf("%d", id)
-		err := op.Delete(ctx, mid)
+		err := op.Delete(c, mid)
 		require.NoError(t, err)
 	})
 	return ret
@@ -156,9 +150,9 @@ func WithLogStorage(t *testing.T, cli *v1.Client, ctx context.Context) *v1.LogSt
 	id, ok := ret.GetResourceID().Get()
 	require.True(t, ok)
 
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		lid := fmt.Sprintf("%d", id)
-		err := op.Delete(ctx, lid)
+		err := op.Delete(c, lid)
 		require.NoError(t, err)
 	})
 	return ret
@@ -177,9 +171,9 @@ func WithTraceStorage(t *testing.T, cli *v1.Client, ctx context.Context) *v1.Tra
 
 	id := ret.GetResourceID()
 
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		tid := fmt.Sprintf("%d", id)
-		err := op.Delete(ctx, tid)
+		err := op.Delete(c, tid)
 		require.NoError(t, err)
 	})
 	return ret
@@ -199,9 +193,9 @@ func WithNotificationTarget(t *testing.T, cli *v1.Client, ctx context.Context, p
 	require.NotNil(t, created)
 
 	// Cleanup
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		nid := created.GetUID()
-		err := op.Delete(ctx, id, nid)
+		err := op.Delete(c, id, nid)
 		require.NoError(t, err)
 	})
 
