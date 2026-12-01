@@ -4,6 +4,8 @@
 package networkingsuite_test
 
 import (
+	"context"
+	"net/http"
 	"os"
 	"testing"
 
@@ -15,16 +17,147 @@ import (
 	networkingsuite "github.com/sacloud/sacloud-sdk-go/api/networking-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/sacloud/sacloud-sdk-go/srn"
 )
 
-func TestSubnetAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
+func TestNewSubnetsOp(t *testing.T) {
+	c := MockedClient(t, nil)
+	op := networkingsuite.NewSubnetsOp(c)
+	require.NotNil(t, op)
+}
 
-	var theClient saclient.Client
-	client, err := networkingsuite.NewClient(&theClient)
-	require.NoError(t, err)
+func subnetOp(t *testing.T, v any, s ...int) networkingsuite.SubnetsAPI {
+	return networkingsuite.NewSubnetsOp(MockedClient(t, &v, s...))
+}
+
+func fakeSubnet() *v1.ReadSubnet {
+	var item v1.ReadSubnet
+	item.SetFake()
+	return &item
+}
+
+func fakeSubnetSRN() srn.SRN {
+	return srn.MustParse("srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901")
+}
+
+func TestSubnetList(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.SubnetListResponse
+		resBody.SetFake()
+		resBody.Subnets = []v1.ReadSubnet{*fakeSubnet()}
+		expected := jsonify(t, resBody.Subnets)
+
+		res, err := subnetOp(t, &resBody).List(t.Context(), fakeSubnetGroupSRN())
+
+		require.NoError(t, err)
+		require.NotEmpty(t, res)
+		assert.Equal(t, expected, res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		// the generated decoder for listSubnets only accepts 200
+		_, err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), fakeSubnetGroupSRN())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "unexpected status code: 400")
+	})
+}
+
+func TestSubnetRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.SubnetResponse
+		resBody.SetFake()
+		resBody.Subnet = *fakeSubnet()
+		expected := jsonify(t, resBody.Subnet)
+
+		res, err := subnetOp(t, &resBody).Read(t.Context(), fakeSubnetSRN())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, expected, *res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), fakeSubnetSRN())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestSubnetCreate(t *testing.T) {
+	t.Run("201", func(t *testing.T) {
+		var resBody v1.CreatedSubnetResponse
+		resBody.SetFake()
+		resBody.Subnet = *fakeSubnet()
+		expected := jsonify(t, resBody.Subnet)
+
+		req := v1.CreateSubnet{}
+		req.SetFake()
+
+		res, err := subnetOp(t, &resBody, http.StatusCreated).Create(t.Context(), req)
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, expected, *res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		req := v1.CreateSubnet{}
+		req.SetFake()
+
+		_, err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), req)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestSubnetUpdate(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.SubnetResponse
+		resBody.SetFake()
+		resBody.Subnet = *fakeSubnet()
+		expected := jsonify(t, resBody.Subnet)
+
+		req := v1.UpdateSubnet{}
+		req.SetFake()
+
+		res, err := subnetOp(t, &resBody).Update(t.Context(), fakeSubnetSRN(), req)
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, expected, *res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		req := v1.UpdateSubnet{}
+		req.SetFake()
+
+		_, err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), fakeSubnetSRN(), req)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestSubnetDelete(t *testing.T) {
+	t.Run("204", func(t *testing.T) {
+		err := subnetOp(t, nil, http.StatusNoContent).Delete(t.Context(), fakeSubnetSRN())
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakeSubnetSRN())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestSubnetAPI(t *testing.T) {
+	client := IntegratedClient(t)
 
 	ctx := t.Context()
 	subnetGroupsOp := networkingsuite.NewSubnetGroupsOp(client)
@@ -99,9 +232,7 @@ func TestInterfaceConnectionAPI(t *testing.T) {
 		t.Skip("set TESTACC=1 to run the acceptance test")
 	}
 
-	var theClient saclient.Client
-	client, err := networkingsuite.NewClient(&theClient)
-	require.NoError(t, err)
+	client := IntegratedClient(t)
 	endpointConfig, err := theClient.EndpointConfig()
 	require.NoError(t, err)
 
@@ -131,11 +262,11 @@ func TestInterfaceConnectionAPI(t *testing.T) {
 	})
 	require.NoError(t, err)
 	serverID := server.ID
-	defer func() {
-		if err := serverOp.Delete(ctx, zone, serverID); err != nil {
+	testutil.Cleanup(t, func(c context.Context) {
+		if err := serverOp.Delete(c, zone, serverID); err != nil {
 			t.Errorf("failed to delete test server: %v", err)
 		}
-	}()
+	})
 
 	server, err = serverOp.Read(ctx, zone, serverID)
 	require.NoError(t, err)
@@ -161,12 +292,12 @@ func TestInterfaceConnectionAPI(t *testing.T) {
 		Region:               v1.Region{Code: zone[:len(zone)-1]},
 	})
 	require.NoError(t, err)
-	defer func() {
-		err := subnetGroupsOp.Delete(ctx, srn.MustParse(sg.SRN))
+	testutil.Cleanup(t, func(c context.Context) {
+		err := subnetGroupsOp.Delete(c, srn.MustParse(sg.SRN))
 		if err != nil {
 			t.Fatalf("unexpected error on delete: %v", err)
 		}
-	}()
+	})
 
 	subnetOp := networkingsuite.NewSubnetsOp(client)
 	subnet, err := subnetOp.Create(ctx, v1.CreateSubnet{
@@ -177,12 +308,12 @@ func TestInterfaceConnectionAPI(t *testing.T) {
 		Zone:                 v1.Zone{Code: zone},
 	})
 	require.NoError(t, err)
-	defer func() {
-		err := subnetOp.Delete(ctx, srn.MustParse(subnet.SRN))
+	testutil.Cleanup(t, func(c context.Context) {
+		err := subnetOp.Delete(c, srn.MustParse(subnet.SRN))
 		if err != nil {
 			t.Fatalf("unexpected error on subnet delete: %v", err)
 		}
-	}()
+	})
 
 	ip := "192.168.0.10"
 	icOp := networkingsuite.NewInterfaceConnectionOp(client)
@@ -192,12 +323,12 @@ func TestInterfaceConnectionAPI(t *testing.T) {
 		IPAddress:    &ip,
 	})
 	require.NoError(t, err)
-	defer func() {
-		err = icOp.Delete(ctx, srn.MustParse(ic.SRN))
+	testutil.Cleanup(t, func(c context.Context) {
+		err = icOp.Delete(c, srn.MustParse(ic.SRN))
 		if err != nil {
 			t.Fatalf("unexpected error on interface connection delete: %v", err)
 		}
-	}()
+	})
 
 	connectionSRN, err := srn.Parse(ic.SRN)
 	require.NoError(t, err)
