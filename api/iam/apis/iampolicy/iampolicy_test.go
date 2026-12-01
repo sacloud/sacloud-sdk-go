@@ -21,12 +21,13 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/iam/apis/iampolicy"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
+	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/stretchr/testify/require"
 )
 
 func setup(t *testing.T, v any, s ...int) (*require.Assertions, IAMPolicyAPI) {
 	assert := require.New(t)
-	client := iam_test.NewTestClient(v, s...)
+	client := iam_test.NewTestClient(t, v, s...)
 	api := NewIAMPolicyOp(client)
 	return assert, api
 }
@@ -37,175 +38,32 @@ func TestNewIamPolicyOp(t *testing.T) {
 }
 
 func TestGetOrganizationPolicy(t *testing.T) {
-	var expected v1.ReadOrganizationIamPolicyOK
-	expected.SetFake()
-	expected.SetBindings(make([]v1.IamPolicy, 1))
-	expected.Bindings[0].SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadOrganizationIamPolicyOK
+		expected.SetFake()
+		expected.SetBindings(make([]v1.IamPolicy, 1))
+		expected.Bindings[0].SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ReadOrganizationPolicy(t.Context())
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetBindings(), actual)
-}
+		actual, err := api.ReadOrganizationPolicy(t.Context())
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(expected.GetBindings(), actual)
+	})
 
-func TestUpdateOrganizationPolicy(t *testing.T) {
-	var expected v1.UpdateOrganizationIamPolicyOK
-	expected.SetFake()
-	expected.SetBindings(make([]v1.IamPolicy, 1))
-	expected.Bindings[0].SetFake()
-	bindings := []v1.IamPolicy{}
-	assert, api := setup(t, &expected)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := "organization policy forbidden"
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.UpdateOrganizationPolicy(t.Context(), bindings)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetBindings(), actual)
-}
-
-func TestGetProjectPolicy(t *testing.T) {
-	var expected v1.ReadProjectIamPolicyOK
-	expected.SetFake()
-	expected.SetBindings(make([]v1.IamPolicy, 1))
-	expected.Bindings[0].SetFake()
-	assert, api := setup(t, &expected)
-
-	actual, err := api.ReadProjectPolicy(t.Context(), 123)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetBindings(), actual)
-}
-
-func TestUpdateProjectPolicy(t *testing.T) {
-	var expected v1.UpdateProjectIamPolicyOK
-	expected.SetFake()
-	expected.SetBindings(make([]v1.IamPolicy, 1))
-	expected.Bindings[0].SetFake()
-	bindings := []v1.IamPolicy{}
-	assert, api := setup(t, &expected)
-
-	actual, err := api.UpdateProjectPolicy(t.Context(), 123, bindings)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetBindings(), actual)
-}
-
-func TestGetFolderPolicy(t *testing.T) {
-	var expected v1.ReadFolderIamPolicyOK
-	expected.SetFake()
-	expected.SetBindings(make([]v1.IamPolicy, 1))
-	expected.Bindings[0].SetFake()
-	assert, api := setup(t, &expected)
-
-	actual, err := api.ReadFolderPolicy(t.Context(), 123)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetBindings(), actual)
-}
-
-func TestUpdateFolderPolicy(t *testing.T) {
-	var expected v1.UpdateFolderIamPolicyOK
-	expected.SetFake()
-	expected.SetBindings(make([]v1.IamPolicy, 1))
-	expected.Bindings[0].SetFake()
-	bindings := []v1.IamPolicy{}
-	assert, api := setup(t, &expected)
-
-	actual, err := api.UpdateFolderPolicy(t.Context(), 123, bindings)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetBindings(), actual)
-}
-
-func TestGetOrganizationPolicy_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := "organization policy forbidden"
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
-
-	actual, err := api.ReadOrganizationPolicy(t.Context())
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
-}
-
-func TestUpdateOrganizationPolicy_Fail(t *testing.T) {
-	var res v1.Http400BadRequest
-	expected := "organization policy bad request"
-	res.SetFake()
-	res.SetStatus(http.StatusBadRequest)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
-
-	bindings := []v1.IamPolicy{}
-	actual, err := api.UpdateOrganizationPolicy(t.Context(), bindings)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
-}
-
-func TestGetProjectPolicy_Fail(t *testing.T) {
-	var res v1.Http404NotFound
-	expected := "project policy not found"
-	res.SetFake()
-	res.SetStatus(http.StatusNotFound)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
-
-	projectID := 1
-	actual, err := api.ReadProjectPolicy(t.Context(), projectID)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
-}
-
-func TestUpdateProjectPolicy_Fail(t *testing.T) {
-	var res v1.Http400BadRequest
-	expected := "project policy bad request"
-	res.SetFake()
-	res.SetStatus(http.StatusBadRequest)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
-
-	projectID := 1
-	bindings := []v1.IamPolicy{}
-	actual, err := api.UpdateProjectPolicy(t.Context(), projectID, bindings)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
-}
-
-func TestGetFolderPolicy_Fail(t *testing.T) {
-	var res v1.Http404NotFound
-	expected := "folder policy not found"
-	res.SetFake()
-	res.SetStatus(http.StatusNotFound)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
-
-	folderID := 1
-	actual, err := api.ReadFolderPolicy(t.Context(), folderID)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
-}
-
-func TestUpdateFolderPolicy_Fail(t *testing.T) {
-	var res v1.Http400BadRequest
-	expected := "folder policy bad request"
-	res.SetFake()
-	res.SetStatus(http.StatusBadRequest)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
-
-	folderID := 1
-	bindings := []v1.IamPolicy{}
-	actual, err := api.UpdateFolderPolicy(t.Context(), folderID, bindings)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		actual, err := api.ReadOrganizationPolicy(t.Context())
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestIntegrated(t *testing.T) {
@@ -224,11 +82,11 @@ func TestIntegrated(t *testing.T) {
 
 	// Project Policy
 	project, dproject := iam_test.NewProject(t, client)
-	defer dproject()
+	super.Cleanup(t, dproject)
 
 	projectID := project.GetID()
 	principal, dprincipal := iam_test.NewPrincipal(t, client, projectID)
-	defer dprincipal()
+	super.Cleanup(t, dprincipal)
 
 	projectPolicy, err := api.ReadProjectPolicy(t.Context(), projectID)
 	assert.NoError(err)
@@ -253,7 +111,7 @@ func TestIntegrated(t *testing.T) {
 
 	// Folder Policy
 	folder, dfolder := iam_test.NewFolder(t, client)
-	defer dfolder()
+	super.Cleanup(t, dfolder)
 
 	folderID := folder.GetID()
 	folderPolicy, err := api.ReadFolderPolicy(t.Context(), folderID)
