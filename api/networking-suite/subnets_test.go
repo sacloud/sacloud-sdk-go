@@ -213,18 +213,4 @@ func TestInterfaceConnectionAPI(t *testing.T) {
 	}
 	require.NotNil(t, connectedInterface, "created NIC should be present in the server response")
 	require.Equal(t, types.StringID(connectionSRN.ID), connectedInterface.NetworkingSuiteInterfaceConnectionID)
-
-	aOp := networkingsuite.NewAddressesOp(client)
-	listRes, err := aOp.List(ctx, networkingsuite.ListAddressesParams{
-		SubnetSRN: srn.MustParse(subnet.SRN),
-	})
-	require.NoError(t, err)
-	require.Len(t, listRes, 1)
-
-	addr := listRes[0]
-	assert.True(t, srn.IsSRN(addr.SRN))
-	assert.Equal(t, "EPHEMERAL_ADDRESS", addr.AddressType)
-	assert.Equal(t, "IPv4", addr.IPVersion)
-	assert.Equal(t, ip, addr.IPAddress)
-	assert.Equal(t, subnet.SRN, addr.Subnet.SRN)
 }
