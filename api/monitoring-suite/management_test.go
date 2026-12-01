@@ -24,87 +24,93 @@ import (
 )
 
 func TestManagementOp_ResourceLimits(t *testing.T) {
-	var res v1.ResourcesLimits
-	res.SetFake()
-	client := newTestClient(res)
-	api := NewManagementOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		var res v1.ResourcesLimits
+		res.SetFake()
+		client := newTestClient(t, res)
+		api := NewManagementOp(client)
+		ctx := t.Context()
 
-	limits, err := api.ResourceLimits(ctx)
-	require.NoError(t, err)
-	require.NotNil(t, limits)
-	require.Equal(t, res.GetLogs(), limits.GetLogs())
-	require.Equal(t, res.GetMetrics(), limits.GetMetrics())
-	require.Equal(t, res.GetAlerts(), limits.GetAlerts())
-	require.Equal(t, res.GetDashboards(), limits.GetDashboards())
-}
+		limits, err := api.ResourceLimits(ctx)
+		require.NoError(t, err)
+		require.NotNil(t, limits)
+		require.Equal(t, res.GetLogs(), limits.GetLogs())
+		require.Equal(t, res.GetMetrics(), limits.GetMetrics())
+		require.Equal(t, res.GetAlerts(), limits.GetAlerts())
+		require.Equal(t, res.GetDashboards(), limits.GetDashboards())
+	})
 
-func TestManagementOp_ResourceLimits_400(t *testing.T) {
-	expected := newErrorResponse(400, "insufficient privileges")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewManagementOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "insufficient privileges")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewManagementOp(client)
+		ctx := t.Context()
 
-	limits, err := api.ResourceLimits(ctx)
-	require.Nil(t, limits)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "insufficient privileges")
+		limits, err := api.ResourceLimits(ctx)
+		require.Nil(t, limits)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "insufficient privileges")
+	})
 }
 
 func TestManagementOp_ReadProvisioning(t *testing.T) {
-	var res v1.Provisioning
-	res.SetFake()
-	client := newTestClient(res)
-	api := NewManagementOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		var res v1.Provisioning
+		res.SetFake()
+		client := newTestClient(t, res)
+		api := NewManagementOp(client)
+		ctx := t.Context()
 
-	prov, err := api.ReadProvisioning(ctx)
-	require.NoError(t, err)
-	require.NotNil(t, prov)
-	require.Equal(t, res.GetLogs(), prov.GetLogs())
-	require.Equal(t, res.GetMetrics(), prov.GetMetrics())
-}
+		prov, err := api.ReadProvisioning(ctx)
+		require.NoError(t, err)
+		require.NotNil(t, prov)
+		require.Equal(t, res.GetLogs(), prov.GetLogs())
+		require.Equal(t, res.GetMetrics(), prov.GetMetrics())
+	})
 
-func TestManagementOp_ReadProvisioning_400(t *testing.T) {
-	expected := newErrorResponse(400, "insufficient privileges")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewManagementOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "insufficient privileges")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewManagementOp(client)
+		ctx := t.Context()
 
-	prov, err := api.ReadProvisioning(ctx)
-	require.Nil(t, prov)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "insufficient privileges")
+		prov, err := api.ReadProvisioning(ctx)
+		require.Nil(t, prov)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "insufficient privileges")
+	})
 }
 
 func TestManagementOp_CreateProvisioning(t *testing.T) {
-	var req ProvisioningCreateParam
-	var res v1.Provisioning
-	res.SetFake()
-	req.Logs = new(res.GetLogs())
-	req.Metrics = new(res.GetMetrics())
-	client := newTestClient(res, http.StatusCreated)
-	api := NewManagementOp(client)
-	ctx := t.Context()
+	t.Run("201", func(t *testing.T) {
+		var req ProvisioningCreateParam
+		var res v1.Provisioning
+		res.SetFake()
+		req.Logs = new(res.GetLogs())
+		req.Metrics = new(res.GetMetrics())
+		client := newTestClient(t, res, http.StatusCreated)
+		api := NewManagementOp(client)
+		ctx := t.Context()
 
-	prov, err := api.CreateProvisioning(ctx, req)
-	require.NoError(t, err)
-	require.NotNil(t, prov)
-	require.Equal(t, res.GetLogs(), prov.GetLogs())
-	require.Equal(t, res.GetMetrics(), prov.GetMetrics())
-}
+		prov, err := api.CreateProvisioning(ctx, req)
+		require.NoError(t, err)
+		require.NotNil(t, prov)
+		require.Equal(t, res.GetLogs(), prov.GetLogs())
+		require.Equal(t, res.GetMetrics(), prov.GetMetrics())
+	})
 
-func TestManagementOp_CreateProvisioning_400(t *testing.T) {
-	expected := newErrorResponse(400, "insufficient privileges")
-	req := ProvisioningCreateParam{}
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewManagementOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "insufficient privileges")
+		req := ProvisioningCreateParam{}
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewManagementOp(client)
+		ctx := t.Context()
 
-	prov, err := api.CreateProvisioning(ctx, req)
-	require.Nil(t, prov)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "insufficient privileges")
+		prov, err := api.CreateProvisioning(ctx, req)
+		require.Nil(t, prov)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "insufficient privileges")
+	})
 }
 
 func TestManagementIntegrated(t *testing.T) {

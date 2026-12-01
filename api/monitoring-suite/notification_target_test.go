@@ -15,7 +15,6 @@
 package monitoringsuite_test
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -28,148 +27,158 @@ import (
 )
 
 func TestNotificationTargetService_List(t *testing.T) {
-	expected := v1.PaginatedNotificationTargetList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.NotificationTarget{TemplateNotificationTarget},
-	}
-	client := newTestClient(expected)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
-	params := NotificationTargetsListParams{
-		Count: new(20),
-		From:  new(0),
-	}
-	targets, err := api.List(ctx, "12345", params)
-	require.NoError(t, err)
-	require.NotNil(t, targets)
-	require.Equal(t, 1, len(targets))
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedNotificationTargetList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.NotificationTarget{TemplateNotificationTarget},
+		}
+		client := newTestClient(t, expected)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
+		params := NotificationTargetsListParams{
+			Count: new(20),
+			From:  new(0),
+		}
+		targets, err := api.List(ctx, "12345", params)
+		require.NoError(t, err)
+		require.NotNil(t, targets)
+		require.Equal(t, 1, len(targets))
 
-	target := targets[0]
-	require.Equal(t, TemplateNotificationTarget.GetUID(), target.GetUID())
-	require.Equal(t, TemplateNotificationTarget.GetProjectID(), target.GetProjectID())
-	require.Equal(t, TemplateNotificationTarget.GetServiceType(), target.GetServiceType())
-	require.Equal(t, TemplateNotificationTarget.GetURL(), target.GetURL())
-	require.Equal(t, TemplateNotificationTarget.GetConfig(), target.GetConfig())
-	require.Equal(t, TemplateNotificationTarget.GetDescription(), target.GetDescription())
-}
+		target := targets[0]
+		require.Equal(t, TemplateNotificationTarget.GetUID(), target.GetUID())
+		require.Equal(t, TemplateNotificationTarget.GetProjectID(), target.GetProjectID())
+		require.Equal(t, TemplateNotificationTarget.GetServiceType(), target.GetServiceType())
+		require.Equal(t, TemplateNotificationTarget.GetURL(), target.GetURL())
+		require.Equal(t, TemplateNotificationTarget.GetConfig(), target.GetConfig())
+		require.Equal(t, TemplateNotificationTarget.GetDescription(), target.GetDescription())
+	})
 
-func TestNotificationTargetService_List_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
-	params := NotificationTargetsListParams{}
-	_, err := api.List(ctx, "12345", params)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
+		params := NotificationTargetsListParams{}
+		_, err := api.List(ctx, "12345", params)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestNotificationTargetService_Read(t *testing.T) {
-	client := newTestClient(TemplateNotificationTarget)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateNotificationTarget)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
 
-	actual, err := api.Read(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateNotificationTarget.GetUID(), actual.GetUID())
-	require.Equal(t, TemplateNotificationTarget.GetProjectID(), actual.GetProjectID())
-	require.Equal(t, TemplateNotificationTarget.GetServiceType(), actual.GetServiceType())
-	require.Equal(t, TemplateNotificationTarget.GetURL(), actual.GetURL())
-	require.Equal(t, TemplateNotificationTarget.GetConfig(), actual.GetConfig())
-	require.Equal(t, TemplateNotificationTarget.GetDescription(), actual.GetDescription())
-}
+		actual, err := api.Read(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateNotificationTarget.GetUID(), actual.GetUID())
+		require.Equal(t, TemplateNotificationTarget.GetProjectID(), actual.GetProjectID())
+		require.Equal(t, TemplateNotificationTarget.GetServiceType(), actual.GetServiceType())
+		require.Equal(t, TemplateNotificationTarget.GetURL(), actual.GetURL())
+		require.Equal(t, TemplateNotificationTarget.GetConfig(), actual.GetConfig())
+		require.Equal(t, TemplateNotificationTarget.GetDescription(), actual.GetDescription())
+	})
 
-func TestNotificationTargetService_Read_404(t *testing.T) {
-	expected := newErrorResponse(404, "No NotificationTarget matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No NotificationTarget matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
 
-	_, err := api.Read(ctx, "12345", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No NotificationTarget matches the given query.")
+		_, err := api.Read(ctx, "12345", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No NotificationTarget matches the given query.")
+	})
 }
 
 func TestNotificationTargetService_Create(t *testing.T) {
-	nt := TemplateNotificationTarget
-	client := newTestClient(nt, http.StatusCreated)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
+	t.Run("201", func(t *testing.T) {
+		nt := TemplateNotificationTarget
+		client := newTestClient(t, nt, http.StatusCreated)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
 
-	url, _ := url.Parse("https://example.com/notify")
-	createParams := NotificationTargetCreateParams{
-		ServiceType: v1.NotificationTargetServiceTypeSAKURASIMPLENOTICE,
-		URL:         url,
-	}
-	actual, err := api.Create(ctx, "12345", createParams)
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, nt.GetUID(), actual.GetUID())
-	require.Equal(t, nt.GetProjectID(), actual.GetProjectID())
-	require.Equal(t, nt.GetServiceType(), actual.GetServiceType())
-	require.Equal(t, nt.GetURL(), actual.GetURL())
-	require.Equal(t, nt.GetConfig(), actual.GetConfig())
-	require.Equal(t, nt.GetDescription(), actual.GetDescription())
+		url, _ := url.Parse("https://example.com/notify")
+		createParams := NotificationTargetCreateParams{
+			ServiceType: v1.NotificationTargetServiceTypeSAKURASIMPLENOTICE,
+			URL:         url,
+		}
+		actual, err := api.Create(ctx, "12345", createParams)
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, nt.GetUID(), actual.GetUID())
+		require.Equal(t, nt.GetProjectID(), actual.GetProjectID())
+		require.Equal(t, nt.GetServiceType(), actual.GetServiceType())
+		require.Equal(t, nt.GetURL(), actual.GetURL())
+		require.Equal(t, nt.GetConfig(), actual.GetConfig())
+		require.Equal(t, nt.GetDescription(), actual.GetDescription())
+	})
 }
 
 // Update
 func TestNotificationTargetService_Update(t *testing.T) {
-	nt := TemplateNotificationTarget
-	client := newTestClient(nt)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		nt := TemplateNotificationTarget
+		client := newTestClient(t, nt)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
 
-	updateParams := NotificationTargetUpdateParams{
-		ServiceType: new(v1.PatchedNotificationTargetRequestServiceTypeSAKURASIMPLENOTICE),
-		URL:         new("https://example.com/notify"),
-		Description: new("description"),
-	}
-	updated, err := api.Update(ctx, "12345", uuid.New(), updateParams)
-	require.NoError(t, err)
-	require.NotNil(t, updated)
-	require.Equal(t, nt.GetUID(), updated.GetUID())
-	require.Equal(t, nt.GetProjectID(), updated.GetProjectID())
-	require.Equal(t, nt.GetServiceType(), updated.GetServiceType())
-	require.Equal(t, nt.GetURL(), updated.GetURL())
-	require.Equal(t, nt.GetConfig(), updated.GetConfig())
-	require.Equal(t, nt.GetDescription(), updated.GetDescription())
-}
+		updateParams := NotificationTargetUpdateParams{
+			ServiceType: new(v1.PatchedNotificationTargetRequestServiceTypeSAKURASIMPLENOTICE),
+			URL:         new("https://example.com/notify"),
+			Description: new("description"),
+		}
+		updated, err := api.Update(ctx, "12345", uuid.New(), updateParams)
+		require.NoError(t, err)
+		require.NotNil(t, updated)
+		require.Equal(t, nt.GetUID(), updated.GetUID())
+		require.Equal(t, nt.GetProjectID(), updated.GetProjectID())
+		require.Equal(t, nt.GetServiceType(), updated.GetServiceType())
+		require.Equal(t, nt.GetURL(), updated.GetURL())
+		require.Equal(t, nt.GetConfig(), updated.GetConfig())
+		require.Equal(t, nt.GetDescription(), updated.GetDescription())
+	})
 
-func TestNotificationTargetService_Update_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid update parameters.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid update parameters.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
 
-	updateParams := NotificationTargetUpdateParams{}
-	updated, err := api.Update(ctx, "12345", uuid.New(), updateParams)
-	require.Nil(t, updated)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid update parameters.")
+		updateParams := NotificationTargetUpdateParams{}
+		updated, err := api.Update(ctx, "12345", uuid.New(), updateParams)
+		require.Nil(t, updated)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid update parameters.")
+	})
 }
 
 // Delete
 func TestNotificationTargetService_Delete(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-}
+		err := api.Delete(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+	})
 
-func TestNotificationTargetService_Delete_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid delete request.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewNotificationTargetOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid delete request.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewNotificationTargetOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, "12345", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid delete request.")
+		err := api.Delete(ctx, "12345", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid delete request.")
+	})
 }
 
 // Integration test for NotificationTarget
@@ -177,7 +186,7 @@ func TestNotificationTargetIntegrated(t *testing.T) {
 	client, err := IntegratedClient(t)
 	require.NoError(t, err)
 	api := NewNotificationTargetOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 	project := WithAlertProject(t, client, ctx)
 	created := WithNotificationTarget(t, client, ctx, project.GetID())
 	id := fmt.Sprintf("%d", project.GetID())

@@ -24,409 +24,436 @@ import (
 	"github.com/google/uuid"
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/stretchr/testify/require"
 )
 
 func TestLogsStorageOp_List(t *testing.T) {
-	expected := v1.PaginatedLogStorageList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.LogStorage{TemplateLogStorage},
-	}
-	client := newTestClient(expected)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
-	params := LogsStoragesListParams{
-		IsSystem:             new(false),
-		BucketClassification: new(v1.ListLogStoragesBucketClassificationShared),
-		Status:               new(v1.ListLogStoragesStatusAssigned),
-	}
-	tables, err := api.List(ctx, params)
-	require.NoError(t, err)
-	require.NotNil(t, tables)
-	require.Equal(t, 1, len(tables))
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedLogStorageList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.LogStorage{TemplateLogStorage},
+		}
+		client := newTestClient(t, expected)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
+		params := LogsStoragesListParams{
+			IsSystem:             new(false),
+			BucketClassification: new(v1.ListLogStoragesBucketClassificationShared),
+			Status:               new(v1.ListLogStoragesStatusAssigned),
+		}
+		tables, err := api.List(ctx, params)
+		require.NoError(t, err)
+		require.NotNil(t, tables)
+		require.Equal(t, 1, len(tables))
 
-	table := tables[0]
-	require.Equal(t, TemplateLogStorage.GetName(), table.GetName())
-	require.Equal(t, TemplateLogStorage.GetDescription(), table.GetDescription())
-	require.Equal(t, TemplateLogStorage.GetIsSystem(), table.GetIsSystem())
-	require.Equal(t, TemplateLogStorage.GetAccountID(), table.GetAccountID())
-	require.Equal(t, TemplateLogStorage.GetResourceID(), table.GetResourceID())
-	require.Equal(t, TemplateLogStorage.GetEndpoints(), table.GetEndpoints())
-	require.Equal(t, TemplateLogStorage.GetUsage(), table.GetUsage())
-}
+		table := tables[0]
+		require.Equal(t, TemplateLogStorage.GetName(), table.GetName())
+		require.Equal(t, TemplateLogStorage.GetDescription(), table.GetDescription())
+		require.Equal(t, TemplateLogStorage.GetIsSystem(), table.GetIsSystem())
+		require.Equal(t, TemplateLogStorage.GetAccountID(), table.GetAccountID())
+		require.Equal(t, TemplateLogStorage.GetResourceID(), table.GetResourceID())
+		require.Equal(t, TemplateLogStorage.GetEndpoints(), table.GetEndpoints())
+		require.Equal(t, TemplateLogStorage.GetUsage(), table.GetUsage())
+	})
 
-func TestLogsStorageOp_List_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
-	params := LogsStoragesListParams{}
-	_, err := api.List(ctx, params)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
+		params := LogsStoragesListParams{}
+		_, err := api.List(ctx, params)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestLogsStorageOp_Read(t *testing.T) {
-	client := newTestClient(TemplateWrappedLogStorage)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedLogStorage)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	actual, err := api.Read(ctx, "12345")
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateWrappedLogStorage.GetName(), actual.GetName())
-	require.Equal(t, TemplateWrappedLogStorage.GetDescription(), actual.GetDescription())
-	require.Equal(t, TemplateWrappedLogStorage.GetIsSystem(), actual.GetIsSystem())
-	require.Equal(t, TemplateWrappedLogStorage.GetAccountID(), actual.GetAccountID())
-	require.Equal(t, TemplateWrappedLogStorage.GetResourceID(), actual.GetResourceID())
-	require.Equal(t, TemplateLogStorageEndpoints, actual.GetEndpoints())
-	require.Equal(t, TemplateLogStorageUsage, actual.GetUsage())
-	for i, e := range TemplateWrappedLogStorage.GetTags() {
-		a := actual.GetTags()[i]
-		require.Equal(t, e, a)
-	}
-}
+		actual, err := api.Read(ctx, "12345")
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateWrappedLogStorage.GetName(), actual.GetName())
+		require.Equal(t, TemplateWrappedLogStorage.GetDescription(), actual.GetDescription())
+		require.Equal(t, TemplateWrappedLogStorage.GetIsSystem(), actual.GetIsSystem())
+		require.Equal(t, TemplateWrappedLogStorage.GetAccountID(), actual.GetAccountID())
+		require.Equal(t, TemplateWrappedLogStorage.GetResourceID(), actual.GetResourceID())
+		require.Equal(t, TemplateLogStorageEndpoints, actual.GetEndpoints())
+		require.Equal(t, TemplateLogStorageUsage, actual.GetUsage())
+		for i, e := range TemplateWrappedLogStorage.GetTags() {
+			a := actual.GetTags()[i]
+			require.Equal(t, e, a)
+		}
+	})
 
-func TestLogsStorageOp_Read_404(t *testing.T) {
-	expected := newErrorResponse(404, "No LogStorage matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No LogStorage matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	_, err := api.Read(ctx, "12345")
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No LogStorage matches the given query.")
+		_, err := api.Read(ctx, "12345")
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No LogStorage matches the given query.")
+	})
 }
 
 func TestLogsStorageOp_Create(t *testing.T) {
-	client := newTestClient(TemplateLogStorage, http.StatusCreated)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("201", func(t *testing.T) {
+		client := newTestClient(t, TemplateLogStorage, http.StatusCreated)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	createReq := LogStorageCreateParams{
-		Name:        "created-table",
-		Description: new("Created log table"),
-		IsSystem:    false,
-	}
-	actual, err := api.Create(ctx, createReq)
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateLogStorage.GetName(), actual.GetName())
-	require.Equal(t, TemplateLogStorage.GetDescription(), actual.GetDescription())
-	require.Equal(t, TemplateLogStorage.GetIsSystem(), actual.GetIsSystem())
-	require.Equal(t, TemplateLogStorage.GetAccountID(), actual.GetAccountID())
-	require.Equal(t, TemplateLogStorage.GetResourceID(), actual.GetResourceID())
-	require.Equal(t, TemplateLogStorage.GetEndpoints(), actual.GetEndpoints())
-	require.Equal(t, TemplateLogStorage.GetUsage(), actual.GetUsage())
-	require.Equal(t, TemplateLogStorage.GetTags(), actual.GetTags())
-}
+		createReq := LogStorageCreateParams{
+			Name:        "created-table",
+			Description: new("Created log table"),
+			IsSystem:    false,
+		}
+		actual, err := api.Create(ctx, createReq)
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateLogStorage.GetName(), actual.GetName())
+		require.Equal(t, TemplateLogStorage.GetDescription(), actual.GetDescription())
+		require.Equal(t, TemplateLogStorage.GetIsSystem(), actual.GetIsSystem())
+		require.Equal(t, TemplateLogStorage.GetAccountID(), actual.GetAccountID())
+		require.Equal(t, TemplateLogStorage.GetResourceID(), actual.GetResourceID())
+		require.Equal(t, TemplateLogStorage.GetEndpoints(), actual.GetEndpoints())
+		require.Equal(t, TemplateLogStorage.GetUsage(), actual.GetUsage())
+		require.Equal(t, TemplateLogStorage.GetTags(), actual.GetTags())
+	})
 
-func TestLogsStorageOp_Create_Dedicated(t *testing.T) {
-	expected := TemplateLogStorage
-	expected.Classification = v1.LogStorageClassificationDedicated
-	expected.KmsKeyID = v1.NewNilInt64(110000000001)
-	expected.ServicePrincipalID = v1.NewOptNilInt64(110000000002)
-	client := newTestClient(expected, http.StatusCreated)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("201_Dedicated", func(t *testing.T) {
+		expected := TemplateLogStorage
+		expected.Classification = v1.LogStorageClassificationDedicated
+		expected.KmsKeyID = v1.NewNilInt64(110000000001)
+		expected.ServicePrincipalID = v1.NewOptNilInt64(110000000002)
+		client := newTestClient(t, expected, http.StatusCreated)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	createReq := LogStorageCreateParams{
-		Name:               "dedicated-log-storage",
-		Description:        new("Dedicated log storage with KMS"),
-		IsSystem:           false,
-		Classification:     new(v1.LogStorageCreateRequestClassificationDedicated),
-		KmsKeyID:           v1.NewOptNilInt64(110000000001),
-		ServicePrincipalID: v1.NewOptNilInt64(110000000002),
-	}
-	actual, err := api.Create(ctx, createReq)
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, expected.GetClassification(), actual.GetClassification())
-	require.Equal(t, expected.GetKmsKeyID(), actual.GetKmsKeyID())
-	require.Equal(t, expected.GetServicePrincipalID(), actual.GetServicePrincipalID())
-	require.Equal(t, expected, *actual)
-}
+		createReq := LogStorageCreateParams{
+			Name:               "dedicated-log-storage",
+			Description:        new("Dedicated log storage with KMS"),
+			IsSystem:           false,
+			Classification:     new(v1.LogStorageCreateRequestClassificationDedicated),
+			KmsKeyID:           v1.NewOptNilInt64(110000000001),
+			ServicePrincipalID: v1.NewOptNilInt64(110000000002),
+		}
+		actual, err := api.Create(ctx, createReq)
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, expected.GetClassification(), actual.GetClassification())
+		require.Equal(t, expected.GetKmsKeyID(), actual.GetKmsKeyID())
+		require.Equal(t, expected.GetServicePrincipalID(), actual.GetServicePrincipalID())
+		require.Equal(t, expected, *actual)
+	})
 
-func TestLogsStorageOp_Create_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid request body.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid request body.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	createReq := LogStorageCreateParams{
-		Name:        "",
-		Description: nil,
-		IsSystem:    false,
-	}
-	actual, err := api.Create(ctx, createReq)
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid request body.")
+		createReq := LogStorageCreateParams{
+			Name:        "",
+			Description: nil,
+			IsSystem:    false,
+		}
+		actual, err := api.Create(ctx, createReq)
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid request body.")
+	})
 }
 
 func TestLogsStorageOp_Update(t *testing.T) {
-	client := newTestClient(TemplateWrappedLogStorage)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedLogStorage)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	updateReq := LogStorageUpdateParams{Name: new("new name")}
-	actual, err := api.Update(ctx, "54321", updateReq)
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateWrappedLogStorage.GetName(), actual.GetName())
-	require.Equal(t, TemplateWrappedLogStorage.GetDescription(), actual.GetDescription())
-	require.Equal(t, TemplateWrappedLogStorage.GetIsSystem(), actual.GetIsSystem())
-	require.Equal(t, TemplateWrappedLogStorage.GetAccountID(), actual.GetAccountID())
-	require.Equal(t, TemplateWrappedLogStorage.GetResourceID(), actual.GetResourceID())
-	require.Equal(t, TemplateLogStorageEndpoints, actual.GetEndpoints())
-	require.Equal(t, TemplateLogStorageUsage, actual.GetUsage())
-}
+		updateReq := LogStorageUpdateParams{Name: new("new name")}
+		actual, err := api.Update(ctx, "54321", updateReq)
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateWrappedLogStorage.GetName(), actual.GetName())
+		require.Equal(t, TemplateWrappedLogStorage.GetDescription(), actual.GetDescription())
+		require.Equal(t, TemplateWrappedLogStorage.GetIsSystem(), actual.GetIsSystem())
+		require.Equal(t, TemplateWrappedLogStorage.GetAccountID(), actual.GetAccountID())
+		require.Equal(t, TemplateWrappedLogStorage.GetResourceID(), actual.GetResourceID())
+		require.Equal(t, TemplateLogStorageEndpoints, actual.GetEndpoints())
+		require.Equal(t, TemplateLogStorageUsage, actual.GetUsage())
+	})
 
-func TestLogsStorageOp_Update_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid update parameters.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid update parameters.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	updateReq := LogStorageUpdateParams{}
-	actual, err := api.Update(ctx, "0", updateReq)
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid update parameters.")
+		updateReq := LogStorageUpdateParams{}
+		actual, err := api.Update(ctx, "0", updateReq)
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid update parameters.")
+	})
 }
 
 func TestLogsStorageOp_Delete(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, "54321")
-	require.NoError(t, err)
-}
+		err := api.Delete(ctx, "54321")
+		require.NoError(t, err)
+	})
 
-func TestLogsStorageOp_Delete_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid delete request.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid delete request.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, "0")
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid delete request.")
+		err := api.Delete(ctx, "0")
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid delete request.")
+	})
 }
 
 func TestLogsStorageOp_SetExpire(t *testing.T) {
-	client := newTestClient(TemplateWrappedLogStorage)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedLogStorage)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	result, err := api.SetExpire(ctx, "12345", 365)
-	require.NoError(t, err)
-	require.NotNil(t, result)
-	require.Equal(t, TemplateWrappedLogStorage.GetName(), result.GetName())
-}
+		result, err := api.SetExpire(ctx, "12345", 365)
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, TemplateWrappedLogStorage.GetName(), result.GetName())
+	})
 
-func TestLogsStorageOp_SetExpire_400(t *testing.T) {
-	expected := newErrorResponse(400, "invalid parameter")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "invalid parameter")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	result, err := api.SetExpire(ctx, "12345", 32)
-	require.Nil(t, result)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "invalid parameter")
+		result, err := api.SetExpire(ctx, "12345", 32)
+		require.Nil(t, result)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid parameter")
+	})
 }
 func TestLogsStorageOp_StatsDaily(t *testing.T) {
-	expected := v1.LogStorageDailyUsageBody{
-		Usages: []v1.LogStorageDailyUsage{TemplateLogStorageDailyUsage},
-	}
-	client := newTestClient(expected)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.LogStorageDailyUsageBody{
+			Usages: []v1.LogStorageDailyUsage{TemplateLogStorageDailyUsage},
+		}
+		client := newTestClient(t, expected)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	startDate := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
-	endDate := time.Date(2025, 1, 31, 0, 0, 0, 0, time.UTC)
+		startDate := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
+		endDate := time.Date(2025, 1, 31, 0, 0, 0, 0, time.UTC)
 
-	result, err := api.ReadDailyStats(ctx, "12345", &startDate, &endDate)
-	require.NoError(t, err)
-	require.NotNil(t, result)
-	require.Equal(t, 1, len(result))
-}
+		result, err := api.ReadDailyStats(ctx, "12345", &startDate, &endDate)
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, 1, len(result))
+	})
 
-func TestLogsStorageOp_StatsDaily_400(t *testing.T) {
-	expected := newErrorResponse(400, "invalid parameter")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "invalid parameter")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	startDate := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
-	endDate := time.Date(2025, 1, 31, 0, 0, 0, 0, time.UTC)
+		startDate := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
+		endDate := time.Date(2025, 1, 31, 0, 0, 0, 0, time.UTC)
 
-	result, err := api.ReadDailyStats(ctx, "32768", &startDate, &endDate)
-	require.Nil(t, result)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "invalid parameter")
+		result, err := api.ReadDailyStats(ctx, "32768", &startDate, &endDate)
+		require.Nil(t, result)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid parameter")
+	})
 }
 
 func TestLogsStorageOp_StatsMonthly(t *testing.T) {
-	expected := v1.LogStorageMonthlyUsageBody{
-		Usages: []v1.LogStorageMonthlyUsage{TemplateLogStorageMonthlyUsage},
-	}
-	client := newTestClient(expected)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.LogStorageMonthlyUsageBody{
+			Usages: []v1.LogStorageMonthlyUsage{TemplateLogStorageMonthlyUsage},
+		}
+		client := newTestClient(t, expected)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	result, err := api.ReadMonthlyStats(ctx, "12345", 2025)
-	require.NoError(t, err)
-	require.NotNil(t, result)
-	require.Equal(t, 1, len(result))
-}
+		result, err := api.ReadMonthlyStats(ctx, "12345", 2025)
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, 1, len(result))
+	})
 
-func TestLogsStorageOp_StatsMonthly_400(t *testing.T) {
-	expected := newErrorResponse(400, "invalid parameter")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "invalid parameter")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	result, err := api.ReadMonthlyStats(ctx, "99999", 1999)
-	require.Nil(t, result)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "invalid parameter")
+		result, err := api.ReadMonthlyStats(ctx, "99999", 1999)
+		require.Nil(t, result)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid parameter")
+	})
 }
 
 // --- Access Key API tests ---
 
 func TestLogsStorageOp_ListKeys(t *testing.T) {
-	expected := v1.PaginatedLogStorageAccessKeyList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.LogStorageAccessKey{TemplateLogStorageAccessKey},
-	}
-	client := newTestClient(expected)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedLogStorageAccessKeyList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.LogStorageAccessKey{TemplateLogStorageAccessKey},
+		}
+		client := newTestClient(t, expected)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	keys, err := api.ListKeys(ctx, "12345", nil, nil)
-	require.NoError(t, err)
-	require.NotNil(t, keys)
-	require.Equal(t, 1, len(keys))
-	require.Equal(t, TemplateLogStorageAccessKey.GetID(), keys[0].GetID())
-	require.Contains(t, keys[0].GetDescription().Value, TemplateLogStorageAccessKey.GetDescription().Value)
-}
+		keys, err := api.ListKeys(ctx, "12345", nil, nil)
+		require.NoError(t, err)
+		require.NotNil(t, keys)
+		require.Equal(t, 1, len(keys))
+		require.Equal(t, TemplateLogStorageAccessKey.GetID(), keys[0].GetID())
+		require.Contains(t, keys[0].GetDescription().Value, TemplateLogStorageAccessKey.GetDescription().Value)
+	})
 
-func TestLogsStorageOp_ListKeys_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	keys, err := api.ListKeys(ctx, "12345", nil, nil)
-	require.Nil(t, keys)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		keys, err := api.ListKeys(ctx, "12345", nil, nil)
+		require.Nil(t, keys)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestLogsStorageOp_CreateKey(t *testing.T) {
-	client := newTestClient(TemplateWrappedAccessKey, http.StatusCreated)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("201", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedAccessKey, http.StatusCreated)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.CreateKey(ctx, "12345", new("new key"))
-	require.NoError(t, err)
-	require.NotNil(t, key)
-	require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
-	require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
-}
+		key, err := api.CreateKey(ctx, "12345", new("new key"))
+		require.NoError(t, err)
+		require.NotNil(t, key)
+		require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
+		require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
+	})
 
-func TestLogsStorageOp_CreateKey_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.CreateKey(ctx, "12345", nil)
-	require.Nil(t, key)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		key, err := api.CreateKey(ctx, "12345", nil)
+		require.Nil(t, key)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestLogsStorageOp_ReadKey(t *testing.T) {
-	client := newTestClient(TemplateWrappedAccessKey)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedAccessKey)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.ReadKey(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-	require.NotNil(t, key)
-	require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
-	require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
-}
+		key, err := api.ReadKey(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+		require.NotNil(t, key)
+		require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
+		require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
+	})
 
-func TestLogsStorageOp_ReadKey_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.ReadKey(ctx, "12345", uuid.New())
-	require.Nil(t, key)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		key, err := api.ReadKey(ctx, "12345", uuid.New())
+		require.Nil(t, key)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestLogsStorageOp_UpdateKey(t *testing.T) {
-	client := newTestClient(TemplateWrappedAccessKey)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedAccessKey)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.UpdateKey(ctx, "12345", uuid.New(), new("updated key"))
-	require.NoError(t, err)
-	require.NotNil(t, key)
-	require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
-	require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
-}
+		key, err := api.UpdateKey(ctx, "12345", uuid.New(), new("updated key"))
+		require.NoError(t, err)
+		require.NotNil(t, key)
+		require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
+		require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
+	})
 
-func TestLogsStorageOp_UpdateKey_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.UpdateKey(ctx, "12345", uuid.New(), nil)
-	require.Nil(t, key)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		key, err := api.UpdateKey(ctx, "12345", uuid.New(), nil)
+		require.Nil(t, key)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestLogsStorageOp_DeleteKey(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	err := api.DeleteKey(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-}
+		err := api.DeleteKey(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+	})
 
-func TestLogsStorageOp_DeleteKey_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewLogsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewLogsStorageOp(client)
+		ctx := t.Context()
 
-	err := api.DeleteKey(ctx, "12345", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		err := api.DeleteKey(ctx, "12345", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestLogStorageIntegrated(t *testing.T) {
 	client, err := IntegratedClient(t)
 	require.NoError(t, err)
 	api := NewLogsStorageOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 	tmp := WithLogStorage(t, client, ctx)
 	lid := fmt.Sprintf("%d", tmp.GetID())
 
@@ -463,8 +490,8 @@ func TestLogStorageIntegrated(t *testing.T) {
 	kid := ckey.GetUID()
 
 	// DeleteKey
-	t.Cleanup(func() {
-		err = api.DeleteKey(ctx, lid, kid)
+	testutil.Cleanup(t, func(c context.Context) {
+		err = api.DeleteKey(c, lid, kid)
 		require.NoError(t, err)
 	})
 

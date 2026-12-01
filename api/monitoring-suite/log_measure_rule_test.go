@@ -28,205 +28,219 @@ import (
 )
 
 func TestLogMeasureRuleOp_List(t *testing.T) {
-	expected := v1.PaginatedLogMeasureRuleList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.LogMeasureRule{TemplateLogMeasureRule},
-	}
-	client := newTestClient(expected)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	rules, err := api.List(ctx, "12345", LogMeasureRulesListParams{})
-	require.NoError(t, err)
-	require.NotNil(t, rules)
-	require.Equal(t, 1, len(rules))
-	rule := rules[0]
-	require.Equal(t, TemplateLogMeasureRule.GetUID(), rule.GetUID())
-	require.Equal(t, TemplateLogMeasureRule.GetProjectID(), rule.GetProjectID())
-	require.Equal(t, TemplateLogMeasureRule.GetName(), rule.GetName())
-	require.Equal(t, TemplateLogMeasureRule.GetRule(), rule.GetRule())
-}
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedLogMeasureRuleList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.LogMeasureRule{TemplateLogMeasureRule},
+		}
+		client := newTestClient(t, expected)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		rules, err := api.List(ctx, "12345", LogMeasureRulesListParams{})
+		require.NoError(t, err)
+		require.NotNil(t, rules)
+		require.Equal(t, 1, len(rules))
+		rule := rules[0]
+		require.Equal(t, TemplateLogMeasureRule.GetUID(), rule.GetUID())
+		require.Equal(t, TemplateLogMeasureRule.GetProjectID(), rule.GetProjectID())
+		require.Equal(t, TemplateLogMeasureRule.GetName(), rule.GetName())
+		require.Equal(t, TemplateLogMeasureRule.GetRule(), rule.GetRule())
+	})
 
-func TestLogMeasureRuleOp_List_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	_, err := api.List(ctx, "12345", LogMeasureRulesListParams{})
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		_, err := api.List(ctx, "12345", LogMeasureRulesListParams{})
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestLogMeasureRuleOp_Read(t *testing.T) {
-	client := newTestClient(TemplateLogMeasureRule)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.Read(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateLogMeasureRule.GetUID(), actual.GetUID())
-	require.Equal(t, TemplateLogMeasureRule.GetProjectID(), actual.GetProjectID())
-	require.Equal(t, TemplateLogMeasureRule.GetName(), actual.GetName())
-	require.Equal(t, TemplateLogMeasureRule.GetRule(), actual.GetRule())
-}
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateLogMeasureRule)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.Read(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateLogMeasureRule.GetUID(), actual.GetUID())
+		require.Equal(t, TemplateLogMeasureRule.GetProjectID(), actual.GetProjectID())
+		require.Equal(t, TemplateLogMeasureRule.GetName(), actual.GetName())
+		require.Equal(t, TemplateLogMeasureRule.GetRule(), actual.GetRule())
+	})
 
-func TestLogMeasureRuleOp_Read_404(t *testing.T) {
-	expected := newErrorResponse(404, "No LogMeasureRule matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	_, err := api.Read(ctx, "12345", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No LogMeasureRule matches the given query.")
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No LogMeasureRule matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		_, err := api.Read(ctx, "12345", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No LogMeasureRule matches the given query.")
+	})
 }
 
 func TestLogMeasureRuleOp_Create(t *testing.T) {
-	client := newTestClient(TemplateLogMeasureRule, http.StatusCreated)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.Create(ctx, "12345", LogMeasureRuleCreateParams{
-		LogStorageID:     "56789",
-		MetricsStorageID: "98765",
-		Rule: v1.LogMeasureRuleModel{
-			Version: "v1",
-			Query: v1.LogMeasureRuleV1{
-				Matchers: []v1.FieldMatcher{
-					{
-						Type: "string",
-						StrMatcher: v1.StrMatcher{
-							Type:      "string",
-							Field:     "text_payload",
-							Value:     "value",
-							Operator:  "eq",
-							ValueList: []string{},
+	t.Run("201", func(t *testing.T) {
+		client := newTestClient(t, TemplateLogMeasureRule, http.StatusCreated)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.Create(ctx, "12345", LogMeasureRuleCreateParams{
+			LogStorageID:     "56789",
+			MetricsStorageID: "98765",
+			Rule: v1.LogMeasureRuleModel{
+				Version: "v1",
+				Query: v1.LogMeasureRuleV1{
+					Matchers: []v1.FieldMatcher{
+						{
+							Type: "string",
+							StrMatcher: v1.StrMatcher{
+								Type:      "string",
+								Field:     "text_payload",
+								Value:     "value",
+								Operator:  "eq",
+								ValueList: []string{},
+							},
 						},
 					},
 				},
 			},
-		},
+		})
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateLogMeasureRule.GetName(), actual.GetName())
+		require.Equal(t, TemplateLogMeasureRule.GetRule(), actual.GetRule())
 	})
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateLogMeasureRule.GetName(), actual.GetName())
-	require.Equal(t, TemplateLogMeasureRule.GetRule(), actual.GetRule())
-}
 
-func TestLogMeasureRuleOp_Create_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid request body.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.Create(ctx, "12345", LogMeasureRuleCreateParams{
-		LogStorageID:     "56789",
-		MetricsStorageID: "98765",
-		Rule: v1.LogMeasureRuleModel{
-			Version: "v1",
-			Query: v1.LogMeasureRuleV1{
-				Matchers: []v1.FieldMatcher{},
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid request body.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.Create(ctx, "12345", LogMeasureRuleCreateParams{
+			LogStorageID:     "56789",
+			MetricsStorageID: "98765",
+			Rule: v1.LogMeasureRuleModel{
+				Version: "v1",
+				Query: v1.LogMeasureRuleV1{
+					Matchers: []v1.FieldMatcher{},
+				},
 			},
-		},
+		})
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid request body.")
 	})
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid request body.")
 }
 
 func TestLogMeasureRuleOp_Update(t *testing.T) {
-	client := newTestClient(TemplateLogMeasureRule)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	name := "rule"
-	actual, err := api.Update(ctx, "12345", uuid.New(), LogMeasureRuleUpdateParams{
-		Name: &name,
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateLogMeasureRule)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		name := "rule"
+		actual, err := api.Update(ctx, "12345", uuid.New(), LogMeasureRuleUpdateParams{
+			Name: &name,
+		})
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateLogMeasureRule.GetName(), actual.GetName())
+		require.Equal(t, TemplateLogMeasureRule.GetRule(), actual.GetRule())
 	})
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateLogMeasureRule.GetName(), actual.GetName())
-	require.Equal(t, TemplateLogMeasureRule.GetRule(), actual.GetRule())
-}
 
-func TestLogMeasureRuleOp_Update_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid update parameters.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.Update(ctx, "12345", uuid.New(), LogMeasureRuleUpdateParams{})
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid update parameters.")
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid update parameters.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.Update(ctx, "12345", uuid.New(), LogMeasureRuleUpdateParams{})
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid update parameters.")
+	})
 }
 
 func TestLogMeasureRuleOp_Delete(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	err := api.Delete(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-}
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		err := api.Delete(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+	})
 
-func TestLogMeasureRuleOp_Delete_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid delete request.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	err := api.Delete(ctx, "12345", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid delete request.")
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid delete request.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		err := api.Delete(ctx, "12345", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid delete request.")
+	})
 }
 
 func TestLogMeasureRuleOp_ListHistories(t *testing.T) {
-	expected := v1.PaginatedHistoryList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Total:   1,
-		Results: []v1.History{TemplateHistory},
-	}
-	client := newTestClient(expected)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	params := LogMeasureRuleListHistoriesParams{
-		Count: nil,
-		From:  nil,
-	}
-	histories, err := api.ListHistories(ctx, "12345", params)
-	require.NoError(t, err)
-	require.Equal(t, 1, len(histories))
-	require.Equal(t, TemplateHistory.GetUID(), histories[0].GetUID())
-}
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedHistoryList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Total:   1,
+			Results: []v1.History{TemplateHistory},
+		}
+		client := newTestClient(t, expected)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		params := LogMeasureRuleListHistoriesParams{
+			Count: nil,
+			From:  nil,
+		}
+		histories, err := api.ListHistories(ctx, "12345", params)
+		require.NoError(t, err)
+		require.Equal(t, 1, len(histories))
+		require.Equal(t, TemplateHistory.GetUID(), histories[0].GetUID())
+	})
 
-func TestLogMeasureRuleOp_ListHistories_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	params := LogMeasureRuleListHistoriesParams{
-		Count: nil,
-		From:  nil,
-	}
-	_, err := api.ListHistories(ctx, "12345", params)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		params := LogMeasureRuleListHistoriesParams{
+			Count: nil,
+			From:  nil,
+		}
+		_, err := api.ListHistories(ctx, "12345", params)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestLogMeasureRuleOp_ReadHistory(t *testing.T) {
-	client := newTestClient(TemplateHistory)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.ReadHistory(ctx, "123", uuid.New())
-	require.NoError(t, err)
-	require.Equal(t, TemplateHistory.GetUID(), actual.GetUID())
-}
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateHistory)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.ReadHistory(ctx, "123", uuid.New())
+		require.NoError(t, err)
+		require.Equal(t, TemplateHistory.GetUID(), actual.GetUID())
+	})
 
-func TestLogMeasureRuleOp_ReadHistory_404(t *testing.T) {
-	expected := newErrorResponse(404, "No History matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewLogMeasureRuleOp(client)
-	ctx := t.Context()
-	_, err := api.ReadHistory(ctx, "123", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No History matches the given query.")
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No History matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewLogMeasureRuleOp(client)
+		ctx := t.Context()
+		_, err := api.ReadHistory(ctx, "123", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No History matches the given query.")
+	})
 }
 
 func TestLogMeasureRuleIntegrated(t *testing.T) {
@@ -234,7 +248,7 @@ func TestLogMeasureRuleIntegrated(t *testing.T) {
 	require.NoError(t, err)
 
 	api := NewLogMeasureRuleOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 
 	project := WithAlertProject(t, client, ctx)
 	projectId := fmt.Sprintf("%d", project.GetID())
@@ -274,8 +288,8 @@ func TestLogMeasureRuleIntegrated(t *testing.T) {
 	uid := created.GetUID()
 
 	// Delete
-	t.Cleanup(func() {
-		err = api.Delete(ctx, projectId, uid)
+	testutil.Cleanup(t, func(c context.Context) {
+		err = api.Delete(c, projectId, uid)
 		require.NoError(t, err)
 	})
 
