@@ -4,28 +4,135 @@
 package securitycontrol_test
 
 import (
+	"context"
+	"net/http"
 	"os"
 	"testing"
 
-	securitycontrol "github.com/sacloud/sacloud-sdk-go/api/security-control"
+	sc "github.com/sacloud/sacloud-sdk-go/api/security-control"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/security-control/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
+func TestNewAutomatedActionsOp(t *testing.T) {
+	c := MockedClient(t, nil, http.StatusOK)
+	op := sc.NewAutomatedActionsOp(c)
+	require.NotNil(t, op)
+}
+
+func automatedActionsOp(t *testing.T, v any, s ...int) sc.AutomatedActionsAPI {
+	return sc.NewAutomatedActionsOp(MockedClient(t, &v, s...))
+}
+
+func TestAutomatedActionsOp_List(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListAutomatedActionsOK
+		expected.SetFake()
+		var action v1.AutomatedActionOutput
+		action.SetFake()
+		expected.SetItems([]v1.AutomatedActionOutput{action})
+
+		res, err := automatedActionsOp(t, &expected).List(t.Context(), v1.ListAutomatedActionsParams{PageSize: v1.NewOptInt(10)})
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Len(t, res.Items, 1)
+		assertJSONEqual(t, expected.Items, res.Items)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), v1.ListAutomatedActionsParams{})
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "AutomatedActions.List")
+	})
+}
+
+func TestAutomatedActionsOp_Create(t *testing.T) {
+	t.Run("201", func(t *testing.T) {
+		var expected v1.AutomatedActionOutput
+		expected.SetFake()
+		var input v1.AutomatedActionInput
+		input.SetFake()
+
+		actual, err := automatedActionsOp(t, &expected, http.StatusCreated).Create(t.Context(), &input)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assertJSONEqual(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), &v1.AutomatedActionInput{})
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "AutomatedActions.Create")
+	})
+}
+
+func TestAutomatedActionsOp_Read(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.AutomatedActionOutput
+		expected.SetFake()
+
+		actual, err := automatedActionsOp(t, &expected).Read(t.Context(), "test")
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assertJSONEqual(t, &expected, actual)
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "AutomatedActions.Read")
+	})
+}
+
+func TestAutomatedActionsOp_Update(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.AutomatedActionOutput
+		expected.SetFake()
+		var input v1.AutomatedActionInput
+		input.SetFake()
+
+		actual, err := automatedActionsOp(t, &expected).Update(t.Context(), "test", &input)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assertJSONEqual(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", &v1.AutomatedActionInput{})
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "AutomatedActions.Update")
+	})
+}
+
+func TestAutomatedActionsOp_Delete(t *testing.T) {
+	t.Run("204", func(t *testing.T) {
+		err := automatedActionsOp(t, nil, http.StatusNoContent).Delete(t.Context(), "test")
+
+		require.NoError(t, err)
+	})
+
+	t.Run("404", func(t *testing.T) {
+		err := automatedActionsOp(t, fakeBadRequest, http.StatusNotFound).Delete(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "AutomatedActions.Delete")
+	})
+}
+
 func TestAutomatedActionsAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET",
-		"SAKURA_SECURITY_CONTROL_SERVICE_PRINCIPAL_ID", "SAKURA_SECURITY_CONTROL_SERVICE_PRINCIPAL_KEY_KID", "SAKURA_SIMPLE_NOTIFICATION_GROUP_ID")(t)
-
 	ctx := t.Context()
-
-	var theClient saclient.Client
-	client, err := securitycontrol.NewClient(&theClient)
-	require.NoError(t, err)
-
-	aaOp := securitycontrol.NewAutomatedActionsOp(client)
+	client := IntegratedClient(t)
+	aaOp := sc.NewAutomatedActionsOp(client)
 	list, err := aaOp.List(ctx, v1.ListAutomatedActionsParams{PageSize: v1.NewOptInt(10)})
 	require.NoError(t, err)
 	require.NotNil(t, list)
@@ -48,10 +155,10 @@ func TestAutomatedActionsAPI(t *testing.T) {
 		},
 		ExecutionCondition: `event.evaluationResult.status == "REJECTED" && event.evaluationResult.severity in ["HIGH", "CRITICAL"]`,
 	})
-	defer func() {
-		err := aaOp.Delete(ctx, string(respCreate.AutomatedActionId))
+	testutil.Cleanup(t, func(c context.Context) {
+		err := aaOp.Delete(c, string(respCreate.AutomatedActionId))
 		require.NoError(t, err)
-	}()
+	})
 
 	require.NoError(t, err)
 	require.NotNil(t, respCreate)

@@ -4,25 +4,102 @@
 package securitycontrol_test
 
 import (
+	"encoding/json"
+	"net/http"
 	"os"
 	"testing"
 
-	securitycontrol "github.com/sacloud/sacloud-sdk-go/api/security-control"
-	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	sc "github.com/sacloud/sacloud-sdk-go/api/security-control"
+	v1 "github.com/sacloud/sacloud-sdk-go/api/security-control/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-func TestActivationAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_SECURITY_CONTROL_SERVICE_PRINCIPAL_ID", "SAKURA_SECURITY_CONTROL_SERVICE_PRINCIPAL_KEY_KID")(t)
+func assertJSONEqual(t *testing.T, expected, actual any) {
+	t.Helper()
 
-	ctx := t.Context()
-	var theClient saclient.Client
-	client, err := securitycontrol.NewClient(&theClient)
+	e, err := json.Marshal(expected)
 	require.NoError(t, err)
+	a, err := json.Marshal(actual)
+	require.NoError(t, err)
+	assert.JSONEq(t, string(e), string(a))
+}
 
-	actOp := securitycontrol.NewActivationOp(client)
+func TestNewActivationOp(t *testing.T) {
+	c := MockedClient(t, nil, http.StatusOK)
+	op := sc.NewActivationOp(c)
+	require.NotNil(t, op)
+}
+
+func activationOp(t *testing.T, v any, s ...int) sc.ActivationAPI {
+	return sc.NewActivationOp(MockedClient(t, &v, s...))
+}
+
+func TestActivationOp_Create(t *testing.T) {
+	t.Run("201", func(t *testing.T) {
+		var expected v1.ActivationOutput
+		expected.SetFake()
+
+		actual, err := activationOp(t, &expected, http.StatusCreated).Create(t.Context(), "test-service-principal-id")
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assertJSONEqual(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := activationOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "Activation.Create")
+	})
+}
+
+func TestActivationOp_Read(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ActivationOutput
+		expected.SetFake()
+
+		actual, err := activationOp(t, &expected).Read(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assertJSONEqual(t, &expected, actual)
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := activationOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "Activation.Read")
+	})
+}
+
+func TestActivationOp_Update(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ActivationOutput
+		expected.SetFake()
+
+		actual, err := activationOp(t, &expected).Update(t.Context(), "test-service-principal-id", true)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assertJSONEqual(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := activationOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", false)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "Activation.Update")
+	})
+}
+
+func TestActivationAPI(t *testing.T) {
+	ctx := t.Context()
+	client := IntegratedClient(t)
+	actOp := sc.NewActivationOp(client)
 	respRead, err := actOp.Read(ctx)
 	if saclient.IsNotFoundError(err) { // アクティベーションされてないアカウントではReadで404が返るため、それを利用してCreateをテスト
 		created, err := actOp.Create(ctx, os.Getenv("SAKURA_SECURITY_CONTROL_SERVICE_PRINCIPAL_ID"))
