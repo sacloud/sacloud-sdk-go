@@ -15,6 +15,7 @@
 package workflows_test
 
 import (
+	"net/http"
 	"testing"
 
 	"github.com/sacloud/sacloud-sdk-go/api/workflows"
@@ -24,6 +25,150 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func workflowOp(t *testing.T, response any, status ...int) workflows.WorkflowAPI {
+	t.Helper()
+	return workflows.NewWorkflowOp(MockedClient(t, response, status...))
+}
+
+func TestNewWorkflowOp(t *testing.T) {
+	require.NotNil(t, workflowOp(t, nil))
+}
+
+func TestWorkflowCreate(t *testing.T) {
+	t.Run("201", func(t *testing.T) {
+		var response v1.CreateWorkflowCreated
+		response.SetFake()
+		response.Workflow.Tags = []v1.CreateWorkflowCreatedWorkflowTagsItem{}
+		response.Workflow.ServicePrincipalId = v1.NewOptCreateWorkflowCreatedWorkflowServicePrincipalId(
+			v1.NewStringCreateWorkflowCreatedWorkflowServicePrincipalId("123456789012"),
+		)
+		response.Workflow.SetCreatedAt(localnow)
+		response.Workflow.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Workflow)
+
+		result, err := workflowOp(t, &response, http.StatusCreated).Create(t.Context(), v1.CreateWorkflowReq{
+			Name:    "test-workflow",
+			Runbook: sampleRunbook,
+		})
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := workflowOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), v1.CreateWorkflowReq{
+			Name:    "test-workflow",
+			Runbook: sampleRunbook,
+		})
+		assertBadRequest(t, err)
+	})
+}
+
+func TestWorkflowList(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.ListWorkflowsOK
+		response.SetFake()
+		response.Workflows = []v1.ListWorkflowsOKWorkflowsItem{}
+		expected := jsonify(t, response)
+
+		result, err := workflowOp(t, &response).List(t.Context(), v1.ListWorkflowsParams{})
+
+		require.NoError(t, err)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := workflowOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), v1.ListWorkflowsParams{})
+		assertBadRequest(t, err)
+	})
+}
+
+func TestWorkflowListSuggest(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.ListSuggestionsOK
+		response.SetFake()
+		response.Suggests = []v1.ListSuggestionsOKSuggestsItem{}
+		expected := jsonify(t, response)
+
+		result, err := workflowOp(t, &response).ListSuggest(t.Context(), v1.ListSuggestionsParams{})
+
+		require.NoError(t, err)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := workflowOp(t, fakeBadRequest, http.StatusBadRequest).ListSuggest(t.Context(), v1.ListSuggestionsParams{})
+		assertBadRequest(t, err)
+	})
+}
+
+func TestWorkflowRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.ReadWorkflowOK
+		response.SetFake()
+		response.Workflow.Tags = []v1.ReadWorkflowOKWorkflowTagsItem{}
+		response.Workflow.ServicePrincipalId = v1.NewOptReadWorkflowOKWorkflowServicePrincipalId(
+			v1.NewStringReadWorkflowOKWorkflowServicePrincipalId("123456789012"),
+		)
+		response.Workflow.SetCreatedAt(localnow)
+		response.Workflow.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Workflow)
+
+		result, err := workflowOp(t, &response).Read(t.Context(), response.Workflow.ID)
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := workflowOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "workflow-id")
+		assertBadRequest(t, err)
+	})
+}
+
+func TestWorkflowUpdate(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.PatchWorkflowOK
+		response.SetFake()
+		response.Workflow.Tags = []v1.PatchWorkflowOKWorkflowTagsItem{}
+		response.Workflow.ServicePrincipalId = v1.NewOptPatchWorkflowOKWorkflowServicePrincipalId(
+			v1.NewStringPatchWorkflowOKWorkflowServicePrincipalId("123456789012"),
+		)
+		response.Workflow.SetCreatedAt(localnow)
+		response.Workflow.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Workflow)
+
+		result, err := workflowOp(t, &response).Update(t.Context(), response.Workflow.ID, v1.PatchWorkflowReq{
+			Name: v1.NewOptString("updated-workflow"),
+		})
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := workflowOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "workflow-id", v1.PatchWorkflowReq{})
+		assertBadRequest(t, err)
+	})
+}
+
+func TestWorkflowDelete(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.DeleteWorkflowOK
+		response.SetFake()
+		err := workflowOp(t, &response, http.StatusOK).Delete(t.Context(), "workflow-id")
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := workflowOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "workflow-id")
+		assertBadRequest(t, err)
+	})
+}
 
 func TestWorkflowAPI(t *testing.T) {
 	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
