@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.9.0](https://github.com/sacloud/sacloud-sdk-go/compare/v0.8.0...v0.9.0) - 2026-12-03
+
+### 🚀 New Features
+- api/networking_suite: Update OpenAPI spec to v1.0.0 by @repeatedly in https://github.com/sacloud/sacloud-sdk-go/pull/371
+### ✨ Ordinary Updates
+- Add Security Control to OpenAPI drift check by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/368
+- api/iaas/trace/otel を CI の lint/test/vulncheck 対象に追加し lint エラーを解消 by @tokuhirom in https://github.com/sacloud/sacloud-sdk-go/pull/366
+- Add IaaS client constructor with endpoint configuration by @yamamoto-febc in https://github.com/sacloud/sacloud-sdk-go/pull/370
+- api/object-storage: relax account's code field validation by @repeatedly in https://github.com/sacloud/sacloud-sdk-go/pull/376
+### 📦 Dependency Updates
+- go: bump github.com/sacloud/sacloud-sdk-go from 0.7.0 to 0.8.0 in /api/iaas/trace/otel by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/375
+
 ## [v0.8.0](https://github.com/sacloud/sacloud-sdk-go/compare/v0.7.1...v0.8.0) - 2026-11-25
 
 ### 🚀 New Features
