@@ -3321,7 +3321,7 @@
       "Code": {
         "description": "Code",
         "type": "string",
-        "pattern": "^[\\w@]+$",
+        "maxLength": 64,
         "example": "abc01234@foo@isk01"
       },
       "CreatedAt": {
