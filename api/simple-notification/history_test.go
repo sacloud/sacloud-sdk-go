@@ -16,24 +16,87 @@ package simplenotification_test
 
 import (
 	"context"
+	"net/http"
+	"reflect"
 	"testing"
 
 	simplenotification "github.com/sacloud/sacloud-sdk-go/api/simple-notification"
-	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
+	v1 "github.com/sacloud/sacloud-sdk-go/api/simple-notification/apis/v1"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
-func historyAPISetup(t *testing.T) (ctx context.Context, api simplenotification.HistoryAPI) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
-
-	ctx = t.Context()
-
-	var saClient saclient.Client
-
-	client, err := simplenotification.NewClient(&saClient)
-	if err != nil {
-		t.Fatalf("failed to create client: %v", err)
+func historyOp(t *testing.T, v any, s ...int) simplenotification.HistoryAPI {
+	// take an addressable pointer so that ogen-generated types can be
+	// encoded via their pointer-receiver Encode method
+	if v == nil {
+		// maybe we want to panic here?
+		return simplenotification.NewHistoryOp(MockedClient(t, nil, s...))
 	}
+	rv := reflect.New(reflect.TypeOf(v))
+	rv.Elem().Set(reflect.ValueOf(v))
+	return simplenotification.NewHistoryOp(MockedClient(t, rv.Interface(), s...))
+}
+
+func TestHistoryOp_List(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListNotificationHistoriesResponse
+		expected.SetFake()
+		expected.SetNotificationHistories(make([]v1.NotificationHistory, 1))
+		expected.NotificationHistories[0].SetFake()
+		expected.NotificationHistories[0].SetReceivedAt(utcnow)
+		expected.NotificationHistories[0].SetStatuses(make([]v1.NotificationStatus, 1))
+		expected.NotificationHistories[0].Statuses[0].SetFake()
+		expected.NotificationHistories[0].Statuses[0].SetGroupID("112700051234")
+		expected.NotificationHistories[0].Statuses[0].SetDestinationID("112700051235")
+		expected.NotificationHistories[0].Statuses[0].SetCreatedAt(utcnow)
+		expected.NotificationHistories[0].Statuses[0].SetUpdatedAt(utcnow)
+
+		res, err := historyOp(t, expected).List(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, &expected, res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := historyOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestHistoryOp_Read(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadNotificationHistoryResponse
+		expected.SetFake()
+		expected.NotificationHistory.SetReceivedAt(utcnow)
+		expected.NotificationHistory.SetStatuses(make([]v1.NotificationStatus, 1))
+		expected.NotificationHistory.Statuses[0].SetFake()
+		expected.NotificationHistory.Statuses[0].SetGroupID("112700051234")
+		expected.NotificationHistory.Statuses[0].SetDestinationID("112700051235")
+		expected.NotificationHistory.Statuses[0].SetCreatedAt(utcnow)
+		expected.NotificationHistory.Statuses[0].SetUpdatedAt(utcnow)
+
+		actual, err := historyOp(t, expected).Read(t.Context(), "112700051234")
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := historyOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func historyAPISetup(t *testing.T) (ctx context.Context, api simplenotification.HistoryAPI) {
+	ctx = t.Context()
+	client := IntegratedClient(t)
 	api = simplenotification.NewHistoryOp(client)
 
 	return ctx, api
