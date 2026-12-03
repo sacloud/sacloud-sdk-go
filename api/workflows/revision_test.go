@@ -15,25 +15,133 @@
 package workflows_test
 
 import (
+	"context"
+	"net/http"
 	"testing"
 
 	"github.com/sacloud/sacloud-sdk-go/api/workflows"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/workflows/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
+func revisionOp(t *testing.T, response any, status ...int) workflows.RevisionAPI {
+	t.Helper()
+	return workflows.NewRevisionOp(MockedClient(t, response, status...))
+}
+
+func TestNewRevisionOp(t *testing.T) {
+	require.NotNil(t, revisionOp(t, nil))
+}
+
+func TestRevisionCreate(t *testing.T) {
+	request := v1.CreateRevisionReq{Runbook: sampleRunbook}
+
+	t.Run("201", func(t *testing.T) {
+		var response v1.CreateRevisionCreated
+		response.SetFake()
+		response.Revision.SetCreatedAt(localnow)
+		response.Revision.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Revision)
+
+		result, err := revisionOp(t, &response, http.StatusCreated).Create(t.Context(), "workflow-id", request)
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := revisionOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), "workflow-id", request)
+		assertBadRequest(t, err)
+	})
+}
+
+func TestRevisionList(t *testing.T) {
+	params := v1.ListRevisionsParams{ID: "workflow-id"}
+
+	t.Run("200", func(t *testing.T) {
+		var response v1.ListRevisionsOK
+		response.SetFake()
+		response.Revisions = []v1.ListRevisionsOKRevisionsItem{}
+		expected := jsonify(t, response)
+
+		result, err := revisionOp(t, &response).List(t.Context(), params)
+
+		require.NoError(t, err)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := revisionOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), params)
+		assertBadRequest(t, err)
+	})
+}
+
+func TestRevisionRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.ReadRevisionOK
+		response.SetFake()
+		response.Revision.SetCreatedAt(localnow)
+		response.Revision.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Revision)
+
+		result, err := revisionOp(t, &response).Read(t.Context(), "workflow-id", response.Revision.RevisionId)
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := revisionOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "workflow-id", 1)
+		assertBadRequest(t, err)
+	})
+}
+
+func TestRevisionUpdateAlias(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.UpdateRevisionAliasOK
+		response.SetFake()
+		response.Revision.SetCreatedAt(localnow)
+		response.Revision.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Revision)
+
+		result, err := revisionOp(t, &response).UpdateAlias(t.Context(), "workflow-id", response.Revision.RevisionId, v1.UpdateRevisionAliasReq{
+			RevisionAlias: "updated-alias",
+		})
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := revisionOp(t, fakeBadRequest, http.StatusBadRequest).UpdateAlias(t.Context(), "workflow-id", 1, v1.UpdateRevisionAliasReq{
+			RevisionAlias: "updated-alias",
+		})
+		assertBadRequest(t, err)
+	})
+}
+
+func TestRevisionDeleteAlias(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.DeleteRevisionAliasOK
+		response.SetFake()
+		err := revisionOp(t, &response, http.StatusOK).DeleteAlias(t.Context(), "workflow-id", 1)
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := revisionOp(t, fakeBadRequest, http.StatusBadRequest).DeleteAlias(t.Context(), "workflow-id", 1)
+		assertBadRequest(t, err)
+	})
+}
+
 func TestRevisionAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
-
 	ctx := t.Context()
-
-	var theClient saclient.Client
-	client, err := workflows.NewClient(&theClient)
-	require.NoError(t, err)
-
+	client := IntegratedClient(t)
 	workflowAPI := workflows.NewWorkflowOp(client)
 
 	// setup
@@ -45,10 +153,10 @@ func TestRevisionAPI(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.NotNil(t, workflow)
-	defer func() {
-		err := workflowAPI.Delete(ctx, workflow.ID)
+	testutil.Cleanup(t, func(c context.Context) {
+		err := workflowAPI.Delete(c, workflow.ID)
 		require.NoError(t, err)
-	}()
+	})
 
 	revisionAPI := workflows.NewRevisionOp(client)
 
