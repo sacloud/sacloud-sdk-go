@@ -16,27 +16,235 @@ package simplenotification_test
 
 import (
 	"context"
+	"net/http"
 	"os"
+	"reflect"
 	"testing"
 
 	simplenotification "github.com/sacloud/sacloud-sdk-go/api/simple-notification"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/simple-notification/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-func routingAPISetup(t *testing.T) (ctx context.Context, api simplenotification.RoutingAPI) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
-
-	ctx = t.Context()
-
-	var saClient saclient.Client
-
-	client, err := simplenotification.NewClient(&saClient)
-	if err != nil {
-		t.Fatalf("failed to create client: %v", err)
+func routingOp(t *testing.T, v any, s ...int) simplenotification.RoutingAPI {
+	// take an addressable pointer so that ogen-generated types can be
+	// encoded via their pointer-receiver Encode method
+	if v == nil {
+		// maybe we want to panic here?
+		return simplenotification.NewRoutingOp(MockedClient(t, nil, s...))
 	}
+	rv := reflect.New(reflect.TypeOf(v))
+	rv.Elem().Set(reflect.ValueOf(v))
+	return simplenotification.NewRoutingOp(MockedClient(t, rv.Interface(), s...))
+}
+
+func TestRoutingOp_List(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var item v1.CommonServiceItem
+		item.SetFake()
+		item.SetCreatedAt(utcnow)
+		item.SetModifiedAt(utcnow)
+		item.SetTags(make([]string, 0))
+		item.SetIcon(nilIcon)
+		var expected v1.ListCommonServiceItemsResponse
+		expected.SetFake()
+		expected.SetCommonServiceItems([]v1.CommonServiceItem{item})
+
+		res, err := routingOp(t, expected).List(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, &expected, res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestRoutingOp_Create(t *testing.T) {
+	request := v1.PostCommonServiceItemRequest{
+		CommonServiceItem: v1.PostCommonServiceItemRequestCommonServiceItem{
+			Name:        "test-routing-1",
+			Description: "test-routing-description",
+			Tags:        []string{"test"},
+			Settings: v1.PostCommonServiceItemRequestCommonServiceItemSettings{
+				CommonServiceItemRoutingSettings: v1.CommonServiceItemRoutingSettings{
+					MatchLabels: []v1.CommonServiceItemRoutingSettingsMatchLabelsItem{
+						{Name: "environment", Value: "test"},
+					},
+					SourceID:      "112700051235",
+					TargetGroupID: "112700051234",
+					PriorityRank:  1,
+				},
+			},
+		},
+	}
+
+	t.Run("201", func(t *testing.T) {
+		var expected v1.CreateCommonServiceItemCreated
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := routingOp(t, expected, http.StatusCreated).Create(t.Context(), request)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), request)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestRoutingOp_Read(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadCommonServiceItemOK
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := routingOp(t, expected).Read(t.Context(), "112700051234")
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "badidea")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestRoutingOp_Update(t *testing.T) {
+	request := v1.PutCommonServiceItemRequest{
+		CommonServiceItem: v1.PutCommonServiceItemRequestCommonServiceItem{
+			Name: "updated-routing",
+			Settings: v1.OptPutCommonServiceItemRequestCommonServiceItemSettings{
+				Set: true,
+				Value: v1.PutCommonServiceItemRequestCommonServiceItemSettings{
+					Type: v1.CommonServiceItemRoutingSettingsPutCommonServiceItemRequestCommonServiceItemSettings,
+					CommonServiceItemRoutingSettings: v1.CommonServiceItemRoutingSettings{
+						MatchLabels: []v1.CommonServiceItemRoutingSettingsMatchLabelsItem{
+							{Name: "environment", Value: "test"},
+						},
+						SourceID:      "112700051235",
+						TargetGroupID: "112700051234",
+						PriorityRank:  1,
+					},
+				},
+			},
+		},
+	}
+
+	t.Run("200", func(t *testing.T) {
+		var expected v1.UpdateCommonServiceItemOK
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := routingOp(t, expected).Update(t.Context(), "112700051234", request)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", request)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestRoutingOp_Delete(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.DeleteCommonServiceItemOK
+		expected.SetFake()
+
+		err := routingOp(t, expected).Delete(t.Context(), "112700051234")
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestRoutingOp_Reorder(t *testing.T) {
+	request := v1.ReorderNotificationRoutingRequest{
+		Orders: []v1.ReorderNotificationRoutingRequestOrdersItem{
+			{RoutingID: "112700051234", PriorityRank: 1},
+		},
+	}
+
+	t.Run("202", func(t *testing.T) {
+		var expected v1.ReorderNotificationRoutingAccepted
+		expected.SetFake()
+
+		actual, err := routingOp(t, expected, http.StatusAccepted).Reorder(t.Context(), request)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Reorder(t.Context(), request)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestRoutingOp_ListSource(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListNotificationSourcesResponse
+		expected.SetFake()
+		expected.SetSources(make([]v1.ListNotificationSourcesResponseSourcesItem, 0))
+
+		actual, err := routingOp(t, expected).ListSource(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).ListSource(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func routingAPISetup(t *testing.T) (ctx context.Context, api simplenotification.RoutingAPI) {
+	ctx = t.Context()
+	client := IntegratedClient(t)
 	api = simplenotification.NewRoutingOp(client)
 
 	return ctx, api
@@ -44,7 +252,6 @@ func routingAPISetup(t *testing.T) (ctx context.Context, api simplenotification.
 
 func TestRoutingOp(t *testing.T) {
 	ctx, routingAPI := routingAPISetup(t)
-	testutil.PreCheckEnvsFunc("SAKURA_ROUTING_TEST_LABEL", "SAKURA_ROUTING_TEST_LABELVAL", "SAKURA_ROUTING_TEST_SOURCEID", "SAKURA_ROUTING_TEST_TARGETGROUPID")(t)
 	id := "" // set created routing ID
 	routingName := "test-routing-1"
 	description := "test-routing-description"
@@ -95,15 +302,15 @@ func TestRoutingOp(t *testing.T) {
 		t.Logf("RoutingOp.Create response: %+v", resp)
 		id = resp.CommonServiceItem.ID
 	})
-	defer func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		if id != "" {
-			err := routingAPI.Delete(ctx, id)
+			err := routingAPI.Delete(c, id)
 			if err != nil {
 				t.Fatalf("unexpected error on cleanup: %v", err)
 			}
 			t.Log("RoutingOp.Delete succeeded on cleanup")
 		}
-	}()
+	})
 
 	if !result {
 		t.Fatal("skipping rest of tests due to Create failure")

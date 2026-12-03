@@ -17,28 +17,202 @@ package simplenotification_test
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"os"
+	"reflect"
 	"testing"
 	"time"
 
 	simplenotification "github.com/sacloud/sacloud-sdk-go/api/simple-notification"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/simple-notification/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
-func groupAPISetup(t *testing.T) (ctx context.Context, api simplenotification.GroupAPI, history simplenotification.HistoryAPI) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_DESTINATION_TEST_ID")(t)
-
-	ctx = t.Context()
-
-	var saClient saclient.Client
-
-	client, err := simplenotification.NewClient(&saClient)
-	if err != nil {
-		t.Fatalf("failed to create client: %v", err)
+func groupOp(t *testing.T, v any, s ...int) simplenotification.GroupAPI {
+	// take an addressable pointer so that ogen-generated types can be
+	// encoded via their pointer-receiver Encode method
+	if v == nil {
+		// maybe we want to panic here?
+		return simplenotification.NewGroupOp(MockedClient(t, nil, s...))
 	}
+	rv := reflect.New(reflect.TypeOf(v))
+	rv.Elem().Set(reflect.ValueOf(v))
+	return simplenotification.NewGroupOp(MockedClient(t, rv.Interface(), s...))
+}
+
+func TestGroupOp_List(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var item v1.CommonServiceItem
+		item.SetFake()
+		item.SetCreatedAt(utcnow)
+		item.SetModifiedAt(utcnow)
+		item.SetTags(make([]string, 0))
+		item.SetIcon(nilIcon)
+
+		var expected v1.ListCommonServiceItemsResponse
+		expected.SetFake()
+		expected.SetCommonServiceItems([]v1.CommonServiceItem{item})
+
+		res, err := groupOp(t, expected).List(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, &expected, res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestGroupOp_Create(t *testing.T) {
+	request := v1.PostCommonServiceItemRequest{
+		CommonServiceItem: v1.PostCommonServiceItemRequestCommonServiceItem{
+			Name:        "test-group-1",
+			Description: "test-group-description",
+			Tags:        []string{"test"},
+			Settings: v1.PostCommonServiceItemRequestCommonServiceItemSettings{
+				CommonServiceItemGroupSettings: v1.CommonServiceItemGroupSettings{
+					Destinations: []string{"112700051234"},
+				},
+			},
+		},
+	}
+
+	t.Run("201", func(t *testing.T) {
+		var expected v1.CreateCommonServiceItemCreated
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := groupOp(t, expected, http.StatusCreated).Create(t.Context(), request)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), request)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestGroupOp_Read(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadCommonServiceItemOK
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := groupOp(t, expected).Read(t.Context(), "112700051234")
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "badidea")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestGroupOp_Update(t *testing.T) {
+	request := v1.PutCommonServiceItemRequest{
+		CommonServiceItem: v1.PutCommonServiceItemRequestCommonServiceItem{
+			Name: "updated-group",
+			Settings: v1.OptPutCommonServiceItemRequestCommonServiceItemSettings{
+				Set: true,
+				Value: v1.PutCommonServiceItemRequestCommonServiceItemSettings{
+					Type: v1.CommonServiceItemGroupSettingsPutCommonServiceItemRequestCommonServiceItemSettings,
+					CommonServiceItemGroupSettings: v1.CommonServiceItemGroupSettings{
+						Destinations: []string{"112700051234"},
+					},
+				},
+			},
+		},
+	}
+
+	t.Run("200", func(t *testing.T) {
+		var expected v1.UpdateCommonServiceItemOK
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := groupOp(t, expected).Update(t.Context(), "112700051234", request)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", request)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestGroupOp_Delete(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.DeleteCommonServiceItemOK
+		expected.SetFake()
+
+		err := groupOp(t, expected).Delete(t.Context(), "112700051234")
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := groupOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestGroupOp_SendMessage(t *testing.T) {
+	request := v1.SendNotificationRequest{Message: "test message"}
+
+	t.Run("202", func(t *testing.T) {
+		var expected v1.SendNotificationResponse
+		expected.SetFake()
+
+		actual, err := groupOp(t, expected, http.StatusAccepted).SendMessage(t.Context(), "112700051234", request)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).SendMessage(t.Context(), "", request)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func groupAPISetup(t *testing.T) (ctx context.Context, api simplenotification.GroupAPI, history simplenotification.HistoryAPI) {
+	ctx = t.Context()
+	client := IntegratedClient(t)
 	api = simplenotification.NewGroupOp(client)
 	history = simplenotification.NewHistoryOp(client)
 
@@ -79,15 +253,15 @@ func TestGroupOp(t *testing.T) {
 		t.Logf("GroupOp.Create response: %+v", resp)
 		id = resp.CommonServiceItem.ID
 	})
-	defer func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		if id != "" {
-			err := groupAPI.Delete(ctx, id)
-			if err != nil {
-				t.Fatalf("unexpected error on cleanup: %v", err)
+			err := groupAPI.Delete(c, id)
+			assert.NoError(t, err)
+			if err == nil {
+				t.Log("GroupOp.Delete succeeded on cleanup")
 			}
-			t.Log("GroupOp.Delete succeeded on cleanup")
 		}
-	}()
+	})
 
 	if !result {
 		t.Fatal("skipping rest of tests due to Create failure")

@@ -16,31 +16,208 @@ package simplenotification_test
 
 import (
 	"context"
+	"net/http"
 	"os"
+	"reflect"
 	"testing"
 
 	simplenotification "github.com/sacloud/sacloud-sdk-go/api/simple-notification"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/simple-notification/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
+	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
+func destinationOp(t *testing.T, v any, s ...int) simplenotification.DestinationAPI {
+	// take an addressable pointer so that ogen-generated types can be
+	// encoded via their pointer-receiver Encode method
+	if v == nil {
+		// maybe we want to panic here?
+		return simplenotification.NewDestinationOp(MockedClient(t, nil, s...))
+	}
+	rv := reflect.New(reflect.TypeOf(v))
+	rv.Elem().Set(reflect.ValueOf(v))
+	return simplenotification.NewDestinationOp(MockedClient(t, rv.Interface(), s...))
+}
+
+func TestDestinationOp_List(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var item v1.CommonServiceItem
+		item.SetFake()
+		item.SetCreatedAt(utcnow)
+		item.SetModifiedAt(utcnow)
+		item.SetTags(make([]string, 0))
+		item.SetIcon(nilIcon)
+		var expected v1.ListCommonServiceItemsResponse
+		expected.SetFake()
+		expected.SetCommonServiceItems([]v1.CommonServiceItem{item})
+
+		res, err := destinationOp(t, expected).List(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, &expected, res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := destinationOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestDestinationOp_Create(t *testing.T) {
+	request := v1.PostCommonServiceItemRequest{
+		CommonServiceItem: v1.PostCommonServiceItemRequestCommonServiceItem{
+			Name:        "test-destination-1",
+			Description: "test-destination-description",
+			Tags:        []string{"test"},
+			Settings: v1.PostCommonServiceItemRequestCommonServiceItemSettings{
+				CommonServiceItemDestinationSettings: v1.CommonServiceItemDestinationSettings{
+					Type:  v1.CommonServiceItemDestinationSettingsTypeEmail,
+					Value: "test@example.com",
+				},
+			},
+		},
+	}
+
+	t.Run("201", func(t *testing.T) {
+		var expected v1.CreateCommonServiceItemCreated
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := destinationOp(t, expected, http.StatusCreated).Create(t.Context(), request)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := destinationOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), request)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestDestinationOp_Read(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadCommonServiceItemOK
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := destinationOp(t, expected).Read(t.Context(), "112700051234")
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := destinationOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "badidea")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestDestinationOp_Update(t *testing.T) {
+	request := v1.PutCommonServiceItemRequest{
+		CommonServiceItem: v1.PutCommonServiceItemRequestCommonServiceItem{
+			Name: "updated-destination",
+			Settings: v1.OptPutCommonServiceItemRequestCommonServiceItemSettings{
+				Set: true,
+				Value: v1.PutCommonServiceItemRequestCommonServiceItemSettings{
+					Type: v1.CommonServiceItemDestinationSettingsPutCommonServiceItemRequestCommonServiceItemSettings,
+					CommonServiceItemDestinationSettings: v1.CommonServiceItemDestinationSettings{
+						Type:  v1.CommonServiceItemDestinationSettingsTypeEmail,
+						Value: "test@example.com",
+					},
+				},
+			},
+		},
+	}
+
+	t.Run("200", func(t *testing.T) {
+		var expected v1.UpdateCommonServiceItemOK
+		expected.SetFake()
+		expected.CommonServiceItem.SetCreatedAt(utcnow)
+		expected.CommonServiceItem.SetModifiedAt(utcnow)
+		expected.CommonServiceItem.SetTags(make([]string, 0))
+		expected.CommonServiceItem.SetIcon(nilIcon)
+
+		actual, err := destinationOp(t, expected).Update(t.Context(), "112700051234", request)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := destinationOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", request)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestDestinationOp_Delete(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.DeleteCommonServiceItemOK
+		expected.SetFake()
+
+		err := destinationOp(t, expected).Delete(t.Context(), "112700051234")
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := destinationOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
+func TestDestinationOp_ReadStatus(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var expected v1.CheckDestinationStatusResponse
+		expected.SetFake()
+		expected.NotificationStatus.SetFake()
+		expected.NotificationStatus.SetModifiedAt(utcnow)
+
+		actual, err := destinationOp(t, expected).ReadStatus(t.Context(), "112700051234")
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := destinationOp(t, fakeBadRequest, http.StatusBadRequest).ReadStatus(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "API Error 400")
+	})
+}
+
 func destinationAPISetup(t *testing.T) (ctx context.Context, api simplenotification.DestinationAPI) {
 	ctx = t.Context()
-	var saClient saclient.Client
-
-	client, err := simplenotification.NewClient(&saClient)
-	if err != nil {
-		t.Fatalf("failed to create client: %v", err)
-	}
+	client := IntegratedClient(t)
 	api = simplenotification.NewDestinationOp(client)
 
 	return ctx, api
 }
 
 func TestDestinationOp(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_DESTINATION_TEST_MAILADDRESS")(t)
 	ctx, destinationAPI := destinationAPISetup(t)
 	id := ""
 	destName := "test-destination-1"
@@ -78,15 +255,15 @@ func TestDestinationOp(t *testing.T) {
 		t.Logf("DestinationOp.Create response: %+v", resp)
 		id = resp.CommonServiceItem.ID
 	})
-	defer func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		if id != "" {
-			err := destinationAPI.Delete(ctx, id)
+			err := destinationAPI.Delete(c, id)
 			if err != nil {
 				t.Errorf("unexpected error on cleanup: %v", err)
 			}
 			t.Log("DestinationOp.Delete succeeded on cleanup")
 		}
-	}()
+	})
 
 	if !result {
 		t.Fatal("skipping rest of tests due to Create failure")
