@@ -11,7 +11,6 @@ import (
 
 var regexMap = map[string]ogenregex.Regexp{
 	"^.+$":                         ogenregex.MustCompile("^.+$"),
-	"^[\\w@]+$":                    ogenregex.MustCompile("^[\\w@]+$"),
 	"^[\\w\\d\\/+=]{1,40}$":        ogenregex.MustCompile("^[\\w\\d\\/+=]{1,40}$"),
 	"^[\\w\\d\\/]{1,40}$":          ogenregex.MustCompile("^[\\w\\d\\/]{1,40}$"),
 	"^[a-z0-9][a-z0-9-]*[a-z0-9]$": ogenregex.MustCompile("^[a-z0-9][a-z0-9-]*[a-z0-9]$"),

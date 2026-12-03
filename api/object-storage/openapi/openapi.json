@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "version": "1.7.1",
+    "version": "1.7.1+patched@sdk",
     "title": "さくらのオブジェクトストレージ APIドキュメント",
     "contact": {
       "name": "SAKURA internet Inc."
@@ -3321,7 +3321,7 @@
       "Code": {
         "description": "Code",
         "type": "string",
-        "pattern": "^[\\w@]+$",
+        "maxLength": 64,
         "example": "abc01234@foo@isk01"
       },
       "CreatedAt": {
