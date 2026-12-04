@@ -14,22 +14,44 @@
 
 package saclient
 
-import "net/http"
+import (
+	"context"
+	"encoding/base64"
+	"net/http"
+)
 
 func (d *doer) middlewareAuthorization(c *config) Middleware {
 	return func(req *http.Request, pull func() (Middleware, bool)) (*http.Response, error) {
-		var mode string
-
 		if req.Header.Get("Authorization") != "" {
 			// already set, skip
 			return pullThenCall(pull, req)
 		}
 
-		pref, ok, err := obtainFromConfig[string](c, "AuthPreference").decompose()
-
+		auth, err := d.getAuth(req.Context(), c)
 		if err != nil {
 			return nil, err
 		}
+
+		if auth.Authorization == "" {
+			// no auth info found ... ?
+			// let's just let it go without auth
+			// and let server return 401.
+			return pullThenCall(pull, req)
+		}
+
+		req.Header.Set("Authorization", auth.Authorization)
+		return pullThenCall(pull, req)
+	}
+}
+
+func (d *doer) getAuth(ctx context.Context, c *config) (*Authorization, error) {
+	var mode string
+	pref, ok, err := obtainFromConfig[string](c, "AuthPreference").decompose()
+
+	if err != nil {
+		return nil, err
+	} else {
+		ret := new(Authorization)
 
 		switch {
 		case ok:
@@ -41,10 +63,7 @@ func (d *doer) middlewareAuthorization(c *config) Middleware {
 		case c.hasSome("AccessToken"):
 			mode = "basic"
 		default:
-			// no auth info found ... ?
-			// let's just let it go without auth
-			// and let server return 401.
-			return pullThenCall(pull, req)
+			return ret, nil
 		}
 
 		switch mode {
@@ -72,8 +91,9 @@ func (d *doer) middlewareAuthorization(c *config) Middleware {
 				return nil, NewErrorf("missing AccessTokenSecret")
 			}
 
-			req.SetBasicAuth(user, pass)
-			return pullThenCall(pull, req)
+			buf := []byte(user + ":" + pass)
+			ret.Authorization = "Basic " + base64.StdEncoding.EncodeToString(buf)
+			return ret, nil
 
 		case "bearer":
 			_, ok, err := obtainFromConfig[string](c, "TokenEndpoint").decompose()
@@ -123,14 +143,16 @@ func (d *doer) middlewareAuthorization(c *config) Middleware {
 				return nil, NewErrorf("neither PrivateKeyPEMPath nor PrivateKey is present")
 			}
 
-			token, err := d.newTokenResponse(req.Context(), c)
+			token, err := d.newTokenResponse(ctx, c)
 
 			if err != nil {
 				return nil, err
 			}
 
-			req.Header.Set("Authorization", token.HTTPAuthorizationHeader())
-			return pullThenCall(pull, req)
+			expiresAt := token.expiresAt()
+			ret.Authorization = token.Token.HTTPAuthorizationHeader()
+			ret.ExpiresAt = &expiresAt
+			return ret, nil
 		}
 	}
 }
