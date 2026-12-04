@@ -15,11 +15,13 @@
 package saclient
 
 import (
+	"context"
 	"encoding/json"
 	"flag"
 	"io"
 	"maps"
 	"net/http"
+	"time"
 
 	old "github.com/sacloud/sacloud-sdk-go/internal/api-client"
 )
@@ -188,10 +190,26 @@ type ClientAPI interface {
 	// HTTP request doer
 	Do(req *http.Request) (*http.Response, error)
 
+	// GetAuth returns the automatic authorization header and its expiration.
+	// It may populate the client and obtain a bearer token over the network.
+	// Middleware and per-request authorization overrides are not applied.
+	// The returned header is sensitive and must not be logged.
+	GetAuth(ctx context.Context) (*Authorization, error)
+
 	// EndpointConfig returns the resolved endpoint configuration.
 	// This contains service-specific base endpoints, zone information,
 	// and other configuration needed for SDKs to assemble final API URLs.
 	EndpointConfig() (*EndpointConfig, error)
+}
+
+// Authorization contains an automatic Authorization header and its expiration.
+// Authorization is empty when no credentials are configured. ExpiresAt is nil
+// when the expiration is unknown; JSON represents it as null or an RFC3339
+// timestamp. For bearer tokens it is the cached acquisition time plus expires_in,
+// without subtracting the cache refresh margin. The header contains credentials.
+type Authorization struct {
+	Authorization string     `json:"authorization"`
+	ExpiresAt     *time.Time `json:"expires_at"`
 }
 
 // impmlementation of ClientAPI
@@ -369,6 +387,20 @@ func (c *Client) Do(req *http.Request) (*http.Response, error) {
 	}
 }
 
+// GetAuth returns the client's automatic authorization, ignoring middleware.
+// It may obtain a bearer token over the network using ctx.
+func (c *Client) GetAuth(ctx context.Context) (*Authorization, error) {
+	if c == nil {
+		return nil, NewErrorf("nil client")
+	} else if config, err := c.ensurePopulated(); err != nil {
+		return nil, err
+	} else if doer, err := c.ensureDoer(); err != nil {
+		return nil, err
+	} else {
+		return doer.getAuth(ctx, config)
+	}
+}
+
 func (c *Client) EndpointConfig() (*EndpointConfig, error) {
 	if c == nil {
 		return nil, NewErrorf("nil client")
@@ -446,7 +478,7 @@ func (c *Client) ensurePopulated() (*config, error) {
 	}
 }
 
-func (c *Client) ensureDoer() (HttpRequestDoer, error) {
+func (c *Client) ensureDoer() (*doer, error) {
 	if c == nil {
 		return nil, NewErrorf("nil client")
 	} else if i, err := c.doPopulate(); err != nil {
@@ -473,7 +505,7 @@ func (c *Client) doPopulate() (*inner, error) {
 // :NODOC:
 type inner struct {
 	c config
-	d HttpRequestDoer
+	d *doer
 }
 
 func isJSONMarshalable(v any) bool {
