@@ -65,7 +65,10 @@ func TestAutomatedActionsOp_Create(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), &v1.AutomatedActionInput{})
+		var input v1.AutomatedActionInput
+		input.SetFake()
+
+		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), &input)
 
 		require.Error(t, err)
 		assert.ErrorContains(t, err, "AutomatedActions.Create")
@@ -107,7 +110,10 @@ func TestAutomatedActionsOp_Update(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", &v1.AutomatedActionInput{})
+		var input v1.AutomatedActionInput
+		input.SetFake()
+
+		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", &input)
 
 		require.Error(t, err)
 		assert.ErrorContains(t, err, "AutomatedActions.Update")
