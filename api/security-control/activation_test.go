@@ -51,8 +51,7 @@ func TestActivationOp_Create(t *testing.T) {
 	t.Run("400", func(t *testing.T) {
 		_, err := activationOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), "")
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "Activation.Create")
+		assertAPIError(t, err, "Activation.Create", http.StatusBadRequest, "invalid")
 	})
 }
 
@@ -69,10 +68,9 @@ func TestActivationOp_Read(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		_, err := activationOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context())
+		_, err := activationOp(t, fakeNotFound, http.StatusNotFound).Read(t.Context())
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "Activation.Read")
+		assertAPIError(t, err, "Activation.Read", http.StatusNotFound, "not_found")
 	})
 }
 
@@ -91,8 +89,7 @@ func TestActivationOp_Update(t *testing.T) {
 	t.Run("400", func(t *testing.T) {
 		_, err := activationOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", false)
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "Activation.Update")
+		assertAPIError(t, err, "Activation.Update", http.StatusBadRequest, "invalid")
 	})
 }
 
