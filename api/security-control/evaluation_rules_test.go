@@ -14,10 +14,12 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// fakeBadRequest is a security-control API-shaped error response body
+// (RFC7807-style problem details, cf. v1.BadRequest).
 var fakeBadRequest = map[string]any{
-	"IsFatal": true,
-	"Status":  "400 bad request",
-	"Message": "bad request",
+	"title":  "Bad Request",
+	"status": 400,
+	"detail": "bad request",
 }
 
 func TestNewEvaluationRulesOp(t *testing.T) {
@@ -89,7 +91,10 @@ func TestEvaluationRulesOp_Update(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := evaluationRulesOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", &v1.EvaluationRuleInput{})
+		var input v1.EvaluationRuleInput
+		input.SetFake()
+
+		_, err := evaluationRulesOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", &input)
 
 		require.Error(t, err)
 		assert.ErrorContains(t, err, "EvaluationRules.Update")
