@@ -6,6 +6,7 @@ package autoscalinggroup_test
 import (
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/go-faster/jx"
 	"github.com/google/uuid"
@@ -16,7 +17,6 @@ import (
 	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
-	"time"
 )
 
 func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *require.Assertions, api AutoScalingGroupAPI) {
