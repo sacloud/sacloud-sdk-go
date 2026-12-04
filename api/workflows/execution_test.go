@@ -191,7 +191,7 @@ func TestExecutionAPI(t *testing.T) {
 		time.Sleep(10 * time.Second) // wait for execution to be done/cancelled
 		err := workflowAPI.Delete(c, workflow.ID)
 		require.NoError(t, err)
-	})
+	}, 30*time.Second) // grace for the sleep above, plus the Delete call
 
 	executionAPI := workflows.NewExecutionOp(client)
 
