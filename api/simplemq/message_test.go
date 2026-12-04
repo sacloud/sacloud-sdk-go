@@ -15,7 +15,6 @@
 package simplemq_test
 
 import (
-	"context"
 	"net/http"
 	"reflect"
 	"testing"
@@ -23,8 +22,6 @@ import (
 
 	"github.com/sacloud/sacloud-sdk-go/api/simplemq"
 	"github.com/sacloud/sacloud-sdk-go/api/simplemq/apis/v1/message"
-	"github.com/sacloud/sacloud-sdk-go/api/simplemq/apis/v1/queue"
-	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -125,22 +122,7 @@ func TestMessageOp_Delete(t *testing.T) {
 }
 
 func TestMessageAPI(t *testing.T) {
-	ctx, queueAPI, messageAPI := messageAPISetup(t)
-
-	resCreate, err := queueAPI.Create(ctx, queue.CreateQueueRequest{
-		CommonServiceItem: queue.CreateQueueRequestCommonServiceItem{
-			Name: testQueueName,
-		},
-	})
-	require.NoError(t, err)
-	queueID := simplemq.GetQueueID(resCreate)
-	testutil.Cleanup(t, func(c context.Context) {
-		err := queueAPI.Delete(c, queueID)
-		if err != nil {
-			t.Errorf("unexpected error on cleanup: %v", err)
-		}
-		t.Log("QueueAPI.Delete succeeded on cleanup")
-	})
+	ctx, _, messageAPI := messageAPISetup(t)
 
 	// SendMessage
 	resSend, err := messageAPI.Send(ctx, "HelloSimpleMQ")
