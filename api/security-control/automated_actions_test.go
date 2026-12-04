@@ -45,8 +45,7 @@ func TestAutomatedActionsOp_List(t *testing.T) {
 	t.Run("400", func(t *testing.T) {
 		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), v1.ListAutomatedActionsParams{})
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "AutomatedActions.List")
+		assertAPIError(t, err, "AutomatedActions.List", http.StatusBadRequest, "invalid")
 	})
 }
 
@@ -70,8 +69,7 @@ func TestAutomatedActionsOp_Create(t *testing.T) {
 
 		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), &input)
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "AutomatedActions.Create")
+		assertAPIError(t, err, "AutomatedActions.Create", http.StatusBadRequest, "invalid")
 	})
 }
 
@@ -88,10 +86,9 @@ func TestAutomatedActionsOp_Read(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), "")
+		_, err := automatedActionsOp(t, fakeNotFound, http.StatusNotFound).Read(t.Context(), "")
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "AutomatedActions.Read")
+		assertAPIError(t, err, "AutomatedActions.Read", http.StatusNotFound, "not_found")
 	})
 }
 
@@ -115,8 +112,7 @@ func TestAutomatedActionsOp_Update(t *testing.T) {
 
 		_, err := automatedActionsOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", &input)
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "AutomatedActions.Update")
+		assertAPIError(t, err, "AutomatedActions.Update", http.StatusBadRequest, "invalid")
 	})
 }
 
@@ -128,10 +124,9 @@ func TestAutomatedActionsOp_Delete(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		err := automatedActionsOp(t, fakeBadRequest, http.StatusNotFound).Delete(t.Context(), "")
+		err := automatedActionsOp(t, fakeNotFound, http.StatusNotFound).Delete(t.Context(), "")
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "AutomatedActions.Delete")
+		assertAPIError(t, err, "AutomatedActions.Delete", http.StatusNotFound, "not_found")
 	})
 }
 

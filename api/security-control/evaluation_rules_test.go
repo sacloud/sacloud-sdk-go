@@ -4,6 +4,7 @@
 package securitycontrol_test
 
 import (
+	"fmt"
 	"net/http"
 	"os"
 	"testing"
@@ -15,11 +16,31 @@ import (
 )
 
 // fakeBadRequest is a security-control API-shaped error response body
-// (RFC7807-style problem details, cf. v1.BadRequest).
+// (RFC7807-style problem details, cf. v1.BadRequest). Note that BadRequest's
+// status and detail fields are enums: the only legal values are 400 and
+// "invalid" respectively.
 var fakeBadRequest = map[string]any{
 	"title":  "Bad Request",
 	"status": 400,
-	"detail": "bad request",
+	"detail": "invalid",
+}
+
+// fakeNotFound is like fakeBadRequest, but for v1.NotFound. Its only legal
+// status and detail values are 404 and "not_found".
+var fakeNotFound = map[string]any{
+	"title":  "Not Found",
+	"status": 404,
+	"detail": "not_found",
+}
+
+// assertAPIError asserts that err is an API error converted from a problem
+// details response, with the given method name, HTTP status code and detail.
+func assertAPIError(t *testing.T, err error, method string, code int, detail string) {
+	t.Helper()
+	require.Error(t, err)
+	assert.ErrorContains(t, err, method)
+	assert.ErrorContains(t, err, fmt.Sprintf("API Error %d", code))
+	assert.ErrorContains(t, err, detail)
 }
 
 func TestNewEvaluationRulesOp(t *testing.T) {
@@ -51,8 +72,7 @@ func TestEvaluationRulesOp_List(t *testing.T) {
 	t.Run("400", func(t *testing.T) {
 		_, err := evaluationRulesOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), v1.ListEvaluationRulesParams{})
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "EvaluationRules.List")
+		assertAPIError(t, err, "EvaluationRules.List", http.StatusBadRequest, "invalid")
 	})
 }
 
@@ -69,10 +89,9 @@ func TestEvaluationRulesOp_Read(t *testing.T) {
 	})
 
 	t.Run("404", func(t *testing.T) {
-		_, err := evaluationRulesOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), "")
+		_, err := evaluationRulesOp(t, fakeNotFound, http.StatusNotFound).Read(t.Context(), "")
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "EvaluationRules.Read")
+		assertAPIError(t, err, "EvaluationRules.Read", http.StatusNotFound, "not_found")
 	})
 }
 
@@ -96,8 +115,7 @@ func TestEvaluationRulesOp_Update(t *testing.T) {
 
 		_, err := evaluationRulesOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", &input)
 
-		require.Error(t, err)
-		assert.ErrorContains(t, err, "EvaluationRules.Update")
+		assertAPIError(t, err, "EvaluationRules.Update", http.StatusBadRequest, "invalid")
 	})
 }
 
