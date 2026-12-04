@@ -118,7 +118,25 @@ func messageAPISetup(t *testing.T) (context.Context, simplemq.QueueAPI, simplemq
 	require.NoError(t, err)
 	queueAPI := simplemq.NewQueueOp(qClient)
 
-	apiKey, err := queueAPI.RotateAPIKey(ctx, testQueueID)
+	// create a queue first, then rotate *its* API key; rotating a key of a
+	// hardcoded queue ID would 404 on accounts that don't happen to own it,
+	// and the key wouldn't work for the queue we test with anyway.
+	resCreate, err := queueAPI.Create(ctx, queue.CreateQueueRequest{
+		CommonServiceItem: queue.CreateQueueRequestCommonServiceItem{
+			Name: testQueueName,
+		},
+	})
+	require.NoError(t, err)
+	queueID := simplemq.GetQueueID(resCreate)
+	testutil.Cleanup(t, func(c context.Context) {
+		err := queueAPI.Delete(c, queueID)
+		if err != nil {
+			t.Errorf("unexpected error on cleanup: %v", err)
+		}
+		t.Log("QueueAPI.Delete succeeded on cleanup")
+	})
+
+	apiKey, err := queueAPI.RotateAPIKey(ctx, queueID)
 	require.NoError(t, err)
 
 	client, err := simplemq.NewMessageClient(apiKey, &theClient)
@@ -128,7 +146,9 @@ func messageAPISetup(t *testing.T) (context.Context, simplemq.QueueAPI, simplemq
 }
 
 const (
-	testQueueID   = "112700051234"
+	// testQueueID is used only by mocked (httptest-based) tests, where any ID works.
+	testQueueID = "112700051234"
+
 	testQueueName = "SDK-Test-Queue"
 )
 
