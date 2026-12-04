@@ -20,8 +20,6 @@ import (
 
 	"github.com/sacloud/sacloud-sdk-go/api/workflows"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/workflows/apis/v1"
-	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -171,13 +169,11 @@ func TestWorkflowDelete(t *testing.T) {
 }
 
 func TestWorkflowAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
-
+	// use IntegratedClient so that this test is gated by TESTACC the same way
+	// as the billing-plan setup in TestMain; without the plan setup the
+	// workflow creation would fail with 402 on accounts with no plan set.
 	ctx := t.Context()
-
-	var theClient saclient.Client
-	client, err := workflows.NewClient(&theClient)
-	require.NoError(t, err)
+	client := IntegratedClient(t)
 
 	workflowAPI := workflows.NewWorkflowOp(client)
 
