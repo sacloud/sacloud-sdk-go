@@ -16,6 +16,7 @@ import (
 	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
+	"time"
 )
 
 func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *require.Assertions, api AutoScalingGroupAPI) {
@@ -170,7 +171,8 @@ func TestIntegrated(t *testing.T) {
 
 	t.Run("Create", func(t *testing.T) {
 		asgID, deleter := apprun_test.IntegratedAsg(t.Context(), assert, client, cid)
-		super.Cleanup(t, deleter)
+		// worker node drain takes minutes; the default 5.5s grace is far too short
+		super.Cleanup(t, deleter, 10*time.Minute)
 
 		t.Run("List", func(t *testing.T) {
 			list := apprun_test.RepeatedList(func(cursor *v1.AutoScalingGroupID) (res []v1.ReadAutoScalingGroup, next *v1.AutoScalingGroupID) {

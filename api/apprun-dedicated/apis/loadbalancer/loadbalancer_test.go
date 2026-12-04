@@ -230,7 +230,8 @@ func TestIntegrated(t *testing.T) {
 	super.Cleanup(t, d1)
 
 	aid, d2 := apprun_test.IntegratedAsg(t.Context(), assert, client, cid)
-	super.Cleanup(t, d2)
+	// worker node drain takes minutes; the default 5.5s grace is far too short
+	super.Cleanup(t, d2, 10*time.Minute)
 
 	api := NewLoadBalancerOp(client, cid, aid)
 	assert.NotNil(api)
