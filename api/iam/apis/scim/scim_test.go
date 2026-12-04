@@ -15,6 +15,7 @@
 package scim_test
 
 import (
+	"context"
 	"net/http"
 	"testing"
 
@@ -22,202 +23,214 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/iam/apis/scim"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
 func setup(t *testing.T, v any, s ...int) (*require.Assertions, ScimAPI) {
 	assert := require.New(t)
-	client := iam_test.NewTestClient(v, s...)
+	client := iam_test.NewTestClient(t, v, s...)
 	api := NewScimOp(client)
 	return assert, api
 }
 
 func TestNewScimOp(t *testing.T) {
 	assert := require.New(t)
-	client := iam_test.NewTestClient(nil, 200)
+	client := iam_test.NewTestClient(t, nil, 200)
 	api := NewScimOp(client)
 	assert.NotNil(api)
 }
 
 func TestList(t *testing.T) {
-	var expected v1.ListScimConfigurationsOK
-	expected.SetFake()
-	// Itemsフィールドは空のスライスになるように調整
-	expected.Items = []v1.ScimConfigurationBase{}
-	assert, api := setup(t, &expected, 200)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListScimConfigurationsOK
+		expected.SetFake()
+		// Itemsフィールドは空のスライスになるように調整
+		expected.Items = []v1.ScimConfigurationBase{}
+		assert, api := setup(t, &expected, 200)
 
-	params := ListParams{
-		Page:    new(1),
-		PerPage: new(10),
-	}
-	actual, err := api.List(t.Context(), params)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		params := ListParams{
+			Page:    new(1),
+			PerPage: new(10),
+		}
+		actual, err := api.List(t.Context(), params)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestList_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	params := ListParams{
-		Page:    new(1),
-		PerPage: new(10),
-	}
-	actual, err := api.List(t.Context(), params)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.False(saclient.IsNotFoundError(err))
-	assert.Contains(err.Error(), expected)
+		params := ListParams{
+			Page:    new(1),
+			PerPage: new(10),
+		}
+		actual, err := api.List(t.Context(), params)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.False(saclient.IsNotFoundError(err))
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestCreate(t *testing.T) {
-	var expected v1.ScimConfiguration
-	expected.SetFake()
-	assert, api := setup(t, &expected, 201)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ScimConfiguration
+		expected.SetFake()
+		assert, api := setup(t, &expected, 201)
 
-	params := CreateParams{
-		Name: testutil.RandomName("scim", 32, testutil.CharSetAlphaNum),
-	}
-	actual, err := api.Create(t.Context(), params)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		params := CreateParams{
+			Name: super.RandomName("scim", 32, super.CharSetAlphaNum),
+		}
+		actual, err := api.Create(t.Context(), params)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestCreate_Fail(t *testing.T) {
-	var res v1.Http400BadRequest
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusBadRequest)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("400", func(t *testing.T) {
+		var res v1.Http400BadRequest
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusBadRequest)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	params := CreateParams{
-		Name: testutil.RandomName("scim", 32, testutil.CharSetAlphaNum),
-	}
-	actual, err := api.Create(t.Context(), params)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		params := CreateParams{
+			Name: super.RandomName("scim", 32, super.CharSetAlphaNum),
+		}
+		actual, err := api.Create(t.Context(), params)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestGet(t *testing.T) {
-	var expected v1.ScimConfigurationBase
-	expected.SetFake()
-	assert, api := setup(t, &expected, 200)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ScimConfigurationBase
+		expected.SetFake()
+		assert, api := setup(t, &expected, 200)
 
-	id := uuid.New().String()
-	actual, err := api.Read(t.Context(), id)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		id := uuid.New().String()
+		actual, err := api.Read(t.Context(), id)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestGet_Fail(t *testing.T) {
-	var res v1.Http404NotFound
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusNotFound)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("404", func(t *testing.T) {
+		var res v1.Http404NotFound
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusNotFound)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	id := uuid.New().String()
-	actual, err := api.Read(t.Context(), id)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.True(saclient.IsNotFoundError(err))
-	assert.Contains(err.Error(), expected)
+		id := uuid.New().String()
+		actual, err := api.Read(t.Context(), id)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.True(saclient.IsNotFoundError(err))
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestUpdate(t *testing.T) {
-	var expected v1.ScimConfigurationBase
-	expected.SetFake()
-	assert, api := setup(t, &expected, 200)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ScimConfigurationBase
+		expected.SetFake()
+		assert, api := setup(t, &expected, 200)
 
-	id := uuid.New().String()
-	params := UpdateParams{
-		Name: testutil.RandomName("scim", 32, testutil.CharSetAlphaNum),
-	}
-	actual, err := api.Update(t.Context(), id, params)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		id := uuid.New().String()
+		params := UpdateParams{
+			Name: super.RandomName("scim", 32, super.CharSetAlphaNum),
+		}
+		actual, err := api.Update(t.Context(), id, params)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestUpdate_Fail(t *testing.T) {
-	var res v1.Http400BadRequest
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusBadRequest)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("400", func(t *testing.T) {
+		var res v1.Http400BadRequest
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusBadRequest)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	id := uuid.New().String()
-	params := UpdateParams{
-		Name: testutil.RandomName("scim", 32, testutil.CharSetAlphaNum),
-	}
-	actual, err := api.Update(t.Context(), id, params)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		id := uuid.New().String()
+		params := UpdateParams{
+			Name: super.RandomName("scim", 32, super.CharSetAlphaNum),
+		}
+		actual, err := api.Update(t.Context(), id, params)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestDelete(t *testing.T) {
-	assert, api := setup(t, nil, 204)
+	t.Run("200", func(t *testing.T) {
+		assert, api := setup(t, nil, 204)
 
-	id := uuid.New().String()
-	err := api.Delete(t.Context(), id)
-	assert.NoError(err)
-}
+		id := uuid.New().String()
+		err := api.Delete(t.Context(), id)
+		assert.NoError(err)
+	})
 
-func TestDelete_Fail(t *testing.T) {
-	var res v1.Http404NotFound
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusNotFound)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("404", func(t *testing.T) {
+		var res v1.Http404NotFound
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusNotFound)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	id := uuid.New().String()
-	err := api.Delete(t.Context(), id)
-	assert.Error(err)
-	assert.True(saclient.IsNotFoundError(err))
-	assert.Contains(err.Error(), expected)
+		id := uuid.New().String()
+		err := api.Delete(t.Context(), id)
+		assert.Error(err)
+		assert.True(saclient.IsNotFoundError(err))
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestRegenerateToken(t *testing.T) {
-	var expected v1.RegenerateScimConfigurationTokenOK
-	expected.SetFake()
-	assert, api := setup(t, &expected, 200)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.RegenerateScimConfigurationTokenOK
+		expected.SetFake()
+		assert, api := setup(t, &expected, 200)
 
-	id := uuid.New().String()
-	actual, err := api.RegenerateToken(t.Context(), id)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		id := uuid.New().String()
+		actual, err := api.RegenerateToken(t.Context(), id)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestRegenerateToken_Fail(t *testing.T) {
-	var res v1.Http404NotFound
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusNotFound)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("404", func(t *testing.T) {
+		var res v1.Http404NotFound
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusNotFound)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	id := uuid.New().String()
-	actual, err := api.RegenerateToken(t.Context(), id)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.True(saclient.IsNotFoundError(err))
-	assert.Contains(err.Error(), expected)
+		id := uuid.New().String()
+		actual, err := api.RegenerateToken(t.Context(), id)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.True(saclient.IsNotFoundError(err))
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestIntegrated(t *testing.T) {
@@ -225,7 +238,7 @@ func TestIntegrated(t *testing.T) {
 	api := NewScimOp(client)
 
 	// Create
-	name := testutil.RandomName("scim", 32, testutil.CharSetAlphaNum)
+	name := super.RandomName("scim", 32, super.CharSetAlphaNum)
 	createParams := CreateParams{
 		Name: name,
 	}
@@ -234,11 +247,11 @@ func TestIntegrated(t *testing.T) {
 	assert.NotNil(created)
 	assert.Equal(name, created.GetName())
 
-	defer func() {
+	super.Cleanup(t, func(ctx context.Context) {
 		// Delete
-		err = api.Delete(t.Context(), created.GetID().String())
+		err = api.Delete(ctx, created.GetID().String())
 		assert.NoError(err)
-	}()
+	})
 
 	// Read
 	read, err := api.Read(t.Context(), created.GetID().String())
@@ -251,7 +264,7 @@ func TestIntegrated(t *testing.T) {
 	assert.Equal(created.GetUpdatedAt(), read.GetUpdatedAt())
 
 	// Update
-	newName := testutil.RandomName("scim", 32, testutil.CharSetAlphaNum)
+	newName := super.RandomName("scim", 32, super.CharSetAlphaNum)
 	updateParams := UpdateParams{
 		Name: newName,
 	}

@@ -4,6 +4,8 @@
 package networkingsuite_test
 
 import (
+	"context"
+	"net/http"
 	"net/url"
 	"os"
 	"strings"
@@ -16,17 +18,147 @@ import (
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/envvar"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/sacloud/sacloud-sdk-go/srn"
 )
 
-func TestSubnetGroupsAPI(t *testing.T) {
-	// SAKURA_ENDPOINTS_NETWORKING_SUITE for testing
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
+func TestNewSubnetGroupsOp(t *testing.T) {
+	c := MockedClient(t, nil)
+	op := networkingsuite.NewSubnetGroupsOp(c)
+	require.NotNil(t, op)
+}
 
-	var theClient saclient.Client
-	client, err := networkingsuite.NewClient(&theClient)
-	require.NoError(t, err)
+func subnetGroupOp(t *testing.T, v any, s ...int) networkingsuite.SubnetGroupsAPI {
+	return networkingsuite.NewSubnetGroupsOp(MockedClient(t, &v, s...))
+}
+
+func fakeSubnetGroup() *v1.ReadSubnetGroup {
+	var item v1.ReadSubnetGroup
+	item.SetFake()
+	return &item
+}
+
+func fakeSubnetGroupSRN() srn.SRN {
+	return srn.MustParse("srnv1:sakura-is1c:sakura.networking-suite.subnet-group:1234567890")
+}
+
+func TestSubnetGroupList(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.SubnetGroupListResponse
+		resBody.SetFake()
+		resBody.SubnetGroups = []v1.ReadSubnetGroup{*fakeSubnetGroup()}
+		expected := jsonify(t, resBody.SubnetGroups)
+
+		res, err := subnetGroupOp(t, &resBody).List(t.Context())
+
+		require.NoError(t, err)
+		require.NotEmpty(t, res)
+		assert.Equal(t, expected, res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		// the generated decoder for listSubnetGroups only accepts 200
+		_, err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "unexpected status code: 400")
+	})
+}
+
+func TestSubnetGroupRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.SubnetGroupResponse
+		resBody.SetFake()
+		resBody.SubnetGroup = *fakeSubnetGroup()
+		expected := jsonify(t, resBody.SubnetGroup)
+
+		res, err := subnetGroupOp(t, &resBody).Read(t.Context(), fakeSubnetGroupSRN())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, expected, *res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), fakeSubnetGroupSRN())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestSubnetGroupCreate(t *testing.T) {
+	t.Run("201", func(t *testing.T) {
+		var resBody v1.CreatedSubnetGroupResponse
+		resBody.SetFake()
+		resBody.SubnetGroup = *fakeSubnetGroup()
+		expected := jsonify(t, resBody.SubnetGroup)
+
+		req := v1.CreateSubnetGroup{}
+		req.SetFake()
+
+		res, err := subnetGroupOp(t, &resBody, http.StatusCreated).Create(t.Context(), req)
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, expected, *res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		req := v1.CreateSubnetGroup{}
+		req.SetFake()
+
+		_, err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), req)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestSubnetGroupUpdate(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.SubnetGroupResponse
+		resBody.SetFake()
+		resBody.SubnetGroup = *fakeSubnetGroup()
+		expected := jsonify(t, resBody.SubnetGroup)
+
+		req := v1.UpdateSubnetGroup{}
+		req.SetFake()
+
+		res, err := subnetGroupOp(t, &resBody).Update(t.Context(), fakeSubnetGroupSRN(), req)
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, expected, *res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		req := v1.UpdateSubnetGroup{}
+		req.SetFake()
+
+		_, err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), fakeSubnetGroupSRN(), req)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestSubnetGroupDelete(t *testing.T) {
+	t.Run("204", func(t *testing.T) {
+		err := subnetGroupOp(t, nil, http.StatusNoContent).Delete(t.Context(), fakeSubnetGroupSRN())
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakeSubnetGroupSRN())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestSubnetGroupsAPI(t *testing.T) {
+	client := IntegratedClient(t)
 
 	ctx := t.Context()
 	subnetGroupsOp := networkingsuite.NewSubnetGroupsOp(client)
@@ -44,12 +176,12 @@ func TestSubnetGroupsAPI(t *testing.T) {
 	s, err := srn.Parse(resCreate.SRN)
 	require.NoError(t, err)
 
-	defer func() {
-		err := subnetGroupsOp.Delete(ctx, s)
+	testutil.Cleanup(t, func(c context.Context) {
+		err := subnetGroupsOp.Delete(c, s)
 		if err != nil {
 			t.Fatalf("unexpected error on subnet group delete: %v", err)
 		}
-	}()
+	})
 
 	resList, err := subnetGroupsOp.List(ctx)
 	assert.NoError(t, err)

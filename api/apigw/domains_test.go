@@ -16,30 +16,121 @@ package apigw_test
 
 import (
 	"context"
+	"net/http"
 	"os"
 	"testing"
 
+	"github.com/google/uuid"
 	apigw "github.com/sacloud/sacloud-sdk-go/api/apigw"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
+func TestNewDomainOp(t *testing.T) {
+	c := MockedClient(t, nil)
+	op := apigw.NewDomainOp(c)
+	require.NotNil(t, op)
+}
+
+func domOp(t *testing.T, v any, s ...int) apigw.DomainAPI {
+	return apigw.NewDomainOp(MockedClient(t, &v, s...))
+}
+
+func fakeDomain() *v1.Domain {
+	var item v1.Domain
+	item.SetFake()
+	item.DomainName = "example.com"
+	return &item
+}
+
+func TestDomainList(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.GetDomainsOK
+		resBody.SetFake()
+		resBody.Apigw.Domains = []v1.Domain{*fakeDomain()}
+		expected := jsonify(t, resBody.Apigw.Domains)
+
+		res, err := domOp(t, &resBody).List(t.Context())
+
+		require.NoError(t, err)
+		require.NotEmpty(t, res)
+		assert.Equal(t, expected, res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := domOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestDomainCreate(t *testing.T) {
+	t.Run("201", func(t *testing.T) {
+		var domain v1.Domain
+		domain = *fakeDomain()
+		resBody := v1.AddDomainCreated{Apigw: v1.AddDomainCreatedApigw{Domain: v1.NewOptDomain(domain)}}
+		expected := jsonify(t, resBody.Apigw.Domain.Value)
+
+		actual, err := domOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Domain{DomainName: "example.com"})
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := domOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), &v1.Domain{DomainName: "example.com"})
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestDomainUpdate(t *testing.T) {
+	t.Run("204", func(t *testing.T) {
+		err := domOp(t, nil, http.StatusNoContent).Update(t.Context(), &v1.DomainPUT{}, uuid.New())
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := domOp(t, fakeBadRequest(), http.StatusBadRequest).Update(t.Context(), &v1.DomainPUT{}, uuid.New())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestDomainDelete(t *testing.T) {
+	t.Run("204", func(t *testing.T) {
+		err := domOp(t, nil, http.StatusNoContent).Delete(t.Context(), uuid.New())
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := domOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), uuid.New())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
 func TestDomainAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN",
-		"SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_TEST_DOMAIN")(t)
-
-	var theClient saclient.Client
-	client, err := apigw.NewClient(&theClient)
-	require.NoError(t, err)
-
-	ctx := context.Background()
+	client := IntegratedClient(t)
+	ctx := t.Context()
 	domainOp := apigw.NewDomainOp(client)
 
 	domain, err := domainOp.Create(ctx, &v1.Domain{DomainName: os.Getenv("SAKURA_TEST_DOMAIN")})
 	require.NoError(t, err)
+
+	testutil.Cleanup(t, func(ctx context.Context) {
+		err = domainOp.Delete(ctx, domain.ID.Value)
+		assert.NoError(t, err)
+	})
 
 	// TODO: 証明書を作ってのテストも行うようにする
 	// err = domainOp.Update(ctx, &v1.DomainPUT{CertificateId: v1.NewOptUUID(cert.ID.Value)}, domain.ID.Value)
@@ -47,7 +138,4 @@ func TestDomainAPI(t *testing.T) {
 	domains, err := domainOp.List(ctx)
 	assert.NoError(t, err)
 	assert.Greater(t, len(domains), 0)
-
-	err = domainOp.Delete(ctx, domain.ID.Value)
-	assert.NoError(t, err)
 }

@@ -15,8 +15,12 @@
 package testutil
 
 import (
+	"context"
 	"math/rand"
 	"os"
+	"strconv"
+	"strings"
+	"testing"
 	"time"
 )
 
@@ -78,4 +82,49 @@ func PreCheckEnvsFunc(envs ...string) func(TestT) {
 			}
 		}
 	}
+}
+
+// IsTestAcc TESTACC環境変数が指定されているかどうかを判定する
+func IsTestAcc() (ok bool) {
+	var acc string
+	if acc, ok = os.LookupEnv("TESTACC"); !ok {
+		return
+	}
+	acc = strings.TrimSpace(acc)
+	ok, _ = strconv.ParseBool(acc)
+	return
+}
+
+// PreCheckTestAcc special case TESTACC
+func PreCheckTestAcc(t TestT) {
+	if !IsTestAcc() {
+		t.Skip("environment variable TESTACC is not truthy. skip")
+	}
+}
+
+// Cleanup これはなにか
+// t.Cleanup()はt.Context()がcancelledになった *後* に実行
+// なのでt.Cleanup()の中でt.Context()を使っても無意味
+// とはいえcontext.Background()は無限に生きるので、それはそれで困る
+func Cleanup(t *testing.T, cleanupFunc func(context.Context), extra ...time.Duration) {
+	const runway = 500 * time.Millisecond // test framework自身が走る余裕
+	extra = append(extra, 5*time.Second)
+	timeout := extra[0]
+
+	t.Cleanup(func() {
+		var deadline time.Time
+		if d, ok := t.Deadline(); ok {
+			deadline = d.Add(-runway)
+			if deadline.Before(time.Now()) {
+				// `d` is virtually expired; nothing we can do.
+				deadline = d
+			}
+		} else {
+			deadline = time.Now().Add(timeout + runway)
+		}
+
+		ctx, cancel := context.WithDeadline(context.Background(), deadline)
+		defer cancel()
+		cleanupFunc(ctx)
+	})
 }

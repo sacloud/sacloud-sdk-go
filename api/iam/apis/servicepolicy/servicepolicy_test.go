@@ -15,20 +15,21 @@
 package servicepolicy_test
 
 import (
+	"context"
 	"net/http"
 	"testing"
 
 	. "github.com/sacloud/sacloud-sdk-go/api/iam/apis/servicepolicy"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
 func setup(t *testing.T, v any, s ...int) (*require.Assertions, ServicePolicyAPI) {
 	assert := require.New(t)
-	client := iam_test.NewTestClient(v, s...)
+	client := iam_test.NewTestClient(t, v, s...)
 	api := NewServicePolicyOp(client)
 	return assert, api
 }
@@ -39,98 +40,106 @@ func TestNewServicePolicyOp(t *testing.T) {
 }
 
 func TestEnable(t *testing.T) {
-	assert, api := setup(t, nil, http.StatusNoContent)
+	t.Run("204", func(t *testing.T) {
+		assert, api := setup(t, nil, http.StatusNoContent)
 
-	err := api.Enable(t.Context())
-	assert.NoError(err)
-}
+		err := api.Enable(t.Context())
+		assert.NoError(err)
+	})
 
-func TestEnable_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	err := api.Enable(t.Context())
-	assert.Error(err)
-	assert.False(saclient.IsNotFoundError(err))
-	assert.Contains(err.Error(), expected)
+		err := api.Enable(t.Context())
+		assert.Error(err)
+		assert.False(saclient.IsNotFoundError(err))
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestDisable(t *testing.T) {
-	assert, api := setup(t, nil, http.StatusNoContent)
+	t.Run("204", func(t *testing.T) {
+		assert, api := setup(t, nil, http.StatusNoContent)
 
-	err := api.Disable(t.Context())
-	assert.NoError(err)
-}
+		err := api.Disable(t.Context())
+		assert.NoError(err)
+	})
 
-func TestDisable_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	err := api.Disable(t.Context())
-	assert.Error(err)
-	assert.False(saclient.IsNotFoundError(err))
-	assert.Contains(err.Error(), expected)
+		err := api.Disable(t.Context())
+		assert.Error(err)
+		assert.False(saclient.IsNotFoundError(err))
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestGetStatus(t *testing.T) {
-	var expected v1.CheckServicePolicyStatusOK
-	expected.SetFake()
-	expected.SetEnabled(true)
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.CheckServicePolicyStatusOK
+		expected.SetFake()
+		expected.SetEnabled(true)
+		assert, api := setup(t, &expected)
 
-	actual, err := api.IsEnabled(t.Context())
-	assert.NoError(err)
-	assert.True(actual)
-	assert.Equal(expected.Enabled, actual)
-}
+		actual, err := api.IsEnabled(t.Context())
+		assert.NoError(err)
+		assert.True(actual)
+		assert.Equal(expected.Enabled, actual)
+	})
 
-func TestGetStatus_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.IsEnabled(t.Context())
-	assert.Error(err)
-	assert.False(actual)
-	assert.Contains(err.Error(), expected)
+		actual, err := api.IsEnabled(t.Context())
+		assert.Error(err)
+		assert.False(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestGetRuleTemplates(t *testing.T) {
-	var expected v1.ListServicePolicyRuleTemplatesOK
-	expected.SetFake()
-	expected.SetItems(make([]v1.RuleTemplate, 1))
-	expected.Items[0].SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListServicePolicyRuleTemplatesOK
+		expected.SetFake()
+		expected.SetItems(make([]v1.RuleTemplate, 1))
+		expected.Items[0].SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ListRuleTemplates(t.Context(), ListRuleTemplatesParams{})
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		actual, err := api.ListRuleTemplates(t.Context(), ListRuleTemplatesParams{})
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestGetRuleTemplates_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.ListRuleTemplates(t.Context(), ListRuleTemplatesParams{})
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		actual, err := api.ListRuleTemplates(t.Context(), ListRuleTemplatesParams{})
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestIntegrated(t *testing.T) {
@@ -141,23 +150,23 @@ func TestIntegrated(t *testing.T) {
 	assert.NoError(err)
 
 	if ok {
-		defer func() {
-			ok, err := op.IsEnabled(t.Context())
+		super.Cleanup(t, func(ctx context.Context) {
+			ok, err := op.IsEnabled(ctx)
 			assert.NoError(err)
 			if !ok {
-				err = op.Enable(t.Context())
+				err = op.Enable(ctx)
 				assert.NoError(err)
 			}
-		}()
+		})
 	} else {
-		defer func() {
-			ok, err := op.IsEnabled(t.Context())
+		super.Cleanup(t, func(ctx context.Context) {
+			ok, err := op.IsEnabled(ctx)
 			assert.NoError(err)
 			if ok {
-				err = op.Disable(t.Context())
+				err = op.Disable(ctx)
 				assert.NoError(err)
 			}
-		}()
+		})
 	}
 
 	err = op.Enable(t.Context())

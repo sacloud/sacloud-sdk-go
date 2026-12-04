@@ -26,132 +26,142 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func newTestDashboardClient(res any, status ...int) *v1.Client {
-	return newTestClient(res, status...)
+func newTestDashboardClient(t *testing.T, res any, status ...int) *v1.Client {
+	return newTestClient(t, res, status...)
 }
 
 func TestDashboardOp_List(t *testing.T) {
-	expected := v1.PaginatedDashboardProjectList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.DashboardProject{TemplateDashboardProject},
-	}
-	client := newTestDashboardClient(expected)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedDashboardProjectList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.DashboardProject{TemplateDashboardProject},
+		}
+		client := newTestDashboardClient(t, expected)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	projects, err := api.List(ctx, nil, nil)
-	require.NoError(t, err)
-	require.NotNil(t, projects)
-	require.Equal(t, 1, len(projects))
+		projects, err := api.List(ctx, nil, nil)
+		require.NoError(t, err)
+		require.NotNil(t, projects)
+		require.Equal(t, 1, len(projects))
+	})
 }
 
 func TestDashboardOp_Read(t *testing.T) {
-	client := newTestDashboardClient(TemplateWrappedDashboardProject)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestDashboardClient(t, TemplateWrappedDashboardProject)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	res, err := api.Read(ctx, "12345")
-	require.NoError(t, err)
-	require.NotNil(t, res)
-	require.Equal(t, TemplateWrappedDashboardProject.GetID(), res.GetID())
-	require.Equal(t, TemplateWrappedDashboardProject.GetName(), res.GetName())
-	require.Equal(t, TemplateWrappedDashboardProject.GetDescription(), res.GetDescription())
-	require.Equal(t, TemplateWrappedDashboardProject.GetTags(), res.GetTags())
-	require.Equal(t, TemplateWrappedDashboardProject.GetAccountID(), res.GetAccountID())
-	require.Equal(t, TemplateWrappedDashboardProject.GetResourceID(), res.GetResourceID())
-}
+		res, err := api.Read(ctx, "12345")
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedDashboardProject.GetID(), res.GetID())
+		require.Equal(t, TemplateWrappedDashboardProject.GetName(), res.GetName())
+		require.Equal(t, TemplateWrappedDashboardProject.GetDescription(), res.GetDescription())
+		require.Equal(t, TemplateWrappedDashboardProject.GetTags(), res.GetTags())
+		require.Equal(t, TemplateWrappedDashboardProject.GetAccountID(), res.GetAccountID())
+		require.Equal(t, TemplateWrappedDashboardProject.GetResourceID(), res.GetResourceID())
+	})
 
-func TestDashboardOp_Read_404(t *testing.T) {
-	expected := newErrorResponse(404, "No DashboardProject matches the given query.")
-	client := newTestDashboardClient(expected, http.StatusNotFound)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No DashboardProject matches the given query.")
+		client := newTestDashboardClient(t, expected, http.StatusNotFound)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	project, err := api.Read(ctx, "99999")
-	require.Nil(t, project)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No DashboardProject matches the given query.")
+		project, err := api.Read(ctx, "99999")
+		require.Nil(t, project)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No DashboardProject matches the given query.")
+	})
 }
 
 func TestDashboardOp_Create(t *testing.T) {
-	client := newTestDashboardClient(TemplateDashboardProject, http.StatusCreated)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("201", func(t *testing.T) {
+		client := newTestDashboardClient(t, TemplateDashboardProject, http.StatusCreated)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	res, err := api.Create(ctx, DashboardProjectCreateParams{
-		Name:        "Test Project",
-		Description: new("This is a test project"),
+		res, err := api.Create(ctx, DashboardProjectCreateParams{
+			Name:        "Test Project",
+			Description: new("This is a test project"),
+		})
+		require.NoError(t, err)
+		require.NotNil(t, res)
 	})
-	require.NoError(t, err)
-	require.NotNil(t, res)
-}
 
-func TestDashboardOp_Create_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid request body.")
-	client := newTestDashboardClient(expected, http.StatusBadRequest)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid request body.")
+		client := newTestDashboardClient(t, expected, http.StatusBadRequest)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	project, err := api.Create(ctx, DashboardProjectCreateParams{})
-	require.Nil(t, project)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid request body.")
+		project, err := api.Create(ctx, DashboardProjectCreateParams{})
+		require.Nil(t, project)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid request body.")
+	})
 }
 
 func TestDashboardOp_Update(t *testing.T) {
-	client := newTestDashboardClient(TemplateWrappedDashboardProject)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestDashboardClient(t, TemplateWrappedDashboardProject)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	updateReq := DashboardProjectUpdateParams{
-		Name:        new("Updated Project Name"),
-		Description: new("Updated description"),
-	}
-	res, err := api.Update(ctx, "12345", updateReq)
-	require.NoError(t, err)
-	require.NotNil(t, res)
-}
+		updateReq := DashboardProjectUpdateParams{
+			Name:        new("Updated Project Name"),
+			Description: new("Updated description"),
+		}
+		res, err := api.Update(ctx, "12345", updateReq)
+		require.NoError(t, err)
+		require.NotNil(t, res)
+	})
 
-func TestDashboardOp_Update_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid update parameters.")
-	client := newTestDashboardClient(expected, http.StatusBadRequest)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid update parameters.")
+		client := newTestDashboardClient(t, expected, http.StatusBadRequest)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	updateReq := DashboardProjectUpdateParams{}
-	project, err := api.Update(ctx, "0", updateReq)
-	require.Nil(t, project)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid update parameters.")
+		updateReq := DashboardProjectUpdateParams{}
+		project, err := api.Update(ctx, "0", updateReq)
+		require.Nil(t, project)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid update parameters.")
+	})
 }
 
 func TestDashboardOp_Delete(t *testing.T) {
-	client := newTestDashboardClient(nil, http.StatusNoContent)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("204", func(t *testing.T) {
+		client := newTestDashboardClient(t, nil, http.StatusNoContent)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, "12345")
-	require.NoError(t, err)
-}
+		err := api.Delete(ctx, "12345")
+		require.NoError(t, err)
+	})
 
-func TestDashboardOp_Delete_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid delete request.")
-	client := newTestDashboardClient(expected, http.StatusBadRequest)
-	api := NewDashboardOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid delete request.")
+		client := newTestDashboardClient(t, expected, http.StatusBadRequest)
+		api := NewDashboardOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, "0")
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid delete request.")
+		err := api.Delete(ctx, "0")
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid delete request.")
+	})
 }
 
 func TestDashboardIntegrated(t *testing.T) {
 	client, err := IntegratedClient(t)
 	require.NoError(t, err)
 	api := NewDashboardOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 
 	// Create
 	created, err := api.Create(ctx, DashboardProjectCreateParams{
@@ -163,8 +173,8 @@ func TestDashboardIntegrated(t *testing.T) {
 	did := fmt.Sprintf("%d", created.GetID())
 
 	// Delete
-	t.Cleanup(func() {
-		err := api.Delete(ctx, did)
+	testutil.Cleanup(t, func(c context.Context) {
+		err := api.Delete(c, did)
 		require.NoError(t, err)
 	})
 

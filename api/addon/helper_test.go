@@ -34,15 +34,12 @@ type encodable interface {
 	Encode(*jx.Encoder)
 }
 
-func newTestClient(v encodable, s ...int) *v1.Client {
-	s = append(s, http.StatusOK)
-
-	sv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+func mocker(v encodable, s int) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		st := s[0]
 
-		w.WriteHeader(st)
-		if st == http.StatusNoContent {
+		w.WriteHeader(s)
+		if s == http.StatusNoContent {
 			return
 		}
 		if v == nil {
@@ -51,35 +48,33 @@ func newTestClient(v encodable, s ...int) *v1.Client {
 		e := new(jx.Encoder)
 		v.Encode(e)
 		_, _ = w.Write(e.Bytes())
-	}))
+	}
+}
+
+func newTestClient(t *testing.T, v encodable, s ...int) *v1.Client {
+	s = append(s, http.StatusOK)
+	m := mocker(v, s[0])
+	sv := httptest.NewServer(m)
+	t.Cleanup(sv.Close)
 
 	sa, e := theClient.DupWith(saclient.WithTestServer(sv))
-	if e != nil {
-		panic(e)
-	}
+	require.NoError(t, e)
 
 	c, e := addon.NewClientWithAPIRootURL(sa, sv.URL)
-	if e != nil {
-		panic(e)
-	}
+	require.NoError(t, e)
 
-	if e := sa.Populate(); e != nil {
-		panic(e)
-	}
+	require.NoError(t, sa.Populate())
 
 	return c
 }
 
-func IntegraetdClient(t *testing.T) (assert *require.Assertions, client *v1.Client) {
-	var err error
-	testutil.PreCheckEnvsFunc("TESTACC")(t)
+func IntegratedClient(t *testing.T) *v1.Client {
+	testutil.PreCheckTestAcc(t)
 
-	assert = require.New(t)
-	client, err = addon.NewClient(&theClient)
+	client, err := addon.NewClient(&theClient)
+	require.NoError(t, err)
 
-	assert.NoError(err)
-
-	return
+	return client
 }
 
 var MockResourceGroupResource v1.ResourceGroupResource = func() (mock v1.ResourceGroupResource) {

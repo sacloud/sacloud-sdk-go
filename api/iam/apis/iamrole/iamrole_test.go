@@ -26,7 +26,7 @@ import (
 
 func setup(t *testing.T, v any, s ...int) (*require.Assertions, IAMRoleAPI) {
 	assert := require.New(t)
-	client := iam_test.NewTestClient(v, s...)
+	client := iam_test.NewTestClient(t, v, s...)
 	api := NewIAMRoleOp(client)
 	return assert, api
 }
@@ -37,55 +37,59 @@ func TestNewIAMRoleOp(t *testing.T) {
 }
 
 func TestList(t *testing.T) {
-	var expected v1.ListIamRolesOK
-	expected.SetFake()
-	expected.SetItems(make([]v1.IamRole, 1))
-	expected.Items[0].SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListIamRolesOK
+		expected.SetFake()
+		expected.SetItems(make([]v1.IamRole, 1))
+		expected.Items[0].SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.List(t.Context(), nil, nil)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		actual, err := api.List(t.Context(), nil, nil)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestList_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := "forbidden"
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := "forbidden"
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.List(t.Context(), nil, nil)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		actual, err := api.List(t.Context(), nil, nil)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestGet(t *testing.T) {
-	var expected v1.IamRole
-	expected.SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.IamRole
+		expected.SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.Read(t.Context(), "123")
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		actual, err := api.Read(t.Context(), "123")
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestGet_Fail(t *testing.T) {
-	var res v1.Http404NotFound
-	expected := "not found"
-	res.SetFake()
-	res.SetStatus(http.StatusNotFound)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("404", func(t *testing.T) {
+		var res v1.Http404NotFound
+		expected := "not found"
+		res.SetFake()
+		res.SetStatus(http.StatusNotFound)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.Read(t.Context(), "123")
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		actual, err := api.Read(t.Context(), "123")
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestIntegrated(t *testing.T) {

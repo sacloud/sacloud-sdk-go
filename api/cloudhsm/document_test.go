@@ -4,7 +4,6 @@
 package cloudhsm_test
 
 import (
-	"context"
 	"net/url"
 	"testing"
 
@@ -13,61 +12,58 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func documentOp(t *testing.T, resp any, status ...int) DocumentAPI {
+	return NewDocumentOp(newTestClient(t, resp, status...), "license-1")
+}
+
 func TestDocumentOp_List(t *testing.T) {
-	assert := require.New(t)
-	expected := v1.PaginatedCloudHSMDocumentList{
-		Count:             1,
-		From:              10,
-		Total:             11,
-		CloudHSMDocuments: []v1.CloudHSMDocument{TemplateDocument},
-		IsOk:              true,
-	}
-	client := newTestClient(expected)
-	api := NewDocumentOp(client, "license-1")
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedCloudHSMDocumentList{
+			Count:             1,
+			From:              10,
+			Total:             11,
+			CloudHSMDocuments: []v1.CloudHSMDocument{TemplateDocument},
+			IsOk:              true,
+		}
+		api := documentOp(t, expected)
 
-	documents, err := api.List(ctx, nil, nil)
+		documents, err := api.List(t.Context(), nil, nil)
+		require.NoError(t, err)
+		require.Len(t, documents, 1)
+		require.Equal(t, TemplateDocument, documents[0])
+	})
 
-	assert.NoError(err)
-	assert.Len(documents, 1)
-	assert.Equal(TemplateDocument, documents[0])
+	t.Run("404", func(t *testing.T) {
+		api := documentOp(t, newErrorResponse("No documents found."), 404)
+
+		documents, err := api.List(t.Context(), nil, nil)
+		require.Nil(t, documents)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "not found")
+	})
 }
 
 func TestDocumentOp_Download(t *testing.T) {
-	assert := require.New(t)
-	expected := map[string]any{
-		"Document": map[string]string{
-			"URL": "https://example.com/document.zip",
-		},
-		"is_ok": true,
-	}
-	client := newTestClient(expected)
-	api := NewDocumentOp(client, "license-1")
+	t.Run("200", func(t *testing.T) {
+		expected := map[string]any{
+			"Document": map[string]string{
+				"URL": "https://example.com/document.zip",
+			},
+			"is_ok": true,
+		}
+		api := documentOp(t, expected)
 
-	document, err := api.Download(context.Background(), "document-1")
+		document, err := api.Download(t.Context(), "document-1")
+		require.NoError(t, err)
+		require.Equal(t, url.URL{Scheme: "https", Host: "example.com", Path: "/document.zip"}, document.GetURL())
+	})
 
-	assert.NoError(err)
-	assert.Equal(url.URL{Scheme: "https", Host: "example.com", Path: "/document.zip"}, document.GetURL())
-}
+	t.Run("422", func(t *testing.T) {
+		api := documentOp(t, newErrorResponse("Invalid document."), 422)
 
-func TestDocumentOp_List_404(t *testing.T) {
-	assert := require.New(t)
-	client := newTestClient(newErrorResponse("No documents found."), 404)
-	api := NewDocumentOp(client, "missing-license")
-
-	documents, err := api.List(context.Background(), nil, nil)
-
-	assert.Nil(documents)
-	assert.ErrorContains(err, "not found")
-}
-
-func TestDocumentOp_Download_422(t *testing.T) {
-	assert := require.New(t)
-	client := newTestClient(newErrorResponse("Invalid document."), 422)
-	api := NewDocumentOp(client, "license-1")
-
-	document, err := api.Download(context.Background(), "invalid-document")
-
-	assert.Nil(document)
-	assert.ErrorContains(err, "invalid parameter")
+		document, err := api.Download(t.Context(), "invalid-document")
+		require.Nil(t, document)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid parameter")
+	})
 }
