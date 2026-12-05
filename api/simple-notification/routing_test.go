@@ -24,6 +24,7 @@ import (
 	simplenotification "github.com/sacloud/sacloud-sdk-go/api/simple-notification"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/simple-notification/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -63,6 +64,7 @@ func TestRoutingOp_List(t *testing.T) {
 		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -105,6 +107,7 @@ func TestRoutingOp_Create(t *testing.T) {
 		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), request)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -129,6 +132,7 @@ func TestRoutingOp_Read(t *testing.T) {
 		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "badidea")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -173,6 +177,7 @@ func TestRoutingOp_Update(t *testing.T) {
 		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", request)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -191,6 +196,7 @@ func TestRoutingOp_Delete(t *testing.T) {
 		err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -217,6 +223,7 @@ func TestRoutingOp_Reorder(t *testing.T) {
 		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).Reorder(t.Context(), request)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -238,6 +245,7 @@ func TestRoutingOp_ListSource(t *testing.T) {
 		_, err := routingOp(t, fakeBadRequest, http.StatusBadRequest).ListSource(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }

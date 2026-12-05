@@ -63,6 +63,7 @@ func TestDeactivateOTP(t *testing.T) {
 
 		err := api.DeactivateOTP(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -94,6 +95,7 @@ func TestListSecurityKeys(t *testing.T) {
 
 		actual, err := api.ListSecurityKeys(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -125,6 +127,7 @@ func TestGetSecurityKey(t *testing.T) {
 
 		actual, err := api.ReadSecurityKey(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -149,6 +152,7 @@ func TestDeleteSecurityKey(t *testing.T) {
 
 		err := api.DeleteSecurityKey(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -178,6 +182,7 @@ func TestListTrustedDevices(t *testing.T) {
 
 		actual, err := api.ListTrustedDevices(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -202,6 +207,7 @@ func TestDeleteTrustedDevice(t *testing.T) {
 
 		err := api.DeleteTrustedDevice(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -224,6 +230,7 @@ func TestClearTrustedDevices(t *testing.T) {
 
 		err := api.ClearTrustedDevices(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }

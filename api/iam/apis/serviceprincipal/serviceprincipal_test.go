@@ -32,6 +32,7 @@ import (
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
 	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -66,6 +67,7 @@ func TestList(t *testing.T) {
 
 		actual, err := api.List(t.Context(), ListParams{})
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -97,6 +99,7 @@ func TestCreate(t *testing.T) {
 
 		actual, err := api.Create(t.Context(), req)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -124,6 +127,7 @@ func TestGet(t *testing.T) {
 
 		actual, err := api.Read(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -155,6 +159,7 @@ func TestUpdate(t *testing.T) {
 
 		actual, err := api.Update(t.Context(), 123, req)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -178,6 +183,7 @@ func TestDelete(t *testing.T) {
 
 		err := api.Delete(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -206,6 +212,7 @@ func TestListKeys(t *testing.T) {
 
 		actual, err := api.ListKeys(t.Context(), 123, ListKeysParams{})
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -234,6 +241,7 @@ func TestUploadKey(t *testing.T) {
 
 		actual, err := api.Create(t.Context(), req)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), "bad request")
 	})
@@ -263,6 +271,7 @@ func TestEnableKey(t *testing.T) {
 
 		actual, err := api.EnableKey(t.Context(), 123, uuid.New())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -292,6 +301,7 @@ func TestDisableKey(t *testing.T) {
 
 		actual, err := api.DisableKey(t.Context(), 123, uuid.New())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -317,6 +327,7 @@ func TestDeleteKey(t *testing.T) {
 
 		err := api.DeleteKey(t.Context(), 123, uuid.New())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -346,6 +357,7 @@ func TestIssueToken(t *testing.T) {
 
 		actual, err := api.IssueToken(t.Context(), "test test")
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})

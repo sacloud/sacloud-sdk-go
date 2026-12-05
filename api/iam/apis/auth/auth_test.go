@@ -22,6 +22,7 @@ import (
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
 	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -59,6 +60,7 @@ func TestGetPasswordPolicy(t *testing.T) {
 
 		actual, err := api.ReadPasswordPolicy(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -90,6 +92,7 @@ func TestPutPasswordPolicy(t *testing.T) {
 
 		actual, err := api.UpdatePasswordPolicy(t.Context(), req)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -117,6 +120,7 @@ func TestGetAuthConditions(t *testing.T) {
 
 		actual, err := api.ReadAuthConditions(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -146,6 +150,7 @@ func TestPutAuthConditions(t *testing.T) {
 		req.SetFake()
 		actual, err := api.UpdateAuthConditions(t.Context(), &req)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -171,6 +176,7 @@ func TestReadAuthContext(t *testing.T) {
 
 		actual, err := api.ReadAuthContext(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 	})
 }

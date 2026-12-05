@@ -81,6 +81,7 @@ var fakeBadRequest = map[string]any{
 func assertBadRequest(t *testing.T, err error) {
 	t.Helper()
 	require.Error(t, err)
+	require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 	assert.ErrorContains(t, err, "bad request")
 }
 

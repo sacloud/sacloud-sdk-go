@@ -6,6 +6,7 @@ import (
 
 	networkingsuite "github.com/sacloud/sacloud-sdk-go/api/networking-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/sacloud/sacloud-sdk-go/srn"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -67,6 +68,7 @@ func TestInterfaceConnectionCreate(t *testing.T) {
 		_, err := interfaceConnectionOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), params)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -82,6 +84,7 @@ func TestInterfaceConnectionDelete(t *testing.T) {
 		err := interfaceConnectionOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakeInterfaceConnectionSRN())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

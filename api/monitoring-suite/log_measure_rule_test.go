@@ -24,6 +24,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -56,6 +57,7 @@ func TestLogMeasureRuleOp_List(t *testing.T) {
 		ctx := t.Context()
 		_, err := api.List(ctx, "12345", LogMeasureRulesListParams{})
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -81,6 +83,7 @@ func TestLogMeasureRuleOp_Read(t *testing.T) {
 		ctx := t.Context()
 		_, err := api.Read(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "No LogMeasureRule matches the given query.")
 	})
 }
@@ -134,6 +137,7 @@ func TestLogMeasureRuleOp_Create(t *testing.T) {
 		})
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid request body.")
 	})
 }
@@ -161,6 +165,7 @@ func TestLogMeasureRuleOp_Update(t *testing.T) {
 		actual, err := api.Update(ctx, "12345", uuid.New(), LogMeasureRuleUpdateParams{})
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -181,6 +186,7 @@ func TestLogMeasureRuleOp_Delete(t *testing.T) {
 		ctx := t.Context()
 		err := api.Delete(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }
@@ -218,6 +224,7 @@ func TestLogMeasureRuleOp_ListHistories(t *testing.T) {
 		}
 		_, err := api.ListHistories(ctx, "12345", params)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -239,6 +246,7 @@ func TestLogMeasureRuleOp_ReadHistory(t *testing.T) {
 		ctx := t.Context()
 		_, err := api.ReadHistory(ctx, "123", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "No History matches the given query.")
 	})
 }

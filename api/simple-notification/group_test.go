@@ -26,6 +26,7 @@ import (
 	simplenotification "github.com/sacloud/sacloud-sdk-go/api/simple-notification"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/simple-notification/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -66,6 +67,7 @@ func TestGroupOp_List(t *testing.T) {
 		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -103,6 +105,7 @@ func TestGroupOp_Create(t *testing.T) {
 		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), request)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -127,6 +130,7 @@ func TestGroupOp_Read(t *testing.T) {
 		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "badidea")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -166,6 +170,7 @@ func TestGroupOp_Update(t *testing.T) {
 		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", request)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -184,6 +189,7 @@ func TestGroupOp_Delete(t *testing.T) {
 		err := groupOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -206,6 +212,7 @@ func TestGroupOp_SendMessage(t *testing.T) {
 		_, err := groupOp(t, fakeBadRequest, http.StatusBadRequest).SendMessage(t.Context(), "", request)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }

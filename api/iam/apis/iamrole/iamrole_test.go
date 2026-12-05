@@ -21,6 +21,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/iam/apis/iamrole"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -60,6 +61,7 @@ func TestList(t *testing.T) {
 
 		actual, err := api.List(t.Context(), nil, nil)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -87,6 +89,7 @@ func TestGet(t *testing.T) {
 
 		actual, err := api.Read(t.Context(), "123")
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})

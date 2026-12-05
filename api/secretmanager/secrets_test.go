@@ -50,6 +50,7 @@ func TestSecretOp_List(t *testing.T) {
 		_, err := secretOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), new(0), new(0))
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -78,6 +79,7 @@ func TestSecretOp_Create(t *testing.T) {
 		})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -106,6 +108,7 @@ func TestSecretOp_Update(t *testing.T) {
 		})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -149,6 +152,7 @@ func TestSecretOp_Delete(t *testing.T) {
 		err := secretOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }

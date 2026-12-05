@@ -10,6 +10,7 @@ import (
 	eventbus "github.com/sacloud/sacloud-sdk-go/api/eventbus"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/eventbus/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -50,6 +51,7 @@ func TestScheduleList(t *testing.T) {
 		_, err := schedOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -69,6 +71,7 @@ func TestScheduleRead(t *testing.T) {
 		_, err := schedOp(t, fakeBadRequest(), http.StatusBadRequest).Read(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -89,13 +92,16 @@ func TestScheduleCreate(t *testing.T) {
 			Create(t.Context(), createRequest(schedSettings))
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 
 	t.Run("invalid settings as Schedule", func(t *testing.T) {
+		var ptr *saclient.Error
 		_, err := schedOp(t, nil).Create(t.Context(), createRequest(pcSettings))
 
 		require.Error(t, err)
+		assert.NotErrorAs(t, err, &ptr)
 		assert.ErrorContains(t, err, "invalid settings as Schedule")
 	})
 }
@@ -116,14 +122,16 @@ func TestScheduleUpdate(t *testing.T) {
 			Update(t.Context(), "", updateRequest(schedSettings))
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 
 	t.Run("invalid settings as Schedule", func(t *testing.T) {
-		_, err := schedOp(t, nil).
-			Update(t.Context(), "", updateRequest(pcSettings))
+		var ptr *saclient.Error
+		_, err := schedOp(t, nil).Update(t.Context(), "", updateRequest(pcSettings))
 
 		require.Error(t, err)
+		assert.NotErrorAs(t, err, &ptr)
 		assert.ErrorContains(t, err, "invalid settings as Schedule")
 	})
 
@@ -149,6 +157,7 @@ func TestScheduleDelete(t *testing.T) {
 		err := schedOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

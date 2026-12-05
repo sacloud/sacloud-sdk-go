@@ -12,6 +12,7 @@ import (
 
 	simplenotification "github.com/sacloud/sacloud-sdk-go/api/simple-notification"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/simple-notification/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -244,6 +245,7 @@ func TestRenamedOperations(t *testing.T) {
 			invoke: func(t *testing.T, ctx context.Context, client *v1.Client) error {
 				_, err := simplenotification.NewHistoryOp(client).Read(ctx, "123")
 				require.Error(t, err)
+				require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 				var apiErr *v1.ErrorStatusCode
 				require.ErrorAs(t, err, &apiErr)
 				require.Equal(t, http.StatusNotFound, apiErr.StatusCode)
