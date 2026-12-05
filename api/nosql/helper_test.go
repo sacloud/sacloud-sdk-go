@@ -72,6 +72,14 @@ var fakeBadRequest = map[string]any{
 	"error_msg":  "bad request",
 }
 
+var fakeNotFound = map[string]any{
+	"is_fatal":   true,
+	"serial":     "3a5a51fdxxxxx5f6794e82cc8d00d3xx",
+	"status":     "404 Not Found",
+	"error_code": "not_found",
+	"error_msg":  "not found",
+}
+
 // jsonify round-trips the value through JSON so that it can be compared with
 // decoded responses (e.g. timestamps lose their monotonic clock reading).
 func jsonify[T any](t *testing.T, v T) T {

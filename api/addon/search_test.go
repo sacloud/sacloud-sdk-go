@@ -159,6 +159,7 @@ func TestSearchOp_Read(t *testing.T) {
 		result, err := api.Read(t.Context(), "nonexistent-rg")
 		require.Error(t, err)
 		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.Nil(t, result)
 	})
 }

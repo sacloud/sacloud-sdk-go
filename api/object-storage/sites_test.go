@@ -87,6 +87,15 @@ func TestSiteRead(t *testing.T) {
 		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := siteOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), fakeSiteID())
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
+		assert.ErrorContains(t, err, "bad request")
+	})
 }
 
 func TestSiteListPlans(t *testing.T) {

@@ -131,6 +131,15 @@ func TestDestinationOp_Read(t *testing.T) {
 		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := destinationOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), "badidea")
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
+		assert.ErrorContains(t, err, "API Error 404")
+	})
 }
 
 func TestDestinationOp_Update(t *testing.T) {

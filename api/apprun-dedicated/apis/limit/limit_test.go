@@ -44,4 +44,16 @@ func TestRead(t *testing.T) {
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 	})
+
+	t.Run("404", func(t *testing.T) {
+		expected := apprun_test.Fake404Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
+
+		actual, err := api.Read(t.Context())
+
+		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
+		assert.Nil(actual)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }

@@ -71,6 +71,7 @@ func TestActivationOp_Read(t *testing.T) {
 		_, err := activationOp(t, fakeNotFound, http.StatusNotFound).Read(t.Context())
 
 		assertAPIError(t, err, "Activation.Read", http.StatusNotFound, "not_found")
+		require.True(t, saclient.IsNotFoundError(err))
 	})
 }
 

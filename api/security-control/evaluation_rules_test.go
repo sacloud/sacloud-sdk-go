@@ -94,6 +94,7 @@ func TestEvaluationRulesOp_Read(t *testing.T) {
 		_, err := evaluationRulesOp(t, fakeNotFound, http.StatusNotFound).Read(t.Context(), "")
 
 		assertAPIError(t, err, "EvaluationRules.Read", http.StatusNotFound, "not_found")
+		require.True(t, saclient.IsNotFoundError(err))
 	})
 }
 
