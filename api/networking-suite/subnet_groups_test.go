@@ -18,6 +18,7 @@ import (
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/envvar"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/sacloud/sacloud-sdk-go/srn"
 )
 
@@ -60,6 +61,7 @@ func TestSubnetGroupList(t *testing.T) {
 		_, err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code: 400")
 	})
 }
@@ -82,6 +84,7 @@ func TestSubnetGroupRead(t *testing.T) {
 		_, err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), fakeSubnetGroupSRN())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -110,6 +113,7 @@ func TestSubnetGroupCreate(t *testing.T) {
 		_, err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -138,6 +142,7 @@ func TestSubnetGroupUpdate(t *testing.T) {
 		_, err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), fakeSubnetGroupSRN(), req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -153,6 +158,7 @@ func TestSubnetGroupDelete(t *testing.T) {
 		err := subnetGroupOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakeSubnetGroupSRN())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

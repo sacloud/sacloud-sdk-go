@@ -9,6 +9,7 @@ import (
 
 	"github.com/sacloud/sacloud-sdk-go/api/apprun"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apprun/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -66,6 +67,7 @@ func TestTrafficList(t *testing.T) {
 		_, err := trafficOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context(), theID)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -86,13 +88,16 @@ func TestTrafficUpdate(t *testing.T) {
 			Update(t.Context(), theID, updateTrafficBody())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 
 	t.Run("nil params", func(t *testing.T) {
+		var ptr *saclient.Error
 		_, err := trafficOp(t, nil).Update(t.Context(), theID, nil)
 
 		require.Error(t, err)
+		assert.NotErrorAs(t, err, &ptr)
 		assert.ErrorContains(t, err, "params is nil")
 	})
 }

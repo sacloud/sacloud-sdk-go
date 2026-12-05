@@ -25,6 +25,7 @@ import (
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
 	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -58,6 +59,7 @@ func TestList(t *testing.T) {
 
 		actual, err := api.List(t.Context(), nil, nil)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), "forbidden")
 	})
@@ -88,6 +90,7 @@ func TestCreate(t *testing.T) {
 
 		actual, err := api.Create(t.Context(), req)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), "bad request")
 	})
@@ -114,6 +117,7 @@ func TestGet(t *testing.T) {
 
 		actual, err := api.Read(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), "not found")
 	})
@@ -144,6 +148,7 @@ func TestUpdate(t *testing.T) {
 
 		actual, err := api.Update(t.Context(), 123, req)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), "forbidden")
 	})
@@ -166,6 +171,7 @@ func TestDelete(t *testing.T) {
 
 		err := api.Delete(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), "not found")
 	})
 }
@@ -190,6 +196,7 @@ func TestLink(t *testing.T) {
 
 		_, err := api.Link(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), "forbidden")
 	})
 }
@@ -214,6 +221,7 @@ func TestUnlinkProfile(t *testing.T) {
 
 		_, err := api.Unlink(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), "forbidden")
 	})
 }

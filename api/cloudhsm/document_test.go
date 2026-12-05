@@ -9,6 +9,7 @@ import (
 
 	. "github.com/sacloud/sacloud-sdk-go/api/cloudhsm"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/cloudhsm/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -39,6 +40,7 @@ func TestDocumentOp_List(t *testing.T) {
 		documents, err := api.List(t.Context(), nil, nil)
 		require.Nil(t, documents)
 		require.Error(t, err)
+		require.Equal(t, 404, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "No documents found")
 	})
 }
@@ -64,6 +66,7 @@ func TestDocumentOp_Download(t *testing.T) {
 		document, err := api.Download(t.Context(), "invalid-document")
 		require.Nil(t, document)
 		require.Error(t, err)
+		require.Equal(t, 422, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid document")
 	})
 }

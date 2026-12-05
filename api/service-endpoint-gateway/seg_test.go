@@ -28,6 +28,7 @@ import (
 	seg "github.com/sacloud/sacloud-sdk-go/api/service-endpoint-gateway"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/service-endpoint-gateway/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -88,6 +89,7 @@ func TestOp_List(t *testing.T) {
 		_, err := segOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -131,6 +133,7 @@ func TestOp_Create(t *testing.T) {
 		_, err := segOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), request)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -156,6 +159,7 @@ func TestOp_Read(t *testing.T) {
 		_, err := segOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -201,6 +205,7 @@ func TestOp_Update(t *testing.T) {
 		_, err := segOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", request)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -219,6 +224,7 @@ func TestOp_Apply(t *testing.T) {
 		err := segOp(t, fakeBadRequest, http.StatusBadRequest).Apply(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -237,6 +243,7 @@ func TestOp_Delete(t *testing.T) {
 		err := segOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -257,6 +264,7 @@ func TestOp_ReadInterface(t *testing.T) {
 		_, err := segOp(t, fakeBadRequest, http.StatusBadRequest).ReadInterface(t.Context(), "", "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -277,6 +285,7 @@ func TestOp_ReadPowerStatus(t *testing.T) {
 		_, err := segOp(t, fakeBadRequest, http.StatusBadRequest).ReadPowerStatus(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -297,6 +306,7 @@ func TestOp_PowerOn(t *testing.T) {
 		_, err := segOp(t, fakeBadRequest, http.StatusBadRequest).PowerOn(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -315,6 +325,7 @@ func TestOp_Shutdown(t *testing.T) {
 		err := segOp(t, fakeBadRequest, http.StatusBadRequest).Shutdown(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -333,6 +344,7 @@ func TestOp_Reset(t *testing.T) {
 		err := segOp(t, fakeBadRequest, http.StatusBadRequest).Reset(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }

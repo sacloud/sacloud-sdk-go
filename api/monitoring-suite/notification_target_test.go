@@ -23,6 +23,7 @@ import (
 	"github.com/google/uuid"
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -63,6 +64,7 @@ func TestNotificationTargetService_List(t *testing.T) {
 		params := NotificationTargetsListParams{}
 		_, err := api.List(ctx, "12345", params)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -92,6 +94,7 @@ func TestNotificationTargetService_Read(t *testing.T) {
 
 		_, err := api.Read(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "No NotificationTarget matches the given query.")
 	})
 }
@@ -154,6 +157,7 @@ func TestNotificationTargetService_Update(t *testing.T) {
 		updated, err := api.Update(ctx, "12345", uuid.New(), updateParams)
 		require.Nil(t, updated)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -177,6 +181,7 @@ func TestNotificationTargetService_Delete(t *testing.T) {
 
 		err := api.Delete(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }

@@ -49,6 +49,7 @@ func TestETLOp_List(t *testing.T) {
 
 		result, err := api.List(t.Context())
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.False(t, saclient.IsNotFoundError(err))
 	})
@@ -57,6 +58,7 @@ func TestETLOp_List(t *testing.T) {
 
 		result, err := api.List(t.Context())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.True(t, saclient.IsNotFoundError(err))
 	})
@@ -76,6 +78,7 @@ func TestETLOp_Create(t *testing.T) {
 
 		result, err := api.Create(t.Context(), "japaneast")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.Contains(t, err.Error(), `"errors"`)
 		require.Nil(t, result)
 		require.False(t, saclient.IsNotFoundError(err))
@@ -96,6 +99,7 @@ func TestETLOp_Read(t *testing.T) {
 
 		result, err := api.Read(t.Context(), "invalid-location")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.False(t, saclient.IsNotFoundError(err))
 	})
@@ -104,6 +108,7 @@ func TestETLOp_Read(t *testing.T) {
 
 		result, err := api.Read(t.Context(), "nonexistent-rg")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 	})
 }
@@ -120,6 +125,7 @@ func TestETLOp_Delete(t *testing.T) {
 
 		err := api.Delete(t.Context(), "nonexistent-rg")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.False(t, saclient.IsNotFoundError(err))
 	})
 	t.Run("404", func(t *testing.T) {
@@ -127,6 +133,7 @@ func TestETLOp_Delete(t *testing.T) {
 
 		err := api.Delete(t.Context(), "nonexistent-rg")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.True(t, saclient.IsNotFoundError(err))
 	})
 }
@@ -145,6 +152,7 @@ func TestETLOp_Status(t *testing.T) {
 
 		result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.False(t, saclient.IsNotFoundError(err))
 	})
@@ -153,6 +161,7 @@ func TestETLOp_Status(t *testing.T) {
 
 		result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.True(t, saclient.IsNotFoundError(err))
 	})

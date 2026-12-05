@@ -9,6 +9,7 @@ import (
 
 	nosql "github.com/sacloud/sacloud-sdk-go/api/nosql"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/nosql/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -69,6 +70,7 @@ func TestDatabaseList(t *testing.T) {
 		_, err := databaseOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -91,6 +93,7 @@ func TestDatabaseRead(t *testing.T) {
 		_, err := databaseOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), fakeDatabaseID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -125,6 +128,7 @@ func TestDatabaseCreate(t *testing.T) {
 		_, err := databaseOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), nosql.Plan100GB, req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -152,6 +156,7 @@ func TestDatabaseUpdate(t *testing.T) {
 		err := databaseOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), fakeDatabaseID(), req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -171,6 +176,7 @@ func TestDatabaseDelete(t *testing.T) {
 		err := databaseOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakeDatabaseID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -189,6 +195,7 @@ func TestDatabaseApplyChanges(t *testing.T) {
 		err := databaseOp(t, fakeBadRequest, http.StatusBadRequest).ApplyChanges(t.Context(), fakeDatabaseID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -212,6 +219,7 @@ func TestDatabaseGetStatus(t *testing.T) {
 		_, err := databaseOp(t, fakeBadRequest, http.StatusBadRequest).GetStatus(t.Context(), fakeDatabaseID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

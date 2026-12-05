@@ -68,6 +68,7 @@ func TestList(t *testing.T) {
 		params := ListParams{}
 		actual, err := api.List(t.Context(), params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -106,6 +107,7 @@ func TestCreate(t *testing.T) {
 		}
 		actual, err := api.Create(t.Context(), params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -135,6 +137,7 @@ func TestGet(t *testing.T) {
 		projectID := 1
 		actual, err := api.Read(t.Context(), projectID)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -171,6 +174,7 @@ func TestUpdate(t *testing.T) {
 		description := super.Random(64, super.CharSetAlphaNum)
 		actual, err := api.Update(t.Context(), projectID, name, description)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -196,6 +200,7 @@ func TestDelete(t *testing.T) {
 		projectID := 1
 		err := api.Delete(t.Context(), projectID)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -222,6 +227,7 @@ func TestMove(t *testing.T) {
 		parentFolderID := 1
 		err := api.Move(t.Context(), ids, &parentFolderID)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }

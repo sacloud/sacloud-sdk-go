@@ -24,6 +24,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/cloudhsm"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/cloudhsm/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -69,6 +70,7 @@ func TestCloudHSMPeerOp_Create(t *testing.T) {
 			SecretKey: "test key",
 		})
 		require.Error(t, err)
+		require.Equal(t, http.StatusUnprocessableEntity, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
@@ -89,6 +91,7 @@ func TestCloudHSMPeerOp_Delete(t *testing.T) {
 
 		err = api.Delete(t.Context(), "0")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Not found")
 	})
 }

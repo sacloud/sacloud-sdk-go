@@ -9,6 +9,7 @@ import (
 
 	dedicatedstorage "github.com/sacloud/sacloud-sdk-go/api/dedicated-storage"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/dedicated-storage/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -49,6 +50,7 @@ func TestContractList(t *testing.T) {
 		_, err := contractOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -71,6 +73,7 @@ func TestContractRead(t *testing.T) {
 		_, err := contractOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), 1)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -99,6 +102,7 @@ func TestContractCreate(t *testing.T) {
 		_, err := contractOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -127,6 +131,7 @@ func TestContractUpdate(t *testing.T) {
 		_, err := contractOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), 1, req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -142,6 +147,7 @@ func TestContractDelete(t *testing.T) {
 		err := contractOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), 1)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -163,6 +169,7 @@ func TestContractPoolUsage(t *testing.T) {
 		_, err := contractOp(t, fakeBadRequest, http.StatusBadRequest).PoolUsage(t.Context(), 1)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -185,6 +192,7 @@ func TestContractListDiskSnapshots(t *testing.T) {
 		_, err := contractOp(t, fakeBadRequest, http.StatusBadRequest).ListDiskSnapshots(t.Context(), 1)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -209,6 +217,7 @@ func TestContractListPlans(t *testing.T) {
 		_, err := contractOp(t, fakeBadRequest, http.StatusBadRequest).ListPlans(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -230,6 +239,7 @@ func TestContractReadPlan(t *testing.T) {
 		_, err := contractOp(t, fakeBadRequest, http.StatusBadRequest).ReadPlan(t.Context(), 1)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

@@ -9,6 +9,7 @@ import (
 
 	objectstorage "github.com/sacloud/sacloud-sdk-go/api/object-storage"
 	v2 "github.com/sacloud/sacloud-sdk-go/api/object-storage/apis/v2"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -44,6 +45,7 @@ func TestAccountCreate(t *testing.T) {
 		_, err := accountOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -66,6 +68,7 @@ func TestAccountRead(t *testing.T) {
 		_, err := accountOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -81,6 +84,7 @@ func TestAccountDelete(t *testing.T) {
 		err := accountOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -106,6 +110,7 @@ func TestAccountListAccessKeys(t *testing.T) {
 		_, err := accountOp(t, fakeBadRequest, http.StatusBadRequest).ListAccessKeys(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -128,6 +133,7 @@ func TestAccountCreateAccessKey(t *testing.T) {
 		_, err := accountOp(t, fakeBadRequest, http.StatusBadRequest).CreateAccessKey(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -150,6 +156,7 @@ func TestAccountReadAccessKey(t *testing.T) {
 		_, err := accountOp(t, fakeBadRequest, http.StatusBadRequest).ReadAccessKey(t.Context(), fakeKeyID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -165,6 +172,7 @@ func TestAccountDeleteAccessKey(t *testing.T) {
 		err := accountOp(t, fakeBadRequest, http.StatusBadRequest).DeleteAccessKey(t.Context(), fakeKeyID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

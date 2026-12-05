@@ -40,6 +40,7 @@ func TestRead(t *testing.T) {
 		actual, err := api.Read(t.Context())
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 	})

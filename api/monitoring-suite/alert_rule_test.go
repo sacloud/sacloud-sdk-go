@@ -24,6 +24,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -56,6 +57,7 @@ func TestAlertRuleOp_List(t *testing.T) {
 		ctx := t.Context()
 		_, err := api.List(ctx, "12345", nil, nil)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -81,6 +83,7 @@ func TestAlertRuleOp_Read(t *testing.T) {
 		ctx := t.Context()
 		_, err := api.Read(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "No AlertRule matches the given query.")
 	})
 }
@@ -111,6 +114,7 @@ func TestAlertRuleOp_Create(t *testing.T) {
 		})
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid request body.")
 	})
 }
@@ -138,6 +142,7 @@ func TestAlertRuleOp_Update(t *testing.T) {
 		actual, err := api.Update(ctx, "12345", uuid.New(), AlertRuleUpdateParams{})
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -158,6 +163,7 @@ func TestAlertRuleOp_Delete(t *testing.T) {
 		ctx := t.Context()
 		err := api.Delete(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }
@@ -196,6 +202,7 @@ func TestAlertRuleOp_ListHistories(t *testing.T) {
 		}
 		_, err := api.ListHistories(ctx, "12345", uuid.New(), params)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -218,6 +225,7 @@ func TestAlertRuleOp_ReadHistory(t *testing.T) {
 		ctx := t.Context()
 		_, err := api.ReadHistory(ctx, "123", uuid.New(), uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "No History matches the given query.")
 	})
 }

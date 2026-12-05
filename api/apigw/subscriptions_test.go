@@ -79,6 +79,7 @@ func TestSubscriptionListPlans(t *testing.T) {
 		_, err := subOp(t, fakeBadRequest(), http.StatusInternalServerError).ListPlans(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusInternalServerError, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -103,6 +104,7 @@ func TestSubscriptionList(t *testing.T) {
 		_, err := subOp(t, fakeBadRequest(), http.StatusUnauthorized).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -118,6 +120,7 @@ func TestSubscriptionCreate(t *testing.T) {
 		err := subOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), uuid.New(), "sdk-test")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -139,6 +142,7 @@ func TestSubscriptionRead(t *testing.T) {
 		_, err := subOp(t, fakeBadRequest(), http.StatusNotFound).Read(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -154,6 +158,7 @@ func TestSubscriptionUpdate(t *testing.T) {
 		err := subOp(t, fakeBadRequest(), http.StatusBadRequest).Update(t.Context(), uuid.New(), "sdk-test-2")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -169,6 +174,7 @@ func TestSubscriptionDelete(t *testing.T) {
 		err := subOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

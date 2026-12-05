@@ -22,6 +22,7 @@ import (
 
 	"github.com/sacloud/sacloud-sdk-go/api/simplemq"
 	"github.com/sacloud/sacloud-sdk-go/api/simplemq/apis/v1/message"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -56,6 +57,7 @@ func TestMessageOp_Send(t *testing.T) {
 		_, err := messageOp(t, fakeMessageBadRequest, http.StatusBadRequest).Send(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -78,6 +80,7 @@ func TestMessageOp_Receive(t *testing.T) {
 		_, err := messageOp(t, fakeMessageBadRequest, http.StatusBadRequest).Receive(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -99,6 +102,7 @@ func TestMessageOp_ExtendTimeout(t *testing.T) {
 		_, err := messageOp(t, fakeMessageBadRequest, http.StatusBadRequest).ExtendTimeout(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
@@ -117,6 +121,7 @@ func TestMessageOp_Delete(t *testing.T) {
 		err := messageOp(t, fakeMessageBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "API Error 400")
 	})
 }
