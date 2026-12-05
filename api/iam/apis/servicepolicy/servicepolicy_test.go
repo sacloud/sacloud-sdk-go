@@ -57,6 +57,7 @@ func TestEnable(t *testing.T) {
 
 		err := api.Enable(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
 	})
@@ -80,6 +81,7 @@ func TestDisable(t *testing.T) {
 
 		err := api.Disable(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
 	})
@@ -108,6 +110,7 @@ func TestGetStatus(t *testing.T) {
 
 		actual, err := api.IsEnabled(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.False(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -137,6 +140,7 @@ func TestGetRuleTemplates(t *testing.T) {
 
 		actual, err := api.ListRuleTemplates(t.Context(), ListRuleTemplatesParams{})
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})

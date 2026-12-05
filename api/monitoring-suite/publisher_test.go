@@ -20,6 +20,7 @@ import (
 
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -89,6 +90,7 @@ func TestPublisherOp_Read(t *testing.T) {
 		actual, err := api.Read(ctx, "nonexistent")
 		require.Nil(t, actual)
 		require.ErrorContains(t, err, "No Publisher matches the given query.")
+		require.True(t, saclient.IsNotFoundError(err))
 	})
 }
 

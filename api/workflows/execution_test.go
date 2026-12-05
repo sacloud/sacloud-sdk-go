@@ -23,6 +23,7 @@ import (
 	"github.com/sacloud/sacloud-sdk-go/api/workflows"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/workflows/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -108,6 +109,14 @@ func TestExecutionRead(t *testing.T) {
 	t.Run("400", func(t *testing.T) {
 		_, err := executionOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "workflow-id", "execution-id")
 		assertBadRequest(t, err)
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := executionOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), "workflow-id", "execution-id")
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 	})
 }
 

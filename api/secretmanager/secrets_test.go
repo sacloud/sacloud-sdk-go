@@ -14,6 +14,7 @@ import (
 	sm "github.com/sacloud/sacloud-sdk-go/api/secretmanager"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/secretmanager/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -49,6 +50,7 @@ func TestSecretOp_List(t *testing.T) {
 		_, err := secretOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), new(0), new(0))
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -77,6 +79,7 @@ func TestSecretOp_Create(t *testing.T) {
 		})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -105,6 +108,7 @@ func TestSecretOp_Update(t *testing.T) {
 		})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -126,12 +130,14 @@ func TestSecretOp_Unveil(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
+		var ptr *saclient.Error
 		_, err := secretOp(t, fakeBadRequest, http.StatusBadRequest).Unveil(t.Context(), sm.UnveilParams{
 			Name: "Sec1",
 		})
 
 		require.Error(t, err)
-		assert.ErrorContains(t, err, "unexpected status code")
+		require.NotErrorAs(t, err, &ptr)
+		assert.ErrorContains(t, err, "<<details redacted>>")
 	})
 }
 
@@ -146,6 +152,7 @@ func TestSecretOp_Delete(t *testing.T) {
 		err := secretOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }

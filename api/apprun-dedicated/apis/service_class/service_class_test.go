@@ -48,6 +48,7 @@ func TestListLB(t *testing.T) {
 		actual, err := api.ListLB(t.Context())
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 	})
@@ -79,6 +80,7 @@ func TestListWorker(t *testing.T) {
 		actual, err := api.ListWorker(t.Context())
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 	})

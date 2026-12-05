@@ -20,6 +20,7 @@ import (
 
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -49,6 +50,7 @@ func TestManagementOp_ResourceLimits(t *testing.T) {
 		limits, err := api.ResourceLimits(ctx)
 		require.Nil(t, limits)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "insufficient privileges")
 	})
 }
@@ -77,6 +79,7 @@ func TestManagementOp_ReadProvisioning(t *testing.T) {
 		prov, err := api.ReadProvisioning(ctx)
 		require.Nil(t, prov)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "insufficient privileges")
 	})
 }
@@ -109,6 +112,7 @@ func TestManagementOp_CreateProvisioning(t *testing.T) {
 		prov, err := api.CreateProvisioning(ctx, req)
 		require.Nil(t, prov)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "insufficient privileges")
 	})
 }

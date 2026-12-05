@@ -66,6 +66,7 @@ func TestList(t *testing.T) {
 		params := ListParams{}
 		actual, err := api.List(t.Context(), params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -104,6 +105,7 @@ func TestCreate(t *testing.T) {
 		}
 		actual, err := api.Create(t.Context(), params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -133,6 +135,7 @@ func TestGet(t *testing.T) {
 		userID := 1
 		actual, err := api.Read(t.Context(), userID)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -181,6 +184,7 @@ func TestUpdate(t *testing.T) {
 		}
 		actual, err := api.Update(t.Context(), userID, params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -206,6 +210,7 @@ func TestDelete(t *testing.T) {
 		userID := 1
 		err := api.Delete(t.Context(), userID)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -232,6 +237,7 @@ func TestRegisterEmail(t *testing.T) {
 		email := super.RandomName("name-", 12, super.CharSetAlphaNum) + "@example.com"
 		err := api.RegisterEmail(t.Context(), userID, email)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -256,6 +262,7 @@ func TestUnregisterEmail(t *testing.T) {
 		userID := 1
 		err := api.UnregisterEmail(t.Context(), userID)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }

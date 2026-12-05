@@ -24,6 +24,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -71,6 +72,8 @@ func TestLogRoutingOp_Read(t *testing.T) {
 		routing, err := api.Read(ctx, uuid.New())
 		require.Nil(t, routing)
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "Not Found")
 	})
 }
@@ -102,11 +105,16 @@ func TestLogRoutingOp_Create(t *testing.T) {
 		api := NewLogRoutingOp(client)
 		ctx := t.Context()
 
-		createReq := LogsRoutingCreateParams{}
+		createReq := LogsRoutingCreateParams{
+			PublisherCode: "test code",
+			Variant:       "test variant",
+			LogStorageID:  "876543",
+		}
 		routing, err := api.Create(ctx, createReq)
 		require.Nil(t, routing)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -140,6 +148,7 @@ func TestLogRoutingOp_Update(t *testing.T) {
 		routing, err := api.Update(ctx, uuid.New(), LogsRoutingUpdateParams{})
 		require.Nil(t, routing)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid")
 	})
 }
@@ -162,6 +171,7 @@ func TestLogRoutingOp_Delete(t *testing.T) {
 
 		err := api.Delete(ctx, uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Bad Request")
 	})
 }

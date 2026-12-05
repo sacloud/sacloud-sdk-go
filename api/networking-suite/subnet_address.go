@@ -5,7 +5,6 @@ package networkingsuite
 
 import (
 	"context"
-	"errors"
 
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/into"
@@ -40,78 +39,51 @@ type AddressCreateParams struct {
 }
 
 func (op *addressesOp) List(ctx context.Context, params AddressesListParams) ([]v1.Address, error) {
-	const methodName = "Addresses.List"
-
 	var icParam v1.OptString
 	if params.InterfaceConnectionSRN != nil {
 		icParam.SetTo(params.InterfaceConnectionSRN.String())
 	}
-	res, err := op.client.ListAddresses(ctx, v1.ListAddressesParams{
-		SubnetSRN:              params.SubnetSRN.String(),
-		InterfaceConnectionSRN: icParam,
+	res, err := errorFromDecodedResponse[v1.AddressListResponse]("Addresses.List", func() (any, error) {
+		return op.client.ListAddresses(ctx, v1.ListAddressesParams{
+			SubnetSRN:              params.SubnetSRN.String(),
+			InterfaceConnectionSRN: icParam,
+		})
 	})
 	if err != nil {
-		return nil, NewAPIError(methodName, 0, err)
+		return nil, err
 	}
 
-	return res.Addresses, nil
+	return res.GetAddresses(), nil
 }
 
 func (op *addressesOp) Create(ctx context.Context, params AddressCreateParams) (*v1.Address, error) {
-	const methodName = "Addresses.Create"
-
-	res, err := op.client.CreateAddress(ctx, &v1.CreateAddress{
-		AddressType: v1.CreateAddressAddressTypeSERVICEENDPOINTGATEWAYADDRESS,
-		IPVersion:   v1.CreateAddressIPVersionIPv4,
-		IPAddress:   into.Opt[v1.OptString](params.IPAddress),
-		Subnet:      v1.SakuraResourceNameRef{SRN: params.SubnetSRN.String()},
+	res, err := errorFromDecodedResponse[v1.CreatedSubnetAddressResponse]("Addresses.Create", func() (any, error) {
+		return op.client.CreateAddress(ctx, &v1.CreateAddress{
+			AddressType: v1.CreateAddressAddressTypeSERVICEENDPOINTGATEWAYADDRESS,
+			IPVersion:   v1.CreateAddressIPVersionIPv4,
+			IPAddress:   into.Opt[v1.OptString](params.IPAddress),
+			Subnet:      v1.SakuraResourceNameRef{SRN: params.SubnetSRN.String()},
+		})
 	})
+
 	if err != nil {
-		return nil, NewAPIError(methodName, 0, err)
+		return nil, err
 	}
 
-	switch r := res.(type) {
-	case *v1.CreatedSubnetAddressResponse:
-		return &r.Address, nil
-	case *v1.ApiErrorStatusCode:
-		return nil, newGeneratedAPIError(methodName, r)
-	default:
-		return nil, NewAPIError(methodName, 0, errors.New("unknown error"))
-	}
+	return new(res.GetAddress()), nil
 }
 
 func (op *addressesOp) Read(ctx context.Context, addr srn.SRN) (*v1.Address, error) {
-	const methodName = "Addresses.Read"
-
-	res, err := op.client.ReadAddress(ctx, v1.ReadAddressParams{Addressid: addr.ID})
+	res, err := errorFromDecodedResponse[v1.AddressResponse]("Addresses.Read", func() (any, error) { return op.client.ReadAddress(ctx, v1.ReadAddressParams{Addressid: addr.ID}) })
 	if err != nil {
-		return nil, NewAPIError(methodName, 0, err)
+		return nil, err
 	}
 
-	switch r := res.(type) {
-	case *v1.AddressResponse:
-		return &r.Address, nil
-	case *v1.ApiErrorStatusCode:
-		return nil, newGeneratedAPIError(methodName, r)
-	default:
-		return nil, NewAPIError(methodName, 0, errors.New("unknown error"))
-	}
+	return new(res.GetAddress()), nil
 }
 
 func (op *addressesOp) Delete(ctx context.Context, addr srn.SRN) error {
-	const methodName = "Addresses.Delete"
-
-	res, err := op.client.DeleteAddress(ctx, v1.DeleteAddressParams{Addressid: addr.ID})
-	if err != nil {
-		return NewAPIError(methodName, 0, err)
-	}
-
-	switch r := res.(type) {
-	case *v1.DeleteAddressNoContent:
-		return nil
-	case *v1.ApiErrorStatusCode:
-		return newGeneratedAPIError(methodName, r)
-	default:
-		return NewAPIError(methodName, 0, errors.New("unknown error"))
-	}
+	return errorFromDecodedResponseE[v1.DeleteAddressNoContent]("Addresses.Delete", func() (any, error) {
+		return op.client.DeleteAddress(ctx, v1.DeleteAddressParams{Addressid: addr.ID})
+	})
 }

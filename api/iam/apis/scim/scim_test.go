@@ -74,6 +74,7 @@ func TestList(t *testing.T) {
 		}
 		actual, err := api.List(t.Context(), params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -108,6 +109,7 @@ func TestCreate(t *testing.T) {
 		}
 		actual, err := api.Create(t.Context(), params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -137,6 +139,7 @@ func TestGet(t *testing.T) {
 		id := uuid.New().String()
 		actual, err := api.Read(t.Context(), id)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -173,6 +176,7 @@ func TestUpdate(t *testing.T) {
 		}
 		actual, err := api.Update(t.Context(), id, params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -198,6 +202,7 @@ func TestDelete(t *testing.T) {
 		id := uuid.New().String()
 		err := api.Delete(t.Context(), id)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
 	})
@@ -227,6 +232,7 @@ func TestRegenerateToken(t *testing.T) {
 		id := uuid.New().String()
 		actual, err := api.RegenerateToken(t.Context(), id)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)

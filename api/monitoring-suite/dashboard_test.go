@@ -23,6 +23,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -75,6 +76,8 @@ func TestDashboardOp_Read(t *testing.T) {
 		project, err := api.Read(ctx, "99999")
 		require.Nil(t, project)
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No DashboardProject matches the given query.")
 	})
 }
@@ -102,6 +105,7 @@ func TestDashboardOp_Create(t *testing.T) {
 		project, err := api.Create(ctx, DashboardProjectCreateParams{})
 		require.Nil(t, project)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid request body.")
 	})
 }
@@ -131,6 +135,7 @@ func TestDashboardOp_Update(t *testing.T) {
 		project, err := api.Update(ctx, "0", updateReq)
 		require.Nil(t, project)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -153,6 +158,7 @@ func TestDashboardOp_Delete(t *testing.T) {
 
 		err := api.Delete(ctx, "0")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }

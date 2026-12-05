@@ -25,6 +25,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -64,6 +65,7 @@ func TestMetricsStorageOp_List(t *testing.T) {
 		tanks, err := api.List(ctx, MetricsStorageListParams{})
 		require.Nil(t, tanks)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -98,6 +100,8 @@ func TestMetricsStorageOp_Read(t *testing.T) {
 		actual, err := api.Read(ctx, "99999")
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No MetricsStorage matches the given query.")
 	})
 }
@@ -142,6 +146,7 @@ func TestMetricsStorageOp_Create(t *testing.T) {
 		actual, err := api.Create(ctx, createReq)
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid request body.")
 	})
 }
@@ -176,6 +181,7 @@ func TestMetricsStorageOp_Update(t *testing.T) {
 		actual, err := api.Update(ctx, "54321", MetricsStorageUpdateParams{})
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -198,6 +204,7 @@ func TestMetricsStorageOp_Delete(t *testing.T) {
 
 		err := api.Delete(ctx, "0")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }
@@ -232,6 +239,7 @@ func TestMetricsStorageOp_StatsDaily(t *testing.T) {
 		result, err := api.ReadDailyStats(ctx, "0", &startDate, &endDate)
 		require.Nil(t, result)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "invalid parameter")
 	})
 }
@@ -260,6 +268,7 @@ func TestMetricsStorageOp_StatsMonthly(t *testing.T) {
 		result, err := api.ReadMonthlyStats(ctx, "99999", 1999)
 		require.Nil(t, result)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "invalid parameter")
 	})
 }
@@ -295,6 +304,7 @@ func TestMetricsStorageOp_ListKeys(t *testing.T) {
 		keys, err := api.ListKeys(ctx, "12345", nil, nil)
 		require.Nil(t, keys)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -321,6 +331,7 @@ func TestMetricsStorageOp_CreateKey(t *testing.T) {
 		key, err := api.CreateKey(ctx, "12345", nil)
 		require.Nil(t, key)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -347,6 +358,7 @@ func TestMetricsStorageOp_ReadKey(t *testing.T) {
 		key, err := api.ReadKey(ctx, "12345", uuid.New())
 		require.Nil(t, key)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -373,6 +385,7 @@ func TestMetricsStorageOp_UpdateKey(t *testing.T) {
 		key, err := api.UpdateKey(ctx, "12345", uuid.New(), nil)
 		require.Nil(t, key)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -395,6 +408,7 @@ func TestMetricsStorageOp_DeleteKey(t *testing.T) {
 
 		err := api.DeleteKey(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }

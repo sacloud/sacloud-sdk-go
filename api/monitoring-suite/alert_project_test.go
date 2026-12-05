@@ -23,6 +23,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -57,6 +58,7 @@ func TestAlertProjectOp_List(t *testing.T) {
 		ctx := t.Context()
 		_, err := api.List(ctx, nil, nil)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -85,6 +87,8 @@ func TestAlertProjectOp_Read(t *testing.T) {
 
 		_, err := api.Read(ctx, "12345")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No AlertProject matches the given query.")
 	})
 }
@@ -120,6 +124,7 @@ func TestAlertProjectOp_Create(t *testing.T) {
 		actual, err := api.Create(ctx, createReq)
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid request body.")
 	})
 }
@@ -154,6 +159,7 @@ func TestAlertProjectOp_Update(t *testing.T) {
 		actual, err := api.Update(ctx, "0", AlertProjectUpdateParams{nil, nil})
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -176,6 +182,7 @@ func TestAlertProjectOp_Delete(t *testing.T) {
 
 		err := api.Delete(ctx, "0")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }
@@ -208,6 +215,7 @@ func TestAlertProjectOp_ListHistories(t *testing.T) {
 		params := AlertsProjectsHistoriesListParams{"0", nil, nil, nil, nil, nil}
 		_, err := api.ListHistories(ctx, params)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -231,6 +239,7 @@ func TestAlertProjectOp_ReadHistory(t *testing.T) {
 		ctx := t.Context()
 		_, err := api.ReadHistory(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "No History matches the given query.")
 	})
 }

@@ -11,6 +11,7 @@ import (
 	apigw "github.com/sacloud/sacloud-sdk-go/api/apigw"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -65,6 +66,7 @@ func TestRouteList(t *testing.T) {
 		_, err := routeOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -87,6 +89,7 @@ func TestRouteCreate(t *testing.T) {
 		_, err := routeOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), fakeRouteDetail())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -109,6 +112,8 @@ func TestRouteRead(t *testing.T) {
 		_, err := routeOp(t, fakeBadRequest(), http.StatusNotFound).Read(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -124,6 +129,7 @@ func TestRouteUpdate(t *testing.T) {
 		err := routeOp(t, fakeBadRequest(), http.StatusNotFound).Update(t.Context(), fakeRouteDetail(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -139,6 +145,7 @@ func TestRouteDelete(t *testing.T) {
 		err := routeOp(t, fakeBadRequest(), http.StatusNotFound).Delete(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -170,6 +177,7 @@ func TestRouteExtraReadAuthorization(t *testing.T) {
 		_, err := routeExtraOp(t, fakeBadRequest(), http.StatusNotFound).ReadAuthorization(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -191,6 +199,7 @@ func TestRouteExtraEnableAuthorization(t *testing.T) {
 		err := routeExtraOp(t, fakeBadRequest(), http.StatusBadRequest).EnableAuthorization(t.Context(), []v1.RouteAuthorization{group})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -206,6 +215,7 @@ func TestRouteExtraDisableAuthorization(t *testing.T) {
 		err := routeExtraOp(t, fakeBadRequest(), http.StatusNotFound).DisableAuthorization(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -227,6 +237,7 @@ func TestRouteExtraReadRequestTransformation(t *testing.T) {
 		_, err := routeExtraOp(t, fakeBadRequest(), http.StatusNotFound).ReadRequestTransformation(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -252,6 +263,7 @@ func TestRouteExtraUpdateRequestTransformation(t *testing.T) {
 		err := routeExtraOp(t, fakeBadRequest(), http.StatusBadRequest).UpdateRequestTransformation(t.Context(), &reqTrans)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -273,6 +285,7 @@ func TestRouteExtraReadResponseTransformation(t *testing.T) {
 		_, err := routeExtraOp(t, fakeBadRequest(), http.StatusNotFound).ReadResponseTransformation(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -306,6 +319,7 @@ func TestRouteExtraUpdateResponseTransformation(t *testing.T) {
 		err := routeExtraOp(t, fakeBadRequest(), http.StatusBadRequest).UpdateResponseTransformation(t.Context(), &resTrans)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

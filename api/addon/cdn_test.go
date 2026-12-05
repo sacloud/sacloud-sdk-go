@@ -52,6 +52,7 @@ func TestCDNOp_List(t *testing.T) {
 
 		result, err := api.List(t.Context())
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.False(t, saclient.IsNotFoundError(err))
 	})
@@ -60,6 +61,7 @@ func TestCDNOp_List(t *testing.T) {
 
 		result, err := api.List(t.Context())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.True(t, saclient.IsNotFoundError(err))
 	})
@@ -89,6 +91,7 @@ func TestCDNOp_Create(t *testing.T) {
 			Origin:       MockFrontDoorOrigin,
 		})
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.Contains(t, err.Error(), `"errors"`)
 		require.Nil(t, result)
 		require.False(t, saclient.IsNotFoundError(err))
@@ -109,6 +112,7 @@ func TestCDNOp_Read(t *testing.T) {
 
 		result, err := api.Read(t.Context(), "invalid-location")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.False(t, saclient.IsNotFoundError(err))
 	})
@@ -117,6 +121,8 @@ func TestCDNOp_Read(t *testing.T) {
 
 		result, err := api.Read(t.Context(), "nonexistent-rg")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.Nil(t, result)
 	})
 }
@@ -133,6 +139,7 @@ func TestCDNOp_Delete(t *testing.T) {
 
 		err := api.Delete(t.Context(), "nonexistent-rg")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.False(t, saclient.IsNotFoundError(err))
 	})
 	t.Run("404", func(t *testing.T) {
@@ -140,6 +147,7 @@ func TestCDNOp_Delete(t *testing.T) {
 
 		err := api.Delete(t.Context(), "nonexistent-rg")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.True(t, saclient.IsNotFoundError(err))
 	})
 }
@@ -187,6 +195,7 @@ func TestCDNOp_Purge(t *testing.T) {
 				require.Equal(t, "test-rg", name)
 			} else {
 				require.Error(t, err)
+				require.Equal(t, tt.status, saclient.StatusCodeOf(err))
 				require.Nil(t, result)
 				require.Equal(t, tt.notFound, saclient.IsNotFoundError(err))
 				if tt.errMessage != "" {
@@ -234,6 +243,7 @@ func TestCDNOp_Status(t *testing.T) {
 
 		result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.False(t, saclient.IsNotFoundError(err))
 	})
@@ -242,6 +252,7 @@ func TestCDNOp_Status(t *testing.T) {
 
 		result, err := api.Status(t.Context(), "test-rg", "nonexistent-deployment")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
 		require.Nil(t, result)
 		require.True(t, saclient.IsNotFoundError(err))
 	})

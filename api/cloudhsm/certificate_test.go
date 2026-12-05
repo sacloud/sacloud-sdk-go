@@ -30,6 +30,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/cloudhsm"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/cloudhsm/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -75,10 +76,14 @@ func TestCloudHSMClientOp_Create(t *testing.T) {
 		api, err := clientOp(t, expected, http.StatusUnprocessableEntity)
 		require.NoError(t, err)
 
-		clientObj, err := api.Create(t.Context(), CloudHSMClientCreateParams{})
+		clientObj, err := api.Create(t.Context(), CloudHSMClientCreateParams{
+			Name:        "test client",
+			Certificate: "test certificate",
+		})
 		require.Nil(t, clientObj)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.Equal(t, http.StatusUnprocessableEntity, saclient.StatusCodeOf(err))
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -102,6 +107,8 @@ func TestCloudHSMClientOp_Read(t *testing.T) {
 		res, err := api.Read(t.Context(), "client-1")
 		require.Nil(t, res)
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "not found")
 	})
 }
@@ -126,10 +133,11 @@ func TestCloudHSMClientOp_Update(t *testing.T) {
 		api, err := clientOp(t, expected, http.StatusUnprocessableEntity)
 		require.NoError(t, err)
 
-		res, err := api.Update(t.Context(), "client-1", "")
+		res, err := api.Update(t.Context(), "client-1", "test client")
 		require.Nil(t, res)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.Equal(t, http.StatusUnprocessableEntity, saclient.StatusCodeOf(err))
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -149,7 +157,8 @@ func TestCloudHSMClientOp_Delete(t *testing.T) {
 
 		err = api.Delete(t.Context(), "0")
 		require.Error(t, err)
-		require.ErrorContains(t, err, "not found")
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.ErrorContains(t, err, "Not found")
 	})
 }
 

@@ -23,6 +23,7 @@ import (
 	apigw "github.com/sacloud/sacloud-sdk-go/api/apigw"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -62,6 +63,7 @@ func TestGroupList(t *testing.T) {
 		_, err := grpOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -84,6 +86,7 @@ func TestGroupCreate(t *testing.T) {
 		_, err := grpOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), &v1.Group{Name: v1.NewOptName("test-group")})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -106,6 +109,16 @@ func TestGroupRead(t *testing.T) {
 		_, err := grpOp(t, fakeBadRequest(), http.StatusBadRequest).Read(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := grpOp(t, fakeBadRequest(), http.StatusNotFound).Read(t.Context(), uuid.New())
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -121,6 +134,7 @@ func TestGroupUpdate(t *testing.T) {
 		err := grpOp(t, fakeBadRequest(), http.StatusBadRequest).Update(t.Context(), fakeGroup(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -136,6 +150,7 @@ func TestGroupDelete(t *testing.T) {
 		err := grpOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

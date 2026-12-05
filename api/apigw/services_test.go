@@ -24,6 +24,7 @@ import (
 	apigw "github.com/sacloud/sacloud-sdk-go/api/apigw"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -88,6 +89,7 @@ func TestServiceList(t *testing.T) {
 		_, err := svcOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -110,6 +112,7 @@ func TestServiceCreate(t *testing.T) {
 		_, err := svcOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), fakeServiceDetailRequest())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -132,6 +135,8 @@ func TestServiceRead(t *testing.T) {
 		_, err := svcOp(t, fakeBadRequest(), http.StatusNotFound).Read(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -161,6 +166,7 @@ func TestServiceUpdate(t *testing.T) {
 		err := svcOp(t, fakeBadRequest(), http.StatusBadRequest).Update(t.Context(), &upd, uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -176,6 +182,7 @@ func TestServiceDelete(t *testing.T) {
 		err := svcOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

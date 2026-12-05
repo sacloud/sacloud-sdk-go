@@ -9,6 +9,7 @@ import (
 	eventbus "github.com/sacloud/sacloud-sdk-go/api/eventbus"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/eventbus/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -59,6 +60,7 @@ func TestProcessConfigurationList(t *testing.T) {
 		_, err := pcOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -78,6 +80,16 @@ func TestProcessConfigurationRead(t *testing.T) {
 		_, err := pcOp(t, fakeBadRequest(), http.StatusBadRequest).Read(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := pcOp(t, fakeBadRequest(), http.StatusNotFound).Read(t.Context(), "")
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -98,13 +110,16 @@ func TestProcessConfigurationCreate(t *testing.T) {
 			Create(t.Context(), createRequest(pcSettings))
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 
 	t.Run("invalid settings as ProcessConfiguration", func(t *testing.T) {
+		var ptr *saclient.Error
 		_, err := pcOp(t, nil).Create(t.Context(), createRequest(schedSettings))
 
 		require.Error(t, err)
+		assert.NotErrorAs(t, err, &ptr)
 		assert.ErrorContains(t, err, "invalid settings as ProcessConfiguration")
 	})
 }
@@ -125,14 +140,17 @@ func TestProcessConfigurationUpdate(t *testing.T) {
 			Update(t.Context(), "", updateRequest(pcSettings))
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 
 	t.Run("invalid settings as ProcessConfiguration", func(t *testing.T) {
+		var ptr *saclient.Error
 		_, err := pcOp(t, nil).
 			Update(t.Context(), "", updateRequest(schedSettings))
 
 		require.Error(t, err)
+		assert.NotErrorAs(t, err, &ptr)
 		assert.ErrorContains(t, err, "invalid settings as ProcessConfiguration")
 	})
 
@@ -159,6 +177,7 @@ func TestProcessConfigurationUpdateSecret(t *testing.T) {
 			UpdateSecret(t.Context(), "", fakeSecret())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -174,6 +193,7 @@ func TestProcessConfigurationDelete(t *testing.T) {
 		err := pcOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

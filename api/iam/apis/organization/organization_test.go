@@ -62,6 +62,7 @@ func TestGet(t *testing.T) {
 
 		actual, err := api.Read(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -92,6 +93,7 @@ func TestPut(t *testing.T) {
 
 		actual, err := api.Update(t.Context(), "updated")
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -124,6 +126,7 @@ func TestGetServicePolicy(t *testing.T) {
 		params := GetServicePolicyParams{IsActive: new(bool)}
 		actual, err := api.ReadServicePolicy(t.Context(), params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -153,6 +156,7 @@ func TestPutServicePolicy(t *testing.T) {
 
 		actual, err := api.UpdateServicePolicy(t.Context(), []v1.Rule{})
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})

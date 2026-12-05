@@ -24,6 +24,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -60,6 +61,7 @@ func TestNotificationRoutingService_List(t *testing.T) {
 
 		_, err := api.List(ctx, "12345", NotificationRoutingsListParams{Count: new(20), From: new(0)})
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -88,6 +90,8 @@ func TestNotificationRoutingService_Read(t *testing.T) {
 
 		_, err := api.Read(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No NotificationRouting matches the given query.")
 	})
 }
@@ -125,6 +129,7 @@ func TestNotificationRoutingService_Create(t *testing.T) {
 		createParams := NotificationRoutingCreateParams{}
 		_, err := api.Create(ctx, "12345", createParams)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid")
 	})
 }
@@ -161,6 +166,7 @@ func TestNotificationRoutingService_Update(t *testing.T) {
 		updated, err := api.Update(ctx, "12345", uuid.New(), updateParams)
 		require.Nil(t, updated)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -183,6 +189,7 @@ func TestNotificationRoutingService_Delete(t *testing.T) {
 
 		err := api.Delete(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }
@@ -212,6 +219,7 @@ func TestNotificationRoutingService_Reorder(t *testing.T) {
 		}
 		err := api.Reorder(ctx, "12345", orders)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid reorder parameters.")
 	})
 }

@@ -10,6 +10,7 @@ import (
 	"github.com/google/uuid"
 	nosql "github.com/sacloud/sacloud-sdk-go/api/nosql"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/nosql/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -48,6 +49,7 @@ func TestBackupList(t *testing.T) {
 		_, err := backupOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -66,6 +68,7 @@ func TestBackupCreate(t *testing.T) {
 		err := backupOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -84,6 +87,7 @@ func TestBackupRestore(t *testing.T) {
 		err := backupOp(t, fakeBadRequest, http.StatusBadRequest).Restore(t.Context(), fakeBackupID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -102,6 +106,7 @@ func TestBackupDelete(t *testing.T) {
 		err := backupOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakeBackupID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
