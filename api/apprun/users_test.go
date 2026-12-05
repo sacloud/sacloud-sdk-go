@@ -77,10 +77,10 @@ func TestUserCreate(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := userOp(t, fakeBadRequest(), http.StatusUnauthorized).Create(t.Context())
+		_, err := userOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context())
 
 		require.Error(t, err)
-		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
