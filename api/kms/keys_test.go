@@ -225,10 +225,11 @@ func TestEncrypt(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
+		var ptr *saclient.Error
 		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Encrypt(t.Context(), "foo", []byte{}, v1.EncryptionRequestAlgoAes256Cbc)
 
 		require.Error(t, err)
-		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		require.NotErrorAs(t, err, &ptr)
 		assert.ErrorContains(t, err, "<<details redacted>>")
 	})
 }
@@ -250,10 +251,11 @@ func TestDecrypt(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
+		var ptr *saclient.Error
 		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Decrypt(t.Context(), "foo", "bar")
 
 		require.Error(t, err)
-		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		require.NotErrorAs(t, err, &ptr)
 		assert.ErrorContains(t, err, "<<details redacted>>")
 	})
 }

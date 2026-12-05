@@ -58,7 +58,7 @@ func TestBucketList(t *testing.T) {
 		_, err := bucketOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
-		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

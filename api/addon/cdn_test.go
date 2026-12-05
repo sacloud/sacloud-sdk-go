@@ -195,7 +195,7 @@ func TestCDNOp_Purge(t *testing.T) {
 				require.Equal(t, "test-rg", name)
 			} else {
 				require.Error(t, err)
-				require.Equal(t, http.StatusAccepted, saclient.StatusCodeOf(err))
+				require.Equal(t, tt.status, saclient.StatusCodeOf(err))
 				require.Nil(t, result)
 				require.Equal(t, tt.notFound, saclient.IsNotFoundError(err))
 				if tt.errMessage != "" {
