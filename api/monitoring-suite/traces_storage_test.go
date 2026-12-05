@@ -94,6 +94,7 @@ func TestTracesStorageOp_Read(t *testing.T) {
 		require.Nil(t, actual)
 		require.Error(t, err)
 		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No TraceStorage matches the given query.")
 	})
 }

@@ -73,6 +73,7 @@ func TestLogRoutingOp_Read(t *testing.T) {
 		require.Nil(t, routing)
 		require.Error(t, err)
 		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "Not Found")
 	})
 }

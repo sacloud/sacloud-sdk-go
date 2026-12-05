@@ -104,6 +104,15 @@ func TestPermissionRead(t *testing.T) {
 		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := permissionOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), fakePermissionID())
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
+		assert.ErrorContains(t, err, "bad request")
+	})
 }
 
 func TestPermissionUpdate(t *testing.T) {

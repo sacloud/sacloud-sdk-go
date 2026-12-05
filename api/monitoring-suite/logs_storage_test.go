@@ -104,6 +104,7 @@ func TestLogsStorageOp_Read(t *testing.T) {
 		_, err := api.Read(ctx, "12345")
 		require.Error(t, err)
 		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No LogStorage matches the given query.")
 	})
 }

@@ -73,6 +73,14 @@ func TestSubscriptionRead(t *testing.T) {
 		_, err := subscriptionOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context())
 		assertBadRequest(t, err)
 	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := subscriptionOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context())
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
+	})
 }
 
 func TestSubscriptionCreate(t *testing.T) {

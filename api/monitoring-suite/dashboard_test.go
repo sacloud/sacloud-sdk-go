@@ -77,6 +77,7 @@ func TestDashboardOp_Read(t *testing.T) {
 		require.Nil(t, project)
 		require.Error(t, err)
 		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No DashboardProject matches the given query.")
 	})
 }

@@ -95,6 +95,7 @@ func TestNotificationTargetService_Read(t *testing.T) {
 		_, err := api.Read(ctx, "12345", uuid.New())
 		require.Error(t, err)
 		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No NotificationTarget matches the given query.")
 	})
 }
