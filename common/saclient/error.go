@@ -98,7 +98,7 @@ func (e *Error) Unwrap() error {
 // Returns whether the given error is an Error with a 404 status code.
 // Provided here for compatibility with sacloud/api-client-go.
 func IsNotFoundError(err error) bool {
-	if e, ok := errors.AsType[*Error](err); ok {
+	if e, ok := errors.AsType[*Error](err); ok && e != nil {
 		return e.codeIs(404)
 	} else {
 		return false
@@ -107,7 +107,7 @@ func IsNotFoundError(err error) bool {
 
 // Returns whether the given error is an Error with a 409 status code.
 func IsConflictError(err error) bool {
-	if e, ok := errors.AsType[*Error](err); ok {
+	if e, ok := errors.AsType[*Error](err); ok && e != nil {
 		return e.codeIs(409)
 	} else {
 		return false
@@ -116,7 +116,7 @@ func IsConflictError(err error) bool {
 
 // Returns the status code (handy for tests).
 func StatusCodeOf(err error) (code int) {
-	if e, ok := errors.AsType[*Error](err); ok {
+	if e, ok := errors.AsType[*Error](err); ok && e != nil {
 		code, _, _ = e.decompose()
 	}
 	return
