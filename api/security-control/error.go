@@ -116,14 +116,14 @@ func newErrorFromAPIError(err any) error {
 func errorFromDecodedResponse[T any](method string, yield func() (any, error)) (ret *T, err error) {
 	res, e1 := yield()
 
-	if e2, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](e1); ok {
-		err = NewError(method, httperror.NewError(method, e2))
+	if _, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](e1); ok {
+		err = NewError(method, httperror.NewError(method, e1))
 	} else if e1 != nil {
 		err = NewError(method, e1) // this is e.g. broken JSON
-	} else if e3, ok := asErrorResponse(res); ok {
+	} else if e2, ok := asErrorResponse(res); ok {
+		err = NewError(method, newErrorFromAPIError(e2))
+	} else if e3, ok := (res).(*v1.UnexpectedErrorStatusCode); ok {
 		err = NewError(method, newErrorFromAPIError(e3))
-	} else if e4, ok := (res).(*v1.UnexpectedErrorStatusCode); ok {
-		err = NewError(method, newErrorFromAPIError(e4))
 	} else if ret, ok = res.(*T); !ok {
 		err = NewError(method, fmt.Errorf("unknown API response type %T", res))
 	}

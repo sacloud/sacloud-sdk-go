@@ -88,8 +88,8 @@ func ErrorFromDecodedResponse[
 
 	ret, err = yield()
 
-	if e, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok {
-		err = NewError(method, httperror.NewError(method, e))
+	if _, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok {
+		err = NewError(method, httperror.NewError(method, err))
 	} else if err != nil {
 		err = NewError(method, err) // this is e.g. broken JSON
 	} else if ng, is400 := ret.(*v1.ErrorResponse); is400 {

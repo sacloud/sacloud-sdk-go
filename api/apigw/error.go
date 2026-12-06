@@ -73,12 +73,12 @@ func (e *apiErrorResponse) Error() string {
 
 // UnexpectedStatusCodeError -> IsNotFoundError conversion
 func errorFromDecodedResponse[T any](method string, yield func() (any, error)) (ret *T, err error) {
-	res, e1 := yield()
+	res, e := yield()
 
-	if e2, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](e1); ok {
-		err = NewError(method, httperror.NewError(method, e2))
-	} else if e1 != nil {
-		err = NewError(method, e1) // this is e.g. broken JSON
+	if _, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](e); ok {
+		err = NewError(method, httperror.NewError(method, e))
+	} else if e != nil {
+		err = NewError(method, e) // this is e.g. broken JSON
 	} else if schema, code, ok := asErrorSchema(res); ok {
 		err = NewAPIError(method, code, &apiErrorResponse{ErrorSchema: schema})
 	} else if schema, ok := res.(*v1.ErrorSchema); ok {

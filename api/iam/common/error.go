@@ -114,8 +114,8 @@ func ErrorFromDecodedResponse[T any](method string, yield func() (any, error)) (
 	case *v1.Http503ServiceUnavailable:
 		return newAPIErrorFromResponse[T](method, r)
 	default:
-		if e, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok {
-			return nil, NewError(method, httperror.NewError(method, e))
+		if _, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok {
+			return nil, NewError(method, httperror.NewError(method, err))
 		} else if err != nil {
 			return nil, NewError(method, err) // this is e.g. broken JSON
 		} else {

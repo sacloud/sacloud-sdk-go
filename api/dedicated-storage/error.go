@@ -57,10 +57,10 @@ func NewAPIError(method string, code int, err error) *Error {
 func errorFromDecodedResponse[T any](method string, yield func() (*T, error)) (ret *T, err error) {
 	ret, err = yield()
 
-	if e2, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok {
-		err = NewError(method, httperror.NewError(method, e2))
-	} else if e3, ok := errors.AsType[*v1.ErrorStatusCode](err); ok {
-		err = NewAPIError(method, e3.GetStatusCode(), e3)
+	if _, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok {
+		err = NewError(method, httperror.NewError(method, err))
+	} else if e, ok := errors.AsType[*v1.ErrorStatusCode](err); ok {
+		err = NewAPIError(method, e.GetStatusCode(), e)
 	} else if err != nil {
 		err = NewError(method, err) // this is e.g. broken JSON
 	}
