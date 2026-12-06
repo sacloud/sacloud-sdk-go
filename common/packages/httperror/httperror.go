@@ -17,11 +17,13 @@ import (
 // Error type that represents ogen's UnexpectedStatusCodeError.
 type Error struct {
 	*ogen.UnexpectedStatusCodeError
+	msg string
 }
 
 func (e *Error) Unwrap() error { return e.UnexpectedStatusCodeError }
+func (e *Error) Error() string { return e.msg }
 
-func (e *Error) Error() string {
+func (e *Error) precalc() string {
 	var buf strings.Builder
 
 	buf.WriteString(e.UnexpectedStatusCodeError.Error())
@@ -66,6 +68,7 @@ func NewError(method string, err error) error {
 	}
 
 	errs := make([]error, 0)
+	var ret Error
 	var ptr *ogen.UnexpectedStatusCodeError
 
 	if j, ok := err.(joinError); ok {
@@ -85,7 +88,9 @@ func NewError(method string, err error) error {
 	}
 
 	code := ptr.StatusCode
-	errs = append(errs, &Error{UnexpectedStatusCodeError: ptr})
+	ret.UnexpectedStatusCodeError = ptr
+	ret.msg = ret.precalc()
+	errs = append(errs, &ret)
 
 	return saclient.NewError(code, method, errors.Join(errs...))
 }
