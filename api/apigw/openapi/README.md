@@ -441,3 +441,8 @@ index a2aa88f..af4e80a 100644
                 if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
                         // Mask only required fields and check equality to mask using XOR.
 ```
+APIゲートウェイのOpenAPI定義は単体としては正しく記述されていると認識しておりますが、我々の側で `ogen` の制約により一部の機能が正しく生成されないため、必要に応じて定義を加工して利用しています。
+
+- `"properties": null` で `ogen` が混乱するためこの記述は削っています
+- discriminatorのない `oneOf` においては `ogen` のサポートが弱く、状況に応じて書き換えています
+- プロパティや配列要素の型はOpenAPIとしては必須ではないのですが、 `ogen` では省略してしまうと `jx.Raw` 型にマッピングされてしまい取り扱いが困難なので、必要に応じて `"type":` を補っています
