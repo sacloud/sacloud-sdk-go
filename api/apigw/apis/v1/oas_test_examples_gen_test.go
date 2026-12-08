@@ -3,13 +3,15 @@
 package v1
 
 import (
-	std "encoding/json"
 	"fmt"
-	"testing"
 
 	"github.com/go-faster/errors"
 	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/validate"
+
+	std "encoding/json"
+	"testing"
+
 	"github.com/stretchr/testify/require"
 )
 
@@ -23,18 +25,6 @@ func TestAddCertificateBadRequest_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 AddCertificateBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddCertificateConflict_EncodeDecode(t *testing.T) {
-	var typ AddCertificateConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddCertificateConflict
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAddCertificateCreated_EncodeDecode(t *testing.T) {
@@ -73,6 +63,18 @@ func TestAddCertificateInternalServerError_EncodeDecode(t *testing.T) {
 	var typ2 AddCertificateInternalServerError
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestAddCertificateNotFound_EncodeDecode(t *testing.T) {
+	var typ AddCertificateNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 AddCertificateNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestAddCertificateUnauthorized_EncodeDecode(t *testing.T) {
 	var typ AddCertificateUnauthorized
 	typ.SetFake()
@@ -83,18 +85,6 @@ func TestAddCertificateUnauthorized_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 AddCertificateUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddCertificateUnprocessableEntity_EncodeDecode(t *testing.T) {
-	var typ AddCertificateUnprocessableEntity
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddCertificateUnprocessableEntity
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestAddDomainBadRequest_EncodeDecode(t *testing.T) {
@@ -654,18 +644,6 @@ func TestCertificate_EncodeDecode(t *testing.T) {
 	var typ2 Certificate
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
-func TestCertificateDTO_EncodeDecode(t *testing.T) {
-	var typ CertificateDTO
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificateDTO
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
 func TestCertificateDetails_EncodeDecode(t *testing.T) {
 	var typ CertificateDetails
 	typ.SetFake()
@@ -676,6 +654,150 @@ func TestCertificateDetails_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 CertificateDetails
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificateEcdsa_EncodeDecode(t *testing.T) {
+	var typ CertificateEcdsa
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificateEcdsa
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificateRsa_EncodeDecode(t *testing.T) {
+	var typ CertificateRsa
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificateRsa
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcme_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcme
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcme
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeReissueBadRequest_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeReissueBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeReissueBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeReissueConflict_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeReissueConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeReissueConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeReissueInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeReissueInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeReissueInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeReissueNotFound_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeReissueNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeReissueNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeReissueUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeReissueUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeReissueUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeRenewConflict_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeRenewConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeRenewConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeRenewInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeRenewInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeRenewInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeRenewNotFound_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeRenewNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeRenewNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCertificatesAcmeRenewUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CertificatesAcmeRenewUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CertificatesAcmeRenewUnauthorized
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestCorsConfig_EncodeDecode(t *testing.T) {
@@ -1074,6 +1196,18 @@ func TestErrorSchema_EncodeDecode(t *testing.T) {
 	var typ2 ErrorSchema
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestGetCertificates_EncodeDecode(t *testing.T) {
+	var typ GetCertificates
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 GetCertificates
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestGetCertificatesBadRequest_EncodeDecode(t *testing.T) {
 	var typ GetCertificatesBadRequest
 	typ.SetFake()
@@ -1085,6 +1219,124 @@ func TestGetCertificatesBadRequest_EncodeDecode(t *testing.T) {
 
 	var typ2 GetCertificatesBadRequest
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestGetCertificatesCertificatesItem_EncodeDecode(t *testing.T) {
+	var typ GetCertificatesCertificatesItem
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 GetCertificatesCertificatesItem
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestGetCertificatesCertificatesItemEcdsa_EncodeDecode(t *testing.T) {
+	var typ GetCertificatesCertificatesItemEcdsa
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 GetCertificatesCertificatesItemEcdsa
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestGetCertificatesCertificatesItemRsa_EncodeDecode(t *testing.T) {
+	var typ GetCertificatesCertificatesItemRsa
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 GetCertificatesCertificatesItemRsa
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestGetCertificatesCertificatesItemStatus_EncodeDecode(t *testing.T) {
+	var typ GetCertificatesCertificatesItemStatus
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 GetCertificatesCertificatesItemStatus
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+
+func TestGetCertificatesCertificatesItemStatus_Examples(t *testing.T) {
+
+	for i, tc := range []struct {
+		Input string
+	}{
+		{Input: "\"valid\""},
+	} {
+		tc := tc
+		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
+			var typ GetCertificatesCertificatesItemStatus
+
+			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
+				if validateErr, ok := errors.Into[*validate.Error](err); ok {
+					t.Skipf("Validation error: %v", validateErr)
+					return
+				}
+				require.NoErrorf(t, err, "Input: %s", tc.Input)
+			}
+
+			e := jx.Encoder{}
+			typ.Encode(&e)
+			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
+
+			var typ2 GetCertificatesCertificatesItemStatus
+			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
+		})
+	}
+}
+func TestGetCertificatesCertificatesItemType_EncodeDecode(t *testing.T) {
+	var typ GetCertificatesCertificatesItemType
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 GetCertificatesCertificatesItemType
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+
+func TestGetCertificatesCertificatesItemType_Examples(t *testing.T) {
+
+	for i, tc := range []struct {
+		Input string
+	}{
+		{Input: "\"auto\""},
+	} {
+		tc := tc
+		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
+			var typ GetCertificatesCertificatesItemType
+
+			if err := typ.Decode(jx.DecodeStr(tc.Input)); err != nil {
+				if validateErr, ok := errors.Into[*validate.Error](err); ok {
+					t.Skipf("Validation error: %v", validateErr)
+					return
+				}
+				require.NoErrorf(t, err, "Input: %s", tc.Input)
+			}
+
+			e := jx.Encoder{}
+			typ.Encode(&e)
+			require.True(t, std.Valid(e.Bytes()), "Encoded: %s", e.Bytes())
+
+			var typ2 GetCertificatesCertificatesItemType
+			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
+		})
+	}
 }
 func TestGetCertificatesInternalServerError_EncodeDecode(t *testing.T) {
 	var typ GetCertificatesInternalServerError
@@ -2352,7 +2604,7 @@ func TestIpRestrictionConfigProtocols_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "\"http,https\""},
+		{Input: "\"https\""},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2605,6 +2857,42 @@ func TestPlanMaxRequestsUnit_Examples(t *testing.T) {
 			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
 		})
 	}
+}
+func TestPostCertificatesAcmeBadRequest_EncodeDecode(t *testing.T) {
+	var typ PostCertificatesAcmeBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 PostCertificatesAcmeBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestPostCertificatesAcmeInternalServerError_EncodeDecode(t *testing.T) {
+	var typ PostCertificatesAcmeInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 PostCertificatesAcmeInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestPostCertificatesAcmeUnauthorized_EncodeDecode(t *testing.T) {
+	var typ PostCertificatesAcmeUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 PostCertificatesAcmeUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestQueryParamKey_EncodeDecode(t *testing.T) {
 	var typ QueryParamKey
@@ -2978,54 +3266,6 @@ func TestRouteAuthorizationDetail_EncodeDecode(t *testing.T) {
 	var typ2 RouteAuthorizationDetail
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
-func TestRouteAuthorizationDetail0_EncodeDecode(t *testing.T) {
-	var typ RouteAuthorizationDetail0
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 RouteAuthorizationDetail0
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestRouteAuthorizationDetail0IsACLEnabled_EncodeDecode(t *testing.T) {
-	var typ RouteAuthorizationDetail0IsACLEnabled
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 RouteAuthorizationDetail0IsACLEnabled
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestRouteAuthorizationDetail1_EncodeDecode(t *testing.T) {
-	var typ RouteAuthorizationDetail1
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 RouteAuthorizationDetail1
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestRouteAuthorizationDetail1IsACLEnabled_EncodeDecode(t *testing.T) {
-	var typ RouteAuthorizationDetail1IsACLEnabled
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 RouteAuthorizationDetail1IsACLEnabled
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
 func TestRouteAuthorizationDetailResponse_EncodeDecode(t *testing.T) {
 	var typ RouteAuthorizationDetailResponse
 	typ.SetFake()
@@ -3109,7 +3349,7 @@ func TestRouteDetailProtocols_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "\"http,https\""},
+		{Input: "\"https\""},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3191,7 +3431,7 @@ func TestRouteProtocols_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "\"http,https\""},
+		{Input: "\"https\""},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4396,5 +4636,53 @@ func TestUserGroupDetail_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 UserGroupDetail
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUserGroupDetailUpdate_EncodeDecode(t *testing.T) {
+	var typ UserGroupDetailUpdate
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UserGroupDetailUpdate
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUserGroupDetailUpdateSum_EncodeDecode(t *testing.T) {
+	var typ UserGroupDetailUpdateSum
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UserGroupDetailUpdateSum
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUserGroupDetailUpdateSum0_EncodeDecode(t *testing.T) {
+	var typ UserGroupDetailUpdateSum0
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UserGroupDetailUpdateSum0
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUserGroupDetailUpdateSum1_EncodeDecode(t *testing.T) {
+	var typ UserGroupDetailUpdateSum1
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UserGroupDetailUpdateSum1
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }

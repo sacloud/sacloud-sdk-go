@@ -51,44 +51,6 @@ func (s *AddCertificateBadRequest) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes AddCertificateConflict as json.
-func (s *AddCertificateConflict) Encode(e *jx.Encoder) {
-	unwrapped := (*ErrorSchema)(s)
-
-	unwrapped.Encode(e)
-}
-
-// Decode decodes AddCertificateConflict from json.
-func (s *AddCertificateConflict) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode AddCertificateConflict to nil")
-	}
-	var unwrapped ErrorSchema
-	if err := func() error {
-		if err := unwrapped.Decode(d); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		return errors.Wrap(err, "alias")
-	}
-	*s = AddCertificateConflict(unwrapped)
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *AddCertificateConflict) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AddCertificateConflict) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode implements json.Marshaler.
 func (s *AddCertificateCreated) Encode(e *jx.Encoder) {
 	e.ObjStart()
@@ -284,6 +246,44 @@ func (s *AddCertificateInternalServerError) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode encodes AddCertificateNotFound as json.
+func (s *AddCertificateNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes AddCertificateNotFound from json.
+func (s *AddCertificateNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode AddCertificateNotFound to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = AddCertificateNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *AddCertificateNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *AddCertificateNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes AddCertificateUnauthorized as json.
 func (s *AddCertificateUnauthorized) Encode(e *jx.Encoder) {
 	unwrapped := (*ErrorSchema)(s)
@@ -318,44 +318,6 @@ func (s *AddCertificateUnauthorized) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *AddCertificateUnauthorized) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes AddCertificateUnprocessableEntity as json.
-func (s *AddCertificateUnprocessableEntity) Encode(e *jx.Encoder) {
-	unwrapped := (*ErrorSchema)(s)
-
-	unwrapped.Encode(e)
-}
-
-// Decode decodes AddCertificateUnprocessableEntity from json.
-func (s *AddCertificateUnprocessableEntity) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode AddCertificateUnprocessableEntity to nil")
-	}
-	var unwrapped ErrorSchema
-	if err := func() error {
-		if err := unwrapped.Decode(d); err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		return errors.Wrap(err, "alias")
-	}
-	*s = AddCertificateUnprocessableEntity(unwrapped)
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *AddCertificateUnprocessableEntity) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *AddCertificateUnprocessableEntity) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -2488,8 +2450,10 @@ func (s *BasicAuth) encodeFields(e *jx.Encoder) {
 		e.Str(s.UserName)
 	}
 	{
-		e.FieldStart("password")
-		e.Str(s.Password)
+		if s.Password.Set {
+			e.FieldStart("password")
+			s.Password.Encode(e)
+		}
 	}
 }
 
@@ -2553,11 +2517,9 @@ func (s *BasicAuth) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"userName\"")
 			}
 		case "password":
-			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := d.Str()
-				s.Password = string(v)
-				if err != nil {
+				s.Password.Reset()
+				if err := s.Password.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -2769,80 +2731,6 @@ func (s *Certificate) UnmarshalJSON(data []byte) error {
 }
 
 // Encode implements json.Marshaler.
-func (s *CertificateDTO) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *CertificateDTO) encodeFields(e *jx.Encoder) {
-	{
-		if s.Certificates != nil {
-			e.FieldStart("certificates")
-			e.ArrStart()
-			for _, elem := range s.Certificates {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
-		}
-	}
-}
-
-var jsonFieldsNameOfCertificateDTO = [1]string{
-	0: "certificates",
-}
-
-// Decode decodes CertificateDTO from json.
-func (s *CertificateDTO) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode CertificateDTO to nil")
-	}
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "certificates":
-			if err := func() error {
-				s.Certificates = make([]Certificate, 0)
-				if err := d.Arr(func(d *jx.Decoder) error {
-					var elem Certificate
-					if err := elem.Decode(d); err != nil {
-						return err
-					}
-					s.Certificates = append(s.Certificates, elem)
-					return nil
-				}); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"certificates\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode CertificateDTO")
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *CertificateDTO) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *CertificateDTO) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
 func (s *CertificateDetails) Encode(e *jx.Encoder) {
 	e.ObjStart()
 	s.encodeFields(e)
@@ -2920,13 +2808,7 @@ func (s *CertificateDetails) Decode(d *jx.Decoder) error {
 		}
 		return nil
 	}); err != nil {
-		// ecdsaを指定していない場合には{}が返ってくるはずだが、現状APIの裏側で変換する処理が入ってしまい[]が返ってくるので、
-		// 修正されるまでそれを無視する
-		if errArr := d.Arr(func(d *jx.Decoder) error { return nil }); errArr == nil {
-			return nil
-		} else {
-			return errors.Wrap(err, "decode CertificateDetails")
-		}
+		return errors.Wrap(err, "decode CertificateDetails")
 	}
 
 	return nil
@@ -2941,6 +2823,565 @@ func (s *CertificateDetails) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *CertificateDetails) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificateEcdsa as json.
+func (s CertificateEcdsa) Encode(e *jx.Encoder) {
+	switch s.Type {
+	case AnyArrayCertificateEcdsa:
+		e.ArrStart()
+		for _, elem := range s.AnyArray {
+			if len(elem) != 0 {
+				e.Raw(elem)
+			}
+		}
+		e.ArrEnd()
+	case CertificateDetailsCertificateEcdsa:
+		s.CertificateDetails.Encode(e)
+	}
+}
+
+// Decode decodes CertificateEcdsa from json.
+func (s *CertificateEcdsa) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificateEcdsa to nil")
+	}
+	// Sum type type_discriminator.
+	switch t := d.Next(); t {
+	case jx.Array:
+		s.AnyArray = make([]jx.Raw, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem jx.Raw
+			v, err := d.RawAppend(nil)
+			elem = jx.Raw(v)
+			if err != nil {
+				return err
+			}
+			s.AnyArray = append(s.AnyArray, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		s.Type = AnyArrayCertificateEcdsa
+	case jx.Object:
+		if err := s.CertificateDetails.Decode(d); err != nil {
+			return err
+		}
+		s.Type = CertificateDetailsCertificateEcdsa
+	default:
+		return errors.Errorf("unexpected json type %q", t)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s CertificateEcdsa) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificateEcdsa) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificateRsa as json.
+func (s CertificateRsa) Encode(e *jx.Encoder) {
+	switch s.Type {
+	case AnyArrayCertificateRsa:
+		e.ArrStart()
+		for _, elem := range s.AnyArray {
+			if len(elem) != 0 {
+				e.Raw(elem)
+			}
+		}
+		e.ArrEnd()
+	case CertificateDetailsCertificateRsa:
+		s.CertificateDetails.Encode(e)
+	}
+}
+
+// Decode decodes CertificateRsa from json.
+func (s *CertificateRsa) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificateRsa to nil")
+	}
+	// Sum type type_discriminator.
+	switch t := d.Next(); t {
+	case jx.Array:
+		s.AnyArray = make([]jx.Raw, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem jx.Raw
+			v, err := d.RawAppend(nil)
+			elem = jx.Raw(v)
+			if err != nil {
+				return err
+			}
+			s.AnyArray = append(s.AnyArray, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		s.Type = AnyArrayCertificateRsa
+	case jx.Object:
+		if err := s.CertificateDetails.Decode(d); err != nil {
+			return err
+		}
+		s.Type = CertificateDetailsCertificateRsa
+	default:
+		return errors.Errorf("unexpected json type %q", t)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s CertificateRsa) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificateRsa) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *CertificatesAcme) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *CertificatesAcme) encodeFields(e *jx.Encoder) {
+	{
+		if s.Name.Set {
+			e.FieldStart("name")
+			s.Name.Encode(e)
+		}
+	}
+	{
+		if s.Sans != nil {
+			e.FieldStart("sans")
+			e.ArrStart()
+			for _, elem := range s.Sans {
+				e.Str(elem)
+			}
+			e.ArrEnd()
+		}
+	}
+}
+
+var jsonFieldsNameOfCertificatesAcme = [2]string{
+	0: "name",
+	1: "sans",
+}
+
+// Decode decodes CertificatesAcme from json.
+func (s *CertificatesAcme) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcme to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			if err := func() error {
+				s.Name.Reset()
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "sans":
+			if err := func() error {
+				s.Sans = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Sans = append(s.Sans, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sans\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode CertificatesAcme")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcme) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcme) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeReissueBadRequest as json.
+func (s *CertificatesAcmeReissueBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeReissueBadRequest from json.
+func (s *CertificatesAcmeReissueBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeReissueBadRequest to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeReissueBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeReissueBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeReissueBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeReissueConflict as json.
+func (s *CertificatesAcmeReissueConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeReissueConflict from json.
+func (s *CertificatesAcmeReissueConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeReissueConflict to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeReissueConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeReissueConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeReissueConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeReissueInternalServerError as json.
+func (s *CertificatesAcmeReissueInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeReissueInternalServerError from json.
+func (s *CertificatesAcmeReissueInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeReissueInternalServerError to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeReissueInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeReissueInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeReissueInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeReissueNotFound as json.
+func (s *CertificatesAcmeReissueNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeReissueNotFound from json.
+func (s *CertificatesAcmeReissueNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeReissueNotFound to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeReissueNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeReissueNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeReissueNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeReissueUnauthorized as json.
+func (s *CertificatesAcmeReissueUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeReissueUnauthorized from json.
+func (s *CertificatesAcmeReissueUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeReissueUnauthorized to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeReissueUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeReissueUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeReissueUnauthorized) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeRenewConflict as json.
+func (s *CertificatesAcmeRenewConflict) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeRenewConflict from json.
+func (s *CertificatesAcmeRenewConflict) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeRenewConflict to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeRenewConflict(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeRenewConflict) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeRenewConflict) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeRenewInternalServerError as json.
+func (s *CertificatesAcmeRenewInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeRenewInternalServerError from json.
+func (s *CertificatesAcmeRenewInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeRenewInternalServerError to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeRenewInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeRenewInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeRenewInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeRenewNotFound as json.
+func (s *CertificatesAcmeRenewNotFound) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeRenewNotFound from json.
+func (s *CertificatesAcmeRenewNotFound) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeRenewNotFound to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeRenewNotFound(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeRenewNotFound) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeRenewNotFound) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificatesAcmeRenewUnauthorized as json.
+func (s *CertificatesAcmeRenewUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes CertificatesAcmeRenewUnauthorized from json.
+func (s *CertificatesAcmeRenewUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode CertificatesAcmeRenewUnauthorized to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = CertificatesAcmeRenewUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *CertificatesAcmeRenewUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *CertificatesAcmeRenewUnauthorized) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -4584,6 +5025,97 @@ func (s *ErrorSchema) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
+// Encode implements json.Marshaler.
+func (s *GetCertificates) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetCertificates) encodeFields(e *jx.Encoder) {
+	{
+		if s.AutoIssueLimit.Set {
+			e.FieldStart("autoIssueLimit")
+			s.AutoIssueLimit.Encode(e)
+		}
+	}
+	{
+		if s.Certificates != nil {
+			e.FieldStart("certificates")
+			e.ArrStart()
+			for _, elem := range s.Certificates {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
+	}
+}
+
+var jsonFieldsNameOfGetCertificates = [2]string{
+	0: "autoIssueLimit",
+	1: "certificates",
+}
+
+// Decode decodes GetCertificates from json.
+func (s *GetCertificates) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetCertificates to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "autoIssueLimit":
+			if err := func() error {
+				s.AutoIssueLimit.Reset()
+				if err := s.AutoIssueLimit.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"autoIssueLimit\"")
+			}
+		case "certificates":
+			if err := func() error {
+				s.Certificates = make([]GetCertificatesCertificatesItem, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem GetCertificatesCertificatesItem
+					if err := elem.Decode(d); err != nil {
+						return err
+					}
+					s.Certificates = append(s.Certificates, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"certificates\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetCertificates")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetCertificates) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetCertificates) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
 // Encode encodes GetCertificatesBadRequest as json.
 func (s *GetCertificatesBadRequest) Encode(e *jx.Encoder) {
 	unwrapped := (*ErrorSchema)(s)
@@ -4618,6 +5150,447 @@ func (s *GetCertificatesBadRequest) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *GetCertificatesBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *GetCertificatesCertificatesItem) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *GetCertificatesCertificatesItem) encodeFields(e *jx.Encoder) {
+	{
+		if s.ID.Set {
+			e.FieldStart("id")
+			s.ID.Encode(e)
+		}
+	}
+	{
+		if s.CreatedAt.Set {
+			e.FieldStart("createdAt")
+			s.CreatedAt.Encode(e, json.EncodeDateTime)
+		}
+	}
+	{
+		if s.UpdatedAt.Set {
+			e.FieldStart("updatedAt")
+			s.UpdatedAt.Encode(e, json.EncodeDateTime)
+		}
+	}
+	{
+		if s.Name.Set {
+			e.FieldStart("name")
+			s.Name.Encode(e)
+		}
+	}
+	{
+		if s.Rsa.Set {
+			e.FieldStart("rsa")
+			s.Rsa.Encode(e)
+		}
+	}
+	{
+		if s.Ecdsa.Set {
+			e.FieldStart("ecdsa")
+			s.Ecdsa.Encode(e)
+		}
+	}
+	{
+		if s.Type.Set {
+			e.FieldStart("type")
+			s.Type.Encode(e)
+		}
+	}
+	{
+		if s.Status.Set {
+			e.FieldStart("status")
+			s.Status.Encode(e)
+		}
+	}
+	{
+		if s.StatusMessage.Set {
+			e.FieldStart("statusMessage")
+			s.StatusMessage.Encode(e)
+		}
+	}
+	{
+		if s.Sans != nil {
+			e.FieldStart("sans")
+			e.ArrStart()
+			for _, elem := range s.Sans {
+				e.Str(elem)
+			}
+			e.ArrEnd()
+		}
+	}
+}
+
+var jsonFieldsNameOfGetCertificatesCertificatesItem = [10]string{
+	0: "id",
+	1: "createdAt",
+	2: "updatedAt",
+	3: "name",
+	4: "rsa",
+	5: "ecdsa",
+	6: "type",
+	7: "status",
+	8: "statusMessage",
+	9: "sans",
+}
+
+// Decode decodes GetCertificatesCertificatesItem from json.
+func (s *GetCertificatesCertificatesItem) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetCertificatesCertificatesItem to nil")
+	}
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			if err := func() error {
+				s.ID.Reset()
+				if err := s.ID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "createdAt":
+			if err := func() error {
+				s.CreatedAt.Reset()
+				if err := s.CreatedAt.Decode(d, json.DecodeDateTime); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"createdAt\"")
+			}
+		case "updatedAt":
+			if err := func() error {
+				s.UpdatedAt.Reset()
+				if err := s.UpdatedAt.Decode(d, json.DecodeDateTime); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"updatedAt\"")
+			}
+		case "name":
+			if err := func() error {
+				s.Name.Reset()
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "rsa":
+			if err := func() error {
+				s.Rsa.Reset()
+				if err := s.Rsa.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"rsa\"")
+			}
+		case "ecdsa":
+			if err := func() error {
+				s.Ecdsa.Reset()
+				if err := s.Ecdsa.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"ecdsa\"")
+			}
+		case "type":
+			if err := func() error {
+				s.Type.Reset()
+				if err := s.Type.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"type\"")
+			}
+		case "status":
+			if err := func() error {
+				s.Status.Reset()
+				if err := s.Status.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"status\"")
+			}
+		case "statusMessage":
+			if err := func() error {
+				s.StatusMessage.Reset()
+				if err := s.StatusMessage.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"statusMessage\"")
+			}
+		case "sans":
+			if err := func() error {
+				s.Sans = make([]string, 0)
+				if err := d.Arr(func(d *jx.Decoder) error {
+					var elem string
+					v, err := d.Str()
+					elem = string(v)
+					if err != nil {
+						return err
+					}
+					s.Sans = append(s.Sans, elem)
+					return nil
+				}); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"sans\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode GetCertificatesCertificatesItem")
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *GetCertificatesCertificatesItem) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetCertificatesCertificatesItem) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetCertificatesCertificatesItemEcdsa as json.
+func (s GetCertificatesCertificatesItemEcdsa) Encode(e *jx.Encoder) {
+	switch s.Type {
+	case AnyArrayGetCertificatesCertificatesItemEcdsa:
+		e.ArrStart()
+		for _, elem := range s.AnyArray {
+			if len(elem) != 0 {
+				e.Raw(elem)
+			}
+		}
+		e.ArrEnd()
+	case CertificateDetailsGetCertificatesCertificatesItemEcdsa:
+		s.CertificateDetails.Encode(e)
+	}
+}
+
+// Decode decodes GetCertificatesCertificatesItemEcdsa from json.
+func (s *GetCertificatesCertificatesItemEcdsa) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetCertificatesCertificatesItemEcdsa to nil")
+	}
+	// Sum type type_discriminator.
+	switch t := d.Next(); t {
+	case jx.Array:
+		s.AnyArray = make([]jx.Raw, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem jx.Raw
+			v, err := d.RawAppend(nil)
+			elem = jx.Raw(v)
+			if err != nil {
+				return err
+			}
+			s.AnyArray = append(s.AnyArray, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		s.Type = AnyArrayGetCertificatesCertificatesItemEcdsa
+	case jx.Object:
+		if err := s.CertificateDetails.Decode(d); err != nil {
+			return err
+		}
+		s.Type = CertificateDetailsGetCertificatesCertificatesItemEcdsa
+	default:
+		return errors.Errorf("unexpected json type %q", t)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetCertificatesCertificatesItemEcdsa) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetCertificatesCertificatesItemEcdsa) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetCertificatesCertificatesItemRsa as json.
+func (s GetCertificatesCertificatesItemRsa) Encode(e *jx.Encoder) {
+	switch s.Type {
+	case AnyArrayGetCertificatesCertificatesItemRsa:
+		e.ArrStart()
+		for _, elem := range s.AnyArray {
+			if len(elem) != 0 {
+				e.Raw(elem)
+			}
+		}
+		e.ArrEnd()
+	case CertificateDetailsGetCertificatesCertificatesItemRsa:
+		s.CertificateDetails.Encode(e)
+	}
+}
+
+// Decode decodes GetCertificatesCertificatesItemRsa from json.
+func (s *GetCertificatesCertificatesItemRsa) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetCertificatesCertificatesItemRsa to nil")
+	}
+	// Sum type type_discriminator.
+	switch t := d.Next(); t {
+	case jx.Array:
+		s.AnyArray = make([]jx.Raw, 0)
+		if err := d.Arr(func(d *jx.Decoder) error {
+			var elem jx.Raw
+			v, err := d.RawAppend(nil)
+			elem = jx.Raw(v)
+			if err != nil {
+				return err
+			}
+			s.AnyArray = append(s.AnyArray, elem)
+			return nil
+		}); err != nil {
+			return err
+		}
+		s.Type = AnyArrayGetCertificatesCertificatesItemRsa
+	case jx.Object:
+		if err := s.CertificateDetails.Decode(d); err != nil {
+			return err
+		}
+		s.Type = CertificateDetailsGetCertificatesCertificatesItemRsa
+	default:
+		return errors.Errorf("unexpected json type %q", t)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetCertificatesCertificatesItemRsa) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetCertificatesCertificatesItemRsa) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetCertificatesCertificatesItemStatus as json.
+func (s GetCertificatesCertificatesItemStatus) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes GetCertificatesCertificatesItemStatus from json.
+func (s *GetCertificatesCertificatesItemStatus) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetCertificatesCertificatesItemStatus to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch GetCertificatesCertificatesItemStatus(v) {
+	case GetCertificatesCertificatesItemStatusValid:
+		*s = GetCertificatesCertificatesItemStatusValid
+	case GetCertificatesCertificatesItemStatusExpired:
+		*s = GetCertificatesCertificatesItemStatusExpired
+	case GetCertificatesCertificatesItemStatusIssuing:
+		*s = GetCertificatesCertificatesItemStatusIssuing
+	case GetCertificatesCertificatesItemStatusRenewing:
+		*s = GetCertificatesCertificatesItemStatusRenewing
+	case GetCertificatesCertificatesItemStatusIssuanceFailed:
+		*s = GetCertificatesCertificatesItemStatusIssuanceFailed
+	case GetCertificatesCertificatesItemStatusRenewalFailed:
+		*s = GetCertificatesCertificatesItemStatusRenewalFailed
+	default:
+		*s = GetCertificatesCertificatesItemStatus(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetCertificatesCertificatesItemStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetCertificatesCertificatesItemStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetCertificatesCertificatesItemType as json.
+func (s GetCertificatesCertificatesItemType) Encode(e *jx.Encoder) {
+	e.Str(string(s))
+}
+
+// Decode decodes GetCertificatesCertificatesItemType from json.
+func (s *GetCertificatesCertificatesItemType) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode GetCertificatesCertificatesItemType to nil")
+	}
+	v, err := d.StrBytes()
+	if err != nil {
+		return err
+	}
+	// Try to use constant string.
+	switch GetCertificatesCertificatesItemType(v) {
+	case GetCertificatesCertificatesItemTypeAuto:
+		*s = GetCertificatesCertificatesItemTypeAuto
+	case GetCertificatesCertificatesItemTypeManual:
+		*s = GetCertificatesCertificatesItemTypeManual
+	default:
+		*s = GetCertificatesCertificatesItemType(v)
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s GetCertificatesCertificatesItemType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *GetCertificatesCertificatesItemType) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -10072,10 +11045,8 @@ func (s *Group) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-		if s.Name.Set {
-			e.FieldStart("name")
-			s.Name.Encode(e)
-		}
+		e.FieldStart("name")
+		s.Name.Encode(e)
 	}
 	{
 		if s.Tags != nil {
@@ -10098,6 +11069,7 @@ func (s *Group) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Group to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
@@ -10132,8 +11104,8 @@ func (s *Group) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"updatedAt\"")
 			}
 		case "name":
+			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				s.Name.Reset()
 				if err := s.Name.Decode(d); err != nil {
 					return err
 				}
@@ -10156,6 +11128,38 @@ func (s *Group) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode Group")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00001000,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGroup) {
+					name = jsonFieldsNameOfGroup[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -10260,8 +11264,10 @@ func (s *HmacAuth) encodeFields(e *jx.Encoder) {
 		e.Str(s.UserName)
 	}
 	{
-		e.FieldStart("secret")
-		e.Str(s.Secret)
+		if s.Secret.Set {
+			e.FieldStart("secret")
+			s.Secret.Encode(e)
+		}
 	}
 }
 
@@ -10325,11 +11331,9 @@ func (s *HmacAuth) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"userName\"")
 			}
 		case "secret":
-			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := d.Str()
-				s.Secret = string(v)
-				if err != nil {
+				s.Secret.Reset()
+				if err := s.Secret.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -10546,10 +11550,6 @@ func (s *IpRestrictionConfigProtocols) Decode(d *jx.Decoder) error {
 	}
 	// Try to use constant string.
 	switch IpRestrictionConfigProtocols(v) {
-	case IpRestrictionConfigProtocolsHTTPHTTPS:
-		*s = IpRestrictionConfigProtocolsHTTPHTTPS
-	case IpRestrictionConfigProtocolsHTTP:
-		*s = IpRestrictionConfigProtocolsHTTP
 	case IpRestrictionConfigProtocolsHTTPS:
 		*s = IpRestrictionConfigProtocolsHTTPS
 	default:
@@ -10684,8 +11684,10 @@ func (s *Jwt) encodeFields(e *jx.Encoder) {
 		e.Str(s.Key)
 	}
 	{
-		e.FieldStart("secret")
-		e.Str(s.Secret)
+		if s.Secret.Set {
+			e.FieldStart("secret")
+			s.Secret.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("algorithm")
@@ -10754,11 +11756,9 @@ func (s *Jwt) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"key\"")
 			}
 		case "secret":
-			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := d.Str()
-				s.Secret = string(v)
-				if err != nil {
+				s.Secret.Reset()
+				if err := s.Secret.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -10941,12 +11941,16 @@ func (s *ObjectStorageConfig) encodeFields(e *jx.Encoder) {
 		e.Str(s.Region)
 	}
 	{
-		e.FieldStart("accessKeyID")
-		e.Str(s.AccessKeyID)
+		if s.AccessKeyID.Set {
+			e.FieldStart("accessKeyID")
+			s.AccessKeyID.Encode(e)
+		}
 	}
 	{
-		e.FieldStart("secretAccessKey")
-		e.Str(s.SecretAccessKey)
+		if s.SecretAccessKey.Set {
+			e.FieldStart("secretAccessKey")
+			s.SecretAccessKey.Encode(e)
+		}
 	}
 	{
 		e.FieldStart("useDocumentIndex")
@@ -11021,11 +12025,9 @@ func (s *ObjectStorageConfig) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"region\"")
 			}
 		case "accessKeyID":
-			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := d.Str()
-				s.AccessKeyID = string(v)
-				if err != nil {
+				s.AccessKeyID.Reset()
+				if err := s.AccessKeyID.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -11033,11 +12035,9 @@ func (s *ObjectStorageConfig) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"accessKeyID\"")
 			}
 		case "secretAccessKey":
-			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := d.Str()
-				s.SecretAccessKey = string(v)
-				if err != nil {
+				s.SecretAccessKey.Reset()
+				if err := s.SecretAccessKey.Decode(d); err != nil {
 					return err
 				}
 				return nil
@@ -11969,18 +12969,18 @@ func (s *OptCertificate) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes CertificateDetails as json.
-func (o OptCertificateDetails) Encode(e *jx.Encoder) {
+// Encode encodes CertificateEcdsa as json.
+func (o OptCertificateEcdsa) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
 	o.Value.Encode(e)
 }
 
-// Decode decodes CertificateDetails from json.
-func (o *OptCertificateDetails) Decode(d *jx.Decoder) error {
+// Decode decodes CertificateEcdsa from json.
+func (o *OptCertificateEcdsa) Decode(d *jx.Decoder) error {
 	if o == nil {
-		return errors.New("invalid: unable to decode OptCertificateDetails to nil")
+		return errors.New("invalid: unable to decode OptCertificateEcdsa to nil")
 	}
 	o.Set = true
 	if err := o.Value.Decode(d); err != nil {
@@ -11990,14 +12990,47 @@ func (o *OptCertificateDetails) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s OptCertificateDetails) MarshalJSON() ([]byte, error) {
+func (s OptCertificateEcdsa) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptCertificateDetails) UnmarshalJSON(data []byte) error {
+func (s *OptCertificateEcdsa) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes CertificateRsa as json.
+func (o OptCertificateRsa) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes CertificateRsa from json.
+func (o *OptCertificateRsa) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptCertificateRsa to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptCertificateRsa) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptCertificateRsa) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -12099,6 +13132,138 @@ func (s OptDomain) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptDomain) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetCertificatesCertificatesItemEcdsa as json.
+func (o OptGetCertificatesCertificatesItemEcdsa) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes GetCertificatesCertificatesItemEcdsa from json.
+func (o *OptGetCertificatesCertificatesItemEcdsa) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptGetCertificatesCertificatesItemEcdsa to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptGetCertificatesCertificatesItemEcdsa) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptGetCertificatesCertificatesItemEcdsa) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetCertificatesCertificatesItemRsa as json.
+func (o OptGetCertificatesCertificatesItemRsa) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	o.Value.Encode(e)
+}
+
+// Decode decodes GetCertificatesCertificatesItemRsa from json.
+func (o *OptGetCertificatesCertificatesItemRsa) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptGetCertificatesCertificatesItemRsa to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptGetCertificatesCertificatesItemRsa) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptGetCertificatesCertificatesItemRsa) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetCertificatesCertificatesItemStatus as json.
+func (o OptGetCertificatesCertificatesItemStatus) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	e.Str(string(o.Value))
+}
+
+// Decode decodes GetCertificatesCertificatesItemStatus from json.
+func (o *OptGetCertificatesCertificatesItemStatus) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptGetCertificatesCertificatesItemStatus to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptGetCertificatesCertificatesItemStatus) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptGetCertificatesCertificatesItemStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes GetCertificatesCertificatesItemType as json.
+func (o OptGetCertificatesCertificatesItemType) Encode(e *jx.Encoder) {
+	if !o.Set {
+		return
+	}
+	e.Str(string(o.Value))
+}
+
+// Decode decodes GetCertificatesCertificatesItemType from json.
+func (o *OptGetCertificatesCertificatesItemType) Decode(d *jx.Decoder) error {
+	if o == nil {
+		return errors.New("invalid: unable to decode OptGetCertificatesCertificatesItemType to nil")
+	}
+	o.Set = true
+	if err := o.Value.Decode(d); err != nil {
+		return err
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s OptGetCertificatesCertificatesItemType) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *OptGetCertificatesCertificatesItemType) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -13363,39 +14528,6 @@ func (s *OptRouteHttpsRedirectStatusCode) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes RouteProtocols as json.
-func (o OptRouteProtocols) Encode(e *jx.Encoder) {
-	if !o.Set {
-		return
-	}
-	e.Str(string(o.Value))
-}
-
-// Decode decodes RouteProtocols from json.
-func (o *OptRouteProtocols) Decode(d *jx.Decoder) error {
-	if o == nil {
-		return errors.New("invalid: unable to decode OptRouteProtocols to nil")
-	}
-	o.Set = true
-	if err := o.Value.Decode(d); err != nil {
-		return err
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s OptRouteProtocols) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptRouteProtocols) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
 // Encode encodes ServiceDetailAuthentication as json.
 func (o OptServiceDetailAuthentication) Encode(e *jx.Encoder) {
 	if !o.Set {
@@ -14169,6 +15301,120 @@ func (s PlanMaxRequestsUnit) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *PlanMaxRequestsUnit) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PostCertificatesAcmeBadRequest as json.
+func (s *PostCertificatesAcmeBadRequest) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PostCertificatesAcmeBadRequest from json.
+func (s *PostCertificatesAcmeBadRequest) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PostCertificatesAcmeBadRequest to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PostCertificatesAcmeBadRequest(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PostCertificatesAcmeBadRequest) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PostCertificatesAcmeBadRequest) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PostCertificatesAcmeInternalServerError as json.
+func (s *PostCertificatesAcmeInternalServerError) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PostCertificatesAcmeInternalServerError from json.
+func (s *PostCertificatesAcmeInternalServerError) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PostCertificatesAcmeInternalServerError to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PostCertificatesAcmeInternalServerError(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PostCertificatesAcmeInternalServerError) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PostCertificatesAcmeInternalServerError) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes PostCertificatesAcmeUnauthorized as json.
+func (s *PostCertificatesAcmeUnauthorized) Encode(e *jx.Encoder) {
+	unwrapped := (*ErrorSchema)(s)
+
+	unwrapped.Encode(e)
+}
+
+// Decode decodes PostCertificatesAcmeUnauthorized from json.
+func (s *PostCertificatesAcmeUnauthorized) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode PostCertificatesAcmeUnauthorized to nil")
+	}
+	var unwrapped ErrorSchema
+	if err := func() error {
+		if err := unwrapped.Decode(d); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = PostCertificatesAcmeUnauthorized(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *PostCertificatesAcmeUnauthorized) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *PostCertificatesAcmeUnauthorized) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -16763,10 +18009,8 @@ func (s *Route) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-		if s.Name.Set {
-			e.FieldStart("name")
-			s.Name.Encode(e)
-		}
+		e.FieldStart("name")
+		s.Name.Encode(e)
 	}
 	{
 		if s.Tags != nil {
@@ -16775,10 +18019,8 @@ func (s *Route) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-		if s.Protocols.Set {
-			e.FieldStart("protocols")
-			s.Protocols.Encode(e)
-		}
+		e.FieldStart("protocols")
+		s.Protocols.Encode(e)
 	}
 	{
 		if s.Path.Set {
@@ -16803,14 +18045,12 @@ func (s *Route) encodeFields(e *jx.Encoder) {
 		}
 	}
 	{
-		if s.Methods != nil {
-			e.FieldStart("methods")
-			e.ArrStart()
-			for _, elem := range s.Methods {
-				elem.Encode(e)
-			}
-			e.ArrEnd()
+		e.FieldStart("methods")
+		e.ArrStart()
+		for _, elem := range s.Methods {
+			elem.Encode(e)
 		}
+		e.ArrEnd()
 	}
 	{
 		if s.HttpsRedirectStatusCode.Set {
@@ -16875,6 +18115,7 @@ func (s *Route) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode Route to nil")
 	}
+	var requiredBitSet [3]uint8
 	s.setDefaults()
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
@@ -16920,8 +18161,8 @@ func (s *Route) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"serviceId\"")
 			}
 		case "name":
+			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				s.Name.Reset()
 				if err := s.Name.Decode(d); err != nil {
 					return err
 				}
@@ -16939,8 +18180,8 @@ func (s *Route) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"tags\"")
 			}
 		case "protocols":
+			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				s.Protocols.Reset()
 				if err := s.Protocols.Decode(d); err != nil {
 					return err
 				}
@@ -16988,6 +18229,7 @@ func (s *Route) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"hosts\"")
 			}
 		case "methods":
+			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
 				s.Methods = make([]HTTPMethod, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -17070,6 +18312,40 @@ func (s *Route) Decode(d *jx.Decoder) error {
 		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode Route")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [3]uint8{
+		0b01010000,
+		0b00000100,
+		0b00000000,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfRoute) {
+					name = jsonFieldsNameOfRoute[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil
@@ -17185,23 +18461,34 @@ func (s *RouteAuthorization) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes RouteAuthorizationDetail as json.
-func (s RouteAuthorizationDetail) Encode(e *jx.Encoder) {
-	switch s.Type {
-	case RouteAuthorizationDetail0RouteAuthorizationDetail:
-		s.RouteAuthorizationDetail0.Encode(e)
-	case RouteAuthorizationDetail1RouteAuthorizationDetail:
-		s.RouteAuthorizationDetail1.Encode(e)
+// Encode implements json.Marshaler.
+func (s *RouteAuthorizationDetail) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *RouteAuthorizationDetail) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("isACLEnabled")
+		e.Bool(s.IsACLEnabled)
+	}
+	{
+		if s.Groups != nil {
+			e.FieldStart("groups")
+			e.ArrStart()
+			for _, elem := range s.Groups {
+				elem.Encode(e)
+			}
+			e.ArrEnd()
+		}
 	}
 }
 
-func (s RouteAuthorizationDetail) encodeFields(e *jx.Encoder) {
-	switch s.Type {
-	case RouteAuthorizationDetail0RouteAuthorizationDetail:
-		s.RouteAuthorizationDetail0.encodeFields(e)
-	case RouteAuthorizationDetail1RouteAuthorizationDetail:
-		s.RouteAuthorizationDetail1.encodeFields(e)
-	}
+var jsonFieldsNameOfRouteAuthorizationDetail = [2]string{
+	0: "isACLEnabled",
+	1: "groups",
 }
 
 // Decode decodes RouteAuthorizationDetail from json.
@@ -17209,84 +18496,6 @@ func (s *RouteAuthorizationDetail) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode RouteAuthorizationDetail to nil")
 	}
-	// Sum type fields.
-	if typ := d.Next(); typ != jx.Object {
-		return errors.Errorf("unexpected json type %q", typ)
-	}
-
-	var found bool
-	if err := d.Capture(func(d *jx.Decoder) error {
-		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
-			switch string(key) {
-			case "groups":
-				match := RouteAuthorizationDetail1RouteAuthorizationDetail
-				if found && s.Type != match {
-					s.Type = ""
-					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
-				}
-				found = true
-				s.Type = match
-			}
-			return d.Skip()
-		})
-	}); err != nil {
-		return errors.Wrap(err, "capture")
-	}
-	if !found {
-		s.Type = RouteAuthorizationDetail0RouteAuthorizationDetail
-	}
-	switch s.Type {
-	case RouteAuthorizationDetail0RouteAuthorizationDetail:
-		if err := s.RouteAuthorizationDetail0.Decode(d); err != nil {
-			return err
-		}
-	case RouteAuthorizationDetail1RouteAuthorizationDetail:
-		if err := s.RouteAuthorizationDetail1.Decode(d); err != nil {
-			return err
-		}
-	default:
-		return errors.Errorf("inferred invalid type: %s", s.Type)
-	}
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s RouteAuthorizationDetail) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *RouteAuthorizationDetail) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *RouteAuthorizationDetail0) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *RouteAuthorizationDetail0) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("isACLEnabled")
-		s.IsACLEnabled.Encode(e)
-	}
-}
-
-var jsonFieldsNameOfRouteAuthorizationDetail0 = [1]string{
-	0: "isACLEnabled",
-}
-
-// Decode decodes RouteAuthorizationDetail0 from json.
-func (s *RouteAuthorizationDetail0) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode RouteAuthorizationDetail0 to nil")
-	}
 	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
@@ -17294,142 +18503,9 @@ func (s *RouteAuthorizationDetail0) Decode(d *jx.Decoder) error {
 		case "isACLEnabled":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				if err := s.IsACLEnabled.Decode(d); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return errors.Wrap(err, "decode field \"isACLEnabled\"")
-			}
-		default:
-			return d.Skip()
-		}
-		return nil
-	}); err != nil {
-		return errors.Wrap(err, "decode RouteAuthorizationDetail0")
-	}
-	// Validate required fields.
-	var failures []validate.FieldError
-	for i, mask := range [1]uint8{
-		0b00000001,
-	} {
-		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-			// Mask only required fields and check equality to mask using XOR.
-			//
-			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
-			// Bits of fields which would be set are actually bits of missed fields.
-			missed := bits.OnesCount8(result)
-			for bitN := 0; bitN < missed; bitN++ {
-				bitIdx := bits.TrailingZeros8(result)
-				fieldIdx := i*8 + bitIdx
-				var name string
-				if fieldIdx < len(jsonFieldsNameOfRouteAuthorizationDetail0) {
-					name = jsonFieldsNameOfRouteAuthorizationDetail0[fieldIdx]
-				} else {
-					name = strconv.Itoa(fieldIdx)
-				}
-				failures = append(failures, validate.FieldError{
-					Name:  name,
-					Error: validate.ErrFieldRequired,
-				})
-				// Reset bit.
-				result &^= 1 << bitIdx
-			}
-		}
-	}
-	if len(failures) > 0 {
-		return &validate.Error{Fields: failures}
-	}
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s *RouteAuthorizationDetail0) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *RouteAuthorizationDetail0) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes RouteAuthorizationDetail0IsACLEnabled as json.
-func (s RouteAuthorizationDetail0IsACLEnabled) Encode(e *jx.Encoder) {
-	e.Bool(bool(s))
-}
-
-// Decode decodes RouteAuthorizationDetail0IsACLEnabled from json.
-func (s *RouteAuthorizationDetail0IsACLEnabled) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode RouteAuthorizationDetail0IsACLEnabled to nil")
-	}
-	v, err := d.Bool()
-	if err != nil {
-		return err
-	}
-	*s = RouteAuthorizationDetail0IsACLEnabled(v)
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s RouteAuthorizationDetail0IsACLEnabled) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *RouteAuthorizationDetail0IsACLEnabled) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode implements json.Marshaler.
-func (s *RouteAuthorizationDetail1) Encode(e *jx.Encoder) {
-	e.ObjStart()
-	s.encodeFields(e)
-	e.ObjEnd()
-}
-
-// encodeFields encodes fields.
-func (s *RouteAuthorizationDetail1) encodeFields(e *jx.Encoder) {
-	{
-		e.FieldStart("isACLEnabled")
-		s.IsACLEnabled.Encode(e)
-	}
-	{
-		e.FieldStart("groups")
-		e.ArrStart()
-		for _, elem := range s.Groups {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-}
-
-var jsonFieldsNameOfRouteAuthorizationDetail1 = [2]string{
-	0: "isACLEnabled",
-	1: "groups",
-}
-
-// Decode decodes RouteAuthorizationDetail1 from json.
-func (s *RouteAuthorizationDetail1) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode RouteAuthorizationDetail1 to nil")
-	}
-	var requiredBitSet [1]uint8
-
-	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
-		switch string(k) {
-		case "isACLEnabled":
-			requiredBitSet[0] |= 1 << 0
-			if err := func() error {
-				if err := s.IsACLEnabled.Decode(d); err != nil {
+				v, err := d.Bool()
+				s.IsACLEnabled = bool(v)
+				if err != nil {
 					return err
 				}
 				return nil
@@ -17437,7 +18513,6 @@ func (s *RouteAuthorizationDetail1) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"isACLEnabled\"")
 			}
 		case "groups":
-			requiredBitSet[0] |= 1 << 1
 			if err := func() error {
 				s.Groups = make([]RouteAuthorization, 0)
 				if err := d.Arr(func(d *jx.Decoder) error {
@@ -17459,12 +18534,12 @@ func (s *RouteAuthorizationDetail1) Decode(d *jx.Decoder) error {
 		}
 		return nil
 	}); err != nil {
-		return errors.Wrap(err, "decode RouteAuthorizationDetail1")
+		return errors.Wrap(err, "decode RouteAuthorizationDetail")
 	}
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00000011,
+		0b00000001,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -17476,8 +18551,8 @@ func (s *RouteAuthorizationDetail1) Decode(d *jx.Decoder) error {
 				bitIdx := bits.TrailingZeros8(result)
 				fieldIdx := i*8 + bitIdx
 				var name string
-				if fieldIdx < len(jsonFieldsNameOfRouteAuthorizationDetail1) {
-					name = jsonFieldsNameOfRouteAuthorizationDetail1[fieldIdx]
+				if fieldIdx < len(jsonFieldsNameOfRouteAuthorizationDetail) {
+					name = jsonFieldsNameOfRouteAuthorizationDetail[fieldIdx]
 				} else {
 					name = strconv.Itoa(fieldIdx)
 				}
@@ -17498,46 +18573,14 @@ func (s *RouteAuthorizationDetail1) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s *RouteAuthorizationDetail1) MarshalJSON() ([]byte, error) {
+func (s *RouteAuthorizationDetail) MarshalJSON() ([]byte, error) {
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *RouteAuthorizationDetail1) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes RouteAuthorizationDetail1IsACLEnabled as json.
-func (s RouteAuthorizationDetail1IsACLEnabled) Encode(e *jx.Encoder) {
-	e.Bool(bool(s))
-}
-
-// Decode decodes RouteAuthorizationDetail1IsACLEnabled from json.
-func (s *RouteAuthorizationDetail1IsACLEnabled) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode RouteAuthorizationDetail1IsACLEnabled to nil")
-	}
-	v, err := d.Bool()
-	if err != nil {
-		return err
-	}
-	*s = RouteAuthorizationDetail1IsACLEnabled(v)
-
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s RouteAuthorizationDetail1IsACLEnabled) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *RouteAuthorizationDetail1IsACLEnabled) UnmarshalJSON(data []byte) error {
+func (s *RouteAuthorizationDetail) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18089,10 +19132,6 @@ func (s *RouteDetailProtocols) Decode(d *jx.Decoder) error {
 	}
 	// Try to use constant string.
 	switch RouteDetailProtocols(v) {
-	case RouteDetailProtocolsHTTPHTTPS:
-		*s = RouteDetailProtocolsHTTPHTTPS
-	case RouteDetailProtocolsHTTP:
-		*s = RouteDetailProtocolsHTTP
 	case RouteDetailProtocolsHTTPS:
 		*s = RouteDetailProtocolsHTTPS
 	default:
@@ -18163,10 +19202,6 @@ func (s *RouteProtocols) Decode(d *jx.Decoder) error {
 	}
 	// Try to use constant string.
 	switch RouteProtocols(v) {
-	case RouteProtocolsHTTPHTTPS:
-		*s = RouteProtocolsHTTPHTTPS
-	case RouteProtocolsHTTP:
-		*s = RouteProtocolsHTTP
 	case RouteProtocolsHTTPS:
 		*s = RouteProtocolsHTTPS
 	default:
@@ -24044,6 +25079,389 @@ func (s *UserGroupDetail) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *UserGroupDetail) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UserGroupDetailUpdate) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UserGroupDetailUpdate) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("isAssigned")
+		e.Bool(s.IsAssigned)
+	}
+	s.OneOf.encodeFields(e)
+}
+
+var jsonFieldsNameOfUserGroupDetailUpdate = [1]string{
+	0: "isAssigned",
+}
+
+// Decode decodes UserGroupDetailUpdate from json.
+func (s *UserGroupDetailUpdate) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UserGroupDetailUpdate to nil")
+	}
+	if err := d.Capture(func(d *jx.Decoder) error {
+		return s.OneOf.Decode(d)
+	}); err != nil {
+		return errors.Wrap(err, "decode field OneOf")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "isAssigned":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := d.Bool()
+				s.IsAssigned = bool(v)
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"isAssigned\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UserGroupDetailUpdate")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUserGroupDetailUpdate) {
+					name = jsonFieldsNameOfUserGroupDetailUpdate[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UserGroupDetailUpdate) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UserGroupDetailUpdate) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes UserGroupDetailUpdateSum as json.
+func (s UserGroupDetailUpdateSum) Encode(e *jx.Encoder) {
+	switch s.Type {
+	case UserGroupDetailUpdateSum0UserGroupDetailUpdateSum:
+		s.UserGroupDetailUpdateSum0.Encode(e)
+	case UserGroupDetailUpdateSum1UserGroupDetailUpdateSum:
+		s.UserGroupDetailUpdateSum1.Encode(e)
+	}
+}
+
+func (s UserGroupDetailUpdateSum) encodeFields(e *jx.Encoder) {
+	switch s.Type {
+	case UserGroupDetailUpdateSum0UserGroupDetailUpdateSum:
+		s.UserGroupDetailUpdateSum0.encodeFields(e)
+	case UserGroupDetailUpdateSum1UserGroupDetailUpdateSum:
+		s.UserGroupDetailUpdateSum1.encodeFields(e)
+	}
+}
+
+// Decode decodes UserGroupDetailUpdateSum from json.
+func (s *UserGroupDetailUpdateSum) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UserGroupDetailUpdateSum to nil")
+	}
+	// Sum type fields.
+	if typ := d.Next(); typ != jx.Object {
+		return errors.Errorf("unexpected json type %q", typ)
+	}
+
+	var found bool
+	if err := d.Capture(func(d *jx.Decoder) error {
+		return d.ObjBytes(func(d *jx.Decoder, key []byte) error {
+			switch string(key) {
+			case "id":
+				match := UserGroupDetailUpdateSum0UserGroupDetailUpdateSum
+				if found && s.Type != match {
+					s.Type = ""
+					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				}
+				found = true
+				s.Type = match
+			case "name":
+				// Type-based discrimination: check if field has expected JSON type
+				if typ := d.Next(); typ != jx.String {
+					// Field exists but has wrong type, not a match for this variant
+					return d.Skip()
+				}
+				match := UserGroupDetailUpdateSum1UserGroupDetailUpdateSum
+				if found && s.Type != match {
+					s.Type = ""
+					return errors.Errorf("multiple oneOf matches: (%v, %v)", s.Type, match)
+				}
+				found = true
+				s.Type = match
+			}
+			return d.Skip()
+		})
+	}); err != nil {
+		return errors.Wrap(err, "capture")
+	}
+	if !found {
+		return errors.New("unable to detect sum type variant")
+	}
+	switch s.Type {
+	case UserGroupDetailUpdateSum0UserGroupDetailUpdateSum:
+		if err := s.UserGroupDetailUpdateSum0.Decode(d); err != nil {
+			return err
+		}
+	case UserGroupDetailUpdateSum1UserGroupDetailUpdateSum:
+		if err := s.UserGroupDetailUpdateSum1.Decode(d); err != nil {
+			return err
+		}
+	default:
+		return errors.Errorf("inferred invalid type: %s", s.Type)
+	}
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s UserGroupDetailUpdateSum) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UserGroupDetailUpdateSum) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UserGroupDetailUpdateSum0) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UserGroupDetailUpdateSum0) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		json.EncodeUUID(e, s.ID)
+	}
+}
+
+var jsonFieldsNameOfUserGroupDetailUpdateSum0 = [1]string{
+	0: "id",
+}
+
+// Decode decodes UserGroupDetailUpdateSum0 from json.
+func (s *UserGroupDetailUpdateSum0) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UserGroupDetailUpdateSum0 to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				v, err := json.DecodeUUID(d)
+				s.ID = v
+				if err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UserGroupDetailUpdateSum0")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUserGroupDetailUpdateSum0) {
+					name = jsonFieldsNameOfUserGroupDetailUpdateSum0[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UserGroupDetailUpdateSum0) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UserGroupDetailUpdateSum0) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode implements json.Marshaler.
+func (s *UserGroupDetailUpdateSum1) Encode(e *jx.Encoder) {
+	e.ObjStart()
+	s.encodeFields(e)
+	e.ObjEnd()
+}
+
+// encodeFields encodes fields.
+func (s *UserGroupDetailUpdateSum1) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+}
+
+var jsonFieldsNameOfUserGroupDetailUpdateSum1 = [1]string{
+	0: "name",
+}
+
+// Decode decodes UserGroupDetailUpdateSum1 from json.
+func (s *UserGroupDetailUpdateSum1) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode UserGroupDetailUpdateSum1 to nil")
+	}
+	var requiredBitSet [1]uint8
+
+	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
+		switch string(k) {
+		case "name":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		default:
+			return d.Skip()
+		}
+		return nil
+	}); err != nil {
+		return errors.Wrap(err, "decode UserGroupDetailUpdateSum1")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000001,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfUserGroupDetailUpdateSum1) {
+					name = jsonFieldsNameOfUserGroupDetailUpdateSum1[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
+	}
+
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s *UserGroupDetailUpdateSum1) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *UserGroupDetailUpdateSum1) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

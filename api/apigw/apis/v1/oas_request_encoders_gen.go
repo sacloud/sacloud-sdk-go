@@ -108,6 +108,34 @@ func encodeAddUserRequest(
 	return nil
 }
 
+func encodeCertificatesAcmeReissueRequest(
+	req *CertificatesAcme,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodePostCertificatesAcmeRequest(
+	req *CertificatesAcme,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeSubscribeRequest(
 	req *SubscriptionCreate,
 	r *http.Request,
@@ -235,15 +263,17 @@ func encodeUpdateUserRequest(
 }
 
 func encodeUpdateUserGroupRequest(
-	req jx.Raw,
+	req []UserGroupDetailUpdate,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
 	e := new(jx.Encoder)
 	{
-		if len(req) != 0 {
-			e.Raw(req)
+		e.ArrStart()
+		for _, elem := range req {
+			elem.Encode(e)
 		}
+		e.ArrEnd()
 	}
 	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)

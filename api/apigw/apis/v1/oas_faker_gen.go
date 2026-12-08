@@ -5,6 +5,7 @@ package v1
 import (
 	"time"
 
+	"github.com/go-faster/jx"
 	"github.com/google/uuid"
 )
 
@@ -15,15 +16,6 @@ func (s *AddCertificateBadRequest) SetFake() {
 		unwrapped.SetFake()
 	}
 	*s = AddCertificateBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddCertificateConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddCertificateConflict(unwrapped)
 }
 
 // SetFake set fake values.
@@ -54,21 +46,21 @@ func (s *AddCertificateInternalServerError) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *AddCertificateNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = AddCertificateNotFound(unwrapped)
+}
+
+// SetFake set fake values.
 func (s *AddCertificateUnauthorized) SetFake() {
 	var unwrapped ErrorSchema
 	{
 		unwrapped.SetFake()
 	}
 	*s = AddCertificateUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddCertificateUnprocessableEntity) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddCertificateUnprocessableEntity(unwrapped)
 }
 
 // SetFake set fake values.
@@ -476,7 +468,7 @@ func (s *BasicAuth) SetFake() {
 	}
 	{
 		{
-			s.Password = "string"
+			s.Password.SetFake()
 		}
 	}
 }
@@ -516,22 +508,6 @@ func (s *Certificate) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *CertificateDTO) SetFake() {
-	{
-		{
-			s.Certificates = nil
-			for i := 0; i < 0; i++ {
-				var elem Certificate
-				{
-					elem.SetFake()
-				}
-				s.Certificates = append(s.Certificates, elem)
-			}
-		}
-	}
-}
-
-// SetFake set fake values.
 func (s *CertificateDetails) SetFake() {
 	{
 		{
@@ -548,6 +524,142 @@ func (s *CertificateDetails) SetFake() {
 			s.ExpiredAt.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *CertificateEcdsa) SetFake() {
+	var variant []jx.Raw
+
+	{
+		variant = nil
+		for i := 0; i < 0; i++ {
+			var elem jx.Raw
+			{
+				elem = []byte("null")
+			}
+			variant = append(variant, elem)
+		}
+	}
+	s.SetAnyArray(variant)
+}
+
+// SetFake set fake values.
+func (s *CertificateRsa) SetFake() {
+	var variant []jx.Raw
+
+	{
+		variant = nil
+		for i := 0; i < 0; i++ {
+			var elem jx.Raw
+			{
+				elem = []byte("null")
+			}
+			variant = append(variant, elem)
+		}
+	}
+	s.SetAnyArray(variant)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcme) SetFake() {
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Sans = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Sans = append(s.Sans, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeReissueBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeReissueBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeReissueConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeReissueConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeReissueInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeReissueInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeReissueNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeReissueNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeReissueUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeReissueUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeRenewConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeRenewConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeRenewInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeRenewInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeRenewNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeRenewNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CertificatesAcmeRenewUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CertificatesAcmeRenewUnauthorized(unwrapped)
 }
 
 // SetFake set fake values.
@@ -922,12 +1034,138 @@ func (s *ErrorSchema) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *GetCertificates) SetFake() {
+	{
+		{
+			s.AutoIssueLimit.SetFake()
+		}
+	}
+	{
+		{
+			s.Certificates = nil
+			for i := 0; i < 0; i++ {
+				var elem GetCertificatesCertificatesItem
+				{
+					elem.SetFake()
+				}
+				s.Certificates = append(s.Certificates, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
 func (s *GetCertificatesBadRequest) SetFake() {
 	var unwrapped ErrorSchema
 	{
 		unwrapped.SetFake()
 	}
 	*s = GetCertificatesBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *GetCertificatesCertificatesItem) SetFake() {
+	{
+		{
+			s.ID.SetFake()
+		}
+	}
+	{
+		{
+			s.CreatedAt.SetFake()
+		}
+	}
+	{
+		{
+			s.UpdatedAt.SetFake()
+		}
+	}
+	{
+		{
+			s.Name.SetFake()
+		}
+	}
+	{
+		{
+			s.Rsa.SetFake()
+		}
+	}
+	{
+		{
+			s.Ecdsa.SetFake()
+		}
+	}
+	{
+		{
+			s.Type.SetFake()
+		}
+	}
+	{
+		{
+			s.Status.SetFake()
+		}
+	}
+	{
+		{
+			s.StatusMessage.SetFake()
+		}
+	}
+	{
+		{
+			s.Sans = nil
+			for i := 0; i < 0; i++ {
+				var elem string
+				{
+					elem = "string"
+				}
+				s.Sans = append(s.Sans, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *GetCertificatesCertificatesItemEcdsa) SetFake() {
+	var variant []jx.Raw
+
+	{
+		variant = nil
+		for i := 0; i < 0; i++ {
+			var elem jx.Raw
+			{
+				elem = []byte("null")
+			}
+			variant = append(variant, elem)
+		}
+	}
+	s.SetAnyArray(variant)
+}
+
+// SetFake set fake values.
+func (s *GetCertificatesCertificatesItemRsa) SetFake() {
+	var variant []jx.Raw
+
+	{
+		variant = nil
+		for i := 0; i < 0; i++ {
+			var elem jx.Raw
+			{
+				elem = []byte("null")
+			}
+			variant = append(variant, elem)
+		}
+	}
+	s.SetAnyArray(variant)
+}
+
+// SetFake set fake values.
+func (s *GetCertificatesCertificatesItemStatus) SetFake() {
+	*s = GetCertificatesCertificatesItemStatusValid
+}
+
+// SetFake set fake values.
+func (s *GetCertificatesCertificatesItemType) SetFake() {
+	*s = GetCertificatesCertificatesItemTypeAuto
 }
 
 // SetFake set fake values.
@@ -1937,7 +2175,7 @@ func (s *HmacAuth) SetFake() {
 	}
 	{
 		{
-			s.Secret = "string"
+			s.Secret.SetFake()
 		}
 	}
 }
@@ -1970,7 +2208,7 @@ func (s *IpRestrictionConfig) SetFake() {
 
 // SetFake set fake values.
 func (s *IpRestrictionConfigProtocols) SetFake() {
-	*s = IpRestrictionConfigProtocolsHTTPHTTPS
+	*s = IpRestrictionConfigProtocolsHTTPS
 }
 
 // SetFake set fake values.
@@ -2011,7 +2249,7 @@ func (s *Jwt) SetFake() {
 	}
 	{
 		{
-			s.Secret = "string"
+			s.Secret.SetFake()
 		}
 	}
 	{
@@ -2059,12 +2297,12 @@ func (s *ObjectStorageConfig) SetFake() {
 	}
 	{
 		{
-			s.AccessKeyID = "string"
+			s.AccessKeyID.SetFake()
 		}
 	}
 	{
 		{
-			s.SecretAccessKey = "string"
+			s.SecretAccessKey.SetFake()
 		}
 	}
 	{
@@ -2294,8 +2532,17 @@ func (s *OptCertificate) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *OptCertificateDetails) SetFake() {
-	var elem CertificateDetails
+func (s *OptCertificateEcdsa) SetFake() {
+	var elem CertificateEcdsa
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptCertificateRsa) SetFake() {
+	var elem CertificateRsa
 	{
 		elem.SetFake()
 	}
@@ -2323,6 +2570,42 @@ func (s *OptDateTime) SetFake() {
 // SetFake set fake values.
 func (s *OptDomain) SetFake() {
 	var elem Domain
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptGetCertificatesCertificatesItemEcdsa) SetFake() {
+	var elem GetCertificatesCertificatesItemEcdsa
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptGetCertificatesCertificatesItemRsa) SetFake() {
+	var elem GetCertificatesCertificatesItemRsa
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptGetCertificatesCertificatesItemStatus) SetFake() {
+	var elem GetCertificatesCertificatesItemStatus
+	{
+		elem.SetFake()
+	}
+	s.SetTo(elem)
+}
+
+// SetFake set fake values.
+func (s *OptGetCertificatesCertificatesItemType) SetFake() {
+	var elem GetCertificatesCertificatesItemType
 	{
 		elem.SetFake()
 	}
@@ -2672,15 +2955,6 @@ func (s *OptRouteHttpsRedirectStatusCode) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *OptRouteProtocols) SetFake() {
-	var elem RouteProtocols
-	{
-		elem.SetFake()
-	}
-	s.SetTo(elem)
-}
-
-// SetFake set fake values.
 func (s *OptServiceDetailAuthentication) SetFake() {
 	var elem ServiceDetailAuthentication
 	{
@@ -2868,6 +3142,33 @@ func (s *Plan) SetFake() {
 // SetFake set fake values.
 func (s *PlanMaxRequestsUnit) SetFake() {
 	*s = PlanMaxRequestsUnitSecond
+}
+
+// SetFake set fake values.
+func (s *PostCertificatesAcmeBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = PostCertificatesAcmeBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *PostCertificatesAcmeInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = PostCertificatesAcmeInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *PostCertificatesAcmeUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = PostCertificatesAcmeUnauthorized(unwrapped)
 }
 
 // SetFake set fake values.
@@ -3597,33 +3898,9 @@ func (s *RouteAuthorization) SetFake() {
 
 // SetFake set fake values.
 func (s *RouteAuthorizationDetail) SetFake() {
-	var variant RouteAuthorizationDetail0
-
-	{
-		variant.SetFake()
-	}
-	s.SetRouteAuthorizationDetail0(variant)
-}
-
-// SetFake set fake values.
-func (s *RouteAuthorizationDetail0) SetFake() {
 	{
 		{
-			s.IsACLEnabled.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *RouteAuthorizationDetail0IsACLEnabled) SetFake() {
-	*s = RouteAuthorizationDetail0IsACLEnabledFalse
-}
-
-// SetFake set fake values.
-func (s *RouteAuthorizationDetail1) SetFake() {
-	{
-		{
-			s.IsACLEnabled.SetFake()
+			s.IsACLEnabled = true
 		}
 	}
 	{
@@ -3638,11 +3915,6 @@ func (s *RouteAuthorizationDetail1) SetFake() {
 			}
 		}
 	}
-}
-
-// SetFake set fake values.
-func (s *RouteAuthorizationDetail1IsACLEnabled) SetFake() {
-	*s = RouteAuthorizationDetail1IsACLEnabledTrue
 }
 
 // SetFake set fake values.
@@ -3781,7 +4053,7 @@ func (s *RouteDetailHttpsRedirectStatusCode) SetFake() {
 
 // SetFake set fake values.
 func (s *RouteDetailProtocols) SetFake() {
-	*s = RouteDetailProtocolsHTTPHTTPS
+	*s = RouteDetailProtocolsHTTPS
 }
 
 // SetFake set fake values.
@@ -3791,7 +4063,7 @@ func (s *RouteHttpsRedirectStatusCode) SetFake() {
 
 // SetFake set fake values.
 func (s *RouteProtocols) SetFake() {
-	*s = RouteProtocolsHTTPHTTPS
+	*s = RouteProtocolsHTTPS
 }
 
 // SetFake set fake values.
@@ -5066,6 +5338,48 @@ func (s *UserGroupDetail) SetFake() {
 	{
 		{
 			s.IsAssigned = true
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *UserGroupDetailUpdate) SetFake() {
+	{
+		{
+			s.IsAssigned = true
+		}
+	}
+	{
+		{
+			s.OneOf.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *UserGroupDetailUpdateSum) SetFake() {
+	var variant UserGroupDetailUpdateSum0
+
+	{
+		variant.SetFake()
+	}
+	s.SetUserGroupDetailUpdateSum0(variant)
+}
+
+// SetFake set fake values.
+func (s *UserGroupDetailUpdateSum0) SetFake() {
+	{
+		{
+			s.ID = uuid.New()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *UserGroupDetailUpdateSum1) SetFake() {
+	{
+		{
+			s.Name.SetFake()
 		}
 	}
 }
