@@ -20,14 +20,12 @@ func asErrorSchema(p any) (*v1.ErrorSchema, int, bool) {
 	switch p := p.(type) {
 	case *v1.AddCertificateBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.AddCertificateConflict:
-		return (*v1.ErrorSchema)(p), http.StatusConflict, true
 	case *v1.AddCertificateInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.AddCertificateNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
 	case *v1.AddCertificateUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.AddCertificateUnprocessableEntity:
-		return (*v1.ErrorSchema)(p), http.StatusUnprocessableEntity, true
 	case *v1.AddDomainBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
 	case *v1.AddDomainConflict:
@@ -84,6 +82,24 @@ func asErrorSchema(p any) (*v1.ErrorSchema, int, bool) {
 		return (*v1.ErrorSchema)(p), http.StatusConflict, true
 	case *v1.AddUserInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.CertificatesAcmeReissueBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.CertificatesAcmeReissueConflict:
+		return (*v1.ErrorSchema)(p), http.StatusConflict, true
+	case *v1.CertificatesAcmeReissueInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.CertificatesAcmeReissueNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
+	case *v1.CertificatesAcmeReissueUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.CertificatesAcmeRenewConflict:
+		return (*v1.ErrorSchema)(p), http.StatusConflict, true
+	case *v1.CertificatesAcmeRenewInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.CertificatesAcmeRenewNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
+	case *v1.CertificatesAcmeRenewUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
 	case *v1.DeleteCertificateBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
 	case *v1.DeleteCertificateInternalServerError:
@@ -267,6 +283,12 @@ func asErrorSchema(p any) (*v1.ErrorSchema, int, bool) {
 	case *v1.GetUsersInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
 	case *v1.GetUsersUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.PostCertificatesAcmeBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.PostCertificatesAcmeInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.PostCertificatesAcmeUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
 	case *v1.SubscribeBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true

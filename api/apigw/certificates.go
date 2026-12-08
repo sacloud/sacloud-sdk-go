@@ -23,7 +23,7 @@ import (
 )
 
 type CertificateAPI interface {
-	List(ctx context.Context) ([]v1.Certificate, error)
+	List(ctx context.Context) ([]v1.GetCertificatesCertificatesItem, error)
 	Create(ctx context.Context, request *v1.Certificate) (*v1.Certificate, error)
 	Update(ctx context.Context, request *v1.Certificate, id uuid.UUID) error
 	Delete(ctx context.Context, id uuid.UUID) error
@@ -39,7 +39,7 @@ func NewCertificateOp(client *v1.Client) CertificateAPI {
 	return &certificateOp{client: client}
 }
 
-func (op *certificateOp) List(ctx context.Context) ([]v1.Certificate, error) {
+func (op *certificateOp) List(ctx context.Context) ([]v1.GetCertificatesCertificatesItem, error) {
 	res, err := errorFromDecodedResponse[v1.GetCertificatesOK]("Certificate.List", func() (any, error) { return op.client.GetCertificates(ctx) })
 	if err != nil {
 		return nil, err
@@ -54,9 +54,20 @@ func (op *certificateOp) Create(ctx context.Context, request *v1.Certificate) (*
 		return nil, err
 	}
 
+	// RSAとECDSAのどちらかが空配列で返ってくることがある。
+	// それは意図としては「未設定」の意味
+	// なので空のRSAやECDSAに変換しておく
 	c, ok := new(res.GetApigw()).GetCertificate().Get()
 	if !ok {
 		return nil, NewError("Certificate.Create", errors.New("response does not contain a certificate"))
+	}
+
+	if r, ok := c.GetRsa().Get(); !ok || r.IsAnyArray() {
+		c.Rsa.SetTo(rsa0)
+	}
+
+	if e, ok := c.GetEcdsa().Get(); !ok || e.IsAnyArray() {
+		c.Ecdsa.SetTo(ecdsa0)
 	}
 
 	return &c, nil
@@ -73,3 +84,20 @@ func (op *certificateOp) Delete(ctx context.Context, id uuid.UUID) error {
 		return op.client.DeleteCertificate(ctx, v1.DeleteCertificateParams{CertificateId: id})
 	})
 }
+
+var cert0 v1.CertificateDetails = func() (c v1.CertificateDetails) {
+	c.Cert.Reset()
+	c.Key.Reset()
+	c.ExpiredAt.Reset()
+	return
+}()
+
+var rsa0 v1.CertificateRsa = func() (r v1.CertificateRsa) {
+	r.SetCertificateDetails(cert0)
+	return
+}()
+
+var ecdsa0 v1.CertificateEcdsa = func() (e v1.CertificateEcdsa) {
+	e.SetCertificateDetails(cert0)
+	return
+}()
