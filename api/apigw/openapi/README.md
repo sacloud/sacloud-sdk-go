@@ -4,11 +4,11 @@ https://manual.sakura.ad.jp/api/cloud/apigw/
 
 APIゲートウェイのOpenAPI定義は単体としては正しく記述されていると認識しておりますが、我々の側で `ogen` の制約により一部の機能が正しく生成されないため、必要に応じて定義を加工して利用しています。
 
-- `"properties": null` で `ogen` が混乱するためこの記述は削っています
-- `"writeOnly": true` に `ogen` が対応していないため、必要に応じて削っています
-- discriminatorのない `oneOf` においては `ogen` のサポートが弱く、状況に応じて書き換えています
-- 逆に空配列を返しうる箇所には `oneOf` を明示的に補っています
-- プロパティや配列要素の型はOpenAPIとしては必須ではないのですが、 `ogen` では省略してしまうと `jx.Raw` 型にマッピングされてしまい取り扱いが困難なので、必要に応じて `"type":` を補っています
+- `"properties": null` で `ogen` が混乱するためこの記述は削除
+- `"writeOnly": true` に `ogen` が対応していないため、必要に応じて削除
+- discriminatorのない `oneOf` においては `ogen` のサポートが弱く、状況に応じて置換
+- 逆に空配列を返しうる箇所には `oneOf` を明示的に追補
+- プロパティや配列要素の型はOpenAPIとしては必須ではないのですが、 `ogen` では省略してしまうと `jx.Raw` 型にマッピングされてしまい取り扱いが困難なので、必要に応じて `"type":` を追補
 
 ```patch
 diff --git a/api/apigw/openapi/openapi.json b/api/apigw/openapi/openapi.json
