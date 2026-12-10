@@ -56,7 +56,7 @@ func (d *doer) Do(req *http.Request) (*http.Response, error) {
 	return pullThenCall(pull, req)
 }
 
-func newHttpRequestDoer(c *config) (HttpRequestDoer, error) {
+func newHttpRequestDoer(c *config) (*doer, error) {
 	var d doer
 	h := http.Client{
 		Transport: http.DefaultTransport.(*http.Transport).Clone(),

@@ -161,7 +161,7 @@ func (d *doer) inquireAccessTokenInternal(ctx context.Context, cfg *config) (*to
 	}
 }
 
-func (d *doer) newTokenResponse(ctx context.Context, cfg *config) (*tokenResponse, error) {
+func (d *doer) newTokenResponse(ctx context.Context, cfg *config) (*cachedTokenResponse, error) {
 	if k, err := cacheKey(cfg); err != nil {
 		return nil, err
 	} else {
@@ -282,9 +282,11 @@ func (r *tokenResponse) HTTPAuthorizationHeader() string {
 }
 
 func (c *cachedTokenResponse) isExpired() bool {
-	expiresIn := time.Duration(c.Token.ExpiresIn) * time.Second
-	expiresAt := c.CachedAt.Add(expiresIn)
-	return time.Now().Add(skew).After(expiresAt)
+	return time.Now().Add(skew).After(c.expiresAt())
+}
+
+func (c *cachedTokenResponse) expiresAt() time.Time {
+	return c.CachedAt.Add(time.Duration(c.Token.ExpiresIn) * time.Second)
 }
 
 func cacheKey(cfg *config) (string, error) {
@@ -361,7 +363,7 @@ func cacheFor(key string) *inMemoryCache {
 	return cache.(*inMemoryCache)
 }
 
-func (c *inMemoryCache) Transaction(yield func() (*cachedTokenResponse, error)) (res *tokenResponse, err error) {
+func (c *inMemoryCache) Transaction(yield func() (*cachedTokenResponse, error)) (res *cachedTokenResponse, err error) {
 	if c == nil {
 		err = NewErrorf("in-memory cache is nil")
 		return
@@ -371,7 +373,7 @@ func (c *inMemoryCache) Transaction(yield func() (*cachedTokenResponse, error)) 
 	defer c.Unlock()
 
 	if cached, ok := c.response.Get(); ok && !cached.isExpired() {
-		return &cached.Token, nil
+		return &cached, nil
 	}
 
 	obtained, err := yield()
@@ -384,9 +386,9 @@ func (c *inMemoryCache) Transaction(yield func() (*cachedTokenResponse, error)) 
 		return
 	}
 
-	res = &obtained.Token
+	res = obtained
 
-	if res.isFake {
+	if res.Token.isFake {
 		return
 	}
 
