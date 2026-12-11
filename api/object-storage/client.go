@@ -104,7 +104,8 @@ func NewSiteClientWithAPIRootURL(client saclient.ClientAPI, apiRootURL string, s
 	if err != nil {
 		return nil, err
 	}
-	u, err := url.JoinPath(apiRootURL, siteId, "v2")
+	sid := url.PathEscape(siteId)
+	u, err := url.JoinPath(apiRootURL, sid, "v2")
 	if err != nil {
 		return nil, err
 	}
