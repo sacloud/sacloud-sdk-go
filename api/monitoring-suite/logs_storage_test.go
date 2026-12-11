@@ -25,6 +25,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -67,6 +68,7 @@ func TestLogsStorageOp_List(t *testing.T) {
 		params := LogsStoragesListParams{}
 		_, err := api.List(ctx, params)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -101,6 +103,8 @@ func TestLogsStorageOp_Read(t *testing.T) {
 
 		_, err := api.Read(ctx, "12345")
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No LogStorage matches the given query.")
 	})
 }
@@ -169,6 +173,7 @@ func TestLogsStorageOp_Create(t *testing.T) {
 		actual, err := api.Create(ctx, createReq)
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid request body.")
 	})
 }
@@ -202,6 +207,7 @@ func TestLogsStorageOp_Update(t *testing.T) {
 		actual, err := api.Update(ctx, "0", updateReq)
 		require.Nil(t, actual)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -224,6 +230,7 @@ func TestLogsStorageOp_Delete(t *testing.T) {
 
 		err := api.Delete(ctx, "0")
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }
@@ -249,6 +256,7 @@ func TestLogsStorageOp_SetExpire(t *testing.T) {
 		result, err := api.SetExpire(ctx, "12345", 32)
 		require.Nil(t, result)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "invalid parameter")
 	})
 }
@@ -282,6 +290,7 @@ func TestLogsStorageOp_StatsDaily(t *testing.T) {
 		result, err := api.ReadDailyStats(ctx, "32768", &startDate, &endDate)
 		require.Nil(t, result)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "invalid parameter")
 	})
 }
@@ -310,6 +319,7 @@ func TestLogsStorageOp_StatsMonthly(t *testing.T) {
 		result, err := api.ReadMonthlyStats(ctx, "99999", 1999)
 		require.Nil(t, result)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "invalid parameter")
 	})
 }
@@ -345,6 +355,7 @@ func TestLogsStorageOp_ListKeys(t *testing.T) {
 		keys, err := api.ListKeys(ctx, "12345", nil, nil)
 		require.Nil(t, keys)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -371,6 +382,7 @@ func TestLogsStorageOp_CreateKey(t *testing.T) {
 		key, err := api.CreateKey(ctx, "12345", nil)
 		require.Nil(t, key)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -397,6 +409,7 @@ func TestLogsStorageOp_ReadKey(t *testing.T) {
 		key, err := api.ReadKey(ctx, "12345", uuid.New())
 		require.Nil(t, key)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -423,6 +436,7 @@ func TestLogsStorageOp_UpdateKey(t *testing.T) {
 		key, err := api.UpdateKey(ctx, "12345", uuid.New(), nil)
 		require.Nil(t, key)
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }
@@ -445,6 +459,7 @@ func TestLogsStorageOp_DeleteKey(t *testing.T) {
 
 		err := api.DeleteKey(ctx, "12345", uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusForbidden, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "request not authorized")
 	})
 }

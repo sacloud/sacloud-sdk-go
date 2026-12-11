@@ -24,6 +24,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -73,6 +74,8 @@ func TestMetricsRoutingOp_Read(t *testing.T) {
 		routing, err := api.Read(ctx, uuid.New())
 		require.Nil(t, routing)
 		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		require.ErrorContains(t, err, "No MetricsRouting matches the given query.")
 	})
 }
@@ -113,11 +116,14 @@ func TestMetricsRoutingOp_Create(t *testing.T) {
 
 		createReq := MetricsRoutingCreateParams{
 			MetricsStorageID: "0",
+			PublisherCode:    "32768",
+			Variant:          "test variant",
 		}
 		routing, err := api.Create(ctx, createReq)
 		require.Nil(t, routing)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -154,6 +160,7 @@ func TestMetricsRoutingOp_Update(t *testing.T) {
 		routing, err := api.Update(ctx, uuid.New(), updateReq)
 		require.Nil(t, routing)
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid update parameters.")
 	})
 }
@@ -176,6 +183,7 @@ func TestMetricsRoutingOp_Delete(t *testing.T) {
 
 		err := api.Delete(ctx, uuid.New())
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		require.ErrorContains(t, err, "Invalid delete request.")
 	})
 }

@@ -9,6 +9,7 @@ import (
 
 	objectstorage "github.com/sacloud/sacloud-sdk-go/api/object-storage"
 	v2 "github.com/sacloud/sacloud-sdk-go/api/object-storage/apis/v2"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -56,6 +57,7 @@ func TestPermissionList(t *testing.T) {
 		_, err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -77,6 +79,7 @@ func TestPermissionCreate(t *testing.T) {
 		_, err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), "test-permission", fakeControls())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -98,6 +101,16 @@ func TestPermissionRead(t *testing.T) {
 		_, err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), fakePermissionID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := permissionOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), fakePermissionID())
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -119,6 +132,7 @@ func TestPermissionUpdate(t *testing.T) {
 		_, err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), fakePermissionID(), "test-permission", fakeControls())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -134,6 +148,7 @@ func TestPermissionDelete(t *testing.T) {
 		err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakePermissionID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -158,6 +173,7 @@ func TestPermissionListAccessKeys(t *testing.T) {
 		_, err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).ListAccessKeys(t.Context(), fakePermissionID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -179,6 +195,7 @@ func TestPermissionCreateAccessKey(t *testing.T) {
 		_, err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).CreateAccessKey(t.Context(), fakePermissionID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -200,6 +217,7 @@ func TestPermissionReadAccessKey(t *testing.T) {
 		_, err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).ReadAccessKey(t.Context(), fakePermissionID(), fakeKeyID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -215,6 +233,7 @@ func TestPermissionDeleteAccessKey(t *testing.T) {
 		err := permissionOp(t, fakeBadRequest, http.StatusBadRequest).DeleteAccessKey(t.Context(), fakePermissionID(), fakeKeyID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

@@ -9,6 +9,7 @@ import (
 
 	"github.com/sacloud/sacloud-sdk-go/api/apprun"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apprun/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -46,10 +47,20 @@ func TestUserRead(t *testing.T) {
 		assert.Equal(t, expected, *actual)
 	})
 
-	t.Run("400", func(t *testing.T) {
+	t.Run("401", func(t *testing.T) {
 		_, err := userOp(t, fakeBadRequest(), http.StatusUnauthorized).Read(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := userOp(t, fakeBadRequest(), http.StatusNotFound).Read(t.Context())
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -66,9 +77,10 @@ func TestUserCreate(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := userOp(t, fakeBadRequest(), http.StatusUnauthorized).Create(t.Context())
+		_, err := userOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

@@ -9,6 +9,7 @@ import (
 
 	objectstorage "github.com/sacloud/sacloud-sdk-go/api/object-storage"
 	v2 "github.com/sacloud/sacloud-sdk-go/api/object-storage/apis/v2"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -56,10 +57,11 @@ func TestSiteList(t *testing.T) {
 		assert.Equal(t, expected, res)
 	})
 
-	t.Run("401", func(t *testing.T) {
-		_, err := siteOp(t, fakeBadRequest, http.StatusUnauthorized).List(t.Context())
+	t.Run("400", func(t *testing.T) {
+		_, err := siteOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -82,6 +84,16 @@ func TestSiteRead(t *testing.T) {
 		_, err := siteOp(t, fakeBadRequest, http.StatusUnauthorized).Read(t.Context(), fakeSiteID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := siteOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), fakeSiteID())
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -106,6 +118,7 @@ func TestSiteListPlans(t *testing.T) {
 		_, err := siteOp(t, fakeBadRequest, http.StatusBadRequest).ListPlans(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

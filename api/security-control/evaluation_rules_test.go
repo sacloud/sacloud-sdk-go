@@ -11,6 +11,7 @@ import (
 
 	sc "github.com/sacloud/sacloud-sdk-go/api/security-control"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/security-control/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -38,6 +39,7 @@ var fakeNotFound = map[string]any{
 func assertAPIError(t *testing.T, err error, method string, code int, detail string) {
 	t.Helper()
 	require.Error(t, err)
+	require.Equal(t, code, saclient.StatusCodeOf(err))
 	assert.ErrorContains(t, err, method)
 	assert.ErrorContains(t, err, fmt.Sprintf("API Error %d", code))
 	assert.ErrorContains(t, err, detail)
@@ -92,6 +94,7 @@ func TestEvaluationRulesOp_Read(t *testing.T) {
 		_, err := evaluationRulesOp(t, fakeNotFound, http.StatusNotFound).Read(t.Context(), "")
 
 		assertAPIError(t, err, "EvaluationRules.Read", http.StatusNotFound, "not_found")
+		require.True(t, saclient.IsNotFoundError(err))
 	})
 }
 

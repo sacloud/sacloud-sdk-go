@@ -57,6 +57,7 @@ func TestList(t *testing.T) {
 		actual, cursor, err := api.List(t.Context(), 0, nil)
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Nil(cursor)
 		assert.False(saclient.IsNotFoundError(err))
@@ -114,9 +115,15 @@ func TestCreate(t *testing.T) {
 		expected := apprun_test.Fake400Error()
 		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-		actual, err := api.Create(t.Context(), CreateParams{})
+		actual, err := api.Create(t.Context(), CreateParams{
+			CPU:                    1000,
+			Memory:                 512,
+			ScalingMode:            v1.ScalingModeManual,
+			RegistryPasswordAction: v1.RegistryPasswordActionKeep,
+		})
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 	})
@@ -148,6 +155,7 @@ func TestRead(t *testing.T) {
 		actual, err := api.Read(t.Context(), ver)
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 	})
@@ -173,6 +181,7 @@ func TestDelete(t *testing.T) {
 		err := api.Delete(t.Context(), ver)
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.True(saclient.IsNotFoundError(err))
 	})
 }

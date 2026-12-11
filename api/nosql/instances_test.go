@@ -9,6 +9,7 @@ import (
 
 	nosql "github.com/sacloud/sacloud-sdk-go/api/nosql"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/nosql/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -41,6 +42,7 @@ func TestInstanceGetVersion(t *testing.T) {
 		_, err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).GetVersion(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -60,6 +62,7 @@ func TestInstanceUpgradeVersion(t *testing.T) {
 		err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).UpgradeVersion(t.Context(), "4.0.1")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -84,6 +87,7 @@ func TestInstanceGetParameters(t *testing.T) {
 		_, err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).GetParameters(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -108,6 +112,7 @@ func TestInstanceSetParameters(t *testing.T) {
 		err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).SetParameters(t.Context(), params)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -128,6 +133,7 @@ func TestInstanceGetNodeHealth(t *testing.T) {
 		_, err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).GetNodeHealth(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -162,6 +168,7 @@ func TestInstanceAddNodes(t *testing.T) {
 		_, err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).AddNodes(t.Context(), nosql.Plan100GB, req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -191,6 +198,7 @@ func TestInstanceRecover(t *testing.T) {
 		_, err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).Recover(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -209,6 +217,7 @@ func TestInstanceRepair(t *testing.T) {
 		err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).Repair(t.Context(), "Incremental")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -227,6 +236,7 @@ func TestInstanceStart(t *testing.T) {
 		err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).Start(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -245,6 +255,7 @@ func TestInstanceStop(t *testing.T) {
 		err := instanceOp(t, fakeBadRequest, http.StatusBadRequest).Stop(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

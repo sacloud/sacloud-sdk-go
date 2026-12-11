@@ -13,6 +13,7 @@ import (
 	sm "github.com/sacloud/sacloud-sdk-go/api/secretmanager"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/secretmanager/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -53,6 +54,7 @@ func TestVaultOp_List(t *testing.T) {
 		_, err := vaultOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), new(0), new(0))
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -74,6 +76,16 @@ func TestVaultOp_Read(t *testing.T) {
 		_, err := vaultOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "unexpected status code")
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := vaultOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), "")
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -105,6 +117,7 @@ func TestVaultOp_Create(t *testing.T) {
 		})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -132,6 +145,7 @@ func TestVaultOp_Update(t *testing.T) {
 		})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -147,6 +161,7 @@ func TestVaultOp_Delete(t *testing.T) {
 		err := vaultOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }

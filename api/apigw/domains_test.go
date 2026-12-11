@@ -24,6 +24,7 @@ import (
 	apigw "github.com/sacloud/sacloud-sdk-go/api/apigw"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -63,6 +64,7 @@ func TestDomainList(t *testing.T) {
 		_, err := domOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -85,6 +87,7 @@ func TestDomainCreate(t *testing.T) {
 		_, err := domOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), &v1.Domain{DomainName: "example.com"})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -100,6 +103,7 @@ func TestDomainUpdate(t *testing.T) {
 		err := domOp(t, fakeBadRequest(), http.StatusBadRequest).Update(t.Context(), &v1.DomainPUT{}, uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -115,6 +119,7 @@ func TestDomainDelete(t *testing.T) {
 		err := domOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

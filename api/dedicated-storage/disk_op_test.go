@@ -10,6 +10,7 @@ import (
 
 	dedicatedstorage "github.com/sacloud/sacloud-sdk-go/api/dedicated-storage"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/dedicated-storage/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -56,6 +57,7 @@ func TestDiskCreateSnapshot(t *testing.T) {
 		_, err := diskOp(t, fakeBadRequest, http.StatusBadRequest).CreateSnapshot(t.Context(), 1, &req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -78,6 +80,7 @@ func TestDiskListSnapshots(t *testing.T) {
 		_, err := diskOp(t, fakeBadRequest, http.StatusBadRequest).ListSnapshots(t.Context(), 1)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -106,6 +109,7 @@ func TestDiskUpdateSnapshot(t *testing.T) {
 		_, err := diskOp(t, fakeBadRequest, http.StatusBadRequest).UpdateSnapshot(t.Context(), 1, 2, &req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -121,6 +125,7 @@ func TestDiskDeleteSnapshot(t *testing.T) {
 		err := diskOp(t, fakeBadRequest, http.StatusBadRequest).DeleteSnapshot(t.Context(), 1, 2)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -136,6 +141,7 @@ func TestDiskRestoreFromSnapshot(t *testing.T) {
 		err := diskOp(t, fakeBadRequest, http.StatusBadRequest).RestoreFromSnapshot(t.Context(), 1, 2)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -157,6 +163,7 @@ func TestDiskExpand(t *testing.T) {
 		err := diskOp(t, fakeBadRequest, http.StatusBadRequest).Expand(t.Context(), 1, &req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

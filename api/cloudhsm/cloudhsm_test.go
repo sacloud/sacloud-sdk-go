@@ -24,6 +24,7 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/cloudhsm"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/cloudhsm/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -65,7 +66,9 @@ func TestCloudHSMOp_Read(t *testing.T) {
 		cloudhsm, err := api.Read(t.Context(), "99999")
 		require.Nil(t, cloudhsm)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "not found")
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
+		require.ErrorContains(t, err, "No CloudHSM matches the given query")
 	})
 }
 
@@ -92,10 +95,14 @@ func TestCloudHSMOp_Create(t *testing.T) {
 		expected := newErrorResponse("Invalid request body.")
 		api := cloudHSMOp(t, expected, http.StatusUnprocessableEntity)
 
-		cloudhsm, err := api.Create(t.Context(), CloudHSMCreateParams{})
+		cloudhsm, err := api.Create(t.Context(), CloudHSMCreateParams{
+			Name:               "test HSM",
+			IPv4NetworkAddress: "192.168.100.0",
+		})
 		require.Nil(t, cloudhsm)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.Equal(t, http.StatusUnprocessableEntity, saclient.StatusCodeOf(err))
+		require.ErrorContains(t, err, "Invalid request body")
 	})
 }
 
@@ -122,10 +129,14 @@ func TestCloudHSMOp_Update(t *testing.T) {
 		expected := newErrorResponse("Invalid update parameters.")
 		api := cloudHSMOp(t, expected, http.StatusUnprocessableEntity)
 
-		cloudhsm, err := api.Update(t.Context(), "0", CloudHSMUpdateParams{})
+		cloudhsm, err := api.Update(t.Context(), "0", CloudHSMUpdateParams{
+			Name:               "test HSM",
+			IPv4NetworkAddress: "192.168.100.0",
+		})
 		require.Nil(t, cloudhsm)
 		require.Error(t, err)
-		require.ErrorContains(t, err, "invalid")
+		require.Equal(t, http.StatusUnprocessableEntity, saclient.StatusCodeOf(err))
+		require.ErrorContains(t, err, "Invalid update parameters")
 	})
 }
 
@@ -143,7 +154,8 @@ func TestCloudHSMOp_Delete(t *testing.T) {
 
 		err := api.Delete(t.Context(), "0")
 		require.Error(t, err)
-		require.ErrorContains(t, err, "not found")
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.ErrorContains(t, err, "Not found")
 	})
 }
 

@@ -9,6 +9,7 @@ import (
 	kms "github.com/sacloud/sacloud-sdk-go/api/kms"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/kms/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -49,6 +50,7 @@ func TestList(t *testing.T) {
 		_, err := op(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), new(0), new(0))
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -79,6 +81,7 @@ func TestCreate(t *testing.T) {
 		})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -100,6 +103,16 @@ func TestRead(t *testing.T) {
 		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "unexpected status code")
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := op(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), "")
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -125,6 +138,7 @@ func TestUpdate(t *testing.T) {
 		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), "", kms.UpdateParams{Name: "something"})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -146,6 +160,7 @@ func TestRotate(t *testing.T) {
 		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Rotate(t.Context(), "")
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -168,6 +183,7 @@ func TestChangeStatus(t *testing.T) {
 		_, err := op(t, fakeBadRequest, http.StatusBadRequest).ChangeStatus(t.Context(), "", v1.ChangeKeyStateRequestStatusActive)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -189,6 +205,7 @@ func TestScheduleDestruction(t *testing.T) {
 		_, err := op(t, fakeBadRequest, http.StatusBadRequest).ScheduleDestruction(t.Context(), "", 9)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code")
 	})
 }
@@ -208,10 +225,12 @@ func TestEncrypt(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := op(t, fakeBadRequest, http.StatusBadRequest).ScheduleDestruction(t.Context(), "", 9)
+		var ptr *saclient.Error
+		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Encrypt(t.Context(), "foo", []byte{}, v1.EncryptionRequestAlgoAes256Cbc)
 
 		require.Error(t, err)
-		assert.ErrorContains(t, err, "unexpected status code")
+		require.NotErrorAs(t, err, &ptr)
+		assert.ErrorContains(t, err, "<<details redacted>>")
 	})
 }
 
@@ -232,10 +251,12 @@ func TestDecrypt(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := op(t, fakeBadRequest, http.StatusBadRequest).ScheduleDestruction(t.Context(), "", 9)
+		var ptr *saclient.Error
+		_, err := op(t, fakeBadRequest, http.StatusBadRequest).Decrypt(t.Context(), "foo", "bar")
 
 		require.Error(t, err)
-		assert.ErrorContains(t, err, "unexpected status code")
+		require.NotErrorAs(t, err, &ptr)
+		assert.ErrorContains(t, err, "<<details redacted>>")
 	})
 }
 

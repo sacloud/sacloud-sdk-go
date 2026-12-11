@@ -58,6 +58,7 @@ func TestList(t *testing.T) {
 		actual, cursor, err := api.List(t.Context(), 0, nil)
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Nil(cursor)
 		assert.False(saclient.IsNotFoundError(err))
@@ -94,10 +95,12 @@ func TestCreate(t *testing.T) {
 		params := CreateParams{
 			Name:               "test-cluster",
 			ServicePrincipalID: "sp-123456789", // 12 chars
+			Ports:              []v1.ClusterLoadBalancerPort{},
 		}
 		actual, err := api.Create(t.Context(), params)
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 	})
@@ -132,6 +135,7 @@ func TestRead(t *testing.T) {
 		actual, err := api.Read(t.Context(), id)
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 	})
@@ -159,6 +163,7 @@ func TestReadLoadBalancer(t *testing.T) {
 		actual, err := api.ReadLoadBalancer(t.Context(), v1.ClusterID(uuid.New()))
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 	})
@@ -282,6 +287,7 @@ func TestUpdate(t *testing.T) {
 		err := api.Update(t.Context(), id, params)
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.True(saclient.IsNotFoundError(err))
 	})
 }
@@ -306,6 +312,7 @@ func TestDelete(t *testing.T) {
 		err := api.Delete(t.Context(), id)
 
 		assert.Error(err)
+		assert.Equal(int(expected.GetStatus()), saclient.StatusCodeOf(err))
 		assert.True(saclient.IsNotFoundError(err))
 	})
 }

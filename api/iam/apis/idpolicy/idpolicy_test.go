@@ -22,6 +22,7 @@ import (
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
 
@@ -61,6 +62,7 @@ func TestGetOrganizationIdPolicy(t *testing.T) {
 
 		actual, err := api.ReadOrganizationIdPolicy(t.Context())
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), detail)
 	})
@@ -98,6 +100,7 @@ func TestUpdateOrganizationIdPolicy(t *testing.T) {
 		}
 		actual, err := api.UpdateOrganizationIdPolicy(t.Context(), bindings)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), detail)
 	})

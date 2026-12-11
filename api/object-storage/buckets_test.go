@@ -10,6 +10,7 @@ import (
 
 	objectstorage "github.com/sacloud/sacloud-sdk-go/api/object-storage"
 	v2 "github.com/sacloud/sacloud-sdk-go/api/object-storage/apis/v2"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -53,10 +54,11 @@ func TestBucketList(t *testing.T) {
 		assert.Equal(t, expected, res)
 	})
 
-	t.Run("401", func(t *testing.T) {
-		_, err := bucketOp(t, fakeBadRequest, http.StatusUnauthorized).List(t.Context())
+	t.Run("400", func(t *testing.T) {
+		_, err := bucketOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -84,6 +86,7 @@ func TestBucketCreate(t *testing.T) {
 		})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -99,6 +102,7 @@ func TestBucketDelete(t *testing.T) {
 		err := bucketOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakeBucketName())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -121,6 +125,7 @@ func TestBucketExtraReadEncryption(t *testing.T) {
 		_, err := bucketExtraOp(t, fakeBadRequest, http.StatusUnauthorized).ReadEncryption(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -140,6 +145,7 @@ func TestBucketExtraEnableEncryption(t *testing.T) {
 		err := bucketExtraOp(t, fakeBadRequest, http.StatusBadRequest).EnableEncryption(t.Context(), fakeKeyID())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -155,6 +161,7 @@ func TestBucketExtraDisableEncryption(t *testing.T) {
 		err := bucketExtraOp(t, fakeBadRequest, http.StatusUnauthorized).DisableEncryption(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -179,6 +186,7 @@ func TestBucketExtraReadReplication(t *testing.T) {
 		_, err := bucketExtraOp(t, fakeBadRequest, http.StatusUnauthorized).ReadReplication(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -203,6 +211,7 @@ func TestBucketExtraEnableReplication(t *testing.T) {
 		_, err := bucketExtraOp(t, fakeBadRequest, http.StatusBadRequest).EnableReplication(t.Context(), fakeBucketName())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -218,6 +227,7 @@ func TestBucketExtraDisableReplication(t *testing.T) {
 		err := bucketExtraOp(t, fakeBadRequest, http.StatusUnauthorized).DisableReplication(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusUnauthorized, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -239,6 +249,7 @@ func TestBucketExtraReadPenalty(t *testing.T) {
 		_, err := bucketExtraOp(t, fakeBadRequest, http.StatusBadRequest).ReadPenalty(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -260,6 +271,7 @@ func TestBucketExtraReadUsage(t *testing.T) {
 		_, err := bucketExtraOp(t, fakeBadRequest, http.StatusBadRequest).ReadUsage(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -281,6 +293,7 @@ func TestBucketExtraReadQuota(t *testing.T) {
 		_, err := bucketExtraOp(t, fakeBadRequest, http.StatusBadRequest).ReadQuota(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

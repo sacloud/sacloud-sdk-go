@@ -12,6 +12,7 @@ import (
 	sc "github.com/sacloud/sacloud-sdk-go/api/security-control"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/security-control/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -89,6 +90,7 @@ func TestAutomatedActionsOp_Read(t *testing.T) {
 		_, err := automatedActionsOp(t, fakeNotFound, http.StatusNotFound).Read(t.Context(), "")
 
 		assertAPIError(t, err, "AutomatedActions.Read", http.StatusNotFound, "not_found")
+		require.True(t, saclient.IsNotFoundError(err))
 	})
 }
 

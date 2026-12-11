@@ -17,6 +17,7 @@ import (
 	networkingsuite "github.com/sacloud/sacloud-sdk-go/api/networking-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/sacloud/sacloud-sdk-go/srn"
 )
 
@@ -59,6 +60,7 @@ func TestSubnetList(t *testing.T) {
 		_, err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), fakeSubnetGroupSRN())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "unexpected status code: 400")
 	})
 }
@@ -81,6 +83,16 @@ func TestSubnetRead(t *testing.T) {
 		_, err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), fakeSubnetSRN())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("404", func(t *testing.T) {
+		_, err := subnetOp(t, fakeBadRequest, http.StatusNotFound).Read(t.Context(), fakeSubnetSRN())
+
+		require.Error(t, err)
+		require.Equal(t, http.StatusNotFound, saclient.StatusCodeOf(err))
+		require.True(t, saclient.IsNotFoundError(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -109,6 +121,7 @@ func TestSubnetCreate(t *testing.T) {
 		_, err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -137,6 +150,7 @@ func TestSubnetUpdate(t *testing.T) {
 		_, err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).Update(t.Context(), fakeSubnetSRN(), req)
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -152,6 +166,7 @@ func TestSubnetDelete(t *testing.T) {
 		err := subnetOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), fakeSubnetSRN())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }

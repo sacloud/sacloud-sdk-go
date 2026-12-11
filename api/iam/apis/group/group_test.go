@@ -69,6 +69,7 @@ func TestList(t *testing.T) {
 		params := ListParams{}
 		actual, err := api.List(t.Context(), params)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.False(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -97,6 +98,7 @@ func TestCreate(t *testing.T) {
 
 		actual, err := api.Create(t.Context(), "name", "description")
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -124,6 +126,7 @@ func TestGet(t *testing.T) {
 
 		actual, err := api.Read(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -156,6 +159,7 @@ func TestUpdate(t *testing.T) {
 
 		actual, err := api.Update(t.Context(), 123, "name", "description")
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})
@@ -179,6 +183,7 @@ func TestDelete(t *testing.T) {
 
 		err := api.Delete(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Contains(err.Error(), expected)
 	})
 }
@@ -209,6 +214,7 @@ func TestGetMemberships(t *testing.T) {
 
 		actual, err := api.ReadMemberships(t.Context(), 123)
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.True(saclient.IsNotFoundError(err))
 		assert.Contains(err.Error(), expected)
@@ -241,6 +247,7 @@ func TestUpdateMemberships(t *testing.T) {
 
 		actual, err := api.UpdateMemberships(t.Context(), 123, []int{1, 2})
 		assert.Error(err)
+		assert.Equal(res.Status, saclient.StatusCodeOf(err))
 		assert.Nil(actual)
 		assert.Contains(err.Error(), expected)
 	})

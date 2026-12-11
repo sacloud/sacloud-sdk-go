@@ -24,6 +24,7 @@ import (
 	apigw "github.com/sacloud/sacloud-sdk-go/api/apigw"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -75,6 +76,7 @@ func TestCertificateList(t *testing.T) {
 		_, err := certOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -97,6 +99,7 @@ func TestCertificateCreate(t *testing.T) {
 		_, err := certOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), &v1.Certificate{Name: v1.NewOptName("test-cert")})
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -112,6 +115,7 @@ func TestCertificateUpdate(t *testing.T) {
 		err := certOp(t, fakeBadRequest(), http.StatusBadRequest).Update(t.Context(), fakeCertificate(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
@@ -127,6 +131,7 @@ func TestCertificateDelete(t *testing.T) {
 		err := certOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), uuid.New())
 
 		require.Error(t, err)
+		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "bad request")
 	})
 }
