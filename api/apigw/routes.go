@@ -146,20 +146,20 @@ func (op *routeExtraOp) ReadAuthorization(ctx context.Context) (*v1.RouteAuthori
 func (op *routeExtraOp) DisableAuthorization(ctx context.Context) error {
 	return errorFromDecodedResponseE[v1.UpsertRouteAuthorizationNoContent]("RouteExtra.DisableAuthorization", func() (any, error) {
 		return op.client.UpsertRouteAuthorization(ctx, v1.NewOptRouteAuthorizationDetail(v1.RouteAuthorizationDetail{
-			Type:                      v1.RouteAuthorizationDetail0RouteAuthorizationDetail,
-			RouteAuthorizationDetail0: v1.RouteAuthorizationDetail0{IsACLEnabled: v1.RouteAuthorizationDetail0IsACLEnabledFalse},
+			IsACLEnabled: false,
 		}), v1.UpsertRouteAuthorizationParams{ServiceId: op.serviceId, RouteId: op.routeId})
 	})
 }
 
 func (op *routeExtraOp) EnableAuthorization(ctx context.Context, groups []v1.RouteAuthorization) error {
+	// minItems: 1 なので空を送ろうとするとencode error
+	if len(groups) < 1 {
+		return NewError("RouteExtra.EnableAuthorization", errors.New("groups must contain at least one item"))
+	}
 	return errorFromDecodedResponseE[v1.UpsertRouteAuthorizationNoContent]("RouteExtra.EnableAuthorization", func() (any, error) {
 		return op.client.UpsertRouteAuthorization(ctx, v1.NewOptRouteAuthorizationDetail(v1.RouteAuthorizationDetail{
-			Type: v1.RouteAuthorizationDetail1RouteAuthorizationDetail,
-			RouteAuthorizationDetail1: v1.RouteAuthorizationDetail1{
-				IsACLEnabled: v1.RouteAuthorizationDetail1IsACLEnabledTrue,
-				Groups:       groups,
-			},
+			IsACLEnabled: true,
+			Groups:       groups,
 		}), v1.UpsertRouteAuthorizationParams{ServiceId: op.serviceId, RouteId: op.routeId})
 	})
 }

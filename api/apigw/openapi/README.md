@@ -2,23 +2,28 @@ APIゲートウェイのOpenAPI定義は以下のページで公開されてい�
 
 https://manual.sakura.ad.jp/api/cloud/apigw/
 
-現状はv2.0.1を利用しています。
-それに加えてapigw-api-goでは、公開されている定義からogenが未サポートの機能を削除した定義を利用しています。
+APIゲートウェイのOpenAPI定義は単体としては正しく記述されていると認識しておりますが、我々の側で `ogen` の制約により一部の機能が正しく生成されないため、必要に応じて定義を加工して利用しています。
 
-## OpenAPI定義のdiff
+- `"properties": null` で `ogen` が混乱するためこの記述は削除
+- `"writeOnly": true` に `ogen` が対応していないため、必要に応じて削除
+- discriminatorのない `oneOf` においては `ogen` のサポートが弱く、状況に応じて置換
+- 逆に空配列を返しうる箇所には `oneOf` を明示的に追補
+- プロパティや配列要素の型はOpenAPIとしては必須ではないのですが、 `ogen` では省略してしまうと `jx.Raw` 型にマッピングされてしまい取り扱いが困難なので、必要に応じて `"type":` を追補
 
-以下の問題に対処するための暫定的な修正:
-
-- 現状ogenが複雑な`anyOf`を処理できないケース
-- 現状ogenが`array`に対する`default`を処理できないケース
-- CorsConfig/ObjectStorageConfigに対してogenがMergeエラーを出すので、要素が1つの`allOf`を削除
-- OpenAPI定義のtypo群 (typeつけわすれ/string型とinteger型の間違い/定義生成時に不具合によるおかしな指定)
-
-```diff
-diff --git a/openapi/orig-openapi.json b/openapi/openapi.json
-index 222cce1..fc2974f 100644
---- a/openapi/orig-openapi.json
-+++ b/openapi/openapi.json
+```patch
+diff --git a/api/apigw/openapi/openapi.json b/api/apigw/openapi/openapi.json
+index 1f797949..90efefee 100644
+--- a/api/apigw/openapi/openapi.json
++++ b/api/apigw/openapi/openapi.json
+@@ -1,7 +1,7 @@
+ {
+   "openapi": "3.0.3",
+   "info": {
+-    "version": "2.1.0",
++    "version": "2.1.0+patched@sdk",
+     "title": "API Gateway 正式版 APIドキュメント",
+     "contact": {
+       "name": "SAKURA internet Inc."
 @@ -98,6 +98,7 @@
                    ],
                    "properties": {
@@ -99,25 +104,23 @@ index 222cce1..fc2974f 100644
                        "properties": {
                          "responseTransformation": {
                            "$ref": "#/components/schemas/ResponseTransformation"
-@@ -1488,8 +1499,6 @@
-                   ],
+@@ -1069,6 +1080,7 @@
+           "content": {
+             "application/json": {
+               "schema": {
++                "type": "array",
+                 "items": {
+                   "$ref": "#/components/schemas/UserGroupDetailUpdate"
+                 }
+@@ -1489,7 +1501,6 @@
                    "properties": {
                      "apigw": {
--                      "type": "object",
+                       "type": "object",
 -                      "properties": null,
                        "$ref": "#/components/schemas/DomainDTO"
                      }
                    }
-@@ -1663,8 +1672,6 @@
-                   ],
-                   "properties": {
-                     "apigw": {
--                      "type": "object",
--                      "properties": null,
-                       "$ref": "#/components/schemas/CertificateDTO"
-                     }
-                   }
-@@ -1782,6 +1789,7 @@
+@@ -1890,6 +1901,7 @@
                    ],
                    "properties": {
                      "apigw": {
@@ -125,7 +128,7 @@ index 222cce1..fc2974f 100644
                        "properties": {
                          "plans": {
                            "type": "array",
-@@ -2058,11 +2066,13 @@
+@@ -2166,11 +2178,13 @@
              "content": {
                "application/json": {
                  "schema": {
@@ -139,7 +142,7 @@ index 222cce1..fc2974f 100644
                        "properties": {
                          "oidcs": {
                            "type": "array",
-@@ -2111,11 +2121,13 @@
+@@ -2219,11 +2233,13 @@
              "content": {
                "application/json": {
                  "schema": {
@@ -153,144 +156,76 @@ index 222cce1..fc2974f 100644
                        "properties": {
                          "oidc": {
                            "$ref": "#/components/schemas/OidcDetail"
-@@ -2384,8 +2396,6 @@
-       "OidcSummary": {
-         "description": "OIDC認証要約情報",
-         "type": "object",
--        "allOf": [
--          {
-             "properties": {
-               "id": {
-                 "type": "string",
-@@ -2400,8 +2410,6 @@
-                 "readOnly": true
-               }
-             }
--          }
--        ]
-       },
-       "Service": {
-         "description": "Service情報",
-@@ -2605,30 +2613,24 @@
-       "ServiceSummary": {
-         "description": "Service要約情報",
-         "type": "object",
--        "allOf": [
--          {
--            "properties": {
--              "id": {
--                "type": "string",
--                "format": "uuid",
--                "readOnly": true,
--                "description": "Entityを識別するためのID",
--                "example": "b69f7bfe-1d8f-48bb-8b85-b47359366e48"
--              },
--              "name": {
--                "$ref": "#/components/schemas/Name",
--                "description": "Service名<br>Service名は半角英数字およびアンダースコアのみを許可",
--                "example": "serviceName"
--              }
--            }
-+        "properties": {
-+          "id": {
-+            "type": "string",
-+            "format": "uuid",
-+            "readOnly": true,
-+            "description": "Entityを識別するためのID",
-+            "example": "b69f7bfe-1d8f-48bb-8b85-b47359366e48"
-+          },
-+          "name": {
-+            "$ref": "#/components/schemas/Name",
-+            "description": "Service名<br>Service名は半角英数字およびアンダースコアのみを許可",
-+             "example": "serviceName"
-           }
--        ]
-+        }
-       },
-       "CorsConfig": {
-         "description": "CORS設定",
-         "type": "object",
--        "allOf": [
--          {
-             "properties": {
-               "credentials": {
-                 "type": "boolean",
-@@ -2670,17 +2672,6 @@
-                   "CONNECT",
-                   "TRACE"
-                 ],
--                "default": [
--                  "GET",
--                  "POST",
--                  "PUT",
--                  "DELETE",
--                  "PATCH",
--                  "OPTIONS",
--                  "HEAD",
--                  "CONNECT",
--                  "TRACE"
--                ],
-                 "description": "CORS許可メソッド<br>未指定の場合は全メソッドを許可"
-               },
-               "accessControlAllowOrigins": {
-@@ -2700,14 +2691,10 @@
-                 "example": false
-               }
-             }
--          }
--        ]
-       },
-       "ObjectStorageConfig": {
-         "description": "Object Storage設定",
-         "type": "object",
--        "allOf": [
--          {
-             "properties": {
-               "bucketName": {
-                 "type": "string",
-@@ -2763,14 +2750,10 @@
-               "secretAccessKey",
+@@ -2867,8 +2883,6 @@
+               "bucketName",
+               "endpoint",
+               "region",
+-              "accessKeyID",
+-              "secretAccessKey",
                "useDocumentIndex"
              ]
--          }
--        ]
-       },
-       "IpRestrictionConfig": {
-         "type": "object",
-         "description": "IP制限",
--        "allOf": [
--          {
-             "properties": {
-               "protocols": {
-                 "type": "string",
-@@ -2810,8 +2793,6 @@
-               "restrictedBy",
-               "ips"
+           }
+@@ -3117,8 +3131,7 @@
+           },
+           {
+             "required": [
+-              "userName",
+-              "password"
++              "userName"
              ]
--          }
--        ]
-       },
-       "Route": {
-         "type": "object",
-@@ -2883,17 +2864,6 @@
-                   "GET",
-                   "POST"
-                 ],
--                "default": [
--                  "GET",
--                  "POST",
--                  "PUT",
--                  "DELETE",
--                  "PATCH",
--                  "OPTIONS",
--                  "HEAD",
--                  "CONNECT",
--                  "TRACE"
--                ],
-                 "description": "RouteにアクセスするためのHTTPメソッド<br>未指定の場合は全メソッドを許可<br>オブジェクトストレージ形式のサービスに紐づく場合は、GET・HEAD・OPTIONSメソッドのみを許可"
+           }
+         ]
+@@ -3163,7 +3176,6 @@
+           {
+             "required": [
+               "key",
+-              "secret",
+               "algorithm"
+             ]
+           }
+@@ -3195,8 +3207,7 @@
+           },
+           {
+             "required": [
+-              "userName",
+-              "secret"
++              "userName"
+             ]
+           }
+         ]
+@@ -3335,50 +3346,32 @@
+                 "example": "certificateName"
                },
-               "httpsRedirectStatusCode": {
-@@ -3249,32 +3219,6 @@
+               "rsa": {
+-                "type": "object",
+-                "description": "RSA証明書情報",
+-                "allOf": [
++                "oneOf": [
+                   {
++                    "type": "array",
++                    "maxItems": 0
++                  },
++                  {
++                    "type": "object",
++                    "description": "RSA証明書情報",
+                     "$ref": "#/components/schemas/CertificateDetails"
+                   }
+                 ]
+               },
+               "ecdsa": {
+-                "type": "object",
+-                "description": "ECDSA証明書情報",
+-                "allOf": [
++                "oneOf": [
+                   {
++                    "type": "array",
++                    "maxItems": 0
++                  },
++                  {
++                    "type": "object",
++                    "description": "ECDSA証明書情報",
+                     "$ref": "#/components/schemas/CertificateDetails"
+                   }
                  ]
                }
              }
@@ -323,7 +258,83 @@ index 222cce1..fc2974f 100644
            }
          ]
        },
-@@ -3451,9 +3395,6 @@
+@@ -3550,6 +3543,7 @@
+           {
+             "oneOf": [
+               {
++                "type": "object",
+                 "properties": {
+                   "id": {
+                     "type": "string",
+@@ -3563,6 +3557,7 @@
+                 ]
+               },
+               {
++                "type": "object",
+                 "properties": {
+                   "name": {
+                     "$ref": "#/components/schemas/Name",
+@@ -3605,46 +3600,22 @@
+       },
+       "RouteAuthorizationDetail": {
+         "type": "object",
+-        "oneOf": [
+-          {
+-            "type": "object",
+-            "properties": {
+-              "isACLEnabled": {
+-                "type": "boolean",
+-                "enum": [
+-                  false
+-                ],
+-                "description": "認可設定を無効にする"
+-              }
+-            },
+-            "required": [
+-              "isACLEnabled"
+-            ]
++        "properties": {
++          "isACLEnabled": {
++            "type": "boolean",
++            "description": "認可設定を有効にするかどうか"
+           },
+-          {
+-            "type": "object",
+-            "properties": {
+-              "isACLEnabled": {
+-                "type": "boolean",
+-                "enum": [
+-                  true
+-                ],
+-                "description": "認可設定を有効にする"
+-              },
+-              "groups": {
+-                "type": "array",
+-                "description": "認可するGroupのリスト",
+-                "items": {
+-                  "$ref": "#/components/schemas/RouteAuthorization"
+-                },
+-                "minItems": 1
+-              }
++          "groups": {
++            "type": "array",
++            "description": "認可するGroupのリスト",
++            "items": {
++              "$ref": "#/components/schemas/RouteAuthorization"
+             },
+-            "required": [
+-              "isACLEnabled",
+-              "groups"
+-            ]
++            "minItems": 1
+           }
++        },
++        "required": [
++          "isACLEnabled"
+         ]
+       },
+       "RouteAuthorizationDetailResponse": {
+@@ -3652,9 +3623,6 @@
          "properties": {
            "isACLEnabled": {
              "type": "boolean",
@@ -333,111 +344,12 @@ index 222cce1..fc2974f 100644
              "description": "認可設定が有効かどうか"
            },
            "groups": {
-@@ -3908,8 +3849,7 @@
-               },
-               "price": {
-                 "type": "string",
--                "minimum": 0,
--                "example": 1000,
-+                "example": "1000",
-                 "description": "価格"
-               },
-               "description": {
-@@ -4017,8 +3957,6 @@
-       "SubscriptionPlanResponse": {
-         "description": "料金プラン",
-         "type": "object",
--        "allOf": [
--          {
-             "properties": {
-               "planID": {
-                 "type": "string",
-@@ -4033,8 +3971,7 @@
-               },
-               "price": {
-                 "type": "string",
--                "minimum": 0,
--                "example": 1000,
-+                "example": "1000",
-                 "description": "価格"
-               },
-               "maxServices": {
-@@ -4066,10 +4003,9 @@
-                 "$ref": "#/components/schemas/Overage"
-               }
-             }
--          }
--        ]
+@@ -4268,6 +4236,7 @@
+         ]
        },
        "SubscriptionList": {
 +        "type": "object",
          "properties": {
            "subscriptions": {
              "type": "array",
-
-```
-
-## 生成されたコードのdiff
-
-以下の問題に対処するための暫定的な修正:
-
-- ogenが現状`writeOnly`を認識しない不具合に対するrequiredチェックの無効化
-- ecdsaフィールドのレスポンスの`{}`が`[]`に変換されてしまう問題
-
-```diff
-ddiff --git a/apis/v1/oas_json_gen.go b/apis/v1/oas_json_gen.go
-index a2aa88f..af4e80a 100644
---- a/apis/v1/oas_json_gen.go
-+++ b/apis/v1/oas_json_gen.go
-@@ -2574,7 +2574,7 @@ func (s *BasicAuth) Decode(d *jx.Decoder) error {
-        // Validate required fields.
-        var failures []validate.FieldError
-        for i, mask := range [1]uint8{
--               0b00011000,
-+               0b00001000,
-        } {
-                if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-                        // Mask only required fields and check equality to mask using XOR.
-@@ -2920,7 +2920,13 @@ func (s *CertificateDetails) Decode(d *jx.Decoder) error {
-                }
-                return nil
-        }); err != nil {
--               return errors.Wrap(err, "decode CertificateDetails")
-+               // ecdsaを指定していない場合には{}が返ってくるはずだが、現状APIの裏側で変換する処理が入ってしまい[]が返ってくるので、
-+               // 修正されるまでそれを無視する
-+               if errArr := d.Arr(func(d *jx.Decoder) error { return nil }); errArr == nil {
-+                       return nil
-+               } else {
-+                       return errors.Wrap(err, "decode CertificateDetails")
-+               }
-        }
-
-        return nil
-@@ -10340,7 +10340,7 @@ func (s *HmacAuth) Decode(d *jx.Decoder) error {
-        // Validate required fields.
-        var failures []validate.FieldError
-        for i, mask := range [1]uint8{
--               0b00011000,
-+               0b00001000,
-        } {
-                if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-                        // Mask only required fields and check equality to mask using XOR.
-@@ -10779,7 +10779,7 @@ func (s *Jwt) Decode(d *jx.Decoder) error {
-        // Validate required fields.
-        var failures []validate.FieldError
-        for i, mask := range [1]uint8{
--               0b00111000,
-+               0b00101000,
-        } {
-                if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-                        // Mask only required fields and check equality to mask using XOR.
-@@ -11060,7 +11060,7 @@ func (s *ObjectStorageConfig) Decode(d *jx.Decoder) error {
-        // Validate required fields.
-        var failures []validate.FieldError
-        for i, mask := range [1]uint8{
--               0b01111101,
-+               0b01001101,
-        } {
-                if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
-                        // Mask only required fields and check equality to mask using XOR.
 ```

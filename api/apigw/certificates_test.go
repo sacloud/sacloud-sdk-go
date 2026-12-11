@@ -20,6 +20,7 @@ import (
 	"os"
 	"testing"
 
+	"github.com/go-faster/jx"
 	"github.com/google/uuid"
 	apigw "github.com/sacloud/sacloud-sdk-go/api/apigw"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apigw/apis/v1"
@@ -47,14 +48,18 @@ func fakeCertificate() *v1.Certificate {
 	crtEcdsa, _ := os.ReadFile("./testdata/ecdsa.crt")
 	keyEcdsa, _ := os.ReadFile("./testdata/ecdsa.key")
 	item.Name = v1.NewOptName("test-cert")
-	item.Rsa = v1.NewOptCertificateDetails(v1.CertificateDetails{
+	var rsa v1.CertificateRsa
+	rsa.SetCertificateDetails(v1.CertificateDetails{
 		Cert: v1.NewOptString(string(crtRsa)),
 		Key:  v1.NewOptString(string(keyRsa)),
 	})
-	item.Ecdsa = v1.NewOptCertificateDetails(v1.CertificateDetails{
+	item.Rsa = v1.NewOptCertificateRsa(rsa)
+	var ecdsa v1.CertificateEcdsa
+	ecdsa.SetCertificateDetails(v1.CertificateDetails{
 		Cert: v1.NewOptString(string(crtEcdsa)),
 		Key:  v1.NewOptString(string(keyEcdsa)),
 	})
+	item.Ecdsa = v1.NewOptCertificateEcdsa(ecdsa)
 	return &item
 }
 
@@ -62,7 +67,17 @@ func TestCertificateList(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
 		var resBody v1.GetCertificatesOK
 		resBody.SetFake()
-		resBody.Apigw.Certificates = []v1.Certificate{*fakeCertificate()}
+		var item v1.GetCertificatesCertificatesItem
+		item.SetFake()
+		crtRsa, _ := os.ReadFile("./testdata/rsa.crt")
+		crtEcdsa, _ := os.ReadFile("./testdata/ecdsa.crt")
+		var rsa v1.GetCertificatesCertificatesItemRsa
+		rsa.SetCertificateDetails(v1.CertificateDetails{Cert: v1.NewOptString(string(crtRsa))})
+		item.Rsa = v1.NewOptGetCertificatesCertificatesItemRsa(rsa)
+		var ecdsa v1.GetCertificatesCertificatesItemEcdsa
+		ecdsa.SetCertificateDetails(v1.CertificateDetails{Cert: v1.NewOptString(string(crtEcdsa))})
+		item.Ecdsa = v1.NewOptGetCertificatesCertificatesItemEcdsa(ecdsa)
+		resBody.Apigw.Certificates = []v1.GetCertificatesCertificatesItem{item}
 		expected := jsonify(t, resBody.Apigw.Certificates)
 
 		res, err := certOp(t, &resBody).List(t.Context())
@@ -93,6 +108,50 @@ func TestCertificateCreate(t *testing.T) {
 		require.NoError(t, err)
 		require.NotNil(t, actual)
 		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("RSA only", func(t *testing.T) {
+		var cert v1.Certificate
+		cert = *fakeCertificate()
+		var e v1.CertificateEcdsa
+		e.SetAnyArray(make([]jx.Raw, 0))
+		cert.SetEcdsa(v1.NewOptCertificateEcdsa(e))
+		resBody := v1.AddCertificateCreated{Apigw: v1.AddCertificateCreatedApigw{Certificate: v1.NewOptCertificate(cert)}}
+
+		actual, err := certOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Certificate{Name: v1.NewOptName("test-cert")})
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		rsa, ok := actual.GetRsa().Get()
+		require.True(t, ok, "rsa should be present")
+		assert.True(t, rsa.IsCertificateDetails(), "rsa should not be empty")
+		ecdsa, ok := actual.GetEcdsa().Get()
+		require.True(t, ok, "ecdsa should be present")
+		details, ok := ecdsa.GetCertificateDetails()
+		assert.True(t, ok, "ecdsa should have certificate details")
+		assert.False(t, details.GetCert().IsSet(), "ecdsa certificate details should not have cert set")
+	})
+
+	t.Run("ECDSA only", func(t *testing.T) {
+		var cert v1.Certificate
+		cert = *fakeCertificate()
+		var r v1.CertificateRsa
+		r.SetAnyArray(make([]jx.Raw, 0))
+		cert.SetRsa(v1.NewOptCertificateRsa(r))
+		resBody := v1.AddCertificateCreated{Apigw: v1.AddCertificateCreatedApigw{Certificate: v1.NewOptCertificate(cert)}}
+
+		actual, err := certOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Certificate{Name: v1.NewOptName("test-cert")})
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		ecdsa, ok := actual.GetEcdsa().Get()
+		require.True(t, ok)
+		assert.True(t, ecdsa.IsCertificateDetails(), "ecdsa should not be empty")
+		rsa, ok := actual.GetRsa().Get()
+		require.True(t, ok, "rsa should be present")
+		details, ok := rsa.GetCertificateDetails()
+		assert.True(t, ok, "rsa should have certificate details")
+		assert.False(t, details.GetCert().IsSet(), "rsa certificate details should not have cert set")
 	})
 
 	t.Run("400", func(t *testing.T) {
@@ -152,16 +211,20 @@ func TestCertificateAPI(t *testing.T) {
 	keyRsa, _ := os.ReadFile("./testdata/rsa.key")
 	crtEcdsa, _ := os.ReadFile("./testdata/ecdsa.crt")
 	keyEcdsa, _ := os.ReadFile("./testdata/ecdsa.key")
+	var rsa v1.CertificateRsa
+	rsa.SetCertificateDetails(v1.CertificateDetails{
+		Cert: v1.NewOptString(string(crtRsa)),
+		Key:  v1.NewOptString(string(keyRsa)),
+	})
+	var ecdsa v1.CertificateEcdsa
+	ecdsa.SetCertificateDetails(v1.CertificateDetails{
+		Cert: v1.NewOptString(string(crtEcdsa)),
+		Key:  v1.NewOptString(string(keyEcdsa)),
+	})
 	certArg := v1.Certificate{
-		Name: v1.NewOptName("test-cert"),
-		Rsa: v1.NewOptCertificateDetails(v1.CertificateDetails{
-			Cert: v1.NewOptString(string(crtRsa)),
-			Key:  v1.NewOptString(string(keyRsa)),
-		}),
-		Ecdsa: v1.NewOptCertificateDetails(v1.CertificateDetails{
-			Cert: v1.NewOptString(string(crtEcdsa)),
-			Key:  v1.NewOptString(string(keyEcdsa)),
-		}),
+		Name:  v1.NewOptName("test-cert"),
+		Rsa:   v1.NewOptCertificateRsa(rsa),
+		Ecdsa: v1.NewOptCertificateEcdsa(ecdsa),
 	}
 
 	cert, err := certOp.Create(ctx, &certArg)

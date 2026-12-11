@@ -16,7 +16,6 @@ package apigw
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 
 	"github.com/google/uuid"
@@ -118,26 +117,30 @@ func (op *userExtraOp) ListGroup(ctx context.Context) ([]v1.UserGroupDetail, err
 }
 
 func (op *userExtraOp) UpdateGroup(ctx context.Context, groupIdOrName string, isAssigned bool) error {
-	var req []byte
+	var req []v1.UserGroupDetailUpdate
 	idOrName, err := uuid.Parse(groupIdOrName)
 	if err != nil {
-		temp := []struct {
-			IsAssigned bool   `json:"isAssigned"`
-			Name       string `json:"name"`
-		}{{
-			isAssigned,
-			groupIdOrName,
-		}}
-		req, _ = json.Marshal(temp)
+		var name v1.Name
+		var s1 v1.UserGroupDetailUpdateSum1
+		var update v1.UserGroupDetailUpdate
+		var sum v1.UserGroupDetailUpdateSum
+
+		name = v1.Name(groupIdOrName)
+		s1.SetName(name)
+		sum = v1.NewUserGroupDetailUpdateSum1UserGroupDetailUpdateSum(s1)
+		update.SetIsAssigned(isAssigned)
+		update.SetOneOf(sum)
+		req = append(req, update)
 	} else {
-		temp := []struct {
-			IsAssigned bool      `json:"isAssigned"`
-			Id         uuid.UUID `json:"id"`
-		}{{
-			isAssigned,
-			idOrName,
-		}}
-		req, _ = json.Marshal(temp)
+		var s0 v1.UserGroupDetailUpdateSum0
+		var sum v1.UserGroupDetailUpdateSum
+		var update v1.UserGroupDetailUpdate
+
+		s0.SetID(idOrName)
+		sum = v1.NewUserGroupDetailUpdateSum0UserGroupDetailUpdateSum(s0)
+		update.SetIsAssigned(isAssigned)
+		update.SetOneOf(sum)
+		req = append(req, update)
 	}
 
 	return errorFromDecodedResponseE[v1.UpdateUserGroupNoContent]("UserExtra.UpdateGroup", func() (any, error) {

@@ -12,6 +12,18 @@ type AddRouteParams struct {
 	ServiceId uuid.UUID
 }
 
+// CertificatesAcmeReissueParams is parameters of certificatesAcmeReissue operation.
+type CertificatesAcmeReissueParams struct {
+	// CertificateID.
+	CertificateId uuid.UUID
+}
+
+// CertificatesAcmeRenewParams is parameters of certificatesAcmeRenew operation.
+type CertificatesAcmeRenewParams struct {
+	// CertificateID.
+	CertificateId uuid.UUID
+}
+
 // DeleteCertificateParams is parameters of deleteCertificate operation.
 type DeleteCertificateParams struct {
 	// CertificateID.

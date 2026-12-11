@@ -29,6 +29,14 @@ type AddUserRes interface {
 	addUserRes()
 }
 
+type CertificatesAcmeReissueRes interface {
+	certificatesAcmeReissueRes()
+}
+
+type CertificatesAcmeRenewRes interface {
+	certificatesAcmeRenewRes()
+}
+
 type DeleteCertificateRes interface {
 	deleteCertificateRes()
 }
@@ -135,6 +143,10 @@ type GetUserRes interface {
 
 type GetUsersRes interface {
 	getUsersRes()
+}
+
+type PostCertificatesAcmeRes interface {
+	postCertificatesAcmeRes()
 }
 
 type SubscribeRes interface {

@@ -32,7 +32,7 @@ func fakeUserDetail() *v1.UserDetail {
 	item.Tags = v1.Tags{"tag1", "tag2"}
 	item.Groups = []v1.Group{}
 	item.IpRestrictionConfig = v1.NewOptIpRestrictionConfig(v1.IpRestrictionConfig{
-		Protocols:    v1.IpRestrictionConfigProtocolsHTTPHTTPS,
+		Protocols:    v1.IpRestrictionConfigProtocolsHTTPS,
 		RestrictedBy: v1.IpRestrictionConfigRestrictedByAllowIps,
 		Ips:          []string{"192.0.2.1"},
 	})
@@ -215,7 +215,7 @@ func TestUserExtraReadAuth(t *testing.T) {
 
 func TestUserExtraUpdateAuth(t *testing.T) {
 	req := v1.UserAuthentication{
-		BasicAuth: v1.NewOptBasicAuth(v1.BasicAuth{UserName: "test-user", Password: "test-password"}),
+		BasicAuth: v1.NewOptBasicAuth(v1.BasicAuth{UserName: "test-user", Password: v1.NewOptString("test-password")}),
 	}
 
 	t.Run("204", func(t *testing.T) {
@@ -284,7 +284,7 @@ func TestUserExtraAPI(t *testing.T) {
 
 	groupOp := apigw.NewGroupOp(client)
 	createdGroup, err := groupOp.Create(ctx, &v1.Group{
-		Name: v1.NewOptName("test-group"), Tags: []string{"Test"}})
+		Name: v1.Name("test-group"), Tags: []string{"Test"}})
 	require.NoError(t, err)
 	testutil.Cleanup(t, func(ctx context.Context) {
 		err = groupOp.Delete(ctx, createdGroup.ID.Value)
@@ -301,13 +301,13 @@ func TestUserExtraAPI(t *testing.T) {
 	   assert.Equal(t, 0, len(groups))
 	*/
 
-	err = userExtraOp.UpdateGroup(ctx, string(createdGroup.Name.Value), true)
+	err = userExtraOp.UpdateGroup(ctx, string(createdGroup.Name), true)
 	assert.NoError(t, err)
 	err = userExtraOp.UpdateGroup(ctx, createdGroup.ID.Value.String(), false)
 	assert.NoError(t, err)
 
 	err = userExtraOp.UpdateAuth(ctx, v1.UserAuthentication{
-		BasicAuth: v1.NewOptBasicAuth(v1.BasicAuth{UserName: "test-user", Password: "test-password"}),
+		BasicAuth: v1.NewOptBasicAuth(v1.BasicAuth{UserName: "test-user", Password: v1.NewOptString("test-password")}),
 	})
 	assert.NoError(t, err)
 

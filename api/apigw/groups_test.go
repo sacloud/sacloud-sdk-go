@@ -75,7 +75,7 @@ func TestGroupCreate(t *testing.T) {
 		resBody := v1.AddGroupCreated{Apigw: v1.AddGroupCreatedApigw{Group: v1.NewOptGroup(group)}}
 		expected := jsonify(t, resBody.Apigw.Group.Value)
 
-		actual, err := grpOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Group{Name: v1.NewOptName("test-group")})
+		actual, err := grpOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Group{Name: v1.Name("test-group")})
 
 		require.NoError(t, err)
 		require.NotNil(t, actual)
@@ -83,7 +83,7 @@ func TestGroupCreate(t *testing.T) {
 	})
 
 	t.Run("400", func(t *testing.T) {
-		_, err := grpOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), &v1.Group{Name: v1.NewOptName("test-group")})
+		_, err := grpOp(t, fakeBadRequest(), http.StatusBadRequest).Create(t.Context(), &v1.Group{Name: v1.Name("test-group")})
 
 		require.Error(t, err)
 		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
@@ -160,7 +160,7 @@ func TestGroupAPI(t *testing.T) {
 	ctx := t.Context()
 	groupOp := apigw.NewGroupOp(client)
 
-	orig, err := groupOp.Create(ctx, &v1.Group{Name: v1.NewOptName("test-group"), Tags: []string{"Test"}})
+	orig, err := groupOp.Create(ctx, &v1.Group{Name: v1.Name("test-group"), Tags: []string{"Test"}})
 	require.NoError(t, err)
 
 	testutil.Cleanup(t, func(ctx context.Context) {
@@ -168,13 +168,13 @@ func TestGroupAPI(t *testing.T) {
 		assert.NoError(t, err)
 	})
 
-	err = groupOp.Update(ctx, &v1.Group{Name: v1.NewOptName("test-group-updated"), Tags: []string{"SDK"}}, orig.ID.Value)
+	err = groupOp.Update(ctx, &v1.Group{Name: v1.Name("test-group-updated"), Tags: []string{"SDK"}}, orig.ID.Value)
 	assert.NoError(t, err)
 
 	got, err := groupOp.Read(ctx, orig.ID.Value)
 	assert.NoError(t, err)
 	assert.Equal(t, orig.ID.Value, got.ID.Value)
-	assert.Equal(t, v1.Name("test-group-updated"), got.Name.Value)
+	assert.Equal(t, v1.Name("test-group-updated"), got.Name)
 
 	groups, err := groupOp.List(ctx)
 	assert.NoError(t, err)

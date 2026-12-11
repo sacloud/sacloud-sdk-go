@@ -1,15 +1,15 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "version": "2.0.1",
-    "title": "API Gateway APIドキュメント",
+    "version": "2.1.0+patched@sdk",
+    "title": "API Gateway 正式版 APIドキュメント",
     "contact": {
       "name": "SAKURA internet Inc."
     },
     "license": {
       "name": "Copyright(C) SAKURA internet Inc. all rights reserved."
     },
-    "description": "---\n「API Gateway」が提供するAPIの利用方法とサンプルを公開しております。\n# 基本的な使い方\n## APIキーの発行\nAPIを利用するためには、認証のための「APIキー」が必要です。事前にキーを発行しておきます。\nAPIキーは「ユーザーID」「パスワード」に相当する「トークン」と呼ばれる認証情報で構成されています。\n|   項目名   | APIキー発行時の項目名        | このドキュメント内での例             |\n|------------|------------------------------|--------------------------------------|\n| ユーザーID | アクセストークン(UUID)       | 01234567-89ab-cdef-0123-456789abcdef |\n| パスワード | アクセストークンシークレット | SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM |\n<div class=\"warning\">\n  <b>操作マニュアル</b><br />\n  <ul><li><a href=\"https://manual.sakura.ad.jp/cloud/api/apikey.html\">APIキー | さくらのクラウド ドキュメント</a></li></ul>\n</div>\n\n---\n# 利用例\n\nAPI Gatewayの利用を開始するには最低限、以下の登録が必要です。\n\n- 契約\n- アップストリーム（以下サービス）\n- エントリポイント（以下ルート）\n\n## 1.契約登録\n\n契約するプランによってサービス作成数等の制限とご利用料金に違いがあります。ご利用用途に合わせたプランをご選択ください。\n\n現在利用可能なプランを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/plans\n```\n\n取得できたプランのidを使用して、\n契約の登録をする場合は以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"planId\": \"{plan_id}\",\n               \"name\": \"example-subscription-1\"\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions\n```\n\n契約が完了すると、\n\n- サービス、ルートの作成、更新、削除\n- ユーザー、グループの作成、更新、削除\n- ルート認可の設定\n- リクエスト・レスポンス変換の設定\n- グループの所属設定\n- ユーザー認証情報の設定\n- 独自ドメイン・証明書の登録、更新、削除\n\nなどの操作が可能になります。\n\nまた、ご利用中のさくらクラウドアカウントの契約状況を確認するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions\n```\n\nご利用中の契約を解約する場合は以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X DELETE \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions/{subscription_id}\n```\n\n## 2.サービスの作成、取得\n\nサービスとはリクエストの転送先に関する情報です。\n選択したプランによって作成可能数が異なります。\n\nサービスを作成するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"name\": \"example-service-1\",\n               \"tags\": [\n                  \"tag1\",\n                  \"tag2\"\n               ],\n               \"protocol\": \"https\",\n               \"host\": \"xxx.example.jp\",\n               \"path\": \"/base\",\n               \"port\": 80,\n               \"retries\": 5,\n               \"connectTimeout\": 60000,\n               \"writeTimeout\": 60000,\n               \"readTimeout\": 60000,\n               \"authentication\": \"basic\",\n               \"subscription\": {\n                  \"id\": \"01234567-89ab-cdef-0123-456789abcdef\"\n               }\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services\n```\n\n上記で作成したサービスを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}\n```\n\n## 3.ルートの作成、取得\n\nルートとは作成したサービスに対するエントリポイントです。\n必ず、紐づくサービスが必要になります。\n\nルートを作成するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"name\": \"example-route-1\",\n               \"tags\": [\n                    \"tag1\",\n                    \"tag2\"\n               ],\n               \"protocols\": \"http,https\",\n               \"path\": \"/\",\n               \"methods\": [\n                    \"GET\",\n                    \"POST\"\n               ],\n               \"httpsRedirectStatusCode\": 426,\n               \"regexPriority\": 0,\n               \"stripPath\": false,\n               \"preserveHost\": true,\n               \"requestBuffering\": false,\n               \"responseBuffering\": false\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}/routes\n```\n\n上記で作成したルートを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}/routes/{route_id}\n```\n---\n"
+    "description": "---\n「API Gateway」が提供するAPIの利用方法とサンプルを公開しております。\n# 基本的な使い方\n## APIキーの発行\nAPIを利用するためには、認証のための「APIキー」が必要です。事前にキーを発行しておきます。\nAPIキーは「ユーザーID」「パスワード」に相当する「トークン」と呼ばれる認証情報で構成されています。\n|   項目名   | APIキー発行時の項目名        | このドキュメント内での例             |\n|------------|------------------------------|--------------------------------------|\n| ユーザーID | アクセストークン(UUID)       | 01234567-89ab-cdef-0123-456789abcdef |\n| パスワード | アクセストークンシークレット | SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM |\n<div class=\"warning\">\n  <b>操作マニュアル</b><br />\n  <ul><li><a href=\"https://manual.sakura.ad.jp/cloud/api/apikey.html\">APIキー | さくらのクラウド ドキュメント</a></li></ul>\n</div>\n\n---\n# 利用例\n\nAPI Gatewayの利用を開始するには最低限、以下の登録が必要です。\n\n- 契約\n- アップストリーム（以下サービス）\n- エントリポイント（以下ルート）\n\n## 1.契約登録\n\n契約するプランによってサービス作成数等の制限とご利用料金に違いがあります。ご利用用途に合わせたプランをご選択ください。\n\n現在利用可能なプランを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/plans\n```\n\n取得できたプランのidを使用して、\n契約の登録をする場合は以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"planId\": \"{plan_id}\",\n               \"name\": \"example-subscription-1\"\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions\n```\n\n契約が完了すると、\n\n- サービス、ルートの作成、更新、削除\n- ユーザー、グループの作成、更新、削除\n- ルート認可の設定\n- リクエスト・レスポンス変換の設定\n- グループの所属設定\n- ユーザー認証情報の設定\n- 独自ドメイン・証明書の登録、更新、削除\n\nなどの操作が可能になります。\n\nまた、ご利用中のさくらクラウドアカウントの契約状況を確認するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions\n```\n\nご利用中の契約を解約する場合は以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X DELETE \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions/{subscription_id}\n```\n\n## 2.サービスの作成、取得\n\nサービスとはリクエストの転送先に関する情報です。\n選択したプランによって作成可能数が異なります。\n\nサービスを作成するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"name\": \"example-service-1\",\n               \"tags\": [\n                  \"tag1\",\n                  \"tag2\"\n               ],\n               \"protocol\": \"https\",\n               \"host\": \"xxx.example.jp\",\n               \"path\": \"/base\",\n               \"port\": 80,\n               \"retries\": 5,\n               \"connectTimeout\": 60000,\n               \"writeTimeout\": 60000,\n               \"readTimeout\": 60000,\n               \"authentication\": \"basic\",\n               \"subscription\": {\n                  \"id\": \"01234567-89ab-cdef-0123-456789abcdef\"\n               }\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services\n```\n\n上記で作成したサービスを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}\n```\n\n## 3.ルートの作成、取得\n\nルートとは作成したサービスに対するエントリポイントです。\n必ず、紐づくサービスが必要になります。\n\nルートを作成するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"name\": \"example-route-1\",\n               \"tags\": [\n                    \"tag1\",\n                    \"tag2\"\n               ],\n               \"protocols\": \"https\",\n               \"path\": \"/\",\n               \"methods\": [\n                    \"GET\",\n                    \"POST\"\n               ],\n               \"httpsRedirectStatusCode\": 426,\n               \"regexPriority\": 0,\n               \"stripPath\": false,\n               \"preserveHost\": true,\n               \"requestBuffering\": false,\n               \"responseBuffering\": false\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}/routes\n```\n\n上記で作成したルートを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}/routes/{route_id}\n```\n---\n"
   },
   "servers": [
     {
@@ -1080,6 +1080,7 @@
           "content": {
             "application/json": {
               "schema": {
+                "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/UserGroupDetailUpdate"
                 }
@@ -1095,11 +1096,11 @@
           "400": {
             "$ref": "#/components/responses/BadRequestResponse"
           },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedResponse"
-          },
           "404": {
             "$ref": "#/components/responses/NotFoundResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
           },
           "500": {
             "$ref": "#/components/responses/ServerErrorResponse"
@@ -1499,6 +1500,7 @@
                   ],
                   "properties": {
                     "apigw": {
+                      "type": "object",
                       "$ref": "#/components/schemas/DomainDTO"
                     }
                   }
@@ -1642,11 +1644,8 @@
           "401": {
             "$ref": "#/components/responses/UnauthorizedResponse"
           },
-          "409": {
-            "$ref": "#/components/responses/ConflictResponse"
-          },
-          "422": {
-            "$ref": "#/components/responses/UnprocessableEntityResponse"
+          "404": {
+            "$ref": "#/components/responses/NotFoundResponse"
           },
           "500": {
             "$ref": "#/components/responses/ServerErrorResponse"
@@ -1672,12 +1671,47 @@
                   ],
                   "properties": {
                     "apigw": {
-                      "$ref": "#/components/schemas/CertificateDTO"
+                      "$ref": "#/components/schemas/GetCertificates"
                     }
                   }
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerErrorResponse"
+          }
+        }
+      }
+    },
+    "/certificates/acme": {
+      "post": {
+        "tags": [
+          "証明書"
+        ],
+        "summary": "AutoCertificate発行 API",
+        "description": "証明書を自動発行します。",
+        "operationId": "postCertificatesAcme",
+        "requestBody": {
+          "description": "証明書情報",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificatesAcme"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "成功時の返却値はありません。"
           },
           "400": {
             "$ref": "#/components/responses/BadRequestResponse"
@@ -1762,6 +1796,84 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFoundResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerErrorResponse"
+          }
+        }
+      }
+    },
+    "/certificates/{certificateId}/acme/renew": {
+      "post": {
+        "tags": [
+          "証明書"
+        ],
+        "summary": "AutoCertificate有効期限更新 API",
+        "description": "自動発行の証明書有効期限を更新します。",
+        "operationId": "certificatesAcmeRenew",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CertificateID"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "成功時の返却値はありません。"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerErrorResponse"
+          }
+        }
+      }
+    },
+    "/certificates/{certificateId}/acme/reissue": {
+      "post": {
+        "tags": [
+          "証明書"
+        ],
+        "summary": "AutoCertificate再発行 API",
+        "description": "証明書の識別名または証明書のSANに含めるドメインを更新します。",
+        "operationId": "certificatesAcmeReissue",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CertificateID"
+          }
+        ],
+        "requestBody": {
+          "description": "証明書情報",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificatesAcme"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "成功時の返却値はありません。"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictResponse"
           },
           "500": {
             "$ref": "#/components/responses/ServerErrorResponse"
@@ -2396,6 +2508,8 @@
       "OidcSummary": {
         "description": "OIDC認証要約情報",
         "type": "object",
+        "allOf": [
+          {
             "properties": {
               "id": {
                 "type": "string",
@@ -2410,6 +2524,8 @@
                 "readOnly": true
               }
             }
+          }
+        ]
       },
       "Service": {
         "description": "Service情報",
@@ -2613,24 +2729,30 @@
       "ServiceSummary": {
         "description": "Service要約情報",
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "readOnly": true,
-            "description": "Entityを識別するためのID",
-            "example": "b69f7bfe-1d8f-48bb-8b85-b47359366e48"
-          },
-          "name": {
-            "$ref": "#/components/schemas/Name",
-            "description": "Service名<br>Service名は半角英数字およびアンダースコアのみを許可",
-             "example": "serviceName"
+        "allOf": [
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "readOnly": true,
+                "description": "Entityを識別するためのID",
+                "example": "b69f7bfe-1d8f-48bb-8b85-b47359366e48"
+              },
+              "name": {
+                "$ref": "#/components/schemas/Name",
+                "description": "Service名<br>Service名は半角英数字およびアンダースコアのみを許可",
+                "example": "serviceName"
+              }
+            }
           }
-        }
+        ]
       },
       "CorsConfig": {
         "description": "CORS設定",
         "type": "object",
+        "allOf": [
+          {
             "properties": {
               "credentials": {
                 "type": "boolean",
@@ -2672,6 +2794,17 @@
                   "CONNECT",
                   "TRACE"
                 ],
+                "default": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "DELETE",
+                  "PATCH",
+                  "OPTIONS",
+                  "HEAD",
+                  "CONNECT",
+                  "TRACE"
+                ],
                 "description": "CORS許可メソッド<br>未指定の場合は全メソッドを許可"
               },
               "accessControlAllowOrigins": {
@@ -2691,10 +2824,14 @@
                 "example": false
               }
             }
+          }
+        ]
       },
       "ObjectStorageConfig": {
         "description": "Object Storage設定",
         "type": "object",
+        "allOf": [
+          {
             "properties": {
               "bucketName": {
                 "type": "string",
@@ -2746,23 +2883,23 @@
               "bucketName",
               "endpoint",
               "region",
-              "accessKeyID",
-              "secretAccessKey",
               "useDocumentIndex"
             ]
+          }
+        ]
       },
       "IpRestrictionConfig": {
         "type": "object",
         "description": "IP制限",
+        "allOf": [
+          {
             "properties": {
               "protocols": {
                 "type": "string",
                 "enum": [
-                  "http,https",
-                  "http",
                   "https"
                 ],
-                "example": "http,https",
+                "example": "https",
                 "description": "IP制限を設定するプロトコル"
               },
               "restrictedBy": {
@@ -2793,6 +2930,8 @@
               "restrictedBy",
               "ips"
             ]
+          }
+        ]
       },
       "Route": {
         "type": "object",
@@ -2819,11 +2958,9 @@
               "protocols": {
                 "type": "string",
                 "enum": [
-                  "http,https",
-                  "http",
                   "https"
                 ],
-                "example": "http,https",
+                "example": "https",
                 "description": "Routeにアクセスするためのプロトコル"
               },
               "path": {
@@ -2863,6 +3000,17 @@
                 "example": [
                   "GET",
                   "POST"
+                ],
+                "default": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "DELETE",
+                  "PATCH",
+                  "OPTIONS",
+                  "HEAD",
+                  "CONNECT",
+                  "TRACE"
                 ],
                 "description": "RouteにアクセスするためのHTTPメソッド<br>未指定の場合は全メソッドを許可<br>オブジェクトストレージ形式のサービスに紐づく場合は、GET・HEAD・OPTIONSメソッドのみを許可"
               },
@@ -2983,8 +3131,7 @@
           },
           {
             "required": [
-              "userName",
-              "password"
+              "userName"
             ]
           }
         ]
@@ -3029,7 +3176,6 @@
           {
             "required": [
               "key",
-              "secret",
               "algorithm"
             ]
           }
@@ -3061,8 +3207,7 @@
           },
           {
             "required": [
-              "userName",
-              "secret"
+              "userName"
             ]
           }
         ]
@@ -3201,19 +3346,27 @@
                 "example": "certificateName"
               },
               "rsa": {
-                "type": "object",
-                "description": "RSA証明書情報",
-                "allOf": [
+                "oneOf": [
                   {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  {
+                    "type": "object",
+                    "description": "RSA証明書情報",
                     "$ref": "#/components/schemas/CertificateDetails"
                   }
                 ]
               },
               "ecdsa": {
-                "type": "object",
-                "description": "ECDSA証明書情報",
-                "allOf": [
+                "oneOf": [
                   {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  {
+                    "type": "object",
+                    "description": "ECDSA証明書情報",
                     "$ref": "#/components/schemas/CertificateDetails"
                   }
                 ]
@@ -3221,6 +3374,16 @@
             }
           }
         ]
+      },
+      "CertificateAutoIssueLimit": {
+        "type": "object",
+        "properties": {
+          "autoIssueLimit": {
+            "type": "integer",
+            "description": "自動発行可能な証明書の上限数",
+            "example": 5
+          }
+        }
       },
       "CertificateDetails": {
         "type": "object",
@@ -3252,6 +3415,93 @@
             "readOnly": true
           }
         }
+      },
+      "CertificatesAcme": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "証明書の識別名<br>証明書名はUnicode文字、数字、ハイフン、アンダースコア、ピリオドのみ許可",
+            "example": "name"
+          },
+          "sans": {
+            "type": "array",
+            "description": "証明書の Subject Alternative Name (SAN) に設定するドメイン一覧 ワイルドカードドメイン（*.example.com）は指定不可\n",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "example1.com",
+              "example2.com"
+            ]
+          }
+        }
+      },
+      "GetCertificates": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CertificateAutoIssueLimit"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "certificates": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Certificate"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "description": "証明書のタイプ",
+                          "enum": [
+                            "auto",
+                            "manual"
+                          ],
+                          "example": "auto"
+                        },
+                        "status": {
+                          "type": "string",
+                          "description": "証明書の状態",
+                          "enum": [
+                            "valid",
+                            "expired",
+                            "issuing",
+                            "renewing",
+                            "issuance_failed",
+                            "renewal_failed"
+                          ],
+                          "example": "valid"
+                        },
+                        "statusMessage": {
+                          "type": "string",
+                          "description": "status が issuance_failed・renewal_failed の場合、詳細なステータスメッセージが返却される。\n"
+                        },
+                        "sans": {
+                          "type": "array",
+                          "description": "証明書の Subject Alternative Name (SAN) に設定するドメイン一覧 ワイルドカードドメイン（*.example.com）は指定不可\n",
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string"
+                          },
+                          "example": [
+                            "example1.com",
+                            "example2.com"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
       },
       "DomainDTO": {
         "type": "object",
@@ -3293,6 +3543,7 @@
           {
             "oneOf": [
               {
+                "type": "object",
                 "properties": {
                   "id": {
                     "type": "string",
@@ -3306,6 +3557,7 @@
                 ]
               },
               {
+                "type": "object",
                 "properties": {
                   "name": {
                     "$ref": "#/components/schemas/Name",
@@ -3347,46 +3599,23 @@
         ]
       },
       "RouteAuthorizationDetail": {
-        "oneOf": [
-          {
-            "type": "object",
-            "properties": {
-              "isACLEnabled": {
-                "type": "boolean",
-                "enum": [
-                  false
-                ],
-                "description": "認可設定を無効にする"
-              }
-            },
-            "required": [
-              "isACLEnabled"
-            ]
+        "type": "object",
+        "properties": {
+          "isACLEnabled": {
+            "type": "boolean",
+            "description": "認可設定を有効にするかどうか"
           },
-          {
-            "type": "object",
-            "properties": {
-              "isACLEnabled": {
-                "type": "boolean",
-                "enum": [
-                  true
-                ],
-                "description": "認可設定を有効にする"
-              },
-              "groups": {
-                "type": "array",
-                "description": "認可するGroupのリスト",
-                "items": {
-                  "$ref": "#/components/schemas/RouteAuthorization"
-                },
-                "minItems": 1
-              }
+          "groups": {
+            "type": "array",
+            "description": "認可するGroupのリスト",
+            "items": {
+              "$ref": "#/components/schemas/RouteAuthorization"
             },
-            "required": [
-              "isACLEnabled",
-              "groups"
-            ]
+            "minItems": 1
           }
+        },
+        "required": [
+          "isACLEnabled"
         ]
       },
       "RouteAuthorizationDetailResponse": {
@@ -3955,6 +4184,8 @@
       "SubscriptionPlanResponse": {
         "description": "料金プラン",
         "type": "object",
+        "allOf": [
+          {
             "properties": {
               "planID": {
                 "type": "string",
@@ -4001,6 +4232,8 @@
                 "$ref": "#/components/schemas/Overage"
               }
             }
+          }
+        ]
       },
       "SubscriptionList": {
         "type": "object",
@@ -4299,3 +4532,4 @@
     }
   }
 }
+
