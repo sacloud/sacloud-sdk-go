@@ -2,26 +2,159 @@ package eventbus_test
 
 import (
 	"context"
+	"net/http"
 	"os"
 	"testing"
 
 	eventbus "github.com/sacloud/sacloud-sdk-go/api/eventbus"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/eventbus/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
+func TestNewTriggerOp(t *testing.T) {
+	c := MockedClient(t, nil, http.StatusAccepted)
+	op := eventbus.NewTriggerOp(c)
+	require.NotNil(t, op)
+}
+
+func trigOp(t *testing.T, v any, s ...int) eventbus.TriggerAPI {
+	return eventbus.NewTriggerOp(MockedClient(t, &v, s...))
+}
+
+func fakeTriggerItem() v1.CommonServiceItem {
+	var item v1.CommonServiceItem
+	item.SetFake()
+	item.Provider.Class = v1.ProviderClassEventbustrigger
+	item.Settings = trigSettings
+	item.Tags = []string{"tag1", "tag2"}
+	return truncateTime(item)
+}
+
+func TestTriggerList(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		expected := jsonify(t, fakeTriggerItem())
+
+		res, err := trigOp(t, listResponse(expected)).List(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.NotEmpty(t, res)
+		assert.Len(t, res, 1)
+		assert.Equal(t, expected, res[0])
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := trigOp(t, fakeBadRequest(), http.StatusBadRequest).List(t.Context())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestTriggerRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		expected := jsonify(t, fakeTriggerItem())
+
+		actual, err := trigOp(t, readResponse(expected)).Read(t.Context(), expected.ID)
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := trigOp(t, fakeBadRequest(), http.StatusBadRequest).Read(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestTriggerCreate(t *testing.T) {
+	t.Run("201", func(t *testing.T) {
+		expected := jsonify(t, fakeTriggerItem())
+
+		actual, err := trigOp(t, createResponse(expected), http.StatusCreated).Create(t.Context(), createRequest(trigSettings))
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := trigOp(t, fakeBadRequest(), http.StatusBadRequest).
+			Create(t.Context(), createRequest(trigSettings))
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("invalid settings as Trigger", func(t *testing.T) {
+		_, err := trigOp(t, nil).Create(t.Context(), createRequest(pcSettings))
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "invalid settings as Trigger")
+	})
+}
+
+func TestTriggerUpdate(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		expected := jsonify(t, fakeTriggerItem())
+
+		actual, err := trigOp(t, updateResponse(expected)).Update(t.Context(), expected.ID, updateRequest(trigSettings))
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := trigOp(t, fakeBadRequest(), http.StatusBadRequest).
+			Update(t.Context(), "", updateRequest(trigSettings))
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+
+	t.Run("invalid settings as Trigger", func(t *testing.T) {
+		_, err := trigOp(t, nil).
+			Update(t.Context(), "", updateRequest(pcSettings))
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "invalid settings as Trigger")
+	})
+
+	t.Run("unset settings", func(t *testing.T) {
+		expected := jsonify(t, fakeTriggerItem())
+
+		actual, err := trigOp(t, updateResponse(expected)).Update(t.Context(), expected.ID, v1.UpdateCommonServiceItemRequest{})
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.Equal(t, &expected, actual)
+	})
+}
+
+func TestTriggerDelete(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		err := trigOp(t, deleteResponse(jsonify(t, fakeTriggerItem()))).Delete(t.Context(), "")
+
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := trigOp(t, fakeBadRequest(), http.StatusBadRequest).Delete(t.Context(), "")
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
 func TestTriggerAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN",
-		"SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_SIMPLE_NOTIFICATION_GROUP_ID")(t)
-
-	var theClient saclient.Client
-	client, err := eventbus.NewClient(&theClient)
-	require.NoError(t, err)
-
-	ctx := context.Background()
+	client := IntegratedClient(t)
+	ctx := t.Context()
 	pcOp := eventbus.NewProcessConfigurationOp(client)
 	triggerOp := eventbus.NewTriggerOp(client)
 	groupId := os.Getenv("SAKURA_SIMPLE_NOTIFICATION_GROUP_ID")
@@ -34,9 +167,10 @@ func TestTriggerAPI(t *testing.T) {
 	})
 	require.NoError(t, err)
 	pcId := pc.ID
-	defer func() {
-		_ = pcOp.Delete(ctx, pcId)
-	}()
+	testutil.Cleanup(t, func(c context.Context) {
+		err = pcOp.Delete(c, pcId)
+		assert.NoError(t, err)
+	})
 
 	resCreate, err := triggerOp.Create(ctx, v1.CreateCommonServiceItemRequest{
 		CommonServiceItem: v1.CreateCommonServiceItemRequestCommonServiceItem{
@@ -57,6 +191,10 @@ func TestTriggerAPI(t *testing.T) {
 	})
 	require.NoError(t, err)
 	triggerId := resCreate.ID
+	testutil.Cleanup(t, func(c context.Context) {
+		err = triggerOp.Delete(c, triggerId)
+		assert.NoError(t, err)
+	})
 
 	resList, err := triggerOp.List(ctx)
 	assert.NoError(t, err)
@@ -96,7 +234,4 @@ func TestTriggerAPI(t *testing.T) {
 	assert.Equal(t, ([]string)(nil), resRead.Settings.TriggerSettings.Types.Value)
 	assert.Equal(t, ([]v1.TriggerSettingsConditionsItem)(nil), resRead.Settings.TriggerSettings.Conditions.Value)
 	assert.Equal(t, []string{"tag1", "tag2"}, resRead.Tags)
-
-	err = triggerOp.Delete(ctx, triggerId)
-	require.NoError(t, err)
 }

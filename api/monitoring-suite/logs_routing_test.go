@@ -23,143 +23,154 @@ import (
 	"github.com/google/uuid"
 	. "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/monitoring-suite/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/stretchr/testify/require"
 )
 
 func TestLogRoutingOp_List(t *testing.T) {
-	expected := v1.PaginatedLogRoutingList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.LogRouting{TemplateLogRouting},
-	}
-	client := newTestClient(expected)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedLogRoutingList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.LogRouting{TemplateLogRouting},
+		}
+		client := newTestClient(t, expected)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	routings, err := api.List(ctx, LogsRoutingsListParams{})
-	require.NoError(t, err)
-	require.NotNil(t, routings)
-	require.Equal(t, 1, len(routings))
+		routings, err := api.List(ctx, LogsRoutingsListParams{})
+		require.NoError(t, err)
+		require.NotNil(t, routings)
+		require.Equal(t, 1, len(routings))
+	})
 }
 
 func TestLogRoutingOp_Read(t *testing.T) {
-	client := newTestClient(TemplateWrappedLogRouting)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedLogRouting)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	res, err := api.Read(ctx, uuid.New())
-	require.NoError(t, err)
-	require.NotNil(t, res)
-	require.Equal(t, TemplateWrappedLogRouting.GetID(), res.GetID())
-	require.Equal(t, TemplateWrappedLogRouting.GetPublisher(), res.GetPublisher())
-	require.Equal(t, TemplateWrappedLogRouting.GetLogStorage(), res.GetLogStorage())
-	require.Equal(t, TemplateWrappedLogRouting.GetResourceID(), res.GetResourceID())
-	require.Equal(t, TemplateWrappedLogRouting.GetVariant(), res.GetVariant())
-}
+		res, err := api.Read(ctx, uuid.New())
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedLogRouting.GetID(), res.GetID())
+		require.Equal(t, TemplateWrappedLogRouting.GetPublisher(), res.GetPublisher())
+		require.Equal(t, TemplateWrappedLogRouting.GetLogStorage(), res.GetLogStorage())
+		require.Equal(t, TemplateWrappedLogRouting.GetResourceID(), res.GetResourceID())
+		require.Equal(t, TemplateWrappedLogRouting.GetVariant(), res.GetVariant())
+	})
 
-func TestLogRoutingOp_Read_404(t *testing.T) {
-	expected := newErrorResponse(404, "No LogRouting matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No LogRouting matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	routing, err := api.Read(ctx, uuid.New())
-	require.Nil(t, routing)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Not Found")
+		routing, err := api.Read(ctx, uuid.New())
+		require.Nil(t, routing)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Not Found")
+	})
 }
 
 func TestLogRoutingOp_Create(t *testing.T) {
-	client := newTestClient(TemplateWrappedLogRouting, http.StatusCreated)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("201", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedLogRouting, http.StatusCreated)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	createReq := LogsRoutingCreateParams{
-		PublisherCode: "appliance",
-		Variant:       "variant",
-		LogStorageID:  "12345",
-	}
-	res, err := api.Create(ctx, createReq)
-	require.NoError(t, err)
-	require.NotNil(t, res)
-	require.Equal(t, TemplateWrappedLogRouting.GetID(), res.GetID())
-	require.Equal(t, TemplateWrappedLogRouting.GetPublisher(), res.GetPublisher())
-	require.Equal(t, TemplateWrappedLogRouting.GetLogStorage(), res.GetLogStorage())
-	require.Equal(t, TemplateWrappedLogRouting.GetResourceID(), res.GetResourceID())
-	require.Equal(t, TemplateWrappedLogRouting.GetVariant(), res.GetVariant())
-}
+		createReq := LogsRoutingCreateParams{
+			PublisherCode: "appliance",
+			Variant:       "variant",
+			LogStorageID:  "12345",
+		}
+		res, err := api.Create(ctx, createReq)
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedLogRouting.GetID(), res.GetID())
+		require.Equal(t, TemplateWrappedLogRouting.GetPublisher(), res.GetPublisher())
+		require.Equal(t, TemplateWrappedLogRouting.GetLogStorage(), res.GetLogStorage())
+		require.Equal(t, TemplateWrappedLogRouting.GetResourceID(), res.GetResourceID())
+		require.Equal(t, TemplateWrappedLogRouting.GetVariant(), res.GetVariant())
+	})
 
-func TestLogRoutingOp_Create_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid request body.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid request body.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	createReq := LogsRoutingCreateParams{}
-	routing, err := api.Create(ctx, createReq)
-	require.Nil(t, routing)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "invalid")
+		createReq := LogsRoutingCreateParams{}
+		routing, err := api.Create(ctx, createReq)
+		require.Nil(t, routing)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestLogRoutingOp_Update(t *testing.T) {
-	client := newTestClient(TemplateWrappedLogRouting)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedLogRouting)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	updateReq := LogsRoutingUpdateParams{
-		PublisherCode: new("appliance"),
-		Variant:       new("variant"),
-		LogStorageID:  new("12345"),
-	}
-	res, err := api.Update(ctx, uuid.New(), updateReq)
-	require.NoError(t, err)
-	require.NotNil(t, res)
-	require.Equal(t, TemplateWrappedLogRouting.GetID(), res.GetID())
-	require.Equal(t, TemplateWrappedLogRouting.GetPublisher(), res.GetPublisher())
-	require.Equal(t, TemplateWrappedLogRouting.GetLogStorage(), res.GetLogStorage())
-	require.Equal(t, TemplateWrappedLogRouting.GetResourceID(), res.GetResourceID())
-	require.Equal(t, TemplateWrappedLogRouting.GetVariant(), res.GetVariant())
-}
+		updateReq := LogsRoutingUpdateParams{
+			PublisherCode: new("appliance"),
+			Variant:       new("variant"),
+			LogStorageID:  new("12345"),
+		}
+		res, err := api.Update(ctx, uuid.New(), updateReq)
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		require.Equal(t, TemplateWrappedLogRouting.GetID(), res.GetID())
+		require.Equal(t, TemplateWrappedLogRouting.GetPublisher(), res.GetPublisher())
+		require.Equal(t, TemplateWrappedLogRouting.GetLogStorage(), res.GetLogStorage())
+		require.Equal(t, TemplateWrappedLogRouting.GetResourceID(), res.GetResourceID())
+		require.Equal(t, TemplateWrappedLogRouting.GetVariant(), res.GetVariant())
+	})
 
-func TestLogRoutingOp_Update_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid update parameters.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid update parameters.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	routing, err := api.Update(ctx, uuid.New(), LogsRoutingUpdateParams{})
-	require.Nil(t, routing)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid")
+		routing, err := api.Update(ctx, uuid.New(), LogsRoutingUpdateParams{})
+		require.Nil(t, routing)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid")
+	})
 }
 
 func TestLogRoutingOp_Delete(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, uuid.New())
-	require.NoError(t, err)
-}
+		err := api.Delete(ctx, uuid.New())
+		require.NoError(t, err)
+	})
 
-func TestLogRoutingOp_Delete_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid delete request.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid delete request.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewLogRoutingOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Bad Request")
+		err := api.Delete(ctx, uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Bad Request")
+	})
 }
 
 func TestLogRoutingIntegrated(t *testing.T) {
 	client, err := IntegratedClient(t)
 	require.NoError(t, err)
 	api := NewLogRoutingOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 
 	// obtain a sane publisher object
 	publisherOp := NewPublisherOp(client)
@@ -221,7 +232,7 @@ func TestLogRoutingIntegrated(t *testing.T) {
 	rid := created.GetUID()
 
 	// Delete
-	t.Cleanup(func() {
+	testutil.Cleanup(t, func(ctx context.Context) {
 		err := api.Delete(ctx, rid)
 		require.NoError(t, err)
 	})

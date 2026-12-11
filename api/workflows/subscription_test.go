@@ -17,6 +17,7 @@ package workflows_test
 import (
 	"context"
 	"log"
+	"net/http"
 	"os"
 	"testing"
 
@@ -28,10 +29,81 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func subscriptionOp(t *testing.T, response any, status ...int) workflows.SubscriptionAPI {
+	t.Helper()
+	return workflows.NewSubscriptionOp(MockedClient(t, response, status...))
+}
+
+func TestNewSubscriptionOp(t *testing.T) {
+	require.NotNil(t, subscriptionOp(t, nil))
+}
+
+func TestSubscriptionListPlans(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.ListPlansOK
+		response.SetFake()
+		response.Plans = []v1.ListPlansOKPlansItem{}
+		expected := jsonify(t, response)
+
+		result, err := subscriptionOp(t, &response).ListPlans(t.Context())
+
+		require.NoError(t, err)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := subscriptionOp(t, fakeBadRequest, http.StatusBadRequest).ListPlans(t.Context())
+		assertBadRequest(t, err)
+	})
+}
+
+func TestSubscriptionRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.ReadSubscriptionOK
+		response.SetFake()
+		expected := jsonify(t, response)
+
+		result, err := subscriptionOp(t, &response).Read(t.Context())
+
+		require.NoError(t, err)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := subscriptionOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context())
+		assertBadRequest(t, err)
+	})
+}
+
+func TestSubscriptionCreate(t *testing.T) {
+	request := v1.CreateSubscriptionReq{PlanId: 123}
+
+	t.Run("204", func(t *testing.T) {
+		err := subscriptionOp(t, nil, http.StatusNoContent).Create(t.Context(), request)
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := subscriptionOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), request)
+		assertBadRequest(t, err)
+	})
+}
+
+func TestSubscriptionDelete(t *testing.T) {
+	t.Run("204", func(t *testing.T) {
+		err := subscriptionOp(t, nil, http.StatusNoContent).Delete(t.Context())
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := subscriptionOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context())
+		assertBadRequest(t, err)
+	})
+}
+
 func TestMain(m *testing.M) {
 	// NOTE: 課金プランが設定されていないと多くのAPIが402を返すため、E2Eテストの前に設定しておく。
-	isE2ETest := os.Getenv("SAKURA_ACCESS_TOKEN") != "" && os.Getenv("SAKURA_ACCESS_TOKEN_SECRET") != ""
-	if isE2ETest {
+	if testutil.IsTestAcc() {
 		ctx := context.Background()
 
 		var theClient saclient.Client
@@ -59,14 +131,8 @@ func TestMain(m *testing.M) {
 }
 
 func TestSubscriptionAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
-
 	ctx := t.Context()
-
-	var theClient saclient.Client
-	client, err := workflows.NewClient(&theClient)
-	require.NoError(t, err)
-
+	client := IntegratedClient(t)
 	subscriptionAPI := workflows.NewSubscriptionOp(client)
 
 	// ListPlans

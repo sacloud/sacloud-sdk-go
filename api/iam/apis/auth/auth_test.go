@@ -21,13 +21,13 @@ import (
 	. "github.com/sacloud/sacloud-sdk-go/api/iam/apis/auth"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
 	iam_test "github.com/sacloud/sacloud-sdk-go/api/iam/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
+	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/stretchr/testify/require"
 )
 
 func setup(t *testing.T, v any, s ...int) (*require.Assertions, AuthAPI) {
 	assert := require.New(t)
-	client := iam_test.NewTestClient(v, s...)
+	client := iam_test.NewTestClient(t, v, s...)
 	api := NewAuthOp(client)
 	return assert, api
 }
@@ -38,131 +38,141 @@ func TestNewAuthOp(t *testing.T) {
 }
 
 func TestGetPasswordPolicy(t *testing.T) {
-	var expected v1.PasswordPolicy
-	expected.SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.PasswordPolicy
+		expected.SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ReadPasswordPolicy(t.Context())
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		actual, err := api.ReadPasswordPolicy(t.Context())
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestGetPasswordPolicy_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.ReadPasswordPolicy(t.Context())
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		actual, err := api.ReadPasswordPolicy(t.Context())
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestPutPasswordPolicy(t *testing.T) {
-	var expected v1.PasswordPolicy
-	expected.SetFake()
-	assert, api := setup(t, &expected)
-	var req v1.PasswordPolicy
-	req.SetFake()
+	t.Run("200", func(t *testing.T) {
+		var expected v1.PasswordPolicy
+		expected.SetFake()
+		assert, api := setup(t, &expected)
+		var req v1.PasswordPolicy
+		req.SetFake()
 
-	actual, err := api.UpdatePasswordPolicy(t.Context(), req)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		actual, err := api.UpdatePasswordPolicy(t.Context(), req)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestPutPasswordPolicy_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
-	var req v1.PasswordPolicy
-	req.SetFake()
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
+		var req v1.PasswordPolicy
+		req.SetFake()
 
-	actual, err := api.UpdatePasswordPolicy(t.Context(), req)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		actual, err := api.UpdatePasswordPolicy(t.Context(), req)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestGetAuthConditions(t *testing.T) {
-	var expected v1.AuthConditions
-	expected.SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.AuthConditions
+		expected.SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ReadAuthConditions(t.Context())
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		actual, err := api.ReadAuthConditions(t.Context())
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestGetAuthConditions_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.ReadAuthConditions(t.Context())
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		actual, err := api.ReadAuthConditions(t.Context())
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestPutAuthConditions(t *testing.T) {
-	var expected v1.AuthConditions
-	expected.SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.AuthConditions
+		expected.SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.UpdateAuthConditions(t.Context(), &expected)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		actual, err := api.UpdateAuthConditions(t.Context(), &expected)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestPutAuthConditions_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	expected := testutil.Random(128, testutil.CharSetAlphaNum)
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	res.SetDetail(expected)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		expected := super.Random(128, super.CharSetAlphaNum)
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		res.SetDetail(expected)
+		assert, api := setup(t, &res, res.Status)
 
-	var req v1.AuthConditions
-	req.SetFake()
-	actual, err := api.UpdateAuthConditions(t.Context(), &req)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), expected)
+		var req v1.AuthConditions
+		req.SetFake()
+		actual, err := api.UpdateAuthConditions(t.Context(), &req)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), expected)
+	})
 }
 
 func TestReadAuthContext(t *testing.T) {
-	var expected v1.ReadAuthContextOK
-	expected.SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadAuthContextOK
+		expected.SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ReadAuthContext(t.Context())
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(&expected, actual)
-}
+		actual, err := api.ReadAuthContext(t.Context())
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(&expected, actual)
+	})
 
-func TestReadAuthContext_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.ReadAuthContext(t.Context())
-	assert.Error(err)
-	assert.Nil(actual)
+		actual, err := api.ReadAuthContext(t.Context())
+		assert.Error(err)
+		assert.Nil(actual)
+	})
 }
 
 func TestIntegrated(t *testing.T) {

@@ -29,357 +29,381 @@ import (
 )
 
 func TestMetricsStorageOp_List(t *testing.T) {
-	expected := v1.PaginatedMetricsStorageList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.MetricsStorage{TemplateMetricsStorage},
-	}
-	client := newTestClient(expected)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedMetricsStorageList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.MetricsStorage{TemplateMetricsStorage},
+		}
+		client := newTestClient(t, expected)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	tanks, err := api.List(ctx, MetricsStorageListParams{Count: nil, From: nil})
-	require.NoError(t, err)
-	require.NotNil(t, tanks)
-	require.Equal(t, 1, len(tanks))
+		tanks, err := api.List(ctx, MetricsStorageListParams{Count: nil, From: nil})
+		require.NoError(t, err)
+		require.NotNil(t, tanks)
+		require.Equal(t, 1, len(tanks))
 
-	tank := tanks[0]
-	require.Equal(t, TemplateMetricsStorage.GetName(), tank.GetName())
-	require.Equal(t, TemplateMetricsStorage.GetDescription(), tank.GetDescription())
-	require.Equal(t, TemplateMetricsStorage.GetIsSystem(), tank.GetIsSystem())
-	require.Equal(t, TemplateMetricsStorage.GetAccountID(), tank.GetAccountID())
-	require.Equal(t, TemplateMetricsStorage.GetResourceID(), tank.GetResourceID())
-	require.Equal(t, TemplateMetricsStorage.GetEndpoints(), tank.GetEndpoints())
-	require.Equal(t, TemplateMetricsStorage.GetUsage(), tank.GetUsage())
-}
+		tank := tanks[0]
+		require.Equal(t, TemplateMetricsStorage.GetName(), tank.GetName())
+		require.Equal(t, TemplateMetricsStorage.GetDescription(), tank.GetDescription())
+		require.Equal(t, TemplateMetricsStorage.GetIsSystem(), tank.GetIsSystem())
+		require.Equal(t, TemplateMetricsStorage.GetAccountID(), tank.GetAccountID())
+		require.Equal(t, TemplateMetricsStorage.GetResourceID(), tank.GetResourceID())
+		require.Equal(t, TemplateMetricsStorage.GetEndpoints(), tank.GetEndpoints())
+		require.Equal(t, TemplateMetricsStorage.GetUsage(), tank.GetUsage())
+	})
 
-func TestMetricsStorageOp_List_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	tanks, err := api.List(ctx, MetricsStorageListParams{})
-	require.Nil(t, tanks)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		tanks, err := api.List(ctx, MetricsStorageListParams{})
+		require.Nil(t, tanks)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestMetricsStorageOp_Read(t *testing.T) {
-	client := newTestClient(TemplateWrappedMetricsStorage)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedMetricsStorage)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	actual, err := api.Read(ctx, "12345")
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateWrappedMetricsStorage.GetName(), actual.GetName())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetDescription(), actual.GetDescription())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetIsSystem(), actual.GetIsSystem())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetAccountID(), actual.GetAccountID())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetResourceID(), actual.GetResourceID())
-	require.Equal(t, (&TemplateWrappedMetricsStorage.Endpoints).GetAddress(), (&actual.Endpoints).GetAddress())
-	require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetMetricsRoutings(), (&actual.Usage).GetMetricsRoutings())
-	require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetAlertRules(), (&actual.Usage).GetAlertRules())
-	require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetLogMeasureRules(), (&actual.Usage).GetLogMeasureRules())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetTags(), actual.GetTags())
-}
+		actual, err := api.Read(ctx, "12345")
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateWrappedMetricsStorage.GetName(), actual.GetName())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetDescription(), actual.GetDescription())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetIsSystem(), actual.GetIsSystem())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetAccountID(), actual.GetAccountID())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetResourceID(), actual.GetResourceID())
+		require.Equal(t, (&TemplateWrappedMetricsStorage.Endpoints).GetAddress(), (&actual.Endpoints).GetAddress())
+		require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetMetricsRoutings(), (&actual.Usage).GetMetricsRoutings())
+		require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetAlertRules(), (&actual.Usage).GetAlertRules())
+		require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetLogMeasureRules(), (&actual.Usage).GetLogMeasureRules())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetTags(), actual.GetTags())
+	})
 
-func TestMetricsStorageOp_Read_404(t *testing.T) {
-	expected := newErrorResponse(404, "No MetricsStorage matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No MetricsStorage matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	actual, err := api.Read(ctx, "99999")
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No MetricsStorage matches the given query.")
+		actual, err := api.Read(ctx, "99999")
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No MetricsStorage matches the given query.")
+	})
 }
 
 func TestMetricsStorageOp_Create(t *testing.T) {
-	client := newTestClient(TemplateMetricsStorage, http.StatusCreated)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("201", func(t *testing.T) {
+		client := newTestClient(t, TemplateMetricsStorage, http.StatusCreated)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	createReq := MetricsStorageCreateParams{
-		Name:        "created-tank",
-		Description: new("Created metrics tank"),
-		IsSystem:    false,
-	}
-	actual, err := api.Create(ctx, createReq)
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateMetricsStorage.GetName(), actual.GetName())
-	require.Equal(t, TemplateMetricsStorage.GetDescription(), actual.GetDescription())
-	require.Equal(t, TemplateMetricsStorage.GetIsSystem(), actual.GetIsSystem())
-	require.Equal(t, TemplateMetricsStorage.GetAccountID(), actual.GetAccountID())
-	require.Equal(t, TemplateMetricsStorage.GetResourceID(), actual.GetResourceID())
-	require.Equal(t, (&TemplateMetricsStorage.Endpoints).GetAddress(), (&actual.Endpoints).GetAddress())
-	require.Equal(t, (&TemplateMetricsStorage.Usage).GetMetricsRoutings(), (&actual.Usage).GetMetricsRoutings())
-	require.Equal(t, (&TemplateMetricsStorage.Usage).GetAlertRules(), (&actual.Usage).GetAlertRules())
-	require.Equal(t, (&TemplateMetricsStorage.Usage).GetLogMeasureRules(), (&actual.Usage).GetLogMeasureRules())
-	require.Equal(t, TemplateMetricsStorage.GetTags(), actual.GetTags())
-}
+		createReq := MetricsStorageCreateParams{
+			Name:        "created-tank",
+			Description: new("Created metrics tank"),
+			IsSystem:    false,
+		}
+		actual, err := api.Create(ctx, createReq)
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateMetricsStorage.GetName(), actual.GetName())
+		require.Equal(t, TemplateMetricsStorage.GetDescription(), actual.GetDescription())
+		require.Equal(t, TemplateMetricsStorage.GetIsSystem(), actual.GetIsSystem())
+		require.Equal(t, TemplateMetricsStorage.GetAccountID(), actual.GetAccountID())
+		require.Equal(t, TemplateMetricsStorage.GetResourceID(), actual.GetResourceID())
+		require.Equal(t, (&TemplateMetricsStorage.Endpoints).GetAddress(), (&actual.Endpoints).GetAddress())
+		require.Equal(t, (&TemplateMetricsStorage.Usage).GetMetricsRoutings(), (&actual.Usage).GetMetricsRoutings())
+		require.Equal(t, (&TemplateMetricsStorage.Usage).GetAlertRules(), (&actual.Usage).GetAlertRules())
+		require.Equal(t, (&TemplateMetricsStorage.Usage).GetLogMeasureRules(), (&actual.Usage).GetLogMeasureRules())
+		require.Equal(t, TemplateMetricsStorage.GetTags(), actual.GetTags())
+	})
 
-func TestMetricsStorageOp_Create_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid request body.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid request body.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	createReq := MetricsStorageCreateParams{
-		Name:        "",
-		Description: nil,
-		IsSystem:    false,
-	}
-	actual, err := api.Create(ctx, createReq)
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid request body.")
+		createReq := MetricsStorageCreateParams{
+			Name:        "",
+			Description: nil,
+			IsSystem:    false,
+		}
+		actual, err := api.Create(ctx, createReq)
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid request body.")
+	})
 }
 
 func TestMetricsStorageOp_Update(t *testing.T) {
-	client := newTestClient(TemplateWrappedMetricsStorage)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedMetricsStorage)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	updatedName := "updated-tank"
-	actual, err := api.Update(ctx, "54321", MetricsStorageUpdateParams{&updatedName, nil})
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateWrappedMetricsStorage.GetName(), actual.GetName())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetDescription(), actual.GetDescription())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetIsSystem(), actual.GetIsSystem())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetAccountID(), actual.GetAccountID())
-	require.Equal(t, TemplateWrappedMetricsStorage.GetResourceID(), actual.GetResourceID())
-	require.Equal(t, (&TemplateWrappedMetricsStorage.Endpoints).GetAddress(), (&actual.Endpoints).GetAddress())
-	require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetMetricsRoutings(), (&actual.Usage).GetMetricsRoutings())
-	require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetAlertRules(), (&actual.Usage).GetAlertRules())
-	require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetLogMeasureRules(), (&actual.Usage).GetLogMeasureRules())
-}
+		updatedName := "updated-tank"
+		actual, err := api.Update(ctx, "54321", MetricsStorageUpdateParams{&updatedName, nil})
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateWrappedMetricsStorage.GetName(), actual.GetName())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetDescription(), actual.GetDescription())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetIsSystem(), actual.GetIsSystem())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetAccountID(), actual.GetAccountID())
+		require.Equal(t, TemplateWrappedMetricsStorage.GetResourceID(), actual.GetResourceID())
+		require.Equal(t, (&TemplateWrappedMetricsStorage.Endpoints).GetAddress(), (&actual.Endpoints).GetAddress())
+		require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetMetricsRoutings(), (&actual.Usage).GetMetricsRoutings())
+		require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetAlertRules(), (&actual.Usage).GetAlertRules())
+		require.Equal(t, (&TemplateWrappedMetricsStorage.Usage).GetLogMeasureRules(), (&actual.Usage).GetLogMeasureRules())
+	})
 
-func TestMetricsStorageOp_Update_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid update parameters.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid update parameters.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	actual, err := api.Update(ctx, "54321", MetricsStorageUpdateParams{})
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid update parameters.")
+		actual, err := api.Update(ctx, "54321", MetricsStorageUpdateParams{})
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid update parameters.")
+	})
 }
 
 func TestMetricsStorageOp_Delete(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, "54321")
-	require.NoError(t, err)
-}
+		err := api.Delete(ctx, "54321")
+		require.NoError(t, err)
+	})
 
-func TestMetricsStorageOp_Delete_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid delete request.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid delete request.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	err := api.Delete(ctx, "0")
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid delete request.")
+		err := api.Delete(ctx, "0")
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid delete request.")
+	})
 }
 
 func TestMetricsStorageOp_StatsDaily(t *testing.T) {
-	expected := v1.MetricsStorageDailyUsageBody{
-		Usages: []v1.MetricsStorageDailyUsage{TemplateMetricsStorageDailyUsage},
-	}
-	client := newTestClient(expected)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.MetricsStorageDailyUsageBody{
+			Usages: []v1.MetricsStorageDailyUsage{TemplateMetricsStorageDailyUsage},
+		}
+		client := newTestClient(t, expected)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	startDate := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
-	endDate := time.Date(2025, 1, 31, 0, 0, 0, 0, time.UTC)
+		startDate := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
+		endDate := time.Date(2025, 1, 31, 0, 0, 0, 0, time.UTC)
 
-	result, err := api.ReadDailyStats(ctx, "12345", &startDate, &endDate)
-	require.NoError(t, err)
-	require.NotNil(t, result)
-	require.Equal(t, 1, len(result))
-}
+		result, err := api.ReadDailyStats(ctx, "12345", &startDate, &endDate)
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, 1, len(result))
+	})
 
-func TestMetricsStorageOp_StatsDaily_400(t *testing.T) {
-	expected := newErrorResponse(400, "invalid parameter")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "invalid parameter")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	startDate := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
-	endDate := time.Date(2025, 1, 31, 0, 0, 0, 0, time.UTC)
+		startDate := time.Date(2025, 1, 1, 0, 0, 0, 0, time.UTC)
+		endDate := time.Date(2025, 1, 31, 0, 0, 0, 0, time.UTC)
 
-	result, err := api.ReadDailyStats(ctx, "0", &startDate, &endDate)
-	require.Nil(t, result)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "invalid parameter")
+		result, err := api.ReadDailyStats(ctx, "0", &startDate, &endDate)
+		require.Nil(t, result)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid parameter")
+	})
 }
 
 func TestMetricsStorageOp_StatsMonthly(t *testing.T) {
-	expected := v1.MetricsStorageMonthlyUsageBody{
-		Usages: []v1.MetricsStorageMonthlyUsage{TemplateMetricsStorageMonthlyUsage},
-	}
-	client := newTestClient(expected)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.MetricsStorageMonthlyUsageBody{
+			Usages: []v1.MetricsStorageMonthlyUsage{TemplateMetricsStorageMonthlyUsage},
+		}
+		client := newTestClient(t, expected)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	result, err := api.ReadMonthlyStats(ctx, "12345", 2025)
-	require.NoError(t, err)
-	require.NotNil(t, result)
-	require.Equal(t, 1, len(result))
-}
+		result, err := api.ReadMonthlyStats(ctx, "12345", 2025)
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		require.Equal(t, 1, len(result))
+	})
 
-func TestMetricsStorageOp_StatsMonthly_400(t *testing.T) {
-	expected := newErrorResponse(400, "invalid parameter, year must be between 1970 and 2100")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "invalid parameter, year must be between 1970 and 2100")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	result, err := api.ReadMonthlyStats(ctx, "99999", 1999)
-	require.Nil(t, result)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "invalid parameter")
+		result, err := api.ReadMonthlyStats(ctx, "99999", 1999)
+		require.Nil(t, result)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid parameter")
+	})
 }
 
 // --- Access Key API tests ---
 
 func TestMetricsStorageOp_ListKeys(t *testing.T) {
-	expected := v1.PaginatedMetricsStorageAccessKeyList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.MetricsStorageAccessKey{TemplateMetricsStorageAccessKey},
-	}
-	client := newTestClient(expected)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedMetricsStorageAccessKeyList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.MetricsStorageAccessKey{TemplateMetricsStorageAccessKey},
+		}
+		client := newTestClient(t, expected)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	keys, err := api.ListKeys(ctx, "12345", nil, nil)
-	require.NoError(t, err)
-	require.NotNil(t, keys)
-	require.Equal(t, 1, len(keys))
-	require.Equal(t, TemplateMetricsStorageAccessKey.GetID(), keys[0].GetID())
-	require.Contains(t, keys[0].GetDescription().Value, TemplateMetricsStorageAccessKey.GetDescription().Value)
-}
+		keys, err := api.ListKeys(ctx, "12345", nil, nil)
+		require.NoError(t, err)
+		require.NotNil(t, keys)
+		require.Equal(t, 1, len(keys))
+		require.Equal(t, TemplateMetricsStorageAccessKey.GetID(), keys[0].GetID())
+		require.Contains(t, keys[0].GetDescription().Value, TemplateMetricsStorageAccessKey.GetDescription().Value)
+	})
 
-func TestMetricsStorageOp_ListKeys_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	keys, err := api.ListKeys(ctx, "12345", nil, nil)
-	require.Nil(t, keys)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		keys, err := api.ListKeys(ctx, "12345", nil, nil)
+		require.Nil(t, keys)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestMetricsStorageOp_CreateKey(t *testing.T) {
-	client := newTestClient(TemplateWrappedAccessKey, http.StatusCreated)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("201", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedAccessKey, http.StatusCreated)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.CreateKey(ctx, "12345", nil)
-	require.NoError(t, err)
-	require.NotNil(t, key)
-	require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
-	require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
-}
+		key, err := api.CreateKey(ctx, "12345", nil)
+		require.NoError(t, err)
+		require.NotNil(t, key)
+		require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
+		require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
+	})
 
-func TestMetricsStorageOp_CreateKey_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.CreateKey(ctx, "12345", nil)
-	require.Nil(t, key)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		key, err := api.CreateKey(ctx, "12345", nil)
+		require.Nil(t, key)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestMetricsStorageOp_ReadKey(t *testing.T) {
-	client := newTestClient(TemplateWrappedAccessKey)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedAccessKey)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.ReadKey(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-	require.NotNil(t, key)
-	require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
-	require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
-}
+		key, err := api.ReadKey(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+		require.NotNil(t, key)
+		require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
+		require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
+	})
 
-func TestMetricsStorageOp_ReadKey_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.ReadKey(ctx, "12345", uuid.New())
-	require.Nil(t, key)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		key, err := api.ReadKey(ctx, "12345", uuid.New())
+		require.Nil(t, key)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestMetricsStorageOp_UpdateKey(t *testing.T) {
-	client := newTestClient(TemplateWrappedAccessKey)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateWrappedAccessKey)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.UpdateKey(ctx, "12345", uuid.New(), nil)
-	require.NoError(t, err)
-	require.NotNil(t, key)
-	require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
-	require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
-}
+		key, err := api.UpdateKey(ctx, "12345", uuid.New(), nil)
+		require.NoError(t, err)
+		require.NotNil(t, key)
+		require.Equal(t, TemplateWrappedAccessKey.GetID(), key.GetID())
+		require.Contains(t, key.GetDescription().Value, TemplateWrappedAccessKey.GetDescription().Value)
+	})
 
-func TestMetricsStorageOp_UpdateKey_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	key, err := api.UpdateKey(ctx, "12345", uuid.New(), nil)
-	require.Nil(t, key)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		key, err := api.UpdateKey(ctx, "12345", uuid.New(), nil)
+		require.Nil(t, key)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestMetricsStorageOp_DeleteKey(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	err := api.DeleteKey(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-}
+		err := api.DeleteKey(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+	})
 
-func TestMetricsStorageOp_DeleteKey_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewMetricsStorageOp(client)
-	ctx := t.Context()
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewMetricsStorageOp(client)
+		ctx := t.Context()
 
-	err := api.DeleteKey(ctx, "12345", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+		err := api.DeleteKey(ctx, "12345", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestMetricsStorageIntegrated(t *testing.T) {
 	client, err := IntegratedClient(t)
 	require.NoError(t, err)
 	api := NewMetricsStorageOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 	tmp := WithMetricsStorage(t, client, ctx)
 	sid := fmt.Sprintf("%d", tmp.GetID())
 
@@ -421,8 +445,10 @@ func TestMetricsStorageIntegrated(t *testing.T) {
 	require.Equal(t, updatedDesc, updatedKey.GetDescription().Or("failure"))
 
 	// Delete Key
-	err = api.DeleteKey(ctx, sid, kid)
-	require.NoError(t, err)
+	testutil.Cleanup(t, func(c context.Context) {
+		err = api.DeleteKey(c, sid, kid)
+		require.NoError(t, err)
+	})
 
 	// List
 	tanks, err := api.List(ctx, MetricsStorageListParams{Count: nil, From: nil})

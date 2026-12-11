@@ -25,10 +25,7 @@ import (
 )
 
 func TestContract_CRUDL(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
-	if os.Getenv("TESTACC") != "1" {
-		t.SkipNow()
-	}
+	testutil.PreCheckTestAcc(t)
 	ctx := t.Context()
 	apiRootURL := DefaultAPIRootURL
 	if os.Getenv("SAKURA_API_ROOT_URL") != "" {
@@ -176,10 +173,8 @@ func TestContract_CRUDL(t *testing.T) {
 }
 
 func TestContract_PoolUsage(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_DEDICATED_STORAGE_ID")(t)
-	if os.Getenv("TESTACC") != "1" {
-		t.SkipNow()
-	}
+	testutil.PreCheckEnvsFunc("SAKURA_DEDICATED_STORAGE_ID")(t)
+	testutil.PreCheckTestAcc(t)
 
 	ctx := t.Context()
 
@@ -210,10 +205,8 @@ func TestContract_PoolUsage(t *testing.T) {
 }
 
 func TestContract_ListDiskSnapshots(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET", "SAKURA_DEDICATED_STORAGE_ID")(t)
-	if os.Getenv("TESTACC") != "1" {
-		t.SkipNow()
-	}
+	testutil.PreCheckEnvsFunc("SAKURA_DEDICATED_STORAGE_ID")(t)
+	testutil.PreCheckTestAcc(t)
 
 	ctx := t.Context()
 

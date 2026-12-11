@@ -42,43 +42,38 @@ func newErrorResponse(message string) ErrorResponse {
 	}
 }
 
-func newTestClient(v any, s ...int) *v1.Client {
-	s = append(s, http.StatusOK)
-	j, e := json.Marshal(v)
-	if e != nil {
-		panic(e)
-	}
-
-	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+func mocker(t *testing.T, v any, s int) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		st := s[0]
 
-		w.WriteHeader(st)
-		if st == http.StatusNoContent {
+		w.WriteHeader(s)
+		if s == http.StatusNoContent {
 			return
 		}
-		if _, e = w.Write(j); e != nil {
-			panic(e)
-		}
-	})
+		j, e := json.Marshal(v)
+		require.NoError(t, e)
+		_, e = w.Write(j)
+		require.NoError(t, e)
+	}
+}
+
+func newTestClient(t *testing.T, v any, s ...int) *v1.Client {
+	s = append(s, http.StatusOK)
+	h := mocker(t, v, s[0])
 	sv := httptest.NewServer(h)
+	t.Cleanup(sv.Close)
+
 	api, e := theClient.DupWith(saclient.WithTestServer(sv))
-	if e != nil {
-		panic(e)
-	}
+	require.NoError(t, e)
+
 	c, e := NewClientWithApiUrl(sv.URL, api)
-	if e != nil {
-		panic(e)
-	}
+	require.NoError(t, e)
+
 	return c
 }
 
 func newIntegratedClient(t *testing.T) *v1.Client {
-	testutil.PreCheckEnvsFunc(
-		"SAKURA_ACCESS_TOKEN",
-		"SAKURA_ACCESS_TOKEN_SECRET",
-	)(t)
-
+	testutil.PreCheckTestAcc(t)
 	apiUrl := DefaultAPIRootURL
 	if root, ok := os.LookupEnv("SAKURA_LOCAL_ENDPOINT_CLOUDHSM"); ok {
 		apiUrl = root

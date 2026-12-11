@@ -15,25 +15,167 @@
 package workflows_test
 
 import (
+	"context"
+	"net/http"
 	"testing"
 	"time"
 
 	"github.com/sacloud/sacloud-sdk-go/api/workflows"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/workflows/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
+func executionOp(t *testing.T, response any, status ...int) workflows.ExecutionAPI {
+	t.Helper()
+	return workflows.NewExecutionOp(MockedClient(t, response, status...))
+}
+
+func TestNewExecutionOp(t *testing.T) {
+	require.NotNil(t, executionOp(t, nil))
+}
+
+func TestExecutionCreate(t *testing.T) {
+	request := v1.NewOptCreateExecutionReq(v1.CreateExecutionReq{Args: v1.NewOptString(`{"n": 10}`)})
+
+	t.Run("201", func(t *testing.T) {
+		var response v1.CreateExecutionCreated
+		response.SetFake()
+		response.Execution.Workflow.Tags = []v1.CreateExecutionCreatedExecutionWorkflowTagsItem{}
+		response.Execution.Workflow.ServicePrincipalId = v1.NewOptCreateExecutionCreatedExecutionWorkflowServicePrincipalId(
+			v1.NewStringCreateExecutionCreatedExecutionWorkflowServicePrincipalId("123456789012"),
+		)
+		response.Execution.Workflow.SetCreatedAt(localnow)
+		response.Execution.Workflow.SetUpdatedAt(localnow)
+		response.Execution.SetCreatedAt(localnow)
+		response.Execution.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Execution)
+
+		result, err := executionOp(t, &response, http.StatusCreated).Create(t.Context(), "workflow-id", request)
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := executionOp(t, fakeBadRequest, http.StatusBadRequest).Create(t.Context(), "workflow-id", request)
+		assertBadRequest(t, err)
+	})
+}
+
+func TestExecutionList(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.ListExecutionsOK
+		response.SetFake()
+		response.Executions = []v1.ListExecutionsOKExecutionsItem{}
+		expected := jsonify(t, response)
+
+		result, err := executionOp(t, &response).List(t.Context(), v1.ListExecutionsParams{ID: "workflow-id"})
+
+		require.NoError(t, err)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := executionOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), v1.ListExecutionsParams{ID: "workflow-id"})
+		assertBadRequest(t, err)
+	})
+}
+
+func TestExecutionRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.ReadExecutionOK
+		response.SetFake()
+		response.Execution.Workflow.Tags = []v1.ReadExecutionOKExecutionWorkflowTagsItem{}
+		response.Execution.Workflow.ServicePrincipalId = v1.NewOptReadExecutionOKExecutionWorkflowServicePrincipalId(
+			v1.NewStringReadExecutionOKExecutionWorkflowServicePrincipalId("123456789012"),
+		)
+		response.Execution.Workflow.SetCreatedAt(localnow)
+		response.Execution.Workflow.SetUpdatedAt(localnow)
+		response.Execution.SetCreatedAt(localnow)
+		response.Execution.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Execution)
+
+		result, err := executionOp(t, &response).Read(t.Context(), "workflow-id", response.Execution.ExecutionId)
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := executionOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), "workflow-id", "execution-id")
+		assertBadRequest(t, err)
+	})
+}
+
+func TestExecutionCancel(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.CancelExecutionOK
+		response.SetFake()
+		response.Execution.Workflow.Tags = []v1.CancelExecutionOKExecutionWorkflowTagsItem{}
+		response.Execution.Workflow.ServicePrincipalId = v1.NewOptCancelExecutionOKExecutionWorkflowServicePrincipalId(
+			v1.NewStringCancelExecutionOKExecutionWorkflowServicePrincipalId("123456789012"),
+		)
+		response.Execution.Workflow.SetCreatedAt(localnow)
+		response.Execution.Workflow.SetUpdatedAt(localnow)
+		response.Execution.SetCreatedAt(localnow)
+		response.Execution.SetUpdatedAt(localnow)
+		expected := jsonify(t, response.Execution)
+
+		result, err := executionOp(t, &response).Cancel(t.Context(), "workflow-id", response.Execution.ExecutionId)
+
+		require.NoError(t, err)
+		require.NotNil(t, result)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := executionOp(t, fakeBadRequest, http.StatusBadRequest).Cancel(t.Context(), "workflow-id", "execution-id")
+		assertBadRequest(t, err)
+	})
+}
+
+func TestExecutionDelete(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var response v1.DeleteExecutionOK
+		response.SetFake()
+		err := executionOp(t, &response, http.StatusOK).Delete(t.Context(), "workflow-id", "execution-id")
+		require.NoError(t, err)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		err := executionOp(t, fakeBadRequest, http.StatusBadRequest).Delete(t.Context(), "workflow-id", "execution-id")
+		assertBadRequest(t, err)
+	})
+}
+
+func TestExecutionListHistory(t *testing.T) {
+	params := v1.ListExecutionHistoriesParams{ID: "workflow-id", ExecutionId: "execution-id"}
+
+	t.Run("200", func(t *testing.T) {
+		var response v1.ListExecutionHistoriesOK
+		response.SetFake()
+		response.Histories = []v1.ListExecutionHistoriesOKHistoriesItem{}
+		expected := jsonify(t, response)
+
+		result, err := executionOp(t, &response).ListHistory(t.Context(), params)
+
+		require.NoError(t, err)
+		assert.Equal(t, expected, *result)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := executionOp(t, fakeBadRequest, http.StatusBadRequest).ListHistory(t.Context(), params)
+		assertBadRequest(t, err)
+	})
+}
+
 func TestExecutionAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
-
 	ctx := t.Context()
-
-	var theClient saclient.Client
-	client, err := workflows.NewClient(&theClient)
-	require.NoError(t, err)
+	client := IntegratedClient(t)
 
 	// setup
 	workflowAPI := workflows.NewWorkflowOp(client)
@@ -45,11 +187,11 @@ func TestExecutionAPI(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.NotNil(t, workflow)
-	defer func() {
+	testutil.Cleanup(t, func(c context.Context) {
 		time.Sleep(10 * time.Second) // wait for execution to be done/cancelled
-		err := workflowAPI.Delete(ctx, workflow.ID)
+		err := workflowAPI.Delete(c, workflow.ID)
 		require.NoError(t, err)
-	}()
+	}, 30*time.Second) // grace for the sleep above, plus the Delete call
 
 	executionAPI := workflows.NewExecutionOp(client)
 

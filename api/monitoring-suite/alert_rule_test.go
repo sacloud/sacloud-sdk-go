@@ -28,181 +28,195 @@ import (
 )
 
 func TestAlertRuleOp_List(t *testing.T) {
-	expected := v1.PaginatedAlertRuleList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Results: []v1.AlertRule{TemplateAlertRule},
-	}
-	client := newTestClient(expected)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	rules, err := api.List(ctx, "12345", nil, nil)
-	require.NoError(t, err)
-	require.NotNil(t, rules)
-	require.Equal(t, 1, len(rules))
-	rule := rules[0]
-	require.Equal(t, TemplateAlertRule.GetUID(), rule.GetUID())
-	require.Equal(t, TemplateAlertRule.GetProjectID(), rule.GetProjectID())
-	require.Equal(t, TemplateAlertRule.GetName(), rule.GetName())
-	require.Equal(t, TemplateAlertRule.GetQuery(), rule.GetQuery())
-}
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedAlertRuleList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Results: []v1.AlertRule{TemplateAlertRule},
+		}
+		client := newTestClient(t, expected)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		rules, err := api.List(ctx, "12345", nil, nil)
+		require.NoError(t, err)
+		require.NotNil(t, rules)
+		require.Equal(t, 1, len(rules))
+		rule := rules[0]
+		require.Equal(t, TemplateAlertRule.GetUID(), rule.GetUID())
+		require.Equal(t, TemplateAlertRule.GetProjectID(), rule.GetProjectID())
+		require.Equal(t, TemplateAlertRule.GetName(), rule.GetName())
+		require.Equal(t, TemplateAlertRule.GetQuery(), rule.GetQuery())
+	})
 
-func TestAlertRuleOp_List_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	_, err := api.List(ctx, "12345", nil, nil)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		_, err := api.List(ctx, "12345", nil, nil)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestAlertRuleOp_Read(t *testing.T) {
-	client := newTestClient(TemplateAlertRule)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.Read(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateAlertRule.GetUID(), actual.GetUID())
-	require.Equal(t, TemplateAlertRule.GetProjectID(), actual.GetProjectID())
-	require.Equal(t, TemplateAlertRule.GetName(), actual.GetName())
-	require.Equal(t, TemplateAlertRule.GetQuery(), actual.GetQuery())
-}
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateAlertRule)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.Read(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateAlertRule.GetUID(), actual.GetUID())
+		require.Equal(t, TemplateAlertRule.GetProjectID(), actual.GetProjectID())
+		require.Equal(t, TemplateAlertRule.GetName(), actual.GetName())
+		require.Equal(t, TemplateAlertRule.GetQuery(), actual.GetQuery())
+	})
 
-func TestAlertRuleOp_Read_404(t *testing.T) {
-	expected := newErrorResponse(404, "No AlertRule matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	_, err := api.Read(ctx, "12345", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No AlertRule matches the given query.")
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No AlertRule matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		_, err := api.Read(ctx, "12345", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No AlertRule matches the given query.")
+	})
 }
 
 func TestAlertRuleOp_Create(t *testing.T) {
-	client := newTestClient(TemplateAlertRule, http.StatusCreated)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.Create(ctx, "12345", AlertRuleCreateParams{
-		MetricsStorageID: "56789",
-		Query:            "q",
+	t.Run("201", func(t *testing.T) {
+		client := newTestClient(t, TemplateAlertRule, http.StatusCreated)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.Create(ctx, "12345", AlertRuleCreateParams{
+			MetricsStorageID: "56789",
+			Query:            "q",
+		})
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateAlertRule.GetName(), actual.GetName())
+		require.Equal(t, TemplateAlertRule.GetQuery(), actual.GetQuery())
 	})
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateAlertRule.GetName(), actual.GetName())
-	require.Equal(t, TemplateAlertRule.GetQuery(), actual.GetQuery())
-}
 
-func TestAlertRuleOp_Create_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid request body.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.Create(ctx, "12345", AlertRuleCreateParams{MetricsStorageID: "56789"})
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "invalid")
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid request body.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.Create(ctx, "12345", AlertRuleCreateParams{MetricsStorageID: "56789"})
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "invalid")
+	})
 }
 
 func TestAlertRuleOp_Update(t *testing.T) {
-	client := newTestClient(TemplateAlertRule)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	name := "rule"
-	actual, err := api.Update(ctx, "12345", uuid.New(), AlertRuleUpdateParams{
-		Name: &name,
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateAlertRule)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		name := "rule"
+		actual, err := api.Update(ctx, "12345", uuid.New(), AlertRuleUpdateParams{
+			Name: &name,
+		})
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		require.Equal(t, TemplateAlertRule.GetName(), actual.GetName())
+		require.Equal(t, TemplateAlertRule.GetQuery(), actual.GetQuery())
 	})
-	require.NoError(t, err)
-	require.NotNil(t, actual)
-	require.Equal(t, TemplateAlertRule.GetName(), actual.GetName())
-	require.Equal(t, TemplateAlertRule.GetQuery(), actual.GetQuery())
-}
 
-func TestAlertRuleOp_Update_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid update parameters.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.Update(ctx, "12345", uuid.New(), AlertRuleUpdateParams{})
-	require.Nil(t, actual)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid update parameters.")
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid update parameters.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.Update(ctx, "12345", uuid.New(), AlertRuleUpdateParams{})
+		require.Nil(t, actual)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid update parameters.")
+	})
 }
 
 func TestAlertRuleOp_Delete(t *testing.T) {
-	client := newTestClient(nil, http.StatusNoContent)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	err := api.Delete(ctx, "12345", uuid.New())
-	require.NoError(t, err)
-}
+	t.Run("204", func(t *testing.T) {
+		client := newTestClient(t, nil, http.StatusNoContent)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		err := api.Delete(ctx, "12345", uuid.New())
+		require.NoError(t, err)
+	})
 
-func TestAlertRuleOp_Delete_400(t *testing.T) {
-	expected := newErrorResponse(400, "Invalid delete request.")
-	client := newTestClient(expected, http.StatusBadRequest)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	err := api.Delete(ctx, "12345", uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "Invalid delete request.")
+	t.Run("400", func(t *testing.T) {
+		expected := newErrorResponse(400, "Invalid delete request.")
+		client := newTestClient(t, expected, http.StatusBadRequest)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		err := api.Delete(ctx, "12345", uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "Invalid delete request.")
+	})
 }
 
 func TestAlertRuleOp_ListHistories(t *testing.T) {
-	expected := v1.PaginatedHistoryList{
-		IsOk:    v1.NewOptBool(true),
-		Count:   1,
-		From:    0,
-		Total:   1,
-		Results: []v1.History{TemplateHistory},
-	}
-	client := newTestClient(expected)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	params := AlertRuleListHistoriesParams{
-		Count: nil,
-		From:  nil,
-	}
-	histories, err := api.ListHistories(ctx, "12345", uuid.New(), params)
-	require.NoError(t, err)
-	require.Equal(t, 1, len(histories))
-	require.Equal(t, TemplateHistory.GetUID(), histories[0].GetUID())
-	require.Equal(t, TemplateHistory.GetRuleUID(), histories[0].GetRuleUID())
-}
+	t.Run("200", func(t *testing.T) {
+		expected := v1.PaginatedHistoryList{
+			IsOk:    v1.NewOptBool(true),
+			Count:   1,
+			From:    0,
+			Total:   1,
+			Results: []v1.History{TemplateHistory},
+		}
+		client := newTestClient(t, expected)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		params := AlertRuleListHistoriesParams{
+			Count: nil,
+			From:  nil,
+		}
+		histories, err := api.ListHistories(ctx, "12345", uuid.New(), params)
+		require.NoError(t, err)
+		require.Equal(t, 1, len(histories))
+		require.Equal(t, TemplateHistory.GetUID(), histories[0].GetUID())
+		require.Equal(t, TemplateHistory.GetRuleUID(), histories[0].GetRuleUID())
+	})
 
-func TestAlertRuleOp_ListHistories_403(t *testing.T) {
-	expected := newErrorResponse(403, "request not authorized")
-	client := newTestClient(expected, http.StatusForbidden)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	params := AlertRuleListHistoriesParams{
-		Count: nil,
-		From:  nil,
-	}
-	_, err := api.ListHistories(ctx, "12345", uuid.New(), params)
-	require.Error(t, err)
-	require.ErrorContains(t, err, "request not authorized")
+	t.Run("403", func(t *testing.T) {
+		expected := newErrorResponse(403, "request not authorized")
+		client := newTestClient(t, expected, http.StatusForbidden)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		params := AlertRuleListHistoriesParams{
+			Count: nil,
+			From:  nil,
+		}
+		_, err := api.ListHistories(ctx, "12345", uuid.New(), params)
+		require.Error(t, err)
+		require.ErrorContains(t, err, "request not authorized")
+	})
 }
 
 func TestAlertRuleOp_ReadHistory(t *testing.T) {
-	client := newTestClient(TemplateHistory)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	actual, err := api.ReadHistory(ctx, "123", uuid.New(), uuid.New())
-	require.NoError(t, err)
-	require.Equal(t, TemplateHistory.GetUID(), actual.GetUID())
-	require.Equal(t, TemplateHistory.GetRuleUID(), actual.GetRuleUID())
-}
+	t.Run("200", func(t *testing.T) {
+		client := newTestClient(t, TemplateHistory)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		actual, err := api.ReadHistory(ctx, "123", uuid.New(), uuid.New())
+		require.NoError(t, err)
+		require.Equal(t, TemplateHistory.GetUID(), actual.GetUID())
+		require.Equal(t, TemplateHistory.GetRuleUID(), actual.GetRuleUID())
+	})
 
-func TestAlertRuleOp_ReadHistory_404(t *testing.T) {
-	expected := newErrorResponse(404, "No History matches the given query.")
-	client := newTestClient(expected, http.StatusNotFound)
-	api := NewAlertRuleOp(client)
-	ctx := t.Context()
-	_, err := api.ReadHistory(ctx, "123", uuid.New(), uuid.New())
-	require.Error(t, err)
-	require.ErrorContains(t, err, "No History matches the given query.")
+	t.Run("404", func(t *testing.T) {
+		expected := newErrorResponse(404, "No History matches the given query.")
+		client := newTestClient(t, expected, http.StatusNotFound)
+		api := NewAlertRuleOp(client)
+		ctx := t.Context()
+		_, err := api.ReadHistory(ctx, "123", uuid.New(), uuid.New())
+		require.Error(t, err)
+		require.ErrorContains(t, err, "No History matches the given query.")
+	})
 }
 
 func TestAlertRuleIntegrated(t *testing.T) {
@@ -210,7 +224,7 @@ func TestAlertRuleIntegrated(t *testing.T) {
 	require.NoError(t, err)
 
 	api := NewAlertRuleOp(client)
-	ctx := context.Background()
+	ctx := t.Context()
 
 	project := WithAlertProject(t, client, ctx)
 	projectId := fmt.Sprintf("%d", project.GetID())
@@ -233,8 +247,8 @@ func TestAlertRuleIntegrated(t *testing.T) {
 	uid := created.GetUID()
 
 	// Delete
-	t.Cleanup(func() {
-		err = api.Delete(ctx, projectId, uid)
+	testutil.Cleanup(t, func(c context.Context) {
+		err = api.Delete(c, projectId, uid)
 		require.NoError(t, err)
 	})
 

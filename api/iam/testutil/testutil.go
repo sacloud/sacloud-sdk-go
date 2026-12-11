@@ -15,6 +15,7 @@
 package testutil
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -29,6 +30,7 @@ import (
 	"github.com/sacloud/sacloud-sdk-go/api/iam/apis/serviceprincipal"
 	"github.com/sacloud/sacloud-sdk-go/api/iam/apis/user"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/iam/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	super "github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
@@ -36,38 +38,41 @@ import (
 
 var theClient saclient.Client
 
-func NewTestClient(v any, s ...int) *v1.Client {
-	s = append(s, http.StatusOK)
-	j, e := json.Marshal(v)
-	if e != nil {
-		panic(e)
-	}
-
-	h := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+func mocker(t *testing.T, v any, s int) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		st := s[0]
+		w.WriteHeader(s)
 
-		w.WriteHeader(st)
-		if st == http.StatusNoContent {
+		if s == http.StatusNoContent {
 			return
 		}
-		if _, e = w.Write(j); e != nil {
-			panic(e)
+
+		if v == nil {
+			return
 		}
-	})
+
+		j, e := json.Marshal(v)
+		require.NoError(t, e)
+
+		_, e = w.Write(j)
+		require.NoError(t, e)
+	}
+}
+
+func NewTestClient(t *testing.T, v any, s ...int) (c *v1.Client) {
+	s = append(s, http.StatusOK)
+	h := mocker(t, v, s[0])
 	sv := httptest.NewServer(h)
+	t.Cleanup(sv.Close)
+
 	sa, e := theClient.DupWith(saclient.WithTestServer(sv))
-	if e != nil {
-		panic(e)
-	}
-	c, e := iam.NewClientWithAPIRootURL(sa, sv.URL)
-	if e != nil {
-		panic(e)
-	}
-	if e := sa.Populate(); e != nil {
-		panic(e)
-	}
-	return c
+	require.NoError(t, e)
+
+	c, e = iam.NewClientWithAPIRootURL(sa, sv.URL)
+	require.NoError(t, e)
+	require.NoError(t, sa.Populate())
+
+	return
 }
 
 func IntegratedClient(
@@ -76,17 +81,7 @@ func IntegratedClient(
 	assert *require.Assertions,
 	client *v1.Client,
 ) {
-	acc, ok := os.LookupEnv("TESTACC")
-	if !ok {
-		t.Skip("environment variable TESTACC is not set. skip")
-	}
-
-	switch acc {
-	case "1", "true", "TRUE", "True":
-		// pass
-	default:
-		t.Skip("environment variable TESTACC is not set. skip")
-	}
+	testutil.PreCheckTestAcc(t)
 
 	assert = require.New(t)
 	err := theClient.SetEnviron(os.Environ())
@@ -147,7 +142,7 @@ func NewFolder(
 	client *v1.Client,
 ) (
 	ret *v1.Folder,
-	deleter func(),
+	deleter func(c context.Context),
 ) {
 	var err error
 	api := iam.NewFolderOp(client)
@@ -157,7 +152,7 @@ func NewFolder(
 	if ret, err = api.Create(t.Context(), params); err != nil {
 		t.Fatalf("Project.Create() failed: %s", err)
 	} else {
-		deleter = func() { _ = api.Delete(t.Context(), ret.GetID()) }
+		deleter = func(c context.Context) { _ = api.Delete(c, ret.GetID()) }
 	}
 	return
 }
@@ -167,7 +162,7 @@ func NewProject(
 	client *v1.Client,
 ) (
 	ret *v1.Project,
-	deleter func(),
+	deleter func(c context.Context),
 ) {
 	var err error
 	api := iam.NewProjectOp(client)
@@ -178,7 +173,7 @@ func NewProject(
 	if ret, err = api.Create(t.Context(), params); err != nil {
 		t.Fatalf("Project.Create() failed: %s", err)
 	} else {
-		deleter = func() { _ = api.Delete(t.Context(), ret.GetID()) }
+		deleter = func(c context.Context) { _ = api.Delete(c, ret.GetID()) }
 	}
 	return
 }
@@ -188,7 +183,7 @@ func NewUser(
 	client *v1.Client,
 ) (
 	ret *v1.User,
-	deleter func(),
+	deleter func(c context.Context),
 ) {
 	var err error
 	api := iam.NewUserOp(client)
@@ -200,7 +195,7 @@ func NewUser(
 	if ret, err = api.Create(t.Context(), params); err != nil {
 		t.Fatalf("User.Create() failed: %s", err)
 	} else {
-		deleter = func() { _ = api.Delete(t.Context(), ret.GetID()) }
+		deleter = func(c context.Context) { _ = api.Delete(c, ret.GetID()) }
 	}
 	return
 }
@@ -211,7 +206,7 @@ func NewPrincipal(
 	project int,
 ) (
 	ret *v1.ServicePrincipal,
-	deleter func(),
+	deleter func(c context.Context),
 ) {
 	var err error
 	api := iam.NewServicePrincipalOp(client)
@@ -222,7 +217,7 @@ func NewPrincipal(
 	if ret, err = api.Create(t.Context(), params); err != nil {
 		t.Fatalf("User.Create() failed: %s", err)
 	} else {
-		deleter = func() { _ = api.Delete(t.Context(), ret.GetID()) }
+		deleter = func(c context.Context) { _ = api.Delete(c, ret.GetID()) }
 	}
 	return
 }

@@ -27,7 +27,7 @@ import (
 
 func setup(t *testing.T, v any, s ...int) (*require.Assertions, IDPolicyAPI) {
 	assert := require.New(t)
-	client := iam_test.NewTestClient(v, s...)
+	client := iam_test.NewTestClient(t, v, s...)
 	api := NewIDPolicyOp(client)
 	return assert, api
 }
@@ -38,65 +38,69 @@ func TestNewIdPolicyOp(t *testing.T) {
 }
 
 func TestGetOrganizationIdPolicy(t *testing.T) {
-	var expected v1.ReadOrganizationIdPolicyOK
-	expected.SetFake()
-	expected.SetBindings(make([]v1.IdPolicy, 1))
-	expected.Bindings[0].SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadOrganizationIdPolicyOK
+		expected.SetFake()
+		expected.SetBindings(make([]v1.IdPolicy, 1))
+		expected.Bindings[0].SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ReadOrganizationIdPolicy(t.Context())
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetBindings(), actual)
-}
+		actual, err := api.ReadOrganizationIdPolicy(t.Context())
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(expected.GetBindings(), actual)
+	})
 
-func TestGetOrganizationIdPolicy_Fail(t *testing.T) {
-	var res v1.Http403Forbidden
-	res.SetFake()
-	res.SetStatus(http.StatusForbidden)
-	detail := testutil.Random(32, testutil.CharSetAlphaNum)
-	res.SetDetail(detail)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("403", func(t *testing.T) {
+		var res v1.Http403Forbidden
+		res.SetFake()
+		res.SetStatus(http.StatusForbidden)
+		detail := testutil.Random(32, testutil.CharSetAlphaNum)
+		res.SetDetail(detail)
+		assert, api := setup(t, &res, res.Status)
 
-	actual, err := api.ReadOrganizationIdPolicy(t.Context())
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), detail)
+		actual, err := api.ReadOrganizationIdPolicy(t.Context())
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), detail)
+	})
 }
 
 func TestUpdateOrganizationIdPolicy(t *testing.T) {
-	var expected v1.ReadOrganizationIdPolicyOK
-	expected.SetFake()
-	expected.SetBindings(make([]v1.IdPolicy, 1))
-	expected.Bindings[0].SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadOrganizationIdPolicyOK
+		expected.SetFake()
+		expected.SetBindings(make([]v1.IdPolicy, 1))
+		expected.Bindings[0].SetFake()
+		assert, api := setup(t, &expected)
 
-	bindings := make([]v1.IdPolicy, 32)
-	for i := range bindings {
-		bindings[i].SetFake()
-	}
-	actual, err := api.UpdateOrganizationIdPolicy(t.Context(), bindings)
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetBindings(), actual)
-}
+		bindings := make([]v1.IdPolicy, 32)
+		for i := range bindings {
+			bindings[i].SetFake()
+		}
+		actual, err := api.UpdateOrganizationIdPolicy(t.Context(), bindings)
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(expected.GetBindings(), actual)
+	})
 
-func TestUpdateOrganizationIdPolicy_Fail(t *testing.T) {
-	var res v1.Http400BadRequest
-	res.SetFake()
-	res.SetStatus(http.StatusBadRequest)
-	detail := testutil.Random(32, testutil.CharSetAlphaNum)
-	res.SetDetail(detail)
-	assert, api := setup(t, &res, res.Status)
+	t.Run("400", func(t *testing.T) {
+		var res v1.Http400BadRequest
+		res.SetFake()
+		res.SetStatus(http.StatusBadRequest)
+		detail := testutil.Random(32, testutil.CharSetAlphaNum)
+		res.SetDetail(detail)
+		assert, api := setup(t, &res, res.Status)
 
-	bindings := make([]v1.IdPolicy, 32)
-	for i := range bindings {
-		bindings[i].SetFake()
-	}
-	actual, err := api.UpdateOrganizationIdPolicy(t.Context(), bindings)
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Contains(err.Error(), detail)
+		bindings := make([]v1.IdPolicy, 32)
+		for i := range bindings {
+			bindings[i].SetFake()
+		}
+		actual, err := api.UpdateOrganizationIdPolicy(t.Context(), bindings)
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Contains(err.Error(), detail)
+	})
 }
 
 func TestIntegrated(t *testing.T) {

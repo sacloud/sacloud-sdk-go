@@ -4,6 +4,7 @@
 package cluster_test
 
 import (
+	"context"
 	"net/http"
 	"os"
 	"testing"
@@ -20,7 +21,7 @@ import (
 
 func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *require.Assertions, api ClusterAPI) {
 	assert = require.New(t)
-	c, e := apprun_test.NewTestClient(v, s...)
+	c, e := apprun_test.NewTestClient(t, v, s...)
 	assert.NoError(e)
 	api = NewClusterOp(c)
 
@@ -28,131 +29,139 @@ func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *
 }
 
 func TestList(t *testing.T) {
-	next := v1.ClusterID(uuid.New())
-	var expected v1.ListClustersResponse
-	expected.SetFake()
-	expected.NextCursor.SetTo(next)
-	expected.SetClusters(make([]v1.ReadClusterSummary, 3))
-	for i := 0; i < len(expected.GetClusters()); i++ {
-		var cluster v1.ReadClusterSummary
-		cluster.SetFake()
-		expected.Clusters[i] = cluster
-	}
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		next := v1.ClusterID(uuid.New())
+		var expected v1.ListClustersResponse
+		expected.SetFake()
+		expected.NextCursor.SetTo(next)
+		expected.SetClusters(make([]v1.ReadClusterSummary, 3))
+		for i := 0; i < len(expected.GetClusters()); i++ {
+			var cluster v1.ReadClusterSummary
+			cluster.SetFake()
+			expected.Clusters[i] = cluster
+		}
+		assert, api := setup(t, &expected)
 
-	actual, cursor, err := api.List(t.Context(), 10, nil)
+		actual, cursor, err := api.List(t.Context(), 10, nil)
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.NotNil(cursor)
-	assert.Len(actual, 3)
-	assert.Equal(expected.GetClusters(), actual)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.NotNil(cursor)
+		assert.Len(actual, 3)
+		assert.Equal(expected.GetClusters(), actual)
+	})
 
-func TestList_failed(t *testing.T) {
-	expected := apprun_test.Fake403Error()
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("403", func(t *testing.T) {
+		expected := apprun_test.Fake403Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	actual, cursor, err := api.List(t.Context(), 0, nil)
+		actual, cursor, err := api.List(t.Context(), 0, nil)
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Nil(cursor)
-	assert.False(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Nil(cursor)
+		assert.False(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestCreate(t *testing.T) {
-	var expected v1.CreateClusterResponse
-	var cluster v1.ClusterIdentifier
-	cluster.SetFake()
-	expected.SetCluster(cluster)
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.CreateClusterResponse
+		var cluster v1.ClusterIdentifier
+		cluster.SetFake()
+		expected.SetCluster(cluster)
+		assert, api := setup(t, &expected)
 
-	params := CreateParams{
-		Name:               "test-cluster",
-		LetsEncryptEmail:   nil,
-		Ports:              []v1.ClusterLoadBalancerPort{},
-		ServicePrincipalID: "sp-123456789", // 12 chars
-	}
-	actual, err := api.Create(t.Context(), params)
+		params := CreateParams{
+			Name:               "test-cluster",
+			LetsEncryptEmail:   nil,
+			Ports:              []v1.ClusterLoadBalancerPort{},
+			ServicePrincipalID: "sp-123456789", // 12 chars
+		}
+		actual, err := api.Create(t.Context(), params)
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(cluster.GetClusterID(), actual.ClusterID)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(cluster.GetClusterID(), actual.ClusterID)
+	})
 
-func TestCreate_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusConflict)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("409", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusConflict)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	params := CreateParams{
-		Name:               "test-cluster",
-		ServicePrincipalID: "sp-123456789", // 12 chars
-	}
-	actual, err := api.Create(t.Context(), params)
+		params := CreateParams{
+			Name:               "test-cluster",
+			ServicePrincipalID: "sp-123456789", // 12 chars
+		}
+		actual, err := api.Create(t.Context(), params)
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.False(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.False(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestRead(t *testing.T) {
-	var expected v1.ReadClusterResponse
-	var cluster v1.ReadCluster
-	cluster.SetFake()
-	cluster.SetServicePrincipalID("sp-123456789")
-	id := cluster.GetClusterID()
-	expected.SetCluster(cluster)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadClusterResponse
+		var cluster v1.ReadCluster
+		cluster.SetFake()
+		cluster.SetServicePrincipalID("sp-123456789")
+		id := cluster.GetClusterID()
+		expected.SetCluster(cluster)
 
-	assert, api := setup(t, &expected)
+		assert, api := setup(t, &expected)
 
-	actual, err := api.Read(t.Context(), id)
+		actual, err := api.Read(t.Context(), id)
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(id, actual.ClusterID)
-	assert.Equal(cluster.GetName(), actual.Name)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(id, actual.ClusterID)
+		assert.Equal(cluster.GetName(), actual.Name)
+	})
 
-func TestRead_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.ClusterID(uuid.New())
-	actual, err := api.Read(t.Context(), id)
+		id := v1.ClusterID(uuid.New())
+		actual, err := api.Read(t.Context(), id)
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestReadLoadBalancer(t *testing.T) {
-	var expected v1.ReadClusterLoadBalancerResponse
-	var loadBalancer v1.ReadClusterLoadBalancer
-	loadBalancer.SetFake()
-	loadBalancer.SetPorts([]v1.ClusterLoadBalancerPort{})
-	expected.SetLoadBalancer(loadBalancer)
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadClusterLoadBalancerResponse
+		var loadBalancer v1.ReadClusterLoadBalancer
+		loadBalancer.SetFake()
+		loadBalancer.SetPorts([]v1.ClusterLoadBalancerPort{})
+		expected.SetLoadBalancer(loadBalancer)
+		assert, api := setup(t, &expected)
 
-	actual, err := api.ReadLoadBalancer(t.Context(), v1.ClusterID(uuid.New()))
+		actual, err := api.ReadLoadBalancer(t.Context(), v1.ClusterID(uuid.New()))
 
-	assert.NoError(err)
-	assert.Equal(loadBalancer, *actual)
-}
+		assert.NoError(err)
+		assert.Equal(loadBalancer, *actual)
+	})
 
-func TestReadLoadBalancer_failed(t *testing.T) {
-	expected := apprun_test.Fake404Error()
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		expected := apprun_test.Fake404Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	actual, err := api.ReadLoadBalancer(t.Context(), v1.ClusterID(uuid.New()))
+		actual, err := api.ReadLoadBalancer(t.Context(), v1.ClusterID(uuid.New()))
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestPatchLoadBalancer(t *testing.T) {
@@ -248,57 +257,62 @@ func TestPatchLoadBalancer(t *testing.T) {
 }
 
 func TestUpdate(t *testing.T) {
-	assert, api := setup(t, nil, http.StatusNoContent)
+	t.Run("204", func(t *testing.T) {
+		assert, api := setup(t, nil, http.StatusNoContent)
 
-	id := v1.ClusterID(uuid.New())
-	params := UpdateParams{
-		ServicePrincipalID: "sp-678901234", // 12 chars
-	}
-	err := api.Update(t.Context(), id, params)
+		id := v1.ClusterID(uuid.New())
+		params := UpdateParams{
+			ServicePrincipalID: "sp-678901234", // 12 chars
+		}
+		err := api.Update(t.Context(), id, params)
 
-	assert.NoError(err)
-}
+		assert.NoError(err)
+	})
 
-func TestUpdate_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.ClusterID(uuid.New())
-	params := UpdateParams{
-		ServicePrincipalID: "sp-678901234", // 12 chars
-	}
-	err := api.Update(t.Context(), id, params)
+		id := v1.ClusterID(uuid.New())
+		params := UpdateParams{
+			ServicePrincipalID: "sp-678901234", // 12 chars
+		}
+		err := api.Update(t.Context(), id, params)
 
-	assert.Error(err)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestDelete(t *testing.T) {
-	assert, api := setup(t, nil, http.StatusNoContent)
+	t.Run("204", func(t *testing.T) {
+		assert, api := setup(t, nil, http.StatusNoContent)
 
-	id := v1.ClusterID(uuid.New())
-	err := api.Delete(t.Context(), id)
+		id := v1.ClusterID(uuid.New())
+		err := api.Delete(t.Context(), id)
 
-	assert.NoError(err)
-}
+		assert.NoError(err)
+	})
 
-func TestDelete_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.ClusterID(uuid.New())
-	err := api.Delete(t.Context(), id)
+		id := v1.ClusterID(uuid.New())
+		err := api.Delete(t.Context(), id)
 
-	assert.Error(err)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestIntegrated(t *testing.T) {
 	assert, client := apprun_test.IntegratedClient(t)
+	assert.NotNil(client)
 	api := NewClusterOp(client)
 
 	assert.NotNil(api)
@@ -322,9 +336,13 @@ func TestIntegrated(t *testing.T) {
 		assert.NotNil(cluster)
 
 		cid := cluster.ClusterID
+		deleted := false
 
-		defer t.Run("Delete", func(t *testing.T) {
-			err := api.Delete(t.Context(), cid)
+		super.Cleanup(t, func(c context.Context) {
+			if deleted {
+				return
+			}
+			err := api.Delete(c, cid)
 			assert.NoError(err)
 		})
 
@@ -353,6 +371,12 @@ func TestIntegrated(t *testing.T) {
 				ServicePrincipalID: spid,
 			})
 			assert.NoError(err)
+		})
+
+		t.Run("Delete", func(t *testing.T) {
+			err := api.Delete(t.Context(), cid)
+			assert.NoError(err)
+			deleted = true
 		})
 	})
 }

@@ -4,6 +4,7 @@
 package application_test
 
 import (
+	"context"
 	"net/http"
 	"testing"
 
@@ -19,7 +20,7 @@ import (
 
 func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *require.Assertions, api ApplicationAPI) {
 	assert = require.New(t)
-	c, e := apprun_test.NewTestClient(v, s...)
+	c, e := apprun_test.NewTestClient(t, v, s...)
 	assert.NoError(e)
 	api = NewApplicationOp(c)
 
@@ -27,156 +28,168 @@ func setup(t *testing.T, v interface{ Encode(*jx.Encoder) }, s ...int) (assert *
 }
 
 func TestList(t *testing.T) {
-	next := v1.ApplicationID(uuid.New())
-	var expected v1.ListApplicationsResponse
-	expected.SetFake()
-	expected.NextCursor.SetTo(next)
-	expected.SetApplications(make([]v1.ReadApplication, 3))
-	for i := 0; i < len(expected.GetApplications()); i++ {
-		expected.Applications[i] = apprun_test.FakeApplication()
-	}
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		next := v1.ApplicationID(uuid.New())
+		var expected v1.ListApplicationsResponse
+		expected.SetFake()
+		expected.NextCursor.SetTo(next)
+		expected.SetApplications(make([]v1.ReadApplication, 3))
+		for i := 0; i < len(expected.GetApplications()); i++ {
+			expected.Applications[i] = apprun_test.FakeApplication()
+		}
+		assert, api := setup(t, &expected)
 
-	actual, cursor, err := api.List(t.Context(), 10, nil)
+		actual, cursor, err := api.List(t.Context(), 10, nil)
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.NotNil(cursor)
-	assert.Equal(expected.GetApplications(), actual)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.NotNil(cursor)
+		assert.Equal(expected.GetApplications(), actual)
+	})
 
-func TestList_failed(t *testing.T) {
-	expected := apprun_test.Fake403Error()
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("403", func(t *testing.T) {
+		expected := apprun_test.Fake403Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	actual, cursor, err := api.List(t.Context(), 0, nil)
+		actual, cursor, err := api.List(t.Context(), 0, nil)
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.Nil(cursor)
-	assert.False(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.Nil(cursor)
+		assert.False(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestCreate(t *testing.T) {
-	var expected v1.CreateApplicationResponse
-	expected.SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.CreateApplicationResponse
+		expected.SetFake()
+		assert, api := setup(t, &expected)
 
-	actual, err := api.Create(t.Context(), "test-app", v1.ClusterID(uuid.New()))
+		actual, err := api.Create(t.Context(), "test-app", v1.ClusterID(uuid.New()))
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(expected.GetApplication(), *actual)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(expected.GetApplication(), *actual)
+	})
 
-func TestCreate_failed(t *testing.T) {
-	expected := apprun_test.Fake400Error()
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("400", func(t *testing.T) {
+		expected := apprun_test.Fake400Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	actual, err := api.Create(t.Context(), "", v1.ClusterID{})
+		actual, err := api.Create(t.Context(), "", v1.ClusterID{})
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.False(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.False(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestRead(t *testing.T) {
-	var expected v1.ReadApplicationResponse
-	fake := apprun_test.FakeApplication()
-	id := fake.ApplicationID
-	expected.SetApplication(fake)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ReadApplicationResponse
+		fake := apprun_test.FakeApplication()
+		id := fake.ApplicationID
+		expected.SetApplication(fake)
 
-	assert, api := setup(t, &expected)
+		assert, api := setup(t, &expected)
 
-	actual, err := api.Read(t.Context(), id)
+		actual, err := api.Read(t.Context(), id)
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Equal(id, actual.ApplicationID)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Equal(id, actual.ApplicationID)
+	})
 
-func TestRead_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.ApplicationID(uuid.New())
-	actual, err := api.Read(t.Context(), id)
+		id := v1.ApplicationID(uuid.New())
+		actual, err := api.Read(t.Context(), id)
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestDelete(t *testing.T) {
-	assert, api := setup(t, nil, http.StatusNoContent)
+	t.Run("204", func(t *testing.T) {
+		assert, api := setup(t, nil, http.StatusNoContent)
 
-	id := v1.ApplicationID(uuid.New())
-	err := api.Delete(t.Context(), id)
+		id := v1.ApplicationID(uuid.New())
+		err := api.Delete(t.Context(), id)
 
-	assert.NoError(err)
-}
+		assert.NoError(err)
+	})
 
-func TestDelete_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.ApplicationID(uuid.New())
-	err := api.Delete(t.Context(), id)
+		id := v1.ApplicationID(uuid.New())
+		err := api.Delete(t.Context(), id)
 
-	assert.Error(err)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestContainers(t *testing.T) {
-	var expected v1.ListApplicationContainersResponse
-	expected.SetFake()
-	assert, api := setup(t, &expected)
+	t.Run("200", func(t *testing.T) {
+		var expected v1.ListApplicationContainersResponse
+		expected.SetFake()
+		assert, api := setup(t, &expected)
 
-	id := v1.ApplicationID(uuid.New())
-	actual, err := api.Containers(t.Context(), id)
+		id := v1.ApplicationID(uuid.New())
+		actual, err := api.Containers(t.Context(), id)
 
-	assert.NoError(err)
-	assert.NotNil(actual)
-	assert.Len(actual, 0)
-}
+		assert.NoError(err)
+		assert.NotNil(actual)
+		assert.Len(actual, 0)
+	})
 
-func TestContainers_failed(t *testing.T) {
-	expected := apprun_test.Fake403Error()
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("403", func(t *testing.T) {
+		expected := apprun_test.Fake403Error()
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.ApplicationID(uuid.New())
-	actual, err := api.Containers(t.Context(), id)
+		id := v1.ApplicationID(uuid.New())
+		actual, err := api.Containers(t.Context(), id)
 
-	assert.Error(err)
-	assert.Nil(actual)
-	assert.False(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.Nil(actual)
+		assert.False(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestUpdate(t *testing.T) {
-	assert, api := setup(t, nil, http.StatusNoContent)
+	t.Run("204", func(t *testing.T) {
+		assert, api := setup(t, nil, http.StatusNoContent)
 
-	id := v1.ApplicationID(uuid.New())
-	version := int32(3)
-	err := api.Update(t.Context(), id, &version)
+		id := v1.ApplicationID(uuid.New())
+		version := int32(3)
+		err := api.Update(t.Context(), id, &version)
 
-	assert.NoError(err)
-}
+		assert.NoError(err)
+	})
 
-func TestUpdate_failed(t *testing.T) {
-	var expected v1.Error
-	expected.SetFake()
-	expected.SetStatus(http.StatusNotFound)
-	assert, api := setup(t, &expected, int(expected.GetStatus()))
+	t.Run("404", func(t *testing.T) {
+		var expected v1.Error
+		expected.SetFake()
+		expected.SetStatus(http.StatusNotFound)
+		assert, api := setup(t, &expected, int(expected.GetStatus()))
 
-	id := v1.ApplicationID(uuid.New())
-	err := api.Update(t.Context(), id, nil)
+		id := v1.ApplicationID(uuid.New())
+		err := api.Update(t.Context(), id, nil)
 
-	assert.Error(err)
-	assert.True(saclient.IsNotFoundError(err))
+		assert.Error(err)
+		assert.True(saclient.IsNotFoundError(err))
+	})
 }
 
 func TestIntegrated(t *testing.T) {
@@ -186,7 +199,7 @@ func TestIntegrated(t *testing.T) {
 	assert.NotNil(api)
 
 	cid, deleter := apprun_test.IntegratedCluster(t.Context(), assert, client)
-	defer deleter()
+	super.Cleanup(t, deleter)
 
 	t.Run("Create", func(t *testing.T) {
 		appName := super.RandomName("test-", 15, super.CharSetAlphaNum)
@@ -195,9 +208,13 @@ func TestIntegrated(t *testing.T) {
 		assert.NotNil(app)
 
 		aid := app.ApplicationID
+		deleted := false
 
-		defer t.Run("Delete", func(t *testing.T) {
-			err := api.Delete(t.Context(), aid)
+		super.Cleanup(t, func(ctx context.Context) {
+			if deleted {
+				return
+			}
+			err = api.Delete(ctx, aid)
 			assert.NoError(err)
 		})
 
@@ -229,6 +246,12 @@ func TestIntegrated(t *testing.T) {
 			assert.NoError(err)
 			assert.NotNil(containers)
 			// TODO: need to create containers and check the result
+		})
+
+		t.Run("Delete", func(t *testing.T) {
+			err := api.Delete(t.Context(), aid)
+			assert.NoError(err)
+			deleted = true
 		})
 	})
 }

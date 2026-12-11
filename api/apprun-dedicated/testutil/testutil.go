@@ -34,13 +34,16 @@ import (
 
 var theClient saclient.Client
 
-func NewTestClient(v interface{ Encode(*jx.Encoder) }, s ...int) (c *v1.Client, e error) {
-	s = append(s, http.StatusOK)
-	f := func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(s[0])
+type encodable interface {
+	Encode(*jx.Encoder)
+}
 
-		if s[0] == http.StatusNoContent {
+func mocker(v encodable, s int) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(s)
+
+		if s == http.StatusNoContent {
 			return
 		}
 
@@ -52,31 +55,26 @@ func NewTestClient(v interface{ Encode(*jx.Encoder) }, s ...int) (c *v1.Client, 
 		v.Encode(e)
 		_, _ = w.Write(e.Bytes())
 	}
-	h := http.HandlerFunc(f)
+}
+
+func NewTestClient(t *testing.T, v encodable, s ...int) (c *v1.Client, e error) {
+	s = append(s, http.StatusOK)
+	h := mocker(v, s[0])
 	sv := httptest.NewServer(h)
+	t.Cleanup(sv.Close)
 
 	sa, e := theClient.DupWith(saclient.WithTestServer(sv))
-
-	if e != nil {
-		return
-	}
+	require.NoError(t, e)
 
 	c, e = apprun_dedicated.NewClientWithAPIRootURL(sa, sv.URL)
+	require.NoError(t, e)
 
-	if e != nil {
-		return
-	}
-
-	e = sa.Populate()
-
-	if e != nil {
-		c = nil
-	}
+	require.NoError(t, sa.Populate())
 
 	return
 }
 
-func IntegratedApplication(ctx context.Context, assert *require.Assertions, client *v1.Client, cid v1.ClusterID) (aid v1.ApplicationID, deleter func()) {
+func IntegratedApplication(ctx context.Context, assert *require.Assertions, client *v1.Client, cid v1.ClusterID) (aid v1.ApplicationID, deleter func(context.Context)) {
 	api := application.NewApplicationOp(client)
 	assert.NotNil(api)
 
@@ -86,8 +84,8 @@ func IntegratedApplication(ctx context.Context, assert *require.Assertions, clie
 	assert.NotNil(app)
 
 	aid = app.ApplicationID
-	deleter = func() {
-		err := api.Delete(ctx, aid)
+	deleter = func(c context.Context) {
+		err := api.Delete(c, aid)
 		assert.NoError(err)
 	}
 
@@ -100,14 +98,8 @@ func IntegratedClient(
 	assert *require.Assertions,
 	client *v1.Client,
 ) {
-	super.PreCheckEnvsFunc("TESTACC", "SAKURA_APPRUN_DEDICATED_SERVICE_PRINCIPAL_ID")(t)
-
-	switch os.Getenv("TESTACC") {
-	case "1", "true", "TRUE", "True":
-		// pass
-	default:
-		t.Skip("environment variable TESTACC is not set. skip")
-	}
+	super.PreCheckTestAcc(t)
+	super.PreCheckEnvsFunc("SAKURA_APPRUN_DEDICATED_SERVICE_PRINCIPAL_ID")(t)
 
 	assert = require.New(t)
 	err := theClient.SetEnviron(os.Environ())
@@ -337,7 +329,7 @@ func RepeatedList[T, U any](yield func(*U) ([]T, *U)) (ret []T) {
 	return
 }
 
-func IntegratedCluster(ctx context.Context, assert *require.Assertions, client *v1.Client) (cid v1.ClusterID, deleter func()) {
+func IntegratedCluster(ctx context.Context, assert *require.Assertions, client *v1.Client) (cid v1.ClusterID, deleter func(context.Context)) {
 	api := cluster.NewClusterOp(client)
 	assert.NotNil(api)
 
@@ -358,15 +350,15 @@ func IntegratedCluster(ctx context.Context, assert *require.Assertions, client *
 	assert.NotNil(cluster)
 
 	cid = cluster.ClusterID
-	deleter = func() {
-		err := api.Delete(ctx, cid)
+	deleter = func(c context.Context) {
+		err := api.Delete(c, cid)
 		assert.NoError(err)
 	}
 
 	return
 }
 
-func IntegratedAsg(ctx context.Context, assert *require.Assertions, client *v1.Client, cid v1.ClusterID) (asgID v1.AutoScalingGroupID, deleter func()) {
+func IntegratedAsg(ctx context.Context, assert *require.Assertions, client *v1.Client, cid v1.ClusterID) (asgID v1.AutoScalingGroupID, deleter func(context.Context)) {
 	api := autoscalinggroup.NewAutoScalingGroupOp(client, cid)
 	assert.NotNil(api)
 
@@ -392,20 +384,20 @@ func IntegratedAsg(ctx context.Context, assert *require.Assertions, client *v1.C
 	assert.NotNil(asg)
 
 	asgID = asg.AutoScalingGroupID
-	deleter = func() {
+	deleter = func(c context.Context) {
 		// worker node deletion may take some time
 		nodeop := workernode.NewWorkerNodeOp(client, cid, asgID)
 		tkr := time.NewTicker(16 * time.Second)
 		defer tkr.Stop()
 
 		nodes := RepeatedList(func(cursor *v1.WorkerNodeID) (res []v1.WorkerNodeSummary, next *v1.WorkerNodeID) {
-			res, next, err := nodeop.List(ctx, 10, cursor)
+			res, next, err := nodeop.List(c, 10, cursor)
 			assert.NoError(err)
 			return
 		})
 		if len(nodes) != 0 {
 			for _, node := range nodes {
-				err := nodeop.Update(ctx, node.WorkerNodeID, true)
+				err := nodeop.Update(c, node.WorkerNodeID, true)
 				assert.NoError(err)
 				fmt.Printf("requested: to drain %v\n", uuid.UUID(node.WorkerNodeID).String())
 			}
@@ -413,7 +405,7 @@ func IntegratedAsg(ctx context.Context, assert *require.Assertions, client *v1.C
 			for {
 				var alive []workernode.WorkerNodeDetail
 				for _, node := range nodes {
-					node, err := nodeop.Read(ctx, node.WorkerNodeID)
+					node, err := nodeop.Read(c, node.WorkerNodeID)
 					if saclient.IsNotFoundError(err) {
 						// gone, nothing to do
 						continue
@@ -426,7 +418,7 @@ func IntegratedAsg(ctx context.Context, assert *require.Assertions, client *v1.C
 					break loop1
 				} else {
 					select {
-					case <-ctx.Done():
+					case <-c.Done():
 						assert.Fail("timeout while waiting for worker nodes to be drained")
 						break loop1
 					case <-tkr.C:
@@ -435,17 +427,17 @@ func IntegratedAsg(ctx context.Context, assert *require.Assertions, client *v1.C
 				}
 			}
 		}
-		err := api.Delete(ctx, asgID)
+		err := api.Delete(c, asgID)
 		assert.NoError(err)
 
 	loop2:
 		for {
 			select {
-			case <-ctx.Done():
+			case <-c.Done():
 				assert.Fail("timeout while waiting for worker nodes to be drained")
 				break loop2
 			case <-tkr.C:
-				actual, err := api.Read(ctx, asgID)
+				actual, err := api.Read(c, asgID)
 
 				switch {
 				case saclient.IsNotFoundError(err):

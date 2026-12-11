@@ -4,25 +4,113 @@
 package networkingsuite_test
 
 import (
+	"context"
+	"net/http"
 	"os"
 	"testing"
-
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 
 	networkingsuite "github.com/sacloud/sacloud-sdk-go/api/networking-suite"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/packages/testutil"
-	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/sacloud/sacloud-sdk-go/srn"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 )
 
-func TestAddressesAPI(t *testing.T) {
-	testutil.PreCheckEnvsFunc("SAKURA_ACCESS_TOKEN", "SAKURA_ACCESS_TOKEN_SECRET")(t)
+func TestNewAddressesOp(t *testing.T) {
+	c := MockedClient(t, nil)
+	op := networkingsuite.NewAddressesOp(c)
+	require.NotNil(t, op)
+}
 
-	var theClient saclient.Client
-	client, err := networkingsuite.NewClient(&theClient)
-	require.NoError(t, err)
+func addressOp(t *testing.T, v any, s ...int) networkingsuite.AddressesAPI {
+	return networkingsuite.NewAddressesOp(MockedClient(t, &v, s...))
+}
+
+func fakeAddress() *v1.Address {
+	var item v1.Address
+	item.SetFake()
+	return &item
+}
+
+func fakeAddressSRN() srn.SRN {
+	return srn.MustParse("srnv1:sakura-is1c:sakura.networking-suite.address:3456789012")
+}
+
+func TestAddressList(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.AddressListResponse
+		resBody.SetFake()
+		resBody.Addresses = []v1.Address{*fakeAddress()}
+		expected := jsonify(t, resBody.Addresses)
+
+		params := networkingsuite.AddressesListParams{
+			SubnetSRN: fakeSubnetSRN(),
+		}
+
+		res, err := addressOp(t, &resBody).List(t.Context(), params)
+
+		require.NoError(t, err)
+		require.NotEmpty(t, res)
+		assert.Equal(t, expected, res)
+	})
+
+	t.Run("200 with interface connection", func(t *testing.T) {
+		var resBody v1.AddressListResponse
+		resBody.SetFake()
+		resBody.Addresses = []v1.Address{*fakeAddress()}
+		expected := jsonify(t, resBody.Addresses)
+
+		icSRN := fakeAddressSRN()
+		params := networkingsuite.AddressesListParams{
+			SubnetSRN:              fakeSubnetSRN(),
+			InterfaceConnectionSRN: &icSRN,
+		}
+
+		res, err := addressOp(t, &resBody).List(t.Context(), params)
+
+		require.NoError(t, err)
+		require.NotEmpty(t, res)
+		assert.Equal(t, expected, res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		params := networkingsuite.AddressesListParams{
+			SubnetSRN: fakeSubnetSRN(),
+		}
+
+		// the generated decoder for listAddresses only accepts 200
+		_, err := addressOp(t, fakeBadRequest, http.StatusBadRequest).List(t.Context(), params)
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "unexpected status code: 400")
+	})
+}
+
+func TestAddressRead(t *testing.T) {
+	t.Run("200", func(t *testing.T) {
+		var resBody v1.AddressResponse
+		resBody.SetFake()
+		resBody.Address = *fakeAddress()
+		expected := jsonify(t, resBody.Address)
+
+		res, err := addressOp(t, &resBody).Read(t.Context(), fakeAddressSRN())
+
+		require.NoError(t, err)
+		require.NotNil(t, res)
+		assert.Equal(t, expected, *res)
+	})
+
+	t.Run("400", func(t *testing.T) {
+		_, err := addressOp(t, fakeBadRequest, http.StatusBadRequest).Read(t.Context(), fakeAddressSRN())
+
+		require.Error(t, err)
+		assert.ErrorContains(t, err, "bad request")
+	})
+}
+
+func TestAddressesAPI(t *testing.T) {
+	client := IntegratedClient(t)
 	ctx := t.Context()
 	zone := getZone(t, os.Getenv("SAKURA_ENDPOINTS_NETWORKING_SUITE"))
 
@@ -36,11 +124,11 @@ func TestAddressesAPI(t *testing.T) {
 	require.NoError(t, err)
 	subnetGroupSRN, err := srn.Parse(subnetGroup.SRN)
 	require.NoError(t, err)
-	defer func() {
-		if err := subnetGroupsOp.Delete(ctx, subnetGroupSRN); err != nil {
+	testutil.Cleanup(t, func(c context.Context) {
+		if err := subnetGroupsOp.Delete(c, subnetGroupSRN); err != nil {
 			t.Errorf("failed to delete test subnet group: %v", err)
 		}
-	}()
+	})
 
 	subnetsOp := networkingsuite.NewSubnetsOp(client)
 	subnet, err := subnetsOp.Create(ctx, v1.CreateSubnet{
@@ -53,11 +141,11 @@ func TestAddressesAPI(t *testing.T) {
 	require.NoError(t, err)
 	subnetSRN, err := srn.Parse(subnet.SRN)
 	require.NoError(t, err)
-	defer func() {
-		if err := subnetsOp.Delete(ctx, subnetSRN); err != nil {
+	testutil.Cleanup(t, func(c context.Context) {
+		if err := subnetsOp.Delete(c, subnetSRN); err != nil {
 			t.Errorf("failed to delete test subnet: %v", err)
 		}
-	}()
+	})
 
 	addrOp := networkingsuite.NewAddressesOp(client)
 	address, err := addrOp.Create(ctx, networkingsuite.AddressCreateParams{SubnetSRN: subnetSRN})
@@ -80,14 +168,14 @@ func TestAddressesAPI(t *testing.T) {
 
 	addressSRN := srn.MustParse(address.SRN)
 
-	defer func() {
-		if err := addrOp.Delete(ctx, addressSRN); err != nil {
+	testutil.Cleanup(t, func(c context.Context) {
+		if err := addrOp.Delete(c, addressSRN); err != nil {
 			t.Errorf("failed to delete test address: %v", err)
 		}
-		if err := addrOp.Delete(ctx, srn.MustParse(specifiedAddress.SRN)); err != nil {
+		if err := addrOp.Delete(c, srn.MustParse(specifiedAddress.SRN)); err != nil {
 			t.Errorf("failed to delete test specified address: %v", err)
 		}
-	}()
+	})
 
 	read, err := addrOp.Read(ctx, addressSRN)
 	require.NoError(t, err)
