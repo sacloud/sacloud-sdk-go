@@ -209,12 +209,14 @@ func TestIntegrated(t *testing.T) {
 		assert.NotNil(version)
 
 		vid := version.Version
+		deleted := false
 
 		super.Cleanup(t, func(c context.Context) {
-			t.Run("Delete", func(t *testing.T) {
-				err := api.Delete(t.Context(), vid)
-				assert.NoError(err)
-			})
+			if deleted {
+				return
+			}
+			err := api.Delete(c, vid)
+			assert.NoError(err)
 		})
 
 		t.Run("List", func(t *testing.T) {
@@ -231,6 +233,12 @@ func TestIntegrated(t *testing.T) {
 			assert.NoError(err)
 			assert.NotNil(actual)
 			assert.Equal(vid, actual.Version)
+		})
+
+		t.Run("Delete", func(t *testing.T) {
+			err := api.Delete(t.Context(), vid)
+			assert.NoError(err)
+			deleted = true
 		})
 	})
 }

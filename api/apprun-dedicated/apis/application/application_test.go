@@ -208,12 +208,14 @@ func TestIntegrated(t *testing.T) {
 		assert.NotNil(app)
 
 		aid := app.ApplicationID
+		deleted := false
 
 		super.Cleanup(t, func(ctx context.Context) {
-			t.Run("Delete", func(*testing.T) {
-				err := api.Delete(ctx, aid)
-				assert.NoError(err)
-			})
+			if deleted {
+				return
+			}
+			err = api.Delete(ctx, aid)
+			assert.NoError(err)
 		})
 
 		t.Run("List", func(t *testing.T) {
@@ -244,6 +246,12 @@ func TestIntegrated(t *testing.T) {
 			assert.NoError(err)
 			assert.NotNil(containers)
 			// TODO: need to create containers and check the result
+		})
+
+		t.Run("Delete", func(t *testing.T) {
+			err := api.Delete(t.Context(), aid)
+			assert.NoError(err)
+			deleted = true
 		})
 	})
 }

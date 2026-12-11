@@ -336,12 +336,14 @@ func TestIntegrated(t *testing.T) {
 		assert.NotNil(cluster)
 
 		cid := cluster.ClusterID
+		deleted := false
 
 		super.Cleanup(t, func(c context.Context) {
-			t.Run("Delete", func(t *testing.T) {
-				err := api.Delete(c, cid)
-				assert.NoError(err)
-			})
+			if deleted {
+				return
+			}
+			err := api.Delete(c, cid)
+			assert.NoError(err)
 		})
 
 		t.Run("List", func(t *testing.T) {
@@ -369,6 +371,12 @@ func TestIntegrated(t *testing.T) {
 				ServicePrincipalID: spid,
 			})
 			assert.NoError(err)
+		})
+
+		t.Run("Delete", func(t *testing.T) {
+			err := api.Delete(t.Context(), cid)
+			assert.NoError(err)
+			deleted = true
 		})
 	})
 }

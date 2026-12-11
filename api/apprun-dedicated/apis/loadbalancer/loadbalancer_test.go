@@ -4,7 +4,6 @@
 package loadbalancer_test
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"testing"
@@ -258,70 +257,70 @@ func TestIntegrated(t *testing.T) {
 
 		lbID := lb.LoadBalancerID
 
-		super.Cleanup(t, func(c context.Context) {
-			t.Run("Delete", func(t *testing.T) {
-				tkr := time.NewTicker(16 * time.Second)
-				defer tkr.Stop()
+		// This test is intentionally not run using testutil.Cleanup; it lasts for MINUTES,
+		// does not suite well with timeouts.
+		defer t.Run("Delete", func(t *testing.T) {
+			tkr := time.NewTicker(16 * time.Second)
+			defer tkr.Stop()
 
-				nodes, _, err := api.ListNodes(c, lbID, 10, nil)
-				assert.NoError(err)
+			nodes, _, err := api.ListNodes(t.Context(), lbID, 10, nil)
+			assert.NoError(err)
 
-				// a load balancer node needs to be deleted _after_ it finished provisioned
-				// need to wait
-			loop1:
-				for {
-					select {
-					case <-c.Done():
-						assert.Fail("timeout while waiting for load balancer to be provisioned")
-						break loop1
-					case <-tkr.C:
-						var provisioning []v1.LoadBalancerNode
-						for _, node := range nodes {
-							current, err := api.ReadNode(c, lbID, node.LoadBalancerNodeID)
-							switch {
-							case saclient.IsNotFoundError(err):
-								continue
-							case err != nil:
-								assert.NoError(err)
+			// a load balancer node needs to be deleted _after_ it finished provisioned
+			// need to wait
+		loop1:
+			for {
+				select {
+				case <-t.Context().Done():
+					assert.Fail("timeout while waiting for load balancer to be provisioned")
+					break loop1
+				case <-tkr.C:
+					var provisioning []v1.LoadBalancerNode
+					for _, node := range nodes {
+						current, err := api.ReadNode(t.Context(), lbID, node.LoadBalancerNodeID)
+						switch {
+						case saclient.IsNotFoundError(err):
+							continue
+						case err != nil:
+							assert.NoError(err)
+						default:
+							switch current.Status {
+							case v1.LoadBalancerNodeStatusCreating, v1.LoadBalancerNodeStatusStarting:
+								fmt.Printf("waiting for LB node provisioning: %v\n", uuid.UUID(current.LoadBalancerNodeID).String())
+								provisioning = append(provisioning, node)
+							case v1.LoadBalancerNodeStatusHealthy:
+								break loop1
 							default:
-								switch current.Status {
-								case v1.LoadBalancerNodeStatusCreating, v1.LoadBalancerNodeStatusStarting:
-									fmt.Printf("waiting for LB node provisioning: %v\n", uuid.UUID(current.LoadBalancerNodeID).String())
-									provisioning = append(provisioning, node)
-								case v1.LoadBalancerNodeStatusHealthy:
-									break loop1
-								default:
-									assert.Failf("unexpected load balancer node status", "status=%s", current.Status)
-								}
+								assert.Failf("unexpected load balancer node status", "status=%s", current.Status)
 							}
 						}
 					}
 				}
+			}
 
-				err = api.Delete(c, lbID)
-				assert.NoError(err)
+			err = api.Delete(t.Context(), lbID)
+			assert.NoError(err)
 
-			loop2:
-				for {
-					select {
-					case <-c.Done():
-						assert.Fail("timeout while waiting for load balancer deletion")
+		loop2:
+			for {
+				select {
+				case <-t.Context().Done():
+					assert.Fail("timeout while waiting for load balancer deletion")
+					break loop2
+				case <-tkr.C:
+					actual, err := api.Read(t.Context(), lbID)
+
+					switch {
+					case saclient.IsNotFoundError(err):
 						break loop2
-					case <-tkr.C:
-						actual, err := api.Read(c, lbID)
-
-						switch {
-						case saclient.IsNotFoundError(err):
-							break loop2
-						case err != nil:
-							assert.NoError(err)
-						default:
-							assert.NotNil(actual)
-							fmt.Printf("waiting for LB deletion: %v\n", uuid.UUID(actual.LoadBalancerID).String())
-						}
+					case err != nil:
+						assert.NoError(err)
+					default:
+						assert.NotNil(actual)
+						fmt.Printf("waiting for LB deletion: %v\n", uuid.UUID(actual.LoadBalancerID).String())
 					}
 				}
-			})
+			}
 		})
 
 		t.Run("List", func(t *testing.T) {

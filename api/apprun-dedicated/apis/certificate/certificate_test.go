@@ -211,12 +211,14 @@ func TestIntegrated(t *testing.T) {
 		assert.NotNil(cert)
 
 		certID := cert.CertificateID
+		deleted := false
 
 		super.Cleanup(t, func(c context.Context) {
-			t.Run("Delete", func(*testing.T) {
-				err := api.Delete(c, certID)
-				assert.NoError(err)
-			})
+			if deleted {
+				return
+			}
+			err = api.Delete(c, certID)
+			assert.NoError(err)
 		})
 
 		t.Run("List", func(t *testing.T) {
@@ -245,6 +247,12 @@ func TestIntegrated(t *testing.T) {
 				PrivateKeyPEM:  string(p2),
 			})
 			assert.NoError(err)
+		})
+
+		t.Run("Delete", func(t *testing.T) {
+			err := api.Delete(t.Context(), certID)
+			assert.NoError(err)
+			deleted = true
 		})
 	})
 }
