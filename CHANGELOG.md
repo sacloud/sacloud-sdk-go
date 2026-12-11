@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.9.1](https://github.com/sacloud/sacloud-sdk-go/compare/v0.9.0...v0.9.1) - 2026-12-10
+
+### ✨ Ordinary Updates
+- common/saclient:  ClientAPI.GetAuth() by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/378
+### 📦 Dependency Updates
+- go: bump github.com/golang-jwt/jwt/v5 from 5.3.1 to 5.4.0 by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/381
+- ci: bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/374
+
 ## [v0.9.0](https://github.com/sacloud/sacloud-sdk-go/compare/v0.8.0...v0.9.0) - 2026-12-03
 
 ### 🚀 New Features
