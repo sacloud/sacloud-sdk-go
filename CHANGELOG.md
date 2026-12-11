@@ -1,5 +1,13 @@
 # Changelog
 
+## [v0.9.2](https://github.com/sacloud/sacloud-sdk-go/compare/v0.9.1...v0.9.2) - 2026-12-11
+
+### ✨ Ordinary Updates
+- golangci-lint version 2.16.0 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/387
+- go.mod: toolchain go1.27.5 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/390
+- more tests by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/377
+- エラーハンドリング統一機構 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/372
+
 ## [v0.9.1](https://github.com/sacloud/sacloud-sdk-go/compare/v0.9.0...v0.9.1) - 2026-12-10
 
 ### ✨ Ordinary Updates
