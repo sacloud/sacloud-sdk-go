@@ -5,6 +5,7 @@ package workernode
 
 import (
 	"context"
+	"time"
 
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated/common"
@@ -91,7 +92,7 @@ type WorkerNodeDetail struct {
 	Status             v1.WorkerNodeStatus             `json:"status"`
 	Healthy            bool                            `json:"healthy"`
 	Creating           bool                            `json:"creating"`
-	Created            int                             `json:"created"`
+	Created            time.Time                       `json:"created"`
 	RunningContainers  []v1.WorkerNodeRunningContainer `json:"runningContainers"`
 	NetworkInterfaces  []WorkerNodeNetworkInterface    `json:"networkInterfaces"`
 	ArchiveVersion     *string                         `json:"archiveVersion"`

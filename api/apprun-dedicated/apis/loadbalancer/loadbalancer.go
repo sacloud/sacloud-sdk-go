@@ -5,6 +5,7 @@ package loadbalancer
 
 import (
 	"context"
+	"time"
 
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated/common"
@@ -218,7 +219,7 @@ type LoadBalancerDetail struct {
 	ServiceClassPath string                  `json:"serviceClassPath"`
 	NameServers      []v1.Ipv4               `json:"nameServers"`
 	Interfaces       []LoadBalancerInterface `json:"interfaces"`
-	Created          int                     `json:"created"`
+	Created          time.Time               `json:"created"`
 	Deleting         bool                    `json:"deleting"`
 }
 
@@ -239,7 +240,7 @@ type LoadBalancerNodeDetail struct {
 	Status             v1.LoadBalancerNodeStatus `json:"status"`
 	ArchiveVersion     *string                   `json:"archiveVersion"`
 	CreateErrorMessage *string                   `json:"createErrorMessage"`
-	Created            int                       `json:"created"`
+	Created            time.Time                 `json:"created"`
 }
 
 func (l *LoadBalancerNodeDetail) from(res *v1.LoadBalancerNode) {

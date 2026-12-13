@@ -36,6 +36,7 @@ func TestList(t *testing.T) {
 		for i := 0; i < len(expected.GetVersions()); i++ {
 			expected.Versions[i].SetFake()
 			expected.Versions[i].SetVersion(v1.ApplicationVersionNumber(i + 1))
+			expected.Versions[i].SetCreated(apprun_test.FakeTime())
 		}
 		assert, api := setup(t, &expected)
 

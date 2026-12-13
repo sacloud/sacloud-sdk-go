@@ -36,6 +36,7 @@ func TestList(t *testing.T) {
 			var node v1.WorkerNodeSummary
 			node.SetFake()
 			node.SetNetworkInterfaces([]v1.WorkerNodeNetworkInterface{})
+			node.SetCreated(apprun_test.FakeTime())
 			expected.WorkerNodes[i] = node
 		}
 		assert, api := setup(t, &expected)

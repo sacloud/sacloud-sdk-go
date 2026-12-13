@@ -5,6 +5,7 @@ package version
 
 import (
 	"context"
+	"time"
 
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated/common"
@@ -221,7 +222,7 @@ type VersionDetail struct {
 	RegistryUsername  *string                     `json:"registryUsername,omitempty"`
 	RegistryPassword  *string                     `json:"registryPassword,omitempty"`
 	ActiveNodeCount   int64                       `json:"activeNodeCount"`
-	Created           int                         `json:"created"`
+	Created           time.Time                   `json:"created"`
 	ExposedPorts      []ExposedPort               `json:"exposedPorts,omitempty"`
 	EnvVars           []EnvironmentVariable       `json:"envVars,omitempty"`
 }
