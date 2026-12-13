@@ -998,7 +998,7 @@ func TestHandlerCreateBucketReplicationResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"data\":{\"config_status\":\"created\",\"created_at\":\"2024-01-01T12:00:00+09:00\",\"dest_bucket\":{\"cluster_id\":\"tky01\",\"name\":\"my-bucket-replica\",\"plan\":{\"service_class_path\":\"\",\"type\":\"\"}},\"source_bucket\":{\"cluster_id\":\"isk01\",\"name\":\"my-bucket\",\"plan\":{\"service_class_path\":\"\",\"type\":\"\"}}}}"},
+		{Input: "{\"data\":{\"source_bucket\":{\"name\":\"my-bucket\",\"cluster_id\":\"isk01\",\"plan\":{\"type\":\"\",\"service_class_path\":\"\"}},\"dest_bucket\":{\"name\":\"my-bucket-replica\",\"cluster_id\":\"tky01\",\"plan\":{\"type\":\"\",\"service_class_path\":\"\"}},\"config_status\":\"created\",\"created_at\":\"2024-01-01T12:00:00+09:00\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1147,7 +1147,7 @@ func TestHandlerReadBucketReplicationResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"data\":{\"config_status\":\"created\",\"created_at\":\"2024-01-01T12:00:00+09:00\",\"dest_bucket\":{\"cluster_id\":\"tky01\",\"name\":\"my-bucket-replica\",\"plan\":{\"service_class_path\":\"\",\"type\":\"\"}},\"source_bucket\":{\"cluster_id\":\"isk01\",\"name\":\"my-bucket\",\"plan\":{\"service_class_path\":\"\",\"type\":\"\"}}}}"},
+		{Input: "{\"data\":{\"source_bucket\":{\"name\":\"my-bucket\",\"cluster_id\":\"isk01\",\"plan\":{\"type\":\"\",\"service_class_path\":\"\"}},\"dest_bucket\":{\"name\":\"my-bucket-replica\",\"cluster_id\":\"tky01\",\"plan\":{\"type\":\"\",\"service_class_path\":\"\"}},\"config_status\":\"created\",\"created_at\":\"2024-01-01T12:00:00+09:00\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
