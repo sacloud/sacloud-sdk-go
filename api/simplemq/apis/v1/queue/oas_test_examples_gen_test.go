@@ -393,10 +393,10 @@ func TestError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"error_code\":\"bad_request\",\"error_msg\":\"不適切な要求です。パラメータの指定誤り、入力規則違反です。入力内容をご確認ください。\",\"is_fatal\":true,\"serial\":\"749ad39e1eea340c4d75bf5a4dd4bd11\",\"status\":\"400 Bad Request\"}"},
-		{Input: "{\"error_code\":\"conflict\",\"error_msg\":\"要求された操作を行えません。現在の対象の状態では、この操作を受け付けできません。\\nsame queue name found\",\"is_fatal\":true,\"serial\":\"749ad39e1eea340c4d75bf5a4dd4bd11\",\"status\":\"409 Conflict\"}"},
-		{Input: "{\"error_code\":\"not_found\",\"error_msg\":\"対象が見つかりません。対象は利用できない状態か、IDまたはパスに誤りがあります。\",\"is_fatal\":true,\"serial\":\"749ad39e1eea340c4d75bf5a4dd4bd11\",\"status\":\"404 Not Found\"}"},
-		{Input: "{\"error_code\":\"unauthorized\",\"error_msg\":\"error-unauthorized\",\"is_fatal\":true,\"serial\":\"749ad39e1eea340c4d75bf5a4dd4bd11\",\"status\":\"401 Unauthorized\"}"},
+		{Input: "{\"is_fatal\":true,\"serial\":\"749ad39e1eea340c4d75bf5a4dd4bd11\",\"status\":\"400 Bad Request\",\"error_code\":\"bad_request\",\"error_msg\":\"不適切な要求です。パラメータの指定誤り、入力規則違反です。入力内容をご確認ください。\"}"},
+		{Input: "{\"is_fatal\":true,\"serial\":\"749ad39e1eea340c4d75bf5a4dd4bd11\",\"status\":\"401 Unauthorized\",\"error_code\":\"unauthorized\",\"error_msg\":\"error-unauthorized\"}"},
+		{Input: "{\"is_fatal\":true,\"serial\":\"749ad39e1eea340c4d75bf5a4dd4bd11\",\"status\":\"404 Not Found\",\"error_code\":\"not_found\",\"error_msg\":\"対象が見つかりません。対象は利用できない状態か、IDまたはパスに誤りがあります。\"}"},
+		{Input: "{\"is_fatal\":true,\"serial\":\"749ad39e1eea340c4d75bf5a4dd4bd11\",\"status\":\"409 Conflict\",\"error_code\":\"conflict\",\"error_msg\":\"要求された操作を行えません。現在の対象の状態では、この操作を受け付けできません。\\nsame queue name found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
