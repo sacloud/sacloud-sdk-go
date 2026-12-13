@@ -28,27 +28,33 @@ func NewAutomatedActionsOp(client *v1.Client) AutomatedActionsAPI {
 }
 
 func (op *automatedActionsOp) List(ctx context.Context, params v1.ListAutomatedActionsParams) (*v1.ListAutomatedActionsOK, error) {
+	if params.Accept == nil {
+		params.Accept = acceptHeader
+	}
+
 	return errorFromDecodedResponse[v1.ListAutomatedActionsOK]("AutomatedActions.List", func() (any, error) { return op.client.ListAutomatedActions(ctx, params) })
 }
 
 func (op *automatedActionsOp) Create(ctx context.Context, req *v1.AutomatedActionInput) (*v1.AutomatedActionOutput, error) {
-	return errorFromDecodedResponse[v1.AutomatedActionOutput]("AutomatedActions.Create", func() (any, error) { return op.client.CreateAutomatedAction(ctx, req) })
+	var params = v1.CreateAutomatedActionParams{Accept: acceptHeader}
+
+	return errorFromDecodedResponse[v1.AutomatedActionOutput]("AutomatedActions.Create", func() (any, error) { return op.client.CreateAutomatedAction(ctx, req, params) })
 }
 
 func (op *automatedActionsOp) Read(ctx context.Context, id string) (*v1.AutomatedActionOutput, error) {
-	return errorFromDecodedResponse[v1.AutomatedActionOutput]("AutomatedActions.Read", func() (any, error) {
-		return op.client.ReadAutomatedAction(ctx, v1.ReadAutomatedActionParams{ActionId: v1.AutomatedActionID(id)})
-	})
+	var params = v1.ReadAutomatedActionParams{Accept: acceptHeader, ActionId: v1.AutomatedActionID(id)}
+
+	return errorFromDecodedResponse[v1.AutomatedActionOutput]("AutomatedActions.Read", func() (any, error) { return op.client.ReadAutomatedAction(ctx, params) })
 }
 
 func (op *automatedActionsOp) Update(ctx context.Context, id string, req *v1.AutomatedActionInput) (*v1.AutomatedActionOutput, error) {
-	return errorFromDecodedResponse[v1.AutomatedActionOutput]("AutomatedActions.Update", func() (any, error) {
-		return op.client.UpdateAutomatedAction(ctx, req, v1.UpdateAutomatedActionParams{ActionId: v1.AutomatedActionID(id)})
-	})
+	var params = v1.UpdateAutomatedActionParams{Accept: acceptHeader, ActionId: v1.AutomatedActionID(id)}
+
+	return errorFromDecodedResponse[v1.AutomatedActionOutput]("AutomatedActions.Update", func() (any, error) { return op.client.UpdateAutomatedAction(ctx, req, params) })
 }
 
 func (op *automatedActionsOp) Delete(ctx context.Context, id string) error {
-	return errorFromDecodedResponseE[v1.DeleteAutomatedActionNoContent]("AutomatedActions.Delete", func() (any, error) {
-		return op.client.DeleteAutomatedAction(ctx, v1.DeleteAutomatedActionParams{ActionId: v1.AutomatedActionID(id)})
-	})
+	var params = v1.DeleteAutomatedActionParams{Accept: acceptHeader, ActionId: v1.AutomatedActionID(id)}
+
+	return errorFromDecodedResponseE[v1.DeleteAutomatedActionNoContent]("AutomatedActions.Delete", func() (any, error) { return op.client.DeleteAutomatedAction(ctx, params) })
 }
