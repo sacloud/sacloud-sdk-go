@@ -2,9 +2,27 @@
 
 package v1
 
+import (
+	ht "github.com/ogen-go/ogen/http"
+)
+
+// CreateActivationParams is parameters of createActivation operation.
+type CreateActivationParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+// CreateAutomatedActionParams is parameters of createAutomatedAction operation.
+type CreateAutomatedActionParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
 // DeleteAutomatedActionParams is parameters of deleteAutomatedAction operation.
 type DeleteAutomatedActionParams struct {
 	ActionId AutomatedActionID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 // ListAutomatedActionsParams is parameters of listAutomatedActions operation.
@@ -27,6 +45,8 @@ type ListAutomatedActionsParams struct {
 	// ページネーション時、他のリクエストパラメータは元のリクエストと一致している必要がある。
 	// 無効な場合は400 Bad Requestとなる。.
 	Prev OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 // ListEvaluationRulesParams is parameters of listEvaluationRules operation.
@@ -49,24 +69,46 @@ type ListEvaluationRulesParams struct {
 	// ページネーション時、他のリクエストパラメータは元のリクエストと一致している必要がある。
 	// 無効な場合は400 Bad Requestとなる。.
 	Prev OptString `json:",omitempty,omitzero"`
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+// ReadActivationParams is parameters of readActivation operation.
+type ReadActivationParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 // ReadAutomatedActionParams is parameters of readAutomatedAction operation.
 type ReadAutomatedActionParams struct {
 	ActionId AutomatedActionID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 // ReadEvaluationRuleParams is parameters of readEvaluationRule operation.
 type ReadEvaluationRuleParams struct {
 	EvaluationRuleId EvaluationRuleID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
+}
+
+// UpdateActivationParams is parameters of updateActivation operation.
+type UpdateActivationParams struct {
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 // UpdateAutomatedActionParams is parameters of updateAutomatedAction operation.
 type UpdateAutomatedActionParams struct {
 	ActionId AutomatedActionID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }
 
 // UpdateEvaluationRuleParams is parameters of updateEvaluationRule operation.
 type UpdateEvaluationRuleParams struct {
 	EvaluationRuleId EvaluationRuleID
+	// Auto-generated parameter for the Accept header.
+	Accept ht.AcceptHeader
 }

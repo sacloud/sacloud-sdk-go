@@ -28,13 +28,13 @@ type Invoker interface {
 	// 成功時は201を返し、リクエストが不正な場合は400を返します。.
 	//
 	// POST /activation
-	CreateActivation(ctx context.Context, request *ActivationCreateInput) (CreateActivationRes, error)
+	CreateActivation(ctx context.Context, request *ActivationCreateInput, params CreateActivationParams) (CreateActivationRes, error)
 	// CreateAutomatedAction invokes createAutomatedAction operation.
 	//
 	// 新しい自動アクションを作成します。.
 	//
 	// POST /automated_actions
-	CreateAutomatedAction(ctx context.Context, request *AutomatedActionInput) (CreateAutomatedActionRes, error)
+	CreateAutomatedAction(ctx context.Context, request *AutomatedActionInput, params CreateAutomatedActionParams) (CreateAutomatedActionRes, error)
 	// DeleteAutomatedAction invokes deleteAutomatedAction operation.
 	//
 	// 指定されたIDの自動アクションを削除します。.
@@ -63,7 +63,7 @@ type Invoker interface {
 	// 成功時は200で有効化詳細を返し、プロジェクトがまだ一度も有効化されていない場合は404を返します。.
 	//
 	// GET /activation
-	ReadActivation(ctx context.Context) (ReadActivationRes, error)
+	ReadActivation(ctx context.Context, params ReadActivationParams) (ReadActivationRes, error)
 	// ReadAutomatedAction invokes readAutomatedAction operation.
 	//
 	// 指定されたIDの自動アクション詳細を取得します。.
@@ -82,7 +82,7 @@ type Invoker interface {
 	// 成功時は200で更新後の有効化詳細を返し、リクエストが不正な場合は400を返します。.
 	//
 	// PUT /activation
-	UpdateActivation(ctx context.Context, request *ActivationUpdateInput) (UpdateActivationRes, error)
+	UpdateActivation(ctx context.Context, request *ActivationUpdateInput, params UpdateActivationParams) (UpdateActivationRes, error)
 	// UpdateAutomatedAction invokes updateAutomatedAction operation.
 	//
 	// 指定されたIDの自動アクションを更新します。.
@@ -144,12 +144,12 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 // 成功時は201を返し、リクエストが不正な場合は400を返します。.
 //
 // POST /activation
-func (c *Client) CreateActivation(ctx context.Context, request *ActivationCreateInput) (CreateActivationRes, error) {
-	res, err := c.sendCreateActivation(ctx, request)
+func (c *Client) CreateActivation(ctx context.Context, request *ActivationCreateInput, params CreateActivationParams) (CreateActivationRes, error) {
+	res, err := c.sendCreateActivation(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreateActivation(ctx context.Context, request *ActivationCreateInput) (res CreateActivationRes, err error) {
+func (c *Client) sendCreateActivation(ctx context.Context, request *ActivationCreateInput, params CreateActivationParams) (res CreateActivationRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
@@ -162,6 +162,19 @@ func (c *Client) sendCreateActivation(ctx context.Context, request *ActivationCr
 	}
 	if err := encodeCreateActivationRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -223,12 +236,12 @@ func (c *Client) sendCreateActivation(ctx context.Context, request *ActivationCr
 // 新しい自動アクションを作成します。.
 //
 // POST /automated_actions
-func (c *Client) CreateAutomatedAction(ctx context.Context, request *AutomatedActionInput) (CreateAutomatedActionRes, error) {
-	res, err := c.sendCreateAutomatedAction(ctx, request)
+func (c *Client) CreateAutomatedAction(ctx context.Context, request *AutomatedActionInput, params CreateAutomatedActionParams) (CreateAutomatedActionRes, error) {
+	res, err := c.sendCreateAutomatedAction(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendCreateAutomatedAction(ctx context.Context, request *AutomatedActionInput) (res CreateAutomatedActionRes, err error) {
+func (c *Client) sendCreateAutomatedAction(ctx context.Context, request *AutomatedActionInput, params CreateAutomatedActionParams) (res CreateAutomatedActionRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -250,6 +263,19 @@ func (c *Client) sendCreateAutomatedAction(ctx context.Context, request *Automat
 	}
 	if err := encodeCreateAutomatedActionRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -347,6 +373,19 @@ func (c *Client) sendDeleteAutomatedAction(ctx context.Context, params DeleteAut
 	r, err := ht.NewRequest(ctx, "DELETE", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -481,6 +520,19 @@ func (c *Client) sendListAutomatedActions(ctx context.Context, params ListAutoma
 		return res, errors.Wrap(err, "create request")
 	}
 
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	{
 		type bitset = [1]uint8
 		var satisfied bitset
@@ -613,6 +665,19 @@ func (c *Client) sendListEvaluationRules(ctx context.Context, params ListEvaluat
 		return res, errors.Wrap(err, "create request")
 	}
 
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	{
 		type bitset = [1]uint8
 		var satisfied bitset
@@ -673,12 +738,12 @@ func (c *Client) sendListEvaluationRules(ctx context.Context, params ListEvaluat
 // 成功時は200で有効化詳細を返し、プロジェクトがまだ一度も有効化されていない場合は404を返します。.
 //
 // GET /activation
-func (c *Client) ReadActivation(ctx context.Context) (ReadActivationRes, error) {
-	res, err := c.sendReadActivation(ctx)
+func (c *Client) ReadActivation(ctx context.Context, params ReadActivationParams) (ReadActivationRes, error) {
+	res, err := c.sendReadActivation(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendReadActivation(ctx context.Context) (res ReadActivationRes, err error) {
+func (c *Client) sendReadActivation(ctx context.Context, params ReadActivationParams) (res ReadActivationRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
@@ -688,6 +753,19 @@ func (c *Client) sendReadActivation(ctx context.Context) (res ReadActivationRes,
 	r, err := ht.NewRequest(ctx, "GET", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -787,6 +865,19 @@ func (c *Client) sendReadAutomatedAction(ctx context.Context, params ReadAutomat
 		return res, errors.Wrap(err, "create request")
 	}
 
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	{
 		type bitset = [1]uint8
 		var satisfied bitset
@@ -881,6 +972,19 @@ func (c *Client) sendReadEvaluationRule(ctx context.Context, params ReadEvaluati
 		return res, errors.Wrap(err, "create request")
 	}
 
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	{
 		type bitset = [1]uint8
 		var satisfied bitset
@@ -941,12 +1045,12 @@ func (c *Client) sendReadEvaluationRule(ctx context.Context, params ReadEvaluati
 // 成功時は200で更新後の有効化詳細を返し、リクエストが不正な場合は400を返します。.
 //
 // PUT /activation
-func (c *Client) UpdateActivation(ctx context.Context, request *ActivationUpdateInput) (UpdateActivationRes, error) {
-	res, err := c.sendUpdateActivation(ctx, request)
+func (c *Client) UpdateActivation(ctx context.Context, request *ActivationUpdateInput, params UpdateActivationParams) (UpdateActivationRes, error) {
+	res, err := c.sendUpdateActivation(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendUpdateActivation(ctx context.Context, request *ActivationUpdateInput) (res UpdateActivationRes, err error) {
+func (c *Client) sendUpdateActivation(ctx context.Context, request *ActivationUpdateInput, params UpdateActivationParams) (res UpdateActivationRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
@@ -959,6 +1063,19 @@ func (c *Client) sendUpdateActivation(ctx context.Context, request *ActivationUp
 	}
 	if err := encodeUpdateActivationRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
@@ -1070,6 +1187,19 @@ func (c *Client) sendUpdateAutomatedAction(ctx context.Context, request *Automat
 		return res, errors.Wrap(err, "encode request")
 	}
 
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
+	}
+
 	{
 		type bitset = [1]uint8
 		var satisfied bitset
@@ -1174,6 +1304,19 @@ func (c *Client) sendUpdateEvaluationRule(ctx context.Context, request *Evaluati
 	}
 	if err := encodeUpdateEvaluationRuleRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
+	}
+
+	h := uri.NewHeaderEncoder(r.Header)
+	{
+		cfg := uri.HeaderParameterEncodingConfig{
+			Name:    "Accept",
+			Explode: false,
+		}
+		if err := h.EncodeParam(cfg, func(e uri.Encoder) error {
+			return params.Accept.EncodeURI(e)
+		}); err != nil {
+			return res, errors.Wrap(err, "encode header")
+		}
 	}
 
 	{
