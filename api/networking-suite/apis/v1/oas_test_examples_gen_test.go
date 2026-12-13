@@ -57,7 +57,7 @@ func TestAddressResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Address\":{\"AddressType\":\"EPHEMERAL_ADDRESS\",\"IPAddress\":\"10.0.0.10\",\"IPVersion\":\"IPv4\",\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.address:5678901234\",\"Subnet\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}}"},
+		{Input: "{\"Address\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.address:5678901234\",\"AddressType\":\"EPHEMERAL_ADDRESS\",\"IPVersion\":\"IPv4\",\"IPAddress\":\"10.0.0.10\",\"Subnet\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -110,7 +110,7 @@ func TestCreateAddress_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"AddressType\":\"SERVICE_ENDPOINT_GATEWAY_ADDRESS\",\"IPAddress\":\"10.0.0.10\",\"IPVersion\":\"IPv4\",\"Subnet\":{\"SRN\":\"srnv1:is1a:sakura.networking-suite.subnet:113800112784\"}}"},
+		{Input: "{\"AddressType\":\"SERVICE_ENDPOINT_GATEWAY_ADDRESS\",\"IPVersion\":\"IPv4\",\"IPAddress\":\"10.0.0.10\",\"Subnet\":{\"SRN\":\"srnv1:is1a:sakura.networking-suite.subnet:113800112784\"}}"},
 		{Input: "{\"AddressType\":\"SERVICE_ENDPOINT_GATEWAY_ADDRESS\",\"IPVersion\":\"IPv4\",\"Subnet\":{\"SRN\":\"srnv1:is1a:sakura.networking-suite.subnet:113800112784\"}}"},
 	} {
 		tc := tc
@@ -176,7 +176,7 @@ func TestCreateInterfaceConnection_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"EphemeralIPv4Address\":\"10.0.0.10\",\"Interface\":{\"SRN\":\"srnv1:sakura-is1c:sakura.iaas.interface:3456789012\"},\"Subnet\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}"},
+		{Input: "{\"Interface\":{\"SRN\":\"srnv1:sakura-is1c:sakura.iaas.interface:3456789012\"},\"Subnet\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"},\"EphemeralIPv4Address\":\"10.0.0.10\"}"},
 		{Input: "{\"Interface\":{\"SRN\":\"srnv1:sakura-is1c:sakura.iaas.interface:3456789012\"},\"Subnet\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}"},
 	} {
 		tc := tc
@@ -218,7 +218,7 @@ func TestCreateSubnet_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Description\":\"サブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Name\":\"サブネット名\",\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"Zone\":{\"Code\":\"is1c\"}}"},
+		{Input: "{\"Name\":\"サブネット名\",\"Description\":\"サブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Zone\":{\"Code\":\"is1c\"},\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -259,7 +259,7 @@ func TestCreateSubnetGroup_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Description\":\"サブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Name\":\"サブネットグループ名\",\"Region\":{\"Code\":\"is1\"}}"},
+		{Input: "{\"Name\":\"サブネットグループ名\",\"Description\":\"サブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Region\":{\"Code\":\"is1\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -300,7 +300,7 @@ func TestCreatedInterfaceConnectionResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"InterfaceConnection\":{\"EphemeralIPv4Address\":\"10.0.0.10\",\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.interface-connection:4567890123\"}}"},
+		{Input: "{\"InterfaceConnection\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.interface-connection:4567890123\",\"EphemeralIPv4Address\":\"10.0.0.10\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -341,7 +341,7 @@ func TestCreatedSubnetAddressResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Address\":{\"AddressType\":\"SERVICE_ENDPOINT_GATEWAY_ADDRESS\",\"IPAddress\":\"10.0.0.10\",\"IPVersion\":\"IPv4\",\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.address:5678901234\",\"Subnet\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}}"},
+		{Input: "{\"Address\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.address:5678901234\",\"AddressType\":\"SERVICE_ENDPOINT_GATEWAY_ADDRESS\",\"IPVersion\":\"IPv4\",\"IPAddress\":\"10.0.0.10\",\"Subnet\":{\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -382,7 +382,7 @@ func TestCreatedSubnetGroupResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"SubnetGroup\":{\"Description\":\"サブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Name\":\"サブネットグループ名\",\"Region\":{\"Code\":\"is1\"},\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}}"},
+		{Input: "{\"SubnetGroup\":{\"Name\":\"サブネットグループ名\",\"Description\":\"サブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Region\":{\"Code\":\"is1\"},\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -423,7 +423,7 @@ func TestCreatedSubnetResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Subnet\":{\"Description\":\"サブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Name\":\"サブネット名\",\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\",\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"Zone\":{\"Code\":\"is1c\"}}}"},
+		{Input: "{\"Subnet\":{\"Name\":\"サブネット名\",\"Description\":\"サブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Zone\":{\"Code\":\"is1c\"},\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -524,7 +524,7 @@ func TestSubnetGroupListResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Count\":1,\"From\":0,\"SubnetGroups\":[{\"Description\":\"サブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Name\":\"サブネットグループ名\",\"Region\":{\"Code\":\"is1\"},\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}],\"Total\":1}"},
+		{Input: "{\"Count\":1,\"From\":0,\"SubnetGroups\":[{\"Name\":\"サブネットグループ名\",\"Description\":\"サブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Region\":{\"Code\":\"is1\"},\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}],\"Total\":1}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -565,8 +565,8 @@ func TestSubnetGroupResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"SubnetGroup\":{\"Description\":\"サブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Name\":\"サブネットグループ名\",\"Region\":{\"Code\":\"is1\"},\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}}"},
-		{Input: "{\"SubnetGroup\":{\"Description\":\"新しいサブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Name\":\"新しいサブネットグループ名\",\"Region\":{\"Code\":\"is1\"},\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}}"},
+		{Input: "{\"SubnetGroup\":{\"Name\":\"サブネットグループ名\",\"Description\":\"サブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Region\":{\"Code\":\"is1\"},\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}}"},
+		{Input: "{\"SubnetGroup\":{\"Name\":\"新しいサブネットグループ名\",\"Description\":\"新しいサブネットグループの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/20\",\"Region\":{\"Code\":\"is1\"},\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -607,7 +607,7 @@ func TestSubnetListResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Count\":1,\"From\":0,\"Subnets\":[{\"Description\":\"サブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Name\":\"サブネット名\",\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\",\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"Zone\":{\"Code\":\"is1c\"}}],\"Total\":1}"},
+		{Input: "{\"Count\":1,\"From\":0,\"Subnets\":[{\"Name\":\"サブネット名\",\"Description\":\"サブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Zone\":{\"Code\":\"is1c\"},\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}],\"Total\":1}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -648,8 +648,8 @@ func TestSubnetResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Subnet\":{\"Description\":\"サブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Name\":\"サブネット名\",\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\",\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"Zone\":{\"Code\":\"is1c\"}}}"},
-		{Input: "{\"Subnet\":{\"Description\":\"新しいサブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Name\":\"新しいサブネット名\",\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\",\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"Zone\":{\"Code\":\"is1c\"}}}"},
+		{Input: "{\"Subnet\":{\"Name\":\"サブネット名\",\"Description\":\"サブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Zone\":{\"Code\":\"is1c\"},\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}"},
+		{Input: "{\"Subnet\":{\"Name\":\"新しいサブネット名\",\"Description\":\"新しいサブネットの説明\",\"IPv4AddressRangeCIDR\":\"10.0.0.0/26\",\"Zone\":{\"Code\":\"is1c\"},\"SubnetGroup\":{\"SRN\":\"srnv1:sakura-is1:sakura.networking-suite.subnet-group:1234567890\"},\"SRN\":\"srnv1:sakura-is1c:sakura.networking-suite.subnet:2345678901\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -690,7 +690,7 @@ func TestUpdateSubnet_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Description\":\"新しいサブネットの説明\",\"Name\":\"新しいサブネット名\"}"},
+		{Input: "{\"Name\":\"新しいサブネット名\",\"Description\":\"新しいサブネットの説明\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -731,7 +731,7 @@ func TestUpdateSubnetGroup_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Description\":\"新しいサブネットグループの説明\",\"Name\":\"新しいサブネットグループ名\"}"},
+		{Input: "{\"Name\":\"新しいサブネットグループ名\",\"Description\":\"新しいサブネットグループの説明\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
