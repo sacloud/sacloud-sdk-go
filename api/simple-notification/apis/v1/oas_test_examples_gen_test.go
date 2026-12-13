@@ -213,9 +213,9 @@ func TestListCommonServiceItemsResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"CommonServiceItems\":[{\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"Description\":\"メール通知先の説明\",\"ID\":\"123700010001\",\"Icon\":{\"ID\":\"123700100001\"},\"Index\":0,\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Name\":\"mail destination\",\"Provider\":{\"Class\":\"saknoticedestination\"},\"Settings\":{\"Type\":\"email\",\"Value\":\"user@example.com\"},\"Tags\":[]},{\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"Description\":\"Webhook通知先の説明\",\"ID\":\"123700010002\",\"Icon\":{\"ID\":\"123700100001\"},\"Index\":1,\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Name\":\"webhook destination\",\"Provider\":{\"Class\":\"saknoticedestination\"},\"Settings\":{\"Type\":\"webhook\",\"Value\":\"https://example.com/notify\"},\"Tags\":[]}],\"Count\":2,\"From\":0,\"Total\":2}"},
-		{Input: "{\"CommonServiceItems\":[{\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"Description\":\"通知ルーティングの説明\",\"ID\":\"123700030001\",\"Icon\":{\"ID\":\"123700100001\"},\"Index\":0,\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Name\":\"test routing\",\"Provider\":{\"Class\":\"saknoticerouting\"},\"Settings\":{\"MatchLabels\":[{\"Name\":\"environment\",\"Value\":\"development\"}],\"PriorityRank\":1,\"SourceID\":\"1\",\"TargetGroupID\":\"123700020001\"},\"Tags\":[]}],\"Count\":1,\"From\":0,\"Total\":1}"},
-		{Input: "{\"CommonServiceItems\":[{\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"Description\":\"通知先グループの説明\",\"ID\":\"123700020001\",\"Icon\":{\"ID\":\"123700100001\"},\"Index\":0,\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Name\":\"test group\",\"Provider\":{\"Class\":\"saknoticegroup\"},\"Settings\":{\"Destinations\":[\"123700010001\",\"123700010002\"]},\"Tags\":[]}],\"Count\":1,\"From\":0,\"Total\":1}"},
+		{Input: "{\"From\":0,\"Count\":1,\"Total\":1,\"CommonServiceItems\":[{\"Index\":0,\"ID\":\"123700020001\",\"Name\":\"test group\",\"Description\":\"通知先グループの説明\",\"Provider\":{\"Class\":\"saknoticegroup\"},\"Settings\":{\"Destinations\":[\"123700010001\",\"123700010002\"]},\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Icon\":{\"ID\":\"123700100001\"},\"Tags\":[]}]}"},
+		{Input: "{\"From\":0,\"Count\":1,\"Total\":1,\"CommonServiceItems\":[{\"Index\":0,\"ID\":\"123700030001\",\"Name\":\"test routing\",\"Description\":\"通知ルーティングの説明\",\"Provider\":{\"Class\":\"saknoticerouting\"},\"Settings\":{\"SourceID\":\"1\",\"MatchLabels\":[{\"Name\":\"environment\",\"Value\":\"development\"}],\"TargetGroupID\":\"123700020001\",\"PriorityRank\":1},\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Icon\":{\"ID\":\"123700100001\"},\"Tags\":[]}]}"},
+		{Input: "{\"From\":0,\"Count\":2,\"Total\":2,\"CommonServiceItems\":[{\"Index\":0,\"ID\":\"123700010001\",\"Name\":\"mail destination\",\"Description\":\"メール通知先の説明\",\"Provider\":{\"Class\":\"saknoticedestination\"},\"Settings\":{\"Type\":\"email\",\"Value\":\"user@example.com\"},\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Icon\":{\"ID\":\"123700100001\"},\"Tags\":[]},{\"Index\":1,\"ID\":\"123700010002\",\"Name\":\"webhook destination\",\"Description\":\"Webhook通知先の説明\",\"Provider\":{\"Class\":\"saknoticedestination\"},\"Settings\":{\"Type\":\"webhook\",\"Value\":\"https://example.com/notify\"},\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Icon\":{\"ID\":\"123700100001\"},\"Tags\":[]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -256,7 +256,7 @@ func TestListNotificationHistoriesResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"NotificationHistories\":[{\"message\":{\"body\":\"This is a test notification message.\",\"color\":\"default\",\"color_code\":\"#7d7d7d\",\"icon_url\":\"https://example.com/icon.png\",\"image_url\":\"https://example.com/image.png\",\"title\":\"Test Notification\"},\"received_at\":\"2025-12-18T12:00:00+09:00\",\"request_id\":\"12345\",\"source_id\":\"\",\"statuses\":[{\"created_at\":\"2025-12-18T12:00:00+09:00\",\"destination_id\":\"123700010001\",\"error_info\":\"\",\"group_id\":\"123700020001\",\"id\":\"67890\",\"notification_request_id\":\"12345\",\"status\":2,\"updated_at\":\"2025-12-18T12:05:00+09:00\"}]}]}"},
+		{Input: "{\"NotificationHistories\":[{\"request_id\":\"12345\",\"source_id\":\"\",\"statuses\":[{\"id\":\"67890\",\"status\":2,\"error_info\":\"\",\"notification_request_id\":\"12345\",\"group_id\":\"123700020001\",\"destination_id\":\"123700010001\",\"created_at\":\"2025-12-18T12:00:00+09:00\",\"updated_at\":\"2025-12-18T12:05:00+09:00\"}],\"received_at\":\"2025-12-18T12:00:00+09:00\",\"message\":{\"body\":\"This is a test notification message.\",\"color\":\"default\",\"color_code\":\"#7d7d7d\",\"icon_url\":\"https://example.com/icon.png\",\"image_url\":\"https://example.com/image.png\",\"title\":\"Test Notification\"}}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -369,9 +369,9 @@ func TestPostCommonServiceItemRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"CommonServiceItem\":{\"Description\":\"メール通知先の説明\",\"Icon\":{\"ID\":\"123700100001\"},\"Name\":\"mail destination\",\"Provider\":{\"Class\":\"saknoticedestination\"},\"ServiceClass\":\"cloud/saknoticedestination/2\",\"Settings\":{\"Type\":\"email\",\"Value\":\"user@example.com\"},\"Tags\":[]}}"},
-		{Input: "{\"CommonServiceItem\":{\"Description\":\"通知ルーティングの説明\",\"Icon\":{\"ID\":\"123700100001\"},\"Name\":\"test routing\",\"Provider\":{\"Class\":\"saknoticerouting\"},\"ServiceClass\":\"cloud/saknoticerouting/2\",\"Settings\":{\"MatchLabels\":[{\"Name\":\"environment\",\"Value\":\"development\"}],\"SourceID\":\"1\",\"TargetGroupID\":\"123700020001\"},\"Tags\":[]}}"},
-		{Input: "{\"CommonServiceItem\":{\"Description\":\"通知先グループの説明\",\"Icon\":{\"ID\":\"123700100001\"},\"Name\":\"test group\",\"Provider\":{\"Class\":\"saknoticegroup\"},\"ServiceClass\":\"cloud/saknoticegroup/2\",\"Settings\":{\"Destinations\":[\"123700010001\"]},\"Tags\":[]}}"},
+		{Input: "{\"CommonServiceItem\":{\"Name\":\"mail destination\",\"Description\":\"メール通知先の説明\",\"Tags\":[],\"Icon\":{\"ID\":\"123700100001\"},\"Provider\":{\"Class\":\"saknoticedestination\"},\"Settings\":{\"Type\":\"email\",\"Value\":\"user@example.com\"},\"ServiceClass\":\"cloud/saknoticedestination/2\"}}"},
+		{Input: "{\"CommonServiceItem\":{\"Name\":\"test group\",\"Description\":\"通知先グループの説明\",\"Tags\":[],\"Icon\":{\"ID\":\"123700100001\"},\"Provider\":{\"Class\":\"saknoticegroup\"},\"Settings\":{\"Destinations\":[\"123700010001\"]},\"ServiceClass\":\"cloud/saknoticegroup/2\"}}"},
+		{Input: "{\"CommonServiceItem\":{\"Name\":\"test routing\",\"Description\":\"通知ルーティングの説明\",\"Tags\":[],\"Icon\":{\"ID\":\"123700100001\"},\"Provider\":{\"Class\":\"saknoticerouting\"},\"Settings\":{\"SourceID\":\"1\",\"MatchLabels\":[{\"Name\":\"environment\",\"Value\":\"development\"}],\"TargetGroupID\":\"123700020001\"},\"ServiceClass\":\"cloud/saknoticerouting/2\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -472,9 +472,9 @@ func TestPutCommonServiceItemRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"CommonServiceItem\":{\"Description\":\"メール通知先の説明\",\"Icon\":{\"ID\":\"123700100001\"},\"Name\":\"mail destination\",\"Settings\":{\"Type\":\"email\",\"Value\":\"user@example.com\"},\"Tags\":[]}}"},
-		{Input: "{\"CommonServiceItem\":{\"Description\":\"通知ルーティングの説明\",\"Icon\":{\"ID\":\"123700100001\"},\"Name\":\"test routing\",\"Settings\":{\"MatchLabels\":[{\"Name\":\"environment\",\"Value\":\"development\"}],\"SourceID\":\"1\",\"TargetGroupID\":\"123700020001\"},\"Tags\":[]}}"},
-		{Input: "{\"CommonServiceItem\":{\"Description\":\"通知先グループの説明\",\"Icon\":{\"ID\":\"123700100001\"},\"Name\":\"test group\",\"Settings\":{\"Destinations\":[\"123700010001\"]},\"Tags\":[]}}"},
+		{Input: "{\"CommonServiceItem\":{\"Name\":\"mail destination\",\"Description\":\"メール通知先の説明\",\"Tags\":[],\"Icon\":{\"ID\":\"123700100001\"},\"Settings\":{\"Type\":\"email\",\"Value\":\"user@example.com\"}}}"},
+		{Input: "{\"CommonServiceItem\":{\"Name\":\"test group\",\"Description\":\"通知先グループの説明\",\"Tags\":[],\"Icon\":{\"ID\":\"123700100001\"},\"Settings\":{\"Destinations\":[\"123700010001\"]}}}"},
+		{Input: "{\"CommonServiceItem\":{\"Name\":\"test routing\",\"Description\":\"通知ルーティングの説明\",\"Tags\":[],\"Icon\":{\"ID\":\"123700100001\"},\"Settings\":{\"SourceID\":\"1\",\"MatchLabels\":[{\"Name\":\"environment\",\"Value\":\"development\"}],\"TargetGroupID\":\"123700020001\"}}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -539,9 +539,9 @@ func TestReadCommonServiceItemOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"CommonServiceItem\":{\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"Description\":\"メール通知先の説明\",\"ID\":\"123700010001\",\"Icon\":{\"ID\":\"123700100001\"},\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Name\":\"mail destination\",\"Provider\":{\"Class\":\"saknoticedestination\"},\"Settings\":{\"Type\":\"email\",\"Value\":\"user@example.com\"},\"Tags\":[]}}"},
-		{Input: "{\"CommonServiceItem\":{\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"Description\":\"通知ルーティングの説明\",\"ID\":\"123700030001\",\"Icon\":{\"ID\":\"123700100001\"},\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Name\":\"test routing\",\"Provider\":{\"Class\":\"saknoticerouting\"},\"Settings\":{\"MatchLabels\":[{\"Name\":\"environment\",\"Value\":\"development\"}],\"PriorityRank\":1,\"SourceID\":\"1\",\"TargetGroupID\":\"123700020001\"},\"Tags\":[]}}"},
-		{Input: "{\"CommonServiceItem\":{\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"Description\":\"通知先グループの説明\",\"ID\":\"123700020001\",\"Icon\":{\"ID\":\"123700100001\"},\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Name\":\"test group\",\"Provider\":{\"Class\":\"saknoticegroup\"},\"Settings\":{\"Destinations\":[\"123700010001\",\"123700010002\"]},\"Tags\":[]}}"},
+		{Input: "{\"CommonServiceItem\":{\"ID\":\"123700010001\",\"Name\":\"mail destination\",\"Description\":\"メール通知先の説明\",\"Provider\":{\"Class\":\"saknoticedestination\"},\"Settings\":{\"Type\":\"email\",\"Value\":\"user@example.com\"},\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Icon\":{\"ID\":\"123700100001\"},\"Tags\":[]}}"},
+		{Input: "{\"CommonServiceItem\":{\"ID\":\"123700020001\",\"Name\":\"test group\",\"Description\":\"通知先グループの説明\",\"Provider\":{\"Class\":\"saknoticegroup\"},\"Settings\":{\"Destinations\":[\"123700010001\",\"123700010002\"]},\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Icon\":{\"ID\":\"123700100001\"},\"Tags\":[]}}"},
+		{Input: "{\"CommonServiceItem\":{\"ID\":\"123700030001\",\"Name\":\"test routing\",\"Description\":\"通知ルーティングの説明\",\"Provider\":{\"Class\":\"saknoticerouting\"},\"Settings\":{\"SourceID\":\"1\",\"MatchLabels\":[{\"Name\":\"environment\",\"Value\":\"development\"}],\"TargetGroupID\":\"123700020001\",\"PriorityRank\":1},\"CreatedAt\":\"2025-12-18T12:00:00+09:00\",\"ModifiedAt\":\"2025-12-18T12:00:00+09:00\",\"Icon\":{\"ID\":\"123700100001\"},\"Tags\":[]}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -582,7 +582,7 @@ func TestReadNotificationHistoryResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"NotificationHistory\":{\"message\":{\"body\":\"This is a test notification message.\",\"color\":\"default\",\"color_code\":\"#7d7d7d\",\"icon_url\":\"https://example.com/icon.png\",\"image_url\":\"https://example.com/image.png\",\"title\":\"Test Notification\"},\"received_at\":\"2025-12-18T12:00:00+09:00\",\"request_id\":\"12345\",\"source_id\":\"\",\"statuses\":[{\"created_at\":\"2025-12-18T12:00:00+09:00\",\"destination_id\":\"123700010001\",\"error_info\":\"\",\"group_id\":\"123700020001\",\"id\":\"67890\",\"notification_request_id\":\"12345\",\"status\":2,\"updated_at\":\"2025-12-18T12:05:00+09:00\"}]}}"},
+		{Input: "{\"NotificationHistory\":{\"request_id\":\"12345\",\"source_id\":\"\",\"statuses\":[{\"id\":\"67890\",\"status\":2,\"error_info\":\"\",\"notification_request_id\":\"12345\",\"group_id\":\"123700020001\",\"destination_id\":\"123700010001\",\"created_at\":\"2025-12-18T12:00:00+09:00\",\"updated_at\":\"2025-12-18T12:05:00+09:00\"}],\"received_at\":\"2025-12-18T12:00:00+09:00\",\"message\":{\"body\":\"This is a test notification message.\",\"color\":\"default\",\"color_code\":\"#7d7d7d\",\"icon_url\":\"https://example.com/icon.png\",\"image_url\":\"https://example.com/image.png\",\"title\":\"Test Notification\"}}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
