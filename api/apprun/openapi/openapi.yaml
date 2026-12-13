@@ -1882,7 +1882,6 @@ components:
         meta:
           type: object
           nullable: true
-          example: null
         data:
           type: array
           items:
@@ -1912,7 +1911,6 @@ components:
         meta:
           type: object
           nullable: true
-          example: null
         data:
           type: array
           items:
