@@ -218,7 +218,7 @@ func (s *ApplicationCurrentContainers) Encode(e *jx.Encoder) {
 func (s *ApplicationCurrentContainers) encodeFields(e *jx.Encoder) {
 	{
 		e.FieldStart("collectedAtSec")
-		e.Int(s.CollectedAtSec)
+		json.EncodeUnixSeconds(e, s.CollectedAtSec)
 	}
 	{
 		e.FieldStart("containers")
@@ -247,8 +247,8 @@ func (s *ApplicationCurrentContainers) Decode(d *jx.Decoder) error {
 		case "collectedAtSec":
 			requiredBitSet[0] |= 1 << 0
 			if err := func() error {
-				v, err := d.Int()
-				s.CollectedAtSec = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.CollectedAtSec = v
 				if err != nil {
 					return err
 				}
@@ -887,7 +887,7 @@ func (s *ApplicationVersionSummary) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 }
 
@@ -944,8 +944,8 @@ func (s *ApplicationVersionSummary) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -6417,7 +6417,7 @@ func (s *LoadBalancerNode) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 }
 
@@ -6511,8 +6511,8 @@ func (s *LoadBalancerNode) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -7450,6 +7450,9 @@ func (o *OptApplicationID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptApplicationID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7457,6 +7460,10 @@ func (s OptApplicationID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptApplicationID) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptApplicationID{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7483,6 +7490,9 @@ func (o *OptApplicationVersionNumber) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptApplicationVersionNumber) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7490,6 +7500,10 @@ func (s OptApplicationVersionNumber) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptApplicationVersionNumber) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptApplicationVersionNumber{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7516,6 +7530,9 @@ func (o *OptAutoScalingGroupID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptAutoScalingGroupID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7523,6 +7540,10 @@ func (s OptAutoScalingGroupID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptAutoScalingGroupID) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptAutoScalingGroupID{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7549,6 +7570,9 @@ func (o *OptCertificateID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCertificateID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7556,6 +7580,10 @@ func (s OptCertificateID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCertificateID) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCertificateID{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7582,6 +7610,9 @@ func (o *OptClusterID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptClusterID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7589,6 +7620,10 @@ func (s OptClusterID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptClusterID) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptClusterID{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7615,6 +7650,9 @@ func (o *OptEnvironmentVariableValue) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptEnvironmentVariableValue) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7622,6 +7660,10 @@ func (s OptEnvironmentVariableValue) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptEnvironmentVariableValue) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptEnvironmentVariableValue{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7650,6 +7692,9 @@ func (o *OptInt16) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptInt16) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7657,6 +7702,10 @@ func (s OptInt16) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptInt16) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptInt16{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7685,6 +7734,9 @@ func (o *OptInt32) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptInt32) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7692,6 +7744,10 @@ func (s OptInt32) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptInt32) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptInt32{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7718,6 +7774,9 @@ func (o *OptLoadBalancerID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptLoadBalancerID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7725,6 +7784,10 @@ func (s OptLoadBalancerID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptLoadBalancerID) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptLoadBalancerID{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7751,6 +7814,9 @@ func (o *OptLoadBalancerNodeID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptLoadBalancerNodeID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7758,6 +7824,10 @@ func (s OptLoadBalancerNodeID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptLoadBalancerNodeID) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptLoadBalancerNodeID{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7802,6 +7872,9 @@ func (o *OptNilString) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilString) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7837,6 +7910,9 @@ func (o *OptString) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptString) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7844,6 +7920,10 @@ func (s OptString) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptString) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptString{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -7870,6 +7950,9 @@ func (o *OptWorkerNodeID) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptWorkerNodeID) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -7877,6 +7960,10 @@ func (s OptWorkerNodeID) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptWorkerNodeID) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptWorkerNodeID{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -8334,7 +8421,7 @@ func (s *ReadApplicationVersion) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 	{
 		e.FieldStart("cpu")
@@ -8480,8 +8567,8 @@ func (s *ReadApplicationVersion) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 3
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -9194,19 +9281,19 @@ func (s *ReadCertificate) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("notBeforeSec")
-		e.Int(s.NotBeforeSec)
+		json.EncodeUnixSeconds(e, s.NotBeforeSec)
 	}
 	{
 		e.FieldStart("notAfterSec")
-		e.Int(s.NotAfterSec)
+		json.EncodeUnixSeconds(e, s.NotAfterSec)
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 	{
 		e.FieldStart("updated")
-		e.Int(s.Updated)
+		json.EncodeUnixSeconds(e, s.Updated)
 	}
 }
 
@@ -9287,8 +9374,8 @@ func (s *ReadCertificate) Decode(d *jx.Decoder) error {
 		case "notBeforeSec":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := d.Int()
-				s.NotBeforeSec = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.NotBeforeSec = v
 				if err != nil {
 					return err
 				}
@@ -9299,8 +9386,8 @@ func (s *ReadCertificate) Decode(d *jx.Decoder) error {
 		case "notAfterSec":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := d.Int()
-				s.NotAfterSec = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.NotAfterSec = v
 				if err != nil {
 					return err
 				}
@@ -9311,8 +9398,8 @@ func (s *ReadCertificate) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -9323,8 +9410,8 @@ func (s *ReadCertificate) Decode(d *jx.Decoder) error {
 		case "updated":
 			requiredBitSet[0] |= 1 << 7
 			if err := func() error {
-				v, err := d.Int()
-				s.Updated = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Updated = v
 				if err != nil {
 					return err
 				}
@@ -9501,7 +9588,7 @@ func (s *ReadCluster) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 	{
 		e.FieldStart("hasLetsEncryptEmail")
@@ -9564,8 +9651,8 @@ func (s *ReadCluster) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -9999,7 +10086,7 @@ func (s *ReadClusterSummary) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 }
 
@@ -10043,8 +10130,8 @@ func (s *ReadClusterSummary) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 2
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -10363,7 +10450,7 @@ func (s *ReadLoadBalancer) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 	{
 		e.FieldStart("deleting")
@@ -10452,8 +10539,8 @@ func (s *ReadLoadBalancer) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -10768,7 +10855,7 @@ func (s *ReadLoadBalancerSummary) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 	{
 		e.FieldStart("deleting")
@@ -10848,8 +10935,8 @@ func (s *ReadLoadBalancerSummary) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -11658,7 +11745,7 @@ func (s *WorkerNode) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 	{
 		if s.CreateErrorMessage.Set {
@@ -11780,8 +11867,8 @@ func (s *WorkerNode) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}
@@ -12312,7 +12399,7 @@ func (s *WorkerNodeRunningContainer) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("startedAt")
-		e.Int(s.StartedAt)
+		json.EncodeUnixSeconds(e, s.StartedAt)
 	}
 	{
 		e.FieldStart("applicationID")
@@ -12407,8 +12494,8 @@ func (s *WorkerNodeRunningContainer) Decode(d *jx.Decoder) error {
 		case "startedAt":
 			requiredBitSet[0] |= 1 << 5
 			if err := func() error {
-				v, err := d.Int()
-				s.StartedAt = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.StartedAt = v
 				if err != nil {
 					return err
 				}
@@ -12577,7 +12664,7 @@ func (s *WorkerNodeSummary) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("created")
-		e.Int(s.Created)
+		json.EncodeUnixSeconds(e, s.Created)
 	}
 	{
 		if s.CreateErrorMessage.Set {
@@ -12680,8 +12767,8 @@ func (s *WorkerNodeSummary) Decode(d *jx.Decoder) error {
 		case "created":
 			requiredBitSet[0] |= 1 << 6
 			if err := func() error {
-				v, err := d.Int()
-				s.Created = int(v)
+				v, err := json.DecodeUnixSeconds(d)
+				s.Created = v
 				if err != nil {
 					return err
 				}

@@ -4,6 +4,7 @@ package v1
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/go-faster/errors"
 	"github.com/google/uuid"
@@ -105,12 +106,12 @@ func (s *ApplicationCurrentContainer) SetApplicationVersion(val ApplicationVersi
 // Ref: #/components/schemas/ApplicationCurrentContainers
 type ApplicationCurrentContainers struct {
 	// 状態回収日時：UNIX時間（秒）.
-	CollectedAtSec int                           `json:"collectedAtSec"`
+	CollectedAtSec time.Time                     `json:"collectedAtSec"`
 	Containers     []ApplicationCurrentContainer `json:"containers"`
 }
 
 // GetCollectedAtSec returns the value of CollectedAtSec.
-func (s *ApplicationCurrentContainers) GetCollectedAtSec() int {
+func (s *ApplicationCurrentContainers) GetCollectedAtSec() time.Time {
 	return s.CollectedAtSec
 }
 
@@ -120,7 +121,7 @@ func (s *ApplicationCurrentContainers) GetContainers() []ApplicationCurrentConta
 }
 
 // SetCollectedAtSec sets the value of CollectedAtSec.
-func (s *ApplicationCurrentContainers) SetCollectedAtSec(val int) {
+func (s *ApplicationCurrentContainers) SetCollectedAtSec(val time.Time) {
 	s.CollectedAtSec = val
 }
 
@@ -250,7 +251,7 @@ type ApplicationVersionSummary struct {
 	// 現在動いているノードの数.
 	ActiveNodeCount int64 `json:"activeNodeCount"`
 	// アプリケーションバージョン作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 }
 
 // GetVersion returns the value of Version.
@@ -269,7 +270,7 @@ func (s *ApplicationVersionSummary) GetActiveNodeCount() int64 {
 }
 
 // GetCreated returns the value of Created.
-func (s *ApplicationVersionSummary) GetCreated() int {
+func (s *ApplicationVersionSummary) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -289,7 +290,7 @@ func (s *ApplicationVersionSummary) SetActiveNodeCount(val int64) {
 }
 
 // SetCreated sets the value of Created.
-func (s *ApplicationVersionSummary) SetCreated(val int) {
+func (s *ApplicationVersionSummary) SetCreated(val time.Time) {
 	s.Created = val
 }
 
@@ -1941,7 +1942,7 @@ type LoadBalancerNode struct {
 	// ノードの作成に関するエラーメッセージ.
 	CreateErrorMessage OptString `json:"createErrorMessage"`
 	// 作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 }
 
 // GetLoadBalancerNodeID returns the value of LoadBalancerNodeID.
@@ -1975,7 +1976,7 @@ func (s *LoadBalancerNode) GetCreateErrorMessage() OptString {
 }
 
 // GetCreated returns the value of Created.
-func (s *LoadBalancerNode) GetCreated() int {
+func (s *LoadBalancerNode) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -2010,7 +2011,7 @@ func (s *LoadBalancerNode) SetCreateErrorMessage(val OptString) {
 }
 
 // SetCreated sets the value of Created.
-func (s *LoadBalancerNode) SetCreated(val int) {
+func (s *LoadBalancerNode) SetCreated(val time.Time) {
 	s.Created = val
 }
 
@@ -3354,7 +3355,7 @@ type ReadApplicationVersion struct {
 	// 現在動いているノードの数.
 	ActiveNodeCount int64 `json:"activeNodeCount"`
 	// アプリケーションバージョン作成日時：UNIX時間（秒）.
-	Created           int         `json:"created"`
+	Created           time.Time   `json:"created"`
 	CPU               int64       `json:"cpu"`
 	Memory            int64       `json:"memory"`
 	ScalingMode       ScalingMode `json:"scalingMode"`
@@ -3391,7 +3392,7 @@ func (s *ReadApplicationVersion) GetActiveNodeCount() int64 {
 }
 
 // GetCreated returns the value of Created.
-func (s *ReadApplicationVersion) GetCreated() int {
+func (s *ReadApplicationVersion) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -3476,7 +3477,7 @@ func (s *ReadApplicationVersion) SetActiveNodeCount(val int64) {
 }
 
 // SetCreated sets the value of Created.
-func (s *ReadApplicationVersion) SetCreated(val int) {
+func (s *ReadApplicationVersion) SetCreated(val time.Time) {
 	s.Created = val
 }
 
@@ -3710,13 +3711,13 @@ type ReadCertificate struct {
 	// 証明書のサブジェクト代替名（SAN）のリスト.
 	SubjectAlternativeNames []string `json:"subjectAlternativeNames"`
 	// 証明書の有効開始日時：UNIX時間（秒）.
-	NotBeforeSec int `json:"notBeforeSec"`
+	NotBeforeSec time.Time `json:"notBeforeSec"`
 	// 証明書の有効終了日時：UNIX時間（秒）.
-	NotAfterSec int `json:"notAfterSec"`
+	NotAfterSec time.Time `json:"notAfterSec"`
 	// 作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 	// 更新日時：UNIX時間（秒）.
-	Updated int `json:"updated"`
+	Updated time.Time `json:"updated"`
 }
 
 // GetCertificateID returns the value of CertificateID.
@@ -3740,22 +3741,22 @@ func (s *ReadCertificate) GetSubjectAlternativeNames() []string {
 }
 
 // GetNotBeforeSec returns the value of NotBeforeSec.
-func (s *ReadCertificate) GetNotBeforeSec() int {
+func (s *ReadCertificate) GetNotBeforeSec() time.Time {
 	return s.NotBeforeSec
 }
 
 // GetNotAfterSec returns the value of NotAfterSec.
-func (s *ReadCertificate) GetNotAfterSec() int {
+func (s *ReadCertificate) GetNotAfterSec() time.Time {
 	return s.NotAfterSec
 }
 
 // GetCreated returns the value of Created.
-func (s *ReadCertificate) GetCreated() int {
+func (s *ReadCertificate) GetCreated() time.Time {
 	return s.Created
 }
 
 // GetUpdated returns the value of Updated.
-func (s *ReadCertificate) GetUpdated() int {
+func (s *ReadCertificate) GetUpdated() time.Time {
 	return s.Updated
 }
 
@@ -3780,22 +3781,22 @@ func (s *ReadCertificate) SetSubjectAlternativeNames(val []string) {
 }
 
 // SetNotBeforeSec sets the value of NotBeforeSec.
-func (s *ReadCertificate) SetNotBeforeSec(val int) {
+func (s *ReadCertificate) SetNotBeforeSec(val time.Time) {
 	s.NotBeforeSec = val
 }
 
 // SetNotAfterSec sets the value of NotAfterSec.
-func (s *ReadCertificate) SetNotAfterSec(val int) {
+func (s *ReadCertificate) SetNotAfterSec(val time.Time) {
 	s.NotAfterSec = val
 }
 
 // SetCreated sets the value of Created.
-func (s *ReadCertificate) SetCreated(val int) {
+func (s *ReadCertificate) SetCreated(val time.Time) {
 	s.Created = val
 }
 
 // SetUpdated sets the value of Updated.
-func (s *ReadCertificate) SetUpdated(val int) {
+func (s *ReadCertificate) SetUpdated(val time.Time) {
 	s.Updated = val
 }
 
@@ -3821,7 +3822,7 @@ type ReadCluster struct {
 	// クラスタの名前。プロジェクト内でユニーク。英数字、アンダースコア、ハイフンのみ使用可能.
 	Name string `json:"name"`
 	// クラスタの作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 	// Let's Encrypt 用のメールアドレスが設定済みかどうか.
 	HasLetsEncryptEmail bool `json:"hasLetsEncryptEmail"`
 	// ロードバランサのポート群.
@@ -3840,7 +3841,7 @@ func (s *ReadCluster) GetName() string {
 }
 
 // GetCreated returns the value of Created.
-func (s *ReadCluster) GetCreated() int {
+func (s *ReadCluster) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -3870,7 +3871,7 @@ func (s *ReadCluster) SetName(val string) {
 }
 
 // SetCreated sets the value of Created.
-func (s *ReadCluster) SetCreated(val int) {
+func (s *ReadCluster) SetCreated(val time.Time) {
 	s.Created = val
 }
 
@@ -3955,7 +3956,7 @@ type ReadClusterSummary struct {
 	// クラスタの名前。プロジェクト内でユニーク。英数字、アンダースコア、ハイフンのみ使用可能.
 	Name string `json:"name"`
 	// クラスタの作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 }
 
 // GetClusterID returns the value of ClusterID.
@@ -3969,7 +3970,7 @@ func (s *ReadClusterSummary) GetName() string {
 }
 
 // GetCreated returns the value of Created.
-func (s *ReadClusterSummary) GetCreated() int {
+func (s *ReadClusterSummary) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -3984,7 +3985,7 @@ func (s *ReadClusterSummary) SetName(val string) {
 }
 
 // SetCreated sets the value of Created.
-func (s *ReadClusterSummary) SetCreated(val int) {
+func (s *ReadClusterSummary) SetCreated(val time.Time) {
 	s.Created = val
 }
 
@@ -4055,7 +4056,7 @@ type ReadLoadBalancer struct {
 	// ネームサーバ設定.
 	NameServers []Ipv4 `json:"nameServers"`
 	// ロードバランサの作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 	// 削除中.
 	Deleting bool `json:"deleting"`
 	// ロードバランサのインターフェース.
@@ -4083,7 +4084,7 @@ func (s *ReadLoadBalancer) GetNameServers() []Ipv4 {
 }
 
 // GetCreated returns the value of Created.
-func (s *ReadLoadBalancer) GetCreated() int {
+func (s *ReadLoadBalancer) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -4118,7 +4119,7 @@ func (s *ReadLoadBalancer) SetNameServers(val []Ipv4) {
 }
 
 // SetCreated sets the value of Created.
-func (s *ReadLoadBalancer) SetCreated(val int) {
+func (s *ReadLoadBalancer) SetCreated(val time.Time) {
 	s.Created = val
 }
 
@@ -4177,7 +4178,7 @@ type ReadLoadBalancerSummary struct {
 	// ネームサーバ設定.
 	NameServers []Ipv4 `json:"nameServers"`
 	// ロードバランサの作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 	// 削除中.
 	Deleting bool `json:"deleting"`
 }
@@ -4203,7 +4204,7 @@ func (s *ReadLoadBalancerSummary) GetNameServers() []Ipv4 {
 }
 
 // GetCreated returns the value of Created.
-func (s *ReadLoadBalancerSummary) GetCreated() int {
+func (s *ReadLoadBalancerSummary) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -4233,7 +4234,7 @@ func (s *ReadLoadBalancerSummary) SetNameServers(val []Ipv4) {
 }
 
 // SetCreated sets the value of Created.
-func (s *ReadLoadBalancerSummary) SetCreated(val int) {
+func (s *ReadLoadBalancerSummary) SetCreated(val time.Time) {
 	s.Created = val
 }
 
@@ -4505,7 +4506,7 @@ type WorkerNode struct {
 	// ノードにインストールされているアーカイブのバージョン.
 	ArchiveVersion OptString `json:"archiveVersion"`
 	// リソース作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 	// ノード作成に関するエラーメッセージ.
 	CreateErrorMessage OptString `json:"createErrorMessage"`
 	// ヘルシーかどうか.
@@ -4547,7 +4548,7 @@ func (s *WorkerNode) GetArchiveVersion() OptString {
 }
 
 // GetCreated returns the value of Created.
-func (s *WorkerNode) GetCreated() int {
+func (s *WorkerNode) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -4602,7 +4603,7 @@ func (s *WorkerNode) SetArchiveVersion(val OptString) {
 }
 
 // SetCreated sets the value of Created.
-func (s *WorkerNode) SetCreated(val int) {
+func (s *WorkerNode) SetCreated(val time.Time) {
 	s.Created = val
 }
 
@@ -4726,7 +4727,7 @@ type WorkerNodeRunningContainer struct {
 	// コンテナのイメージ.
 	Image string `json:"image"`
 	// コンテナの開始日時：UNIX時間（秒）.
-	StartedAt int `json:"startedAt"`
+	StartedAt time.Time `json:"startedAt"`
 	// アプリケーションID.
 	ApplicationID ApplicationID `json:"applicationID"`
 	// アプリケーションバージョン.
@@ -4759,7 +4760,7 @@ func (s *WorkerNodeRunningContainer) GetImage() string {
 }
 
 // GetStartedAt returns the value of StartedAt.
-func (s *WorkerNodeRunningContainer) GetStartedAt() int {
+func (s *WorkerNodeRunningContainer) GetStartedAt() time.Time {
 	return s.StartedAt
 }
 
@@ -4799,7 +4800,7 @@ func (s *WorkerNodeRunningContainer) SetImage(val string) {
 }
 
 // SetStartedAt sets the value of StartedAt.
-func (s *WorkerNodeRunningContainer) SetStartedAt(val int) {
+func (s *WorkerNodeRunningContainer) SetStartedAt(val time.Time) {
 	s.StartedAt = val
 }
 
@@ -4885,7 +4886,7 @@ type WorkerNodeSummary struct {
 	// ノードにインストールされているアーカイブのバージョン.
 	ArchiveVersion OptString `json:"archiveVersion"`
 	// リソース作成日時：UNIX時間（秒）.
-	Created int `json:"created"`
+	Created time.Time `json:"created"`
 	// ノード作成に関するエラーメッセージ.
 	CreateErrorMessage OptString `json:"createErrorMessage"`
 }
@@ -4921,7 +4922,7 @@ func (s *WorkerNodeSummary) GetArchiveVersion() OptString {
 }
 
 // GetCreated returns the value of Created.
-func (s *WorkerNodeSummary) GetCreated() int {
+func (s *WorkerNodeSummary) GetCreated() time.Time {
 	return s.Created
 }
 
@@ -4961,7 +4962,7 @@ func (s *WorkerNodeSummary) SetArchiveVersion(val OptString) {
 }
 
 // SetCreated sets the value of Created.
-func (s *WorkerNodeSummary) SetCreated(val int) {
+func (s *WorkerNodeSummary) SetCreated(val time.Time) {
 	s.Created = val
 }
 
