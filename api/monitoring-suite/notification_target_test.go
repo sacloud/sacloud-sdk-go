@@ -17,7 +17,6 @@ package monitoringsuite_test
 import (
 	"fmt"
 	"net/http"
-	"net/url"
 	"testing"
 
 	"github.com/google/uuid"
@@ -107,10 +106,9 @@ func TestNotificationTargetService_Create(t *testing.T) {
 		api := NewNotificationTargetOp(client)
 		ctx := t.Context()
 
-		url, _ := url.Parse("https://example.com/notify")
 		createParams := NotificationTargetCreateParams{
 			ServiceType: v1.NotificationTargetServiceTypeSAKURASIMPLENOTICE,
-			URL:         url,
+			URL:         new("https://example.com/notify"),
 		}
 		actual, err := api.Create(ctx, "12345", createParams)
 		require.NoError(t, err)

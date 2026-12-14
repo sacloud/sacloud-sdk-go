@@ -15,7 +15,6 @@ package monitoringsuite
 
 import (
 	"context"
-	"net/url"
 	"strconv"
 
 	"github.com/google/uuid"
@@ -81,15 +80,8 @@ func (op *notificationTargetOp) Read(ctx context.Context, projectId string, uid 
 
 type NotificationTargetCreateParams struct {
 	ServiceType v1.NotificationTargetServiceType
-	URL         *url.URL
+	URL         *string
 	Description *string
-}
-
-func (cp *NotificationTargetCreateParams) urlstr() (ret *string) {
-	if cp.URL != nil {
-		ret = new(cp.URL.String())
-	}
-	return
 }
 
 func (op *notificationTargetOp) Create(ctx context.Context, projectId string, params NotificationTargetCreateParams) (*v1.NotificationTarget, error) {
@@ -100,7 +92,7 @@ func (op *notificationTargetOp) Create(ctx context.Context, projectId string, pa
 		}
 		return op.client.CreateAlertProjectNotificationTarget(ctx, &v1.NotificationTargetRequest{
 			ServiceType: v1.NotificationTargetRequestServiceType(params.ServiceType),
-			URL:         into.Opt[v1.OptString](params.urlstr()),
+			URL:         into.Opt[v1.OptString](params.URL),
 			Description: into.Opt[v1.OptString](params.Description),
 		}, v1.CreateAlertProjectNotificationTargetParams{ProjectResourceId: pid})
 	})
