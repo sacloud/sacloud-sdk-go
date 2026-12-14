@@ -34,6 +34,12 @@ func TestWorkspaceAPI(t *testing.T) {
 	name := "sdk-workspace-test"
 	created, err := workspaceOp.Create(ctx, &v1.CreateWorkspaceReq{PlanID: planID, Name: name})
 	require.NoError(t, err)
+	testutil.Cleanup(t, func(c context.Context) {
+		err := workspaceOp.Delete(c, created.ID)
+		if !saclient.IsNotFoundError(err) {
+			assert.NoError(t, err)
+		}
+	})
 
 	id := created.ID
 	assert.NotEqual(t, uuid.Nil, id)
