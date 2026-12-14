@@ -16,5 +16,6 @@ tools: dev-tools
 apis/v1/oas_schemas_gen.go: ogen-config.yaml openapi/openapi.yaml
 	$(GO) tool ogen -clean -v -package v1 -target apis/v1 -config $(^)
 
-.PHONY: gen
+.PHONY: gen ogen
 gen: apis/v1/oas_schemas_gen.go
+ogen: gen
