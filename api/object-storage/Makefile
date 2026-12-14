@@ -28,11 +28,11 @@ include $(SACLOUD_SDK_GO_ROOT)/makefiles/go/single.mk
 default: gen $(DEFAULT_GOALS)
 tools: dev-tools
 
-error_types_gen.go: error.go apis/v2/oas_schemas_gen.go gen/list_of_errors.go
+error_response_types_gen.go: error.go apis/v2/oas_schemas_gen.go gen/list_of_errors.go
 	$(GO) generate $(<)
 
 apis/v2/oas_schemas_gen.go: ogen-config.yaml openapi/openapi.json
 	$(GO) tool ogen -clean -v -package v1 -target apis/v2 -config $(^)
 
 .PHONY: gen
-gen: error_types_gen.go
+gen: error_response_types_gen.go
