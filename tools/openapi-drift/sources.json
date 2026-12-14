@@ -71,6 +71,10 @@
     {
       "id": "simple-notification",
       "url": "https://manual.sakura.ad.jp/api/cloud/portal/openapis/simple-notification-api.yaml"
+    },
+    {
+      "id": "simple-ai",
+      "url": "https://manual.sakura.ad.jp/api/cloud/portal/openapis/simple-ai-api.yaml"
     }
   ],
   "packages": [
@@ -174,6 +178,11 @@
       "name": "Simple Notification",
       "local": "api/simple-notification/openapi/openapi.yaml",
       "source": "simple-notification"
+    },
+    {
+      "name": "Simple AI",
+      "local": "api/simple-ai/openapi/openapi.yaml",
+      "source": "simple-ai"
     }
   ]
 }

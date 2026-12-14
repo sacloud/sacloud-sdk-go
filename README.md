@@ -40,6 +40,7 @@ sacloud-sdk-goは、[さくらのクラウド](https://cloud.sakura.ad.jp/)の�
 | `api/secretmanager` | Secret Manager API | `github.com/sacloud/sacloud-sdk-go/api/secretmanager` |
 | `api/security-control` | セキュリティコントロール API | `github.com/sacloud/sacloud-sdk-go/api/security-control` |
 | `api/service-endpoint-gateway` | Service Endpoint Gateway API | `github.com/sacloud/sacloud-sdk-go/api/service-endpoint-gateway` |
+| `api/simple-ai` | シンプルAI API | `github.com/sacloud/sacloud-sdk-go/api/simple-ai` |
 | `api/simple-notification` | シンプル通知 API | `github.com/sacloud/sacloud-sdk-go/api/simple-notification` |
 | `api/simplemq` | SimpleMQ API | `github.com/sacloud/sacloud-sdk-go/api/simplemq` |
 | `api/workflows` | Workflows API | `github.com/sacloud/sacloud-sdk-go/api/workflows` |
@@ -178,7 +179,7 @@ export SAKURA_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----...
 
 ### 前提条件
 
-- Go 1.25 以上
+- Go 1.26 以上
 - Make
 
 ### ビルドとテスト

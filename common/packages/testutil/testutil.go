@@ -84,6 +84,17 @@ func PreCheckEnvsFunc(envs ...string) func(TestT) {
 	}
 }
 
+// PreCheckAuthEnvs 認証に必要な環境変数が揃っていない場合にテストをスキップする
+func PreCheckAuthEnvs(t TestT) {
+	accessToken := os.Getenv("SAKURA_ACCESS_TOKEN") != "" && os.Getenv("SAKURA_ACCESS_TOKEN_SECRET") != ""
+	servicePrincipal := os.Getenv("SAKURA_SERVICE_PRINCIPAL_ID") != "" &&
+		os.Getenv("SAKURA_SERVICE_PRINCIPAL_KEY_KID") != "" &&
+		(os.Getenv("SAKURA_PRIVATE_KEY") != "" || os.Getenv("SAKURA_PRIVATE_KEY_PATH") != "")
+	if !accessToken && !servicePrincipal {
+		t.Skip("set SAKURA_ACCESS_TOKEN and SAKURA_ACCESS_TOKEN_SECRET, or SAKURA_SERVICE_PRINCIPAL_ID, SAKURA_SERVICE_PRINCIPAL_KEY_KID, and SAKURA_PRIVATE_KEY or SAKURA_PRIVATE_KEY_PATH")
+	}
+}
+
 // IsTestAcc TESTACC環境変数が指定されているかどうかを判定する
 func IsTestAcc() (ok bool) {
 	var acc string
