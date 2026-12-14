@@ -13,7 +13,7 @@ include $(SACLOUD_SDK_GO_ROOT)/makefiles/go/single.mk
 default: gen $(DEFAULT_GOALS)
 tools: dev-tools
 
-apis/v1/oas_schemas_gen.go: ogen-config.yml openapi/openapi.json
+apis/v1/oas_schemas_gen.go: ogen-config.yaml openapi/openapi.json
 	$(GO) tool ogen -clean -v -package v1 -target apis/v1 -config $(^)
 
 .PHONY: gen
