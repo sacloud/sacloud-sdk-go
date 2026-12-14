@@ -45,6 +45,12 @@ func TestApikeyAPI(t *testing.T) {
 		Tags: []string{"sdk-test"},
 	}, workspace.ID)
 	require.NoError(t, err)
+	testutil.Cleanup(t, func(c context.Context) {
+		err := apikeyOp.Delete(c, created.ID)
+		if !saclient.IsNotFoundError(err) {
+			assert.NoError(t, err)
+		}
+	})
 
 	id := created.ID
 	assert.NotEqual(t, uuid.Nil, id)
