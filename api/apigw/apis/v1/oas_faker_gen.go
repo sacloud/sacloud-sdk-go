@@ -10,420 +10,6 @@ import (
 )
 
 // SetFake set fake values.
-func (s *AddCertificateBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddCertificateBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddCertificateCreated) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddCertificateCreatedApigw) SetFake() {
-	{
-		{
-			s.Certificate.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddCertificateInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddCertificateInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddCertificateNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddCertificateNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddCertificateUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddCertificateUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddDomainBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddDomainBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddDomainConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddDomainConflict(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddDomainCreated) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddDomainCreatedApigw) SetFake() {
-	{
-		{
-			s.Domain.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddDomainInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddDomainInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddDomainUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddDomainUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddGroupBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddGroupBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddGroupConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddGroupConflict(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddGroupCreated) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddGroupCreatedApigw) SetFake() {
-	{
-		{
-			s.Group.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddGroupInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddGroupInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddGroupUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddGroupUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddOidcBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddOidcBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddOidcConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddOidcConflict(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddOidcCreated) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddOidcCreatedApigw) SetFake() {
-	{
-		{
-			s.Oidc.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddOidcInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddOidcInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddOidcNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddOidcNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddOidcUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddOidcUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddOidcUnprocessableEntity) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddOidcUnprocessableEntity(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddRouteBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddRouteBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddRouteConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddRouteConflict(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddRouteCreated) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddRouteCreatedApigw) SetFake() {
-	{
-		{
-			s.Route.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddRouteInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddRouteInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddRouteNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddRouteNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddRouteUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddRouteUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddServiceBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddServiceBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddServiceConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddServiceConflict(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddServiceCreated) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddServiceCreatedApigw) SetFake() {
-	{
-		{
-			s.Service.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddServiceInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddServiceInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddServiceNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddServiceNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddServiceUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddServiceUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddServiceUnprocessableEntity) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddServiceUnprocessableEntity(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddUserBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddUserBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddUserConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddUserConflict(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *AddUserCreated) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddUserCreatedApigw) SetFake() {
-	{
-		{
-			s.User.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *AddUserInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = AddUserInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
 func (s *AuthenticationMethods) SetFake() {
 	var unwrapped []AuthenticationMethodsItem
 	{
@@ -582,87 +168,6 @@ func (s *CertificatesAcme) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *CertificatesAcmeReissueBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeReissueBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *CertificatesAcmeReissueConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeReissueConflict(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *CertificatesAcmeReissueInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeReissueInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *CertificatesAcmeReissueNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeReissueNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *CertificatesAcmeReissueUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeReissueUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *CertificatesAcmeRenewConflict) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeRenewConflict(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *CertificatesAcmeRenewInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeRenewInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *CertificatesAcmeRenewNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeRenewNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *CertificatesAcmeRenewUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = CertificatesAcmeRenewUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
 func (s *CorsConfig) SetFake() {
 	{
 		{
@@ -711,6 +216,474 @@ func (s *CorsConfig) SetFake() {
 			s.PrivateNetwork.SetFake()
 		}
 	}
+}
+
+// SetFake set fake values.
+func (s *CreateAcmeCertificateBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateAcmeCertificateBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateAcmeCertificateInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateAcmeCertificateInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateAcmeCertificateUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateAcmeCertificateUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateCertificateBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateCertificateBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateCertificateCreated) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateCertificateCreatedApigw) SetFake() {
+	{
+		{
+			s.Certificate.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateCertificateInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateCertificateInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateCertificateNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateCertificateNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateCertificateUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateCertificateUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateDomainBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateDomainBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateDomainConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateDomainConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateDomainCreated) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateDomainCreatedApigw) SetFake() {
+	{
+		{
+			s.Domain.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateDomainInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateDomainInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateDomainUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateDomainUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateGroupBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateGroupBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateGroupConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateGroupConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateGroupCreated) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateGroupCreatedApigw) SetFake() {
+	{
+		{
+			s.Group.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateGroupInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateGroupInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateGroupUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateGroupUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateOidcBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateOidcBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateOidcConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateOidcConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateOidcCreated) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateOidcCreatedApigw) SetFake() {
+	{
+		{
+			s.Oidc.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateOidcInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateOidcInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateOidcNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateOidcNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateOidcUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateOidcUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateOidcUnprocessableEntity) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateOidcUnprocessableEntity(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateRouteBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateRouteBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateRouteConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateRouteConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateRouteCreated) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateRouteCreatedApigw) SetFake() {
+	{
+		{
+			s.Route.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateRouteInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateRouteInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateRouteNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateRouteNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateRouteUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateRouteUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateServiceBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateServiceBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateServiceConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateServiceConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateServiceCreated) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateServiceCreatedApigw) SetFake() {
+	{
+		{
+			s.Service.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateServiceInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateServiceInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateServiceNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateServiceNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateServiceUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateServiceUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateServiceUnprocessableEntity) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateServiceUnprocessableEntity(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateSubscriptionBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateSubscriptionBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateSubscriptionInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateSubscriptionInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateSubscriptionUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateSubscriptionUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateUserBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateUserBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateUserConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateUserConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *CreateUserCreated) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateUserCreatedApigw) SetFake() {
+	{
+		{
+			s.User.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *CreateUserInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = CreateUserInternalServerError(unwrapped)
 }
 
 // SetFake set fake values.
@@ -939,6 +912,33 @@ func (s *DeleteServiceUnauthorized) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *DeleteSubscriptionBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteSubscriptionBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *DeleteSubscriptionInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteSubscriptionInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *DeleteSubscriptionNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = DeleteSubscriptionNotFound(unwrapped)
+}
+
+// SetFake set fake values.
 func (s *DeleteUserBadRequest) SetFake() {
 	var unwrapped ErrorSchema
 	{
@@ -1003,6 +1003,11 @@ func (s *Domain) SetFake() {
 func (s *DomainDTO) SetFake() {
 	{
 		{
+			s.TxtRecord.SetFake()
+		}
+	}
+	{
+		{
 			s.Domains = nil
 			for i := 0; i < 0; i++ {
 				var elem Domain
@@ -1042,6 +1047,11 @@ func (s *GetCertificates) SetFake() {
 	}
 	{
 		{
+			s.TxtRecord.SetFake()
+		}
+	}
+	{
+		{
 			s.Certificates = nil
 			for i := 0; i < 0; i++ {
 				var elem GetCertificatesCertificatesItem
@@ -1052,15 +1062,6 @@ func (s *GetCertificates) SetFake() {
 			}
 		}
 	}
-}
-
-// SetFake set fake values.
-func (s *GetCertificatesBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetCertificatesBadRequest(unwrapped)
 }
 
 // SetFake set fake values.
@@ -1166,955 +1167,6 @@ func (s *GetCertificatesCertificatesItemStatus) SetFake() {
 // SetFake set fake values.
 func (s *GetCertificatesCertificatesItemType) SetFake() {
 	*s = GetCertificatesCertificatesItemTypeAuto
-}
-
-// SetFake set fake values.
-func (s *GetCertificatesInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetCertificatesInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetCertificatesOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetCertificatesUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetCertificatesUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetDomainsBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetDomainsBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetDomainsInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetDomainsInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetDomainsOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetDomainsUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetDomainsUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetGroupBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetGroupBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetGroupInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetGroupInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetGroupNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetGroupNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetGroupOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetGroupOKApigw) SetFake() {
-	{
-		{
-			s.Group.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetGroupsBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetGroupsBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetGroupsInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetGroupsInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetGroupsOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetGroupsOKApigw) SetFake() {
-	{
-		{
-			s.Groups = nil
-			for i := 0; i < 0; i++ {
-				var elem Group
-				{
-					elem.SetFake()
-				}
-				s.Groups = append(s.Groups, elem)
-			}
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetGroupsUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetGroupsUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetOidcBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetOidcBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetOidcByIdBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetOidcByIdBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetOidcByIdInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetOidcByIdInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetOidcByIdNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetOidcByIdNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetOidcByIdOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetOidcByIdOKApigw) SetFake() {
-	{
-		{
-			s.Oidc.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetOidcByIdUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetOidcByIdUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetOidcInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetOidcInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetOidcNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetOidcNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetOidcOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetOidcOKApigw) SetFake() {
-	{
-		{
-			s.Oidcs = nil
-			for i := 0; i < 0; i++ {
-				var elem Oidc
-				{
-					elem.SetFake()
-				}
-				s.Oidcs = append(s.Oidcs, elem)
-			}
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetOidcUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetOidcUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetPlansOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetPlansOKApigw) SetFake() {
-	{
-		{
-			s.Plans = nil
-			for i := 0; i < 0; i++ {
-				var elem Plan
-				{
-					elem.SetFake()
-				}
-				s.Plans = append(s.Plans, elem)
-			}
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetRequestTransformationBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRequestTransformationBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRequestTransformationInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRequestTransformationInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRequestTransformationNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRequestTransformationNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRequestTransformationOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetRequestTransformationOKApigw) SetFake() {
-	{
-		{
-			s.RequestTransformation.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetRequestTransformationUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRequestTransformationUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetResponseTransformationBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetResponseTransformationBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetResponseTransformationInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetResponseTransformationInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetResponseTransformationNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetResponseTransformationNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetResponseTransformationOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetResponseTransformationOKApigw) SetFake() {
-	{
-		{
-			s.ResponseTransformation.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetResponseTransformationUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetResponseTransformationUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRouteAuthorizationBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRouteAuthorizationBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRouteAuthorizationInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRouteAuthorizationInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRouteAuthorizationNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRouteAuthorizationNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRouteAuthorizationOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetRouteAuthorizationOKApigw) SetFake() {
-	{
-		{
-			s.RouteAuthorization.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetRouteAuthorizationUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRouteAuthorizationUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRouteBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRouteBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRouteInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRouteInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRouteNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRouteNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetRouteOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetRouteOKApigw) SetFake() {
-	{
-		{
-			s.Route.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetRouteUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetRouteUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServiceByIdBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServiceByIdBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServiceByIdInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServiceByIdInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServiceByIdNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServiceByIdNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServiceByIdOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetServiceByIdOKApigw) SetFake() {
-	{
-		{
-			s.Service.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetServiceRoutesBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServiceRoutesBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServiceRoutesInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServiceRoutesInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServiceRoutesNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServiceRoutesNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServiceRoutesOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetServiceRoutesOKApigw) SetFake() {
-	{
-		{
-			s.Routes = nil
-			for i := 0; i < 0; i++ {
-				var elem Route
-				{
-					elem.SetFake()
-				}
-				s.Routes = append(s.Routes, elem)
-			}
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetServiceRoutesUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServiceRoutesUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServicesBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServicesBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServicesInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServicesInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetServicesOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetServicesOKApigw) SetFake() {
-	{
-		{
-			s.Services = nil
-			for i := 0; i < 0; i++ {
-				var elem ServiceDetailResponse
-				{
-					elem.SetFake()
-				}
-				s.Services = append(s.Services, elem)
-			}
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetServicesUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetServicesUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetSubscriptionByIdInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetSubscriptionByIdInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetSubscriptionByIdNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetSubscriptionByIdNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetSubscriptionByIdOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetSubscriptionByIdOKApigw) SetFake() {
-	{
-		{
-			s.Subscription.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetSubscriptionsInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetSubscriptionsInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetSubscriptionsOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetSubscriptionsUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetSubscriptionsUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserAuthenticationBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserAuthenticationBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserAuthenticationInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserAuthenticationInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserAuthenticationNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserAuthenticationNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserAuthenticationOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetUserAuthenticationOKApigw) SetFake() {
-	{
-		{
-			s.UserAuthentication.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetUserAuthenticationUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserAuthenticationUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserGroupBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserGroupBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserGroupInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserGroupInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserGroupNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserGroupNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserGroupOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetUserGroupOKApigw) SetFake() {
-	{
-		{
-			s.Groups = nil
-			for i := 0; i < 0; i++ {
-				var elem UserGroupDetail
-				{
-					elem.SetFake()
-				}
-				s.Groups = append(s.Groups, elem)
-			}
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetUserInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUserOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetUserOKApigw) SetFake() {
-	{
-		{
-			s.User.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetUserUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUserUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUsersBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUsersBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUsersInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUsersInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *GetUsersOK) SetFake() {
-	{
-		{
-			s.Apigw.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetUsersOKApigw) SetFake() {
-	{
-		{
-			s.Users = nil
-			for i := 0; i < 0; i++ {
-				var elem User
-				{
-					elem.SetFake()
-				}
-				s.Users = append(s.Users, elem)
-			}
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *GetUsersUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = GetUsersUnauthorized(unwrapped)
 }
 
 // SetFake set fake values.
@@ -2262,6 +1314,460 @@ func (s *Jwt) SetFake() {
 // SetFake set fake values.
 func (s *JwtAlgorithm) SetFake() {
 	*s = JwtAlgorithmHS256
+}
+
+// SetFake set fake values.
+func (s *ListCertificatesBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListCertificatesBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListCertificatesInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListCertificatesInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListCertificatesOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListCertificatesUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListCertificatesUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListDomainsBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListDomainsBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListDomainsInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListDomainsInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListDomainsOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListDomainsUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListDomainsUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListGroupsBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListGroupsBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListGroupsInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListGroupsInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListGroupsOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListGroupsOKApigw) SetFake() {
+	{
+		{
+			s.Groups = nil
+			for i := 0; i < 0; i++ {
+				var elem Group
+				{
+					elem.SetFake()
+				}
+				s.Groups = append(s.Groups, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListGroupsUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListGroupsUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListOidcBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListOidcBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListOidcInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListOidcInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListOidcNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListOidcNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListOidcOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListOidcOKApigw) SetFake() {
+	{
+		{
+			s.Oidcs = nil
+			for i := 0; i < 0; i++ {
+				var elem Oidc
+				{
+					elem.SetFake()
+				}
+				s.Oidcs = append(s.Oidcs, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListOidcUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListOidcUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListPlansOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListPlansOKApigw) SetFake() {
+	{
+		{
+			s.Plans = nil
+			for i := 0; i < 0; i++ {
+				var elem Plan
+				{
+					elem.SetFake()
+				}
+				s.Plans = append(s.Plans, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListRoutesBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListRoutesBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListRoutesInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListRoutesInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListRoutesNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListRoutesNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListRoutesOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListRoutesOKApigw) SetFake() {
+	{
+		{
+			s.Routes = nil
+			for i := 0; i < 0; i++ {
+				var elem Route
+				{
+					elem.SetFake()
+				}
+				s.Routes = append(s.Routes, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListRoutesUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListRoutesUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListServicesBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListServicesBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListServicesInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListServicesInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListServicesOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListServicesOKApigw) SetFake() {
+	{
+		{
+			s.Services = nil
+			for i := 0; i < 0; i++ {
+				var elem ServiceDetailResponse
+				{
+					elem.SetFake()
+				}
+				s.Services = append(s.Services, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListServicesUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListServicesUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListSubscriptionsInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListSubscriptionsInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListSubscriptionsOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListSubscriptionsUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListSubscriptionsUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserGroupsBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUserGroupsBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserGroupsInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUserGroupsInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserGroupsNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUserGroupsNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUserGroupsOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListUserGroupsOKApigw) SetFake() {
+	{
+		{
+			s.Groups = nil
+			for i := 0; i < 0; i++ {
+				var elem UserGroupDetail
+				{
+					elem.SetFake()
+				}
+				s.Groups = append(s.Groups, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListUsersBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUsersBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUsersInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUsersInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ListUsersOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListUsersOKApigw) SetFake() {
+	{
+		{
+			s.Users = nil
+			for i := 0; i < 0; i++ {
+				var elem User
+				{
+					elem.SetFake()
+				}
+				s.Users = append(s.Users, elem)
+			}
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ListUsersUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ListUsersUnauthorized(unwrapped)
 }
 
 // SetFake set fake values.
@@ -3145,33 +2651,6 @@ func (s *PlanMaxRequestsUnit) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *PostCertificatesAcmeBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = PostCertificatesAcmeBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *PostCertificatesAcmeInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = PostCertificatesAcmeInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *PostCertificatesAcmeUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = PostCertificatesAcmeUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
 func (s *QueryParamKey) SetFake() {
 	var unwrapped string
 	{
@@ -3187,6 +2666,591 @@ func (s *QueryParamValue) SetFake() {
 		unwrapped = "string"
 	}
 	*s = QueryParamValue(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadGroupBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadGroupBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadGroupInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadGroupInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadGroupNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadGroupNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadGroupOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadGroupOKApigw) SetFake() {
+	{
+		{
+			s.Group.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadOidcBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadOidcBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadOidcInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadOidcInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadOidcNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadOidcNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadOidcOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadOidcOKApigw) SetFake() {
+	{
+		{
+			s.Oidc.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadOidcUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadOidcUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRequestTransformationBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRequestTransformationBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRequestTransformationInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRequestTransformationInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRequestTransformationNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRequestTransformationNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRequestTransformationOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadRequestTransformationOKApigw) SetFake() {
+	{
+		{
+			s.RequestTransformation.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadRequestTransformationUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRequestTransformationUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadResponseTransformationBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadResponseTransformationBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadResponseTransformationInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadResponseTransformationInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadResponseTransformationNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadResponseTransformationNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadResponseTransformationOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadResponseTransformationOKApigw) SetFake() {
+	{
+		{
+			s.ResponseTransformation.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadResponseTransformationUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadResponseTransformationUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRouteAuthorizationBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRouteAuthorizationBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRouteAuthorizationInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRouteAuthorizationInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRouteAuthorizationNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRouteAuthorizationNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRouteAuthorizationOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadRouteAuthorizationOKApigw) SetFake() {
+	{
+		{
+			s.RouteAuthorization.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadRouteAuthorizationUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRouteAuthorizationUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRouteBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRouteBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRouteInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRouteInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRouteNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRouteNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadRouteOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadRouteOKApigw) SetFake() {
+	{
+		{
+			s.Route.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadRouteUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadRouteUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadServiceBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadServiceBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadServiceInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadServiceInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadServiceNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadServiceNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadServiceOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadServiceOKApigw) SetFake() {
+	{
+		{
+			s.Service.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadSubscriptionInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadSubscriptionInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadSubscriptionNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadSubscriptionNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadSubscriptionOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadSubscriptionOKApigw) SetFake() {
+	{
+		{
+			s.Subscription.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadUserAuthenticationBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadUserAuthenticationBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadUserAuthenticationInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadUserAuthenticationInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadUserAuthenticationNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadUserAuthenticationNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadUserAuthenticationOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadUserAuthenticationOKApigw) SetFake() {
+	{
+		{
+			s.UserAuthentication.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadUserAuthenticationUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadUserAuthenticationUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadUserBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadUserBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadUserInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadUserInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadUserNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadUserNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReadUserOK) SetFake() {
+	{
+		{
+			s.Apigw.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadUserOKApigw) SetFake() {
+	{
+		{
+			s.User.SetFake()
+		}
+	}
+}
+
+// SetFake set fake values.
+func (s *ReadUserUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReadUserUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReissueAcmeCertificateBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReissueAcmeCertificateBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReissueAcmeCertificateConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReissueAcmeCertificateConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReissueAcmeCertificateInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReissueAcmeCertificateInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReissueAcmeCertificateNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReissueAcmeCertificateNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *ReissueAcmeCertificateUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = ReissueAcmeCertificateUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *RenewAcmeCertificateConflict) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = RenewAcmeCertificateConflict(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *RenewAcmeCertificateInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = RenewAcmeCertificateInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *RenewAcmeCertificateNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = RenewAcmeCertificateNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *RenewAcmeCertificateUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = RenewAcmeCertificateUnauthorized(unwrapped)
 }
 
 // SetFake set fake values.
@@ -3625,36 +3689,10 @@ func (s *ResponseRenameDetail) SetFake() {
 			}
 		}
 	}
-	{
-		{
-			s.JSON = nil
-			for i := 0; i < 0; i++ {
-				var elem ResponseRenameDetailJSONItem
-				{
-					elem.SetFake()
-				}
-				s.JSON = append(s.JSON, elem)
-			}
-		}
-	}
 }
 
 // SetFake set fake values.
 func (s *ResponseRenameDetailHeadersItem) SetFake() {
-	{
-		{
-			s.From.SetFake()
-		}
-	}
-	{
-		{
-			s.To.SetFake()
-		}
-	}
-}
-
-// SetFake set fake values.
-func (s *ResponseRenameDetailJSONItem) SetFake() {
 	{
 		{
 			s.From.SetFake()
@@ -4426,33 +4464,6 @@ func (s *ServiceSummary) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *SubscribeBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = SubscribeBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *SubscribeInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = SubscribeInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *SubscribeUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = SubscribeUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
 func (s *Subscription) SetFake() {
 	{
 		{
@@ -4659,33 +4670,6 @@ func (s *Tags) SetFake() {
 }
 
 // SetFake set fake values.
-func (s *UnsubscribeBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UnsubscribeBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UnsubscribeInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UnsubscribeInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UnsubscribeNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UnsubscribeNotFound(unwrapped)
-}
-
-// SetFake set fake values.
 func (s *UpdateCertificateBadRequest) SetFake() {
 	var unwrapped ErrorSchema
 	{
@@ -4875,6 +4859,105 @@ func (s *UpdateOidcUnauthorized) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *UpdateRequestTransformationBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateRequestTransformationBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateRequestTransformationInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateRequestTransformationInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateRequestTransformationNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateRequestTransformationNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateResponseTransformationBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateResponseTransformationBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateResponseTransformationInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateResponseTransformationInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateResponseTransformationNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateResponseTransformationNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateResponseTransformationUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateResponseTransformationUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateRouteAuthorizationBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateRouteAuthorizationBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateRouteAuthorizationInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateRouteAuthorizationInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateRouteAuthorizationNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateRouteAuthorizationNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateRouteAuthorizationUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateRouteAuthorizationUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
 func (s *UpdateRouteBadRequest) SetFake() {
 	var unwrapped ErrorSchema
 	{
@@ -4992,6 +5075,42 @@ func (s *UpdateSubscriptionUnauthorized) SetFake() {
 }
 
 // SetFake set fake values.
+func (s *UpdateUserAuthenticationBadRequest) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAuthenticationBadRequest(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateUserAuthenticationInternalServerError) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAuthenticationInternalServerError(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateUserAuthenticationNotFound) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAuthenticationNotFound(unwrapped)
+}
+
+// SetFake set fake values.
+func (s *UpdateUserAuthenticationUnauthorized) SetFake() {
+	var unwrapped ErrorSchema
+	{
+		unwrapped.SetFake()
+	}
+	*s = UpdateUserAuthenticationUnauthorized(unwrapped)
+}
+
+// SetFake set fake values.
 func (s *UpdateUserBadRequest) SetFake() {
 	var unwrapped ErrorSchema
 	{
@@ -5070,141 +5189,6 @@ func (s *UpdateUserUnauthorized) SetFake() {
 		unwrapped.SetFake()
 	}
 	*s = UpdateUserUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertRequestTransformationBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertRequestTransformationBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertRequestTransformationInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertRequestTransformationInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertRequestTransformationNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertRequestTransformationNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertResponseTransformationBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertResponseTransformationBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertResponseTransformationInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertResponseTransformationInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertResponseTransformationNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertResponseTransformationNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertResponseTransformationUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertResponseTransformationUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertRouteAuthorizationBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertRouteAuthorizationBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertRouteAuthorizationInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertRouteAuthorizationInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertRouteAuthorizationNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertRouteAuthorizationNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertRouteAuthorizationUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertRouteAuthorizationUnauthorized(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertUserAuthenticationBadRequest) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertUserAuthenticationBadRequest(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertUserAuthenticationInternalServerError) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertUserAuthenticationInternalServerError(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertUserAuthenticationNotFound) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertUserAuthenticationNotFound(unwrapped)
-}
-
-// SetFake set fake values.
-func (s *UpsertUserAuthenticationUnauthorized) SetFake() {
-	var unwrapped ErrorSchema
-	{
-		unwrapped.SetFake()
-	}
-	*s = UpsertUserAuthenticationUnauthorized(unwrapped)
 }
 
 // SetFake set fake values.

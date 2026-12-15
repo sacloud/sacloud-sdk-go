@@ -10,344 +10,6 @@ import (
 	"github.com/google/uuid"
 )
 
-type AddCertificateBadRequest ErrorSchema
-
-func (*AddCertificateBadRequest) addCertificateRes() {}
-
-type AddCertificateCreated struct {
-	Apigw AddCertificateCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddCertificateCreated) GetApigw() AddCertificateCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddCertificateCreated) SetApigw(val AddCertificateCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddCertificateCreated) addCertificateRes() {}
-
-type AddCertificateCreatedApigw struct {
-	Certificate OptCertificate `json:"certificate"`
-}
-
-// GetCertificate returns the value of Certificate.
-func (s *AddCertificateCreatedApigw) GetCertificate() OptCertificate {
-	return s.Certificate
-}
-
-// SetCertificate sets the value of Certificate.
-func (s *AddCertificateCreatedApigw) SetCertificate(val OptCertificate) {
-	s.Certificate = val
-}
-
-type AddCertificateInternalServerError ErrorSchema
-
-func (*AddCertificateInternalServerError) addCertificateRes() {}
-
-type AddCertificateNotFound ErrorSchema
-
-func (*AddCertificateNotFound) addCertificateRes() {}
-
-type AddCertificateUnauthorized ErrorSchema
-
-func (*AddCertificateUnauthorized) addCertificateRes() {}
-
-type AddDomainBadRequest ErrorSchema
-
-func (*AddDomainBadRequest) addDomainRes() {}
-
-type AddDomainConflict ErrorSchema
-
-func (*AddDomainConflict) addDomainRes() {}
-
-type AddDomainCreated struct {
-	Apigw AddDomainCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddDomainCreated) GetApigw() AddDomainCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddDomainCreated) SetApigw(val AddDomainCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddDomainCreated) addDomainRes() {}
-
-type AddDomainCreatedApigw struct {
-	Domain OptDomain `json:"domain"`
-}
-
-// GetDomain returns the value of Domain.
-func (s *AddDomainCreatedApigw) GetDomain() OptDomain {
-	return s.Domain
-}
-
-// SetDomain sets the value of Domain.
-func (s *AddDomainCreatedApigw) SetDomain(val OptDomain) {
-	s.Domain = val
-}
-
-type AddDomainInternalServerError ErrorSchema
-
-func (*AddDomainInternalServerError) addDomainRes() {}
-
-type AddDomainUnauthorized ErrorSchema
-
-func (*AddDomainUnauthorized) addDomainRes() {}
-
-type AddGroupBadRequest ErrorSchema
-
-func (*AddGroupBadRequest) addGroupRes() {}
-
-type AddGroupConflict ErrorSchema
-
-func (*AddGroupConflict) addGroupRes() {}
-
-type AddGroupCreated struct {
-	Apigw AddGroupCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddGroupCreated) GetApigw() AddGroupCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddGroupCreated) SetApigw(val AddGroupCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddGroupCreated) addGroupRes() {}
-
-type AddGroupCreatedApigw struct {
-	Group OptGroup `json:"group"`
-}
-
-// GetGroup returns the value of Group.
-func (s *AddGroupCreatedApigw) GetGroup() OptGroup {
-	return s.Group
-}
-
-// SetGroup sets the value of Group.
-func (s *AddGroupCreatedApigw) SetGroup(val OptGroup) {
-	s.Group = val
-}
-
-type AddGroupInternalServerError ErrorSchema
-
-func (*AddGroupInternalServerError) addGroupRes() {}
-
-type AddGroupUnauthorized ErrorSchema
-
-func (*AddGroupUnauthorized) addGroupRes() {}
-
-type AddOidcBadRequest ErrorSchema
-
-func (*AddOidcBadRequest) addOidcRes() {}
-
-type AddOidcConflict ErrorSchema
-
-func (*AddOidcConflict) addOidcRes() {}
-
-type AddOidcCreated struct {
-	Apigw AddOidcCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddOidcCreated) GetApigw() AddOidcCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddOidcCreated) SetApigw(val AddOidcCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddOidcCreated) addOidcRes() {}
-
-type AddOidcCreatedApigw struct {
-	Oidc OptOidc `json:"oidc"`
-}
-
-// GetOidc returns the value of Oidc.
-func (s *AddOidcCreatedApigw) GetOidc() OptOidc {
-	return s.Oidc
-}
-
-// SetOidc sets the value of Oidc.
-func (s *AddOidcCreatedApigw) SetOidc(val OptOidc) {
-	s.Oidc = val
-}
-
-type AddOidcInternalServerError ErrorSchema
-
-func (*AddOidcInternalServerError) addOidcRes() {}
-
-type AddOidcNotFound ErrorSchema
-
-func (*AddOidcNotFound) addOidcRes() {}
-
-type AddOidcUnauthorized ErrorSchema
-
-func (*AddOidcUnauthorized) addOidcRes() {}
-
-type AddOidcUnprocessableEntity ErrorSchema
-
-func (*AddOidcUnprocessableEntity) addOidcRes() {}
-
-type AddRouteBadRequest ErrorSchema
-
-func (*AddRouteBadRequest) addRouteRes() {}
-
-type AddRouteConflict ErrorSchema
-
-func (*AddRouteConflict) addRouteRes() {}
-
-type AddRouteCreated struct {
-	Apigw AddRouteCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddRouteCreated) GetApigw() AddRouteCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddRouteCreated) SetApigw(val AddRouteCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddRouteCreated) addRouteRes() {}
-
-type AddRouteCreatedApigw struct {
-	Route OptRouteDetail `json:"route"`
-}
-
-// GetRoute returns the value of Route.
-func (s *AddRouteCreatedApigw) GetRoute() OptRouteDetail {
-	return s.Route
-}
-
-// SetRoute sets the value of Route.
-func (s *AddRouteCreatedApigw) SetRoute(val OptRouteDetail) {
-	s.Route = val
-}
-
-type AddRouteInternalServerError ErrorSchema
-
-func (*AddRouteInternalServerError) addRouteRes() {}
-
-type AddRouteNotFound ErrorSchema
-
-func (*AddRouteNotFound) addRouteRes() {}
-
-type AddRouteUnauthorized ErrorSchema
-
-func (*AddRouteUnauthorized) addRouteRes() {}
-
-type AddServiceBadRequest ErrorSchema
-
-func (*AddServiceBadRequest) addServiceRes() {}
-
-type AddServiceConflict ErrorSchema
-
-func (*AddServiceConflict) addServiceRes() {}
-
-type AddServiceCreated struct {
-	Apigw AddServiceCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddServiceCreated) GetApigw() AddServiceCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddServiceCreated) SetApigw(val AddServiceCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddServiceCreated) addServiceRes() {}
-
-type AddServiceCreatedApigw struct {
-	Service OptServiceDetailRequest `json:"service"`
-}
-
-// GetService returns the value of Service.
-func (s *AddServiceCreatedApigw) GetService() OptServiceDetailRequest {
-	return s.Service
-}
-
-// SetService sets the value of Service.
-func (s *AddServiceCreatedApigw) SetService(val OptServiceDetailRequest) {
-	s.Service = val
-}
-
-type AddServiceInternalServerError ErrorSchema
-
-func (*AddServiceInternalServerError) addServiceRes() {}
-
-type AddServiceNotFound ErrorSchema
-
-func (*AddServiceNotFound) addServiceRes() {}
-
-type AddServiceUnauthorized ErrorSchema
-
-func (*AddServiceUnauthorized) addServiceRes() {}
-
-type AddServiceUnprocessableEntity ErrorSchema
-
-func (*AddServiceUnprocessableEntity) addServiceRes() {}
-
-type AddUserBadRequest ErrorSchema
-
-func (*AddUserBadRequest) addUserRes() {}
-
-type AddUserConflict ErrorSchema
-
-func (*AddUserConflict) addUserRes() {}
-
-type AddUserCreated struct {
-	Apigw AddUserCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddUserCreated) GetApigw() AddUserCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddUserCreated) SetApigw(val AddUserCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddUserCreated) addUserRes() {}
-
-type AddUserCreatedApigw struct {
-	User OptUserDetail `json:"user"`
-}
-
-// GetUser returns the value of User.
-func (s *AddUserCreatedApigw) GetUser() OptUserDetail {
-	return s.User
-}
-
-// SetUser sets the value of User.
-func (s *AddUserCreatedApigw) SetUser(val OptUserDetail) {
-	s.User = val
-}
-
-type AddUserInternalServerError ErrorSchema
-
-func (*AddUserInternalServerError) addUserRes() {}
-
 type AuthenticationMethods []AuthenticationMethodsItem
 
 type AuthenticationMethodsItem string
@@ -734,52 +396,6 @@ func (s *CertificatesAcme) SetSans(val []string) {
 	s.Sans = val
 }
 
-// CertificatesAcmeReissueAccepted is response for CertificatesAcmeReissue operation.
-type CertificatesAcmeReissueAccepted struct{}
-
-func (*CertificatesAcmeReissueAccepted) certificatesAcmeReissueRes() {}
-
-type CertificatesAcmeReissueBadRequest ErrorSchema
-
-func (*CertificatesAcmeReissueBadRequest) certificatesAcmeReissueRes() {}
-
-type CertificatesAcmeReissueConflict ErrorSchema
-
-func (*CertificatesAcmeReissueConflict) certificatesAcmeReissueRes() {}
-
-type CertificatesAcmeReissueInternalServerError ErrorSchema
-
-func (*CertificatesAcmeReissueInternalServerError) certificatesAcmeReissueRes() {}
-
-type CertificatesAcmeReissueNotFound ErrorSchema
-
-func (*CertificatesAcmeReissueNotFound) certificatesAcmeReissueRes() {}
-
-type CertificatesAcmeReissueUnauthorized ErrorSchema
-
-func (*CertificatesAcmeReissueUnauthorized) certificatesAcmeReissueRes() {}
-
-// CertificatesAcmeRenewAccepted is response for CertificatesAcmeRenew operation.
-type CertificatesAcmeRenewAccepted struct{}
-
-func (*CertificatesAcmeRenewAccepted) certificatesAcmeRenewRes() {}
-
-type CertificatesAcmeRenewConflict ErrorSchema
-
-func (*CertificatesAcmeRenewConflict) certificatesAcmeRenewRes() {}
-
-type CertificatesAcmeRenewInternalServerError ErrorSchema
-
-func (*CertificatesAcmeRenewInternalServerError) certificatesAcmeRenewRes() {}
-
-type CertificatesAcmeRenewNotFound ErrorSchema
-
-func (*CertificatesAcmeRenewNotFound) certificatesAcmeRenewRes() {}
-
-type CertificatesAcmeRenewUnauthorized ErrorSchema
-
-func (*CertificatesAcmeRenewUnauthorized) certificatesAcmeRenewRes() {}
-
 // Ref: #/components/schemas/CorsConfig
 type CorsConfig struct {
 	// ブラウザがクロスオリジンリクエストに対してクレデンシャルを含めるかどうか.
@@ -879,6 +495,378 @@ func (s *CorsConfig) SetPreflightContinue(val OptBool) {
 func (s *CorsConfig) SetPrivateNetwork(val OptBool) {
 	s.PrivateNetwork = val
 }
+
+// CreateAcmeCertificateAccepted is response for CreateAcmeCertificate operation.
+type CreateAcmeCertificateAccepted struct{}
+
+func (*CreateAcmeCertificateAccepted) createAcmeCertificateRes() {}
+
+type CreateAcmeCertificateBadRequest ErrorSchema
+
+func (*CreateAcmeCertificateBadRequest) createAcmeCertificateRes() {}
+
+type CreateAcmeCertificateInternalServerError ErrorSchema
+
+func (*CreateAcmeCertificateInternalServerError) createAcmeCertificateRes() {}
+
+type CreateAcmeCertificateUnauthorized ErrorSchema
+
+func (*CreateAcmeCertificateUnauthorized) createAcmeCertificateRes() {}
+
+type CreateCertificateBadRequest ErrorSchema
+
+func (*CreateCertificateBadRequest) createCertificateRes() {}
+
+type CreateCertificateCreated struct {
+	Apigw CreateCertificateCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateCertificateCreated) GetApigw() CreateCertificateCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateCertificateCreated) SetApigw(val CreateCertificateCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateCertificateCreated) createCertificateRes() {}
+
+type CreateCertificateCreatedApigw struct {
+	Certificate OptCertificate `json:"certificate"`
+}
+
+// GetCertificate returns the value of Certificate.
+func (s *CreateCertificateCreatedApigw) GetCertificate() OptCertificate {
+	return s.Certificate
+}
+
+// SetCertificate sets the value of Certificate.
+func (s *CreateCertificateCreatedApigw) SetCertificate(val OptCertificate) {
+	s.Certificate = val
+}
+
+type CreateCertificateInternalServerError ErrorSchema
+
+func (*CreateCertificateInternalServerError) createCertificateRes() {}
+
+type CreateCertificateNotFound ErrorSchema
+
+func (*CreateCertificateNotFound) createCertificateRes() {}
+
+type CreateCertificateUnauthorized ErrorSchema
+
+func (*CreateCertificateUnauthorized) createCertificateRes() {}
+
+type CreateDomainBadRequest ErrorSchema
+
+func (*CreateDomainBadRequest) createDomainRes() {}
+
+type CreateDomainConflict ErrorSchema
+
+func (*CreateDomainConflict) createDomainRes() {}
+
+type CreateDomainCreated struct {
+	Apigw CreateDomainCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateDomainCreated) GetApigw() CreateDomainCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateDomainCreated) SetApigw(val CreateDomainCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateDomainCreated) createDomainRes() {}
+
+type CreateDomainCreatedApigw struct {
+	Domain OptDomain `json:"domain"`
+}
+
+// GetDomain returns the value of Domain.
+func (s *CreateDomainCreatedApigw) GetDomain() OptDomain {
+	return s.Domain
+}
+
+// SetDomain sets the value of Domain.
+func (s *CreateDomainCreatedApigw) SetDomain(val OptDomain) {
+	s.Domain = val
+}
+
+type CreateDomainInternalServerError ErrorSchema
+
+func (*CreateDomainInternalServerError) createDomainRes() {}
+
+type CreateDomainUnauthorized ErrorSchema
+
+func (*CreateDomainUnauthorized) createDomainRes() {}
+
+type CreateGroupBadRequest ErrorSchema
+
+func (*CreateGroupBadRequest) createGroupRes() {}
+
+type CreateGroupConflict ErrorSchema
+
+func (*CreateGroupConflict) createGroupRes() {}
+
+type CreateGroupCreated struct {
+	Apigw CreateGroupCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateGroupCreated) GetApigw() CreateGroupCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateGroupCreated) SetApigw(val CreateGroupCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateGroupCreated) createGroupRes() {}
+
+type CreateGroupCreatedApigw struct {
+	Group OptGroup `json:"group"`
+}
+
+// GetGroup returns the value of Group.
+func (s *CreateGroupCreatedApigw) GetGroup() OptGroup {
+	return s.Group
+}
+
+// SetGroup sets the value of Group.
+func (s *CreateGroupCreatedApigw) SetGroup(val OptGroup) {
+	s.Group = val
+}
+
+type CreateGroupInternalServerError ErrorSchema
+
+func (*CreateGroupInternalServerError) createGroupRes() {}
+
+type CreateGroupUnauthorized ErrorSchema
+
+func (*CreateGroupUnauthorized) createGroupRes() {}
+
+type CreateOidcBadRequest ErrorSchema
+
+func (*CreateOidcBadRequest) createOidcRes() {}
+
+type CreateOidcConflict ErrorSchema
+
+func (*CreateOidcConflict) createOidcRes() {}
+
+type CreateOidcCreated struct {
+	Apigw CreateOidcCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateOidcCreated) GetApigw() CreateOidcCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateOidcCreated) SetApigw(val CreateOidcCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateOidcCreated) createOidcRes() {}
+
+type CreateOidcCreatedApigw struct {
+	Oidc OptOidc `json:"oidc"`
+}
+
+// GetOidc returns the value of Oidc.
+func (s *CreateOidcCreatedApigw) GetOidc() OptOidc {
+	return s.Oidc
+}
+
+// SetOidc sets the value of Oidc.
+func (s *CreateOidcCreatedApigw) SetOidc(val OptOidc) {
+	s.Oidc = val
+}
+
+type CreateOidcInternalServerError ErrorSchema
+
+func (*CreateOidcInternalServerError) createOidcRes() {}
+
+type CreateOidcNotFound ErrorSchema
+
+func (*CreateOidcNotFound) createOidcRes() {}
+
+type CreateOidcUnauthorized ErrorSchema
+
+func (*CreateOidcUnauthorized) createOidcRes() {}
+
+type CreateOidcUnprocessableEntity ErrorSchema
+
+func (*CreateOidcUnprocessableEntity) createOidcRes() {}
+
+type CreateRouteBadRequest ErrorSchema
+
+func (*CreateRouteBadRequest) createRouteRes() {}
+
+type CreateRouteConflict ErrorSchema
+
+func (*CreateRouteConflict) createRouteRes() {}
+
+type CreateRouteCreated struct {
+	Apigw CreateRouteCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateRouteCreated) GetApigw() CreateRouteCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateRouteCreated) SetApigw(val CreateRouteCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateRouteCreated) createRouteRes() {}
+
+type CreateRouteCreatedApigw struct {
+	Route OptRouteDetail `json:"route"`
+}
+
+// GetRoute returns the value of Route.
+func (s *CreateRouteCreatedApigw) GetRoute() OptRouteDetail {
+	return s.Route
+}
+
+// SetRoute sets the value of Route.
+func (s *CreateRouteCreatedApigw) SetRoute(val OptRouteDetail) {
+	s.Route = val
+}
+
+type CreateRouteInternalServerError ErrorSchema
+
+func (*CreateRouteInternalServerError) createRouteRes() {}
+
+type CreateRouteNotFound ErrorSchema
+
+func (*CreateRouteNotFound) createRouteRes() {}
+
+type CreateRouteUnauthorized ErrorSchema
+
+func (*CreateRouteUnauthorized) createRouteRes() {}
+
+type CreateServiceBadRequest ErrorSchema
+
+func (*CreateServiceBadRequest) createServiceRes() {}
+
+type CreateServiceConflict ErrorSchema
+
+func (*CreateServiceConflict) createServiceRes() {}
+
+type CreateServiceCreated struct {
+	Apigw CreateServiceCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateServiceCreated) GetApigw() CreateServiceCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateServiceCreated) SetApigw(val CreateServiceCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateServiceCreated) createServiceRes() {}
+
+type CreateServiceCreatedApigw struct {
+	Service OptServiceDetailRequest `json:"service"`
+}
+
+// GetService returns the value of Service.
+func (s *CreateServiceCreatedApigw) GetService() OptServiceDetailRequest {
+	return s.Service
+}
+
+// SetService sets the value of Service.
+func (s *CreateServiceCreatedApigw) SetService(val OptServiceDetailRequest) {
+	s.Service = val
+}
+
+type CreateServiceInternalServerError ErrorSchema
+
+func (*CreateServiceInternalServerError) createServiceRes() {}
+
+type CreateServiceNotFound ErrorSchema
+
+func (*CreateServiceNotFound) createServiceRes() {}
+
+type CreateServiceUnauthorized ErrorSchema
+
+func (*CreateServiceUnauthorized) createServiceRes() {}
+
+type CreateServiceUnprocessableEntity ErrorSchema
+
+func (*CreateServiceUnprocessableEntity) createServiceRes() {}
+
+type CreateSubscriptionBadRequest ErrorSchema
+
+func (*CreateSubscriptionBadRequest) createSubscriptionRes() {}
+
+type CreateSubscriptionInternalServerError ErrorSchema
+
+func (*CreateSubscriptionInternalServerError) createSubscriptionRes() {}
+
+// CreateSubscriptionNoContent is response for CreateSubscription operation.
+type CreateSubscriptionNoContent struct{}
+
+func (*CreateSubscriptionNoContent) createSubscriptionRes() {}
+
+type CreateSubscriptionUnauthorized ErrorSchema
+
+func (*CreateSubscriptionUnauthorized) createSubscriptionRes() {}
+
+type CreateUserBadRequest ErrorSchema
+
+func (*CreateUserBadRequest) createUserRes() {}
+
+type CreateUserConflict ErrorSchema
+
+func (*CreateUserConflict) createUserRes() {}
+
+type CreateUserCreated struct {
+	Apigw CreateUserCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateUserCreated) GetApigw() CreateUserCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateUserCreated) SetApigw(val CreateUserCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateUserCreated) createUserRes() {}
+
+type CreateUserCreatedApigw struct {
+	User OptUserDetail `json:"user"`
+}
+
+// GetUser returns the value of User.
+func (s *CreateUserCreatedApigw) GetUser() OptUserDetail {
+	return s.User
+}
+
+// SetUser sets the value of User.
+func (s *CreateUserCreatedApigw) SetUser(val OptUserDetail) {
+	s.User = val
+}
+
+type CreateUserInternalServerError ErrorSchema
+
+func (*CreateUserInternalServerError) createUserRes() {}
 
 type DeleteCertificateBadRequest ErrorSchema
 
@@ -1010,6 +998,23 @@ type DeleteServiceUnauthorized ErrorSchema
 
 func (*DeleteServiceUnauthorized) deleteServiceRes() {}
 
+type DeleteSubscriptionBadRequest ErrorSchema
+
+func (*DeleteSubscriptionBadRequest) deleteSubscriptionRes() {}
+
+type DeleteSubscriptionInternalServerError ErrorSchema
+
+func (*DeleteSubscriptionInternalServerError) deleteSubscriptionRes() {}
+
+// DeleteSubscriptionNoContent is response for DeleteSubscription operation.
+type DeleteSubscriptionNoContent struct{}
+
+func (*DeleteSubscriptionNoContent) deleteSubscriptionRes() {}
+
+type DeleteSubscriptionNotFound ErrorSchema
+
+func (*DeleteSubscriptionNotFound) deleteSubscriptionRes() {}
+
 type DeleteUserBadRequest ErrorSchema
 
 func (*DeleteUserBadRequest) deleteUserRes() {}
@@ -1106,12 +1111,24 @@ func (s *Domain) SetCertificateName(val OptString) {
 
 // Ref: #/components/schemas/DomainDTO
 type DomainDTO struct {
-	Domains []Domain `json:"domains"`
+	// DNS TXTレコード検証用の値.
+	TxtRecord OptString `json:"txtRecord"`
+	Domains   []Domain  `json:"domains"`
+}
+
+// GetTxtRecord returns the value of TxtRecord.
+func (s *DomainDTO) GetTxtRecord() OptString {
+	return s.TxtRecord
 }
 
 // GetDomains returns the value of Domains.
 func (s *DomainDTO) GetDomains() []Domain {
 	return s.Domains
+}
+
+// SetTxtRecord sets the value of TxtRecord.
+func (s *DomainDTO) SetTxtRecord(val OptString) {
+	s.TxtRecord = val
 }
 
 // SetDomains sets the value of Domains.
@@ -1151,19 +1168,26 @@ func (s *ErrorSchema) SetMessage(val OptString) {
 	s.Message = val
 }
 
-func (*ErrorSchema) getPlansRes() {}
+func (*ErrorSchema) listPlansRes() {}
 
 // Merged schema.
 // Ref: #/components/schemas/GetCertificates
 type GetCertificates struct {
 	// 自動発行可能な証明書の上限数.
-	AutoIssueLimit OptInt                            `json:"autoIssueLimit"`
-	Certificates   []GetCertificatesCertificatesItem `json:"certificates"`
+	AutoIssueLimit OptInt `json:"autoIssueLimit"`
+	// DNS TXTレコード検証用の値.
+	TxtRecord    OptString                         `json:"txtRecord"`
+	Certificates []GetCertificatesCertificatesItem `json:"certificates"`
 }
 
 // GetAutoIssueLimit returns the value of AutoIssueLimit.
 func (s *GetCertificates) GetAutoIssueLimit() OptInt {
 	return s.AutoIssueLimit
+}
+
+// GetTxtRecord returns the value of TxtRecord.
+func (s *GetCertificates) GetTxtRecord() OptString {
+	return s.TxtRecord
 }
 
 // GetCertificates returns the value of Certificates.
@@ -1176,14 +1200,15 @@ func (s *GetCertificates) SetAutoIssueLimit(val OptInt) {
 	s.AutoIssueLimit = val
 }
 
+// SetTxtRecord sets the value of TxtRecord.
+func (s *GetCertificates) SetTxtRecord(val OptString) {
+	s.TxtRecord = val
+}
+
 // SetCertificates sets the value of Certificates.
 func (s *GetCertificates) SetCertificates(val []GetCertificatesCertificatesItem) {
 	s.Certificates = val
 }
-
-type GetCertificatesBadRequest ErrorSchema
-
-func (*GetCertificatesBadRequest) getCertificatesRes() {}
 
 // Merged schema.
 type GetCertificatesCertificatesItem struct {
@@ -1558,816 +1583,6 @@ func (s *GetCertificatesCertificatesItemType) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
-
-type GetCertificatesInternalServerError ErrorSchema
-
-func (*GetCertificatesInternalServerError) getCertificatesRes() {}
-
-type GetCertificatesOK struct {
-	Apigw GetCertificates `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetCertificatesOK) GetApigw() GetCertificates {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetCertificatesOK) SetApigw(val GetCertificates) {
-	s.Apigw = val
-}
-
-func (*GetCertificatesOK) getCertificatesRes() {}
-
-type GetCertificatesUnauthorized ErrorSchema
-
-func (*GetCertificatesUnauthorized) getCertificatesRes() {}
-
-type GetDomainsBadRequest ErrorSchema
-
-func (*GetDomainsBadRequest) getDomainsRes() {}
-
-type GetDomainsInternalServerError ErrorSchema
-
-func (*GetDomainsInternalServerError) getDomainsRes() {}
-
-type GetDomainsOK struct {
-	Apigw DomainDTO `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetDomainsOK) GetApigw() DomainDTO {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetDomainsOK) SetApigw(val DomainDTO) {
-	s.Apigw = val
-}
-
-func (*GetDomainsOK) getDomainsRes() {}
-
-type GetDomainsUnauthorized ErrorSchema
-
-func (*GetDomainsUnauthorized) getDomainsRes() {}
-
-type GetGroupBadRequest ErrorSchema
-
-func (*GetGroupBadRequest) getGroupRes() {}
-
-type GetGroupInternalServerError ErrorSchema
-
-func (*GetGroupInternalServerError) getGroupRes() {}
-
-type GetGroupNotFound ErrorSchema
-
-func (*GetGroupNotFound) getGroupRes() {}
-
-type GetGroupOK struct {
-	Apigw GetGroupOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetGroupOK) GetApigw() GetGroupOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetGroupOK) SetApigw(val GetGroupOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetGroupOK) getGroupRes() {}
-
-type GetGroupOKApigw struct {
-	Group OptGroup `json:"group"`
-}
-
-// GetGroup returns the value of Group.
-func (s *GetGroupOKApigw) GetGroup() OptGroup {
-	return s.Group
-}
-
-// SetGroup sets the value of Group.
-func (s *GetGroupOKApigw) SetGroup(val OptGroup) {
-	s.Group = val
-}
-
-type GetGroupsBadRequest ErrorSchema
-
-func (*GetGroupsBadRequest) getGroupsRes() {}
-
-type GetGroupsInternalServerError ErrorSchema
-
-func (*GetGroupsInternalServerError) getGroupsRes() {}
-
-type GetGroupsOK struct {
-	Apigw GetGroupsOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetGroupsOK) GetApigw() GetGroupsOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetGroupsOK) SetApigw(val GetGroupsOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetGroupsOK) getGroupsRes() {}
-
-type GetGroupsOKApigw struct {
-	Groups []Group `json:"groups"`
-}
-
-// GetGroups returns the value of Groups.
-func (s *GetGroupsOKApigw) GetGroups() []Group {
-	return s.Groups
-}
-
-// SetGroups sets the value of Groups.
-func (s *GetGroupsOKApigw) SetGroups(val []Group) {
-	s.Groups = val
-}
-
-type GetGroupsUnauthorized ErrorSchema
-
-func (*GetGroupsUnauthorized) getGroupsRes() {}
-
-type GetOidcBadRequest ErrorSchema
-
-func (*GetOidcBadRequest) getOidcRes() {}
-
-type GetOidcByIdBadRequest ErrorSchema
-
-func (*GetOidcByIdBadRequest) getOidcByIdRes() {}
-
-type GetOidcByIdInternalServerError ErrorSchema
-
-func (*GetOidcByIdInternalServerError) getOidcByIdRes() {}
-
-type GetOidcByIdNotFound ErrorSchema
-
-func (*GetOidcByIdNotFound) getOidcByIdRes() {}
-
-type GetOidcByIdOK struct {
-	Apigw GetOidcByIdOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetOidcByIdOK) GetApigw() GetOidcByIdOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetOidcByIdOK) SetApigw(val GetOidcByIdOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetOidcByIdOK) getOidcByIdRes() {}
-
-type GetOidcByIdOKApigw struct {
-	Oidc OptOidcDetail `json:"oidc"`
-}
-
-// GetOidc returns the value of Oidc.
-func (s *GetOidcByIdOKApigw) GetOidc() OptOidcDetail {
-	return s.Oidc
-}
-
-// SetOidc sets the value of Oidc.
-func (s *GetOidcByIdOKApigw) SetOidc(val OptOidcDetail) {
-	s.Oidc = val
-}
-
-type GetOidcByIdUnauthorized ErrorSchema
-
-func (*GetOidcByIdUnauthorized) getOidcByIdRes() {}
-
-type GetOidcInternalServerError ErrorSchema
-
-func (*GetOidcInternalServerError) getOidcRes() {}
-
-type GetOidcNotFound ErrorSchema
-
-func (*GetOidcNotFound) getOidcRes() {}
-
-type GetOidcOK struct {
-	Apigw GetOidcOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetOidcOK) GetApigw() GetOidcOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetOidcOK) SetApigw(val GetOidcOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetOidcOK) getOidcRes() {}
-
-type GetOidcOKApigw struct {
-	Oidcs []Oidc `json:"oidcs"`
-}
-
-// GetOidcs returns the value of Oidcs.
-func (s *GetOidcOKApigw) GetOidcs() []Oidc {
-	return s.Oidcs
-}
-
-// SetOidcs sets the value of Oidcs.
-func (s *GetOidcOKApigw) SetOidcs(val []Oidc) {
-	s.Oidcs = val
-}
-
-type GetOidcUnauthorized ErrorSchema
-
-func (*GetOidcUnauthorized) getOidcRes() {}
-
-type GetPlansOK struct {
-	Apigw GetPlansOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetPlansOK) GetApigw() GetPlansOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetPlansOK) SetApigw(val GetPlansOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetPlansOK) getPlansRes() {}
-
-type GetPlansOKApigw struct {
-	Plans []Plan `json:"plans"`
-}
-
-// GetPlans returns the value of Plans.
-func (s *GetPlansOKApigw) GetPlans() []Plan {
-	return s.Plans
-}
-
-// SetPlans sets the value of Plans.
-func (s *GetPlansOKApigw) SetPlans(val []Plan) {
-	s.Plans = val
-}
-
-type GetRequestTransformationBadRequest ErrorSchema
-
-func (*GetRequestTransformationBadRequest) getRequestTransformationRes() {}
-
-type GetRequestTransformationInternalServerError ErrorSchema
-
-func (*GetRequestTransformationInternalServerError) getRequestTransformationRes() {}
-
-type GetRequestTransformationNotFound ErrorSchema
-
-func (*GetRequestTransformationNotFound) getRequestTransformationRes() {}
-
-type GetRequestTransformationOK struct {
-	Apigw GetRequestTransformationOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetRequestTransformationOK) GetApigw() GetRequestTransformationOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetRequestTransformationOK) SetApigw(val GetRequestTransformationOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetRequestTransformationOK) getRequestTransformationRes() {}
-
-type GetRequestTransformationOKApigw struct {
-	RequestTransformation OptRequestTransformation `json:"requestTransformation"`
-}
-
-// GetRequestTransformation returns the value of RequestTransformation.
-func (s *GetRequestTransformationOKApigw) GetRequestTransformation() OptRequestTransformation {
-	return s.RequestTransformation
-}
-
-// SetRequestTransformation sets the value of RequestTransformation.
-func (s *GetRequestTransformationOKApigw) SetRequestTransformation(val OptRequestTransformation) {
-	s.RequestTransformation = val
-}
-
-type GetRequestTransformationUnauthorized ErrorSchema
-
-func (*GetRequestTransformationUnauthorized) getRequestTransformationRes() {}
-
-type GetResponseTransformationBadRequest ErrorSchema
-
-func (*GetResponseTransformationBadRequest) getResponseTransformationRes() {}
-
-type GetResponseTransformationInternalServerError ErrorSchema
-
-func (*GetResponseTransformationInternalServerError) getResponseTransformationRes() {}
-
-type GetResponseTransformationNotFound ErrorSchema
-
-func (*GetResponseTransformationNotFound) getResponseTransformationRes() {}
-
-type GetResponseTransformationOK struct {
-	Apigw GetResponseTransformationOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetResponseTransformationOK) GetApigw() GetResponseTransformationOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetResponseTransformationOK) SetApigw(val GetResponseTransformationOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetResponseTransformationOK) getResponseTransformationRes() {}
-
-type GetResponseTransformationOKApigw struct {
-	ResponseTransformation OptResponseTransformation `json:"responseTransformation"`
-}
-
-// GetResponseTransformation returns the value of ResponseTransformation.
-func (s *GetResponseTransformationOKApigw) GetResponseTransformation() OptResponseTransformation {
-	return s.ResponseTransformation
-}
-
-// SetResponseTransformation sets the value of ResponseTransformation.
-func (s *GetResponseTransformationOKApigw) SetResponseTransformation(val OptResponseTransformation) {
-	s.ResponseTransformation = val
-}
-
-type GetResponseTransformationUnauthorized ErrorSchema
-
-func (*GetResponseTransformationUnauthorized) getResponseTransformationRes() {}
-
-type GetRouteAuthorizationBadRequest ErrorSchema
-
-func (*GetRouteAuthorizationBadRequest) getRouteAuthorizationRes() {}
-
-type GetRouteAuthorizationInternalServerError ErrorSchema
-
-func (*GetRouteAuthorizationInternalServerError) getRouteAuthorizationRes() {}
-
-type GetRouteAuthorizationNotFound ErrorSchema
-
-func (*GetRouteAuthorizationNotFound) getRouteAuthorizationRes() {}
-
-type GetRouteAuthorizationOK struct {
-	Apigw GetRouteAuthorizationOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetRouteAuthorizationOK) GetApigw() GetRouteAuthorizationOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetRouteAuthorizationOK) SetApigw(val GetRouteAuthorizationOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetRouteAuthorizationOK) getRouteAuthorizationRes() {}
-
-type GetRouteAuthorizationOKApigw struct {
-	RouteAuthorization OptRouteAuthorizationDetailResponse `json:"routeAuthorization"`
-}
-
-// GetRouteAuthorization returns the value of RouteAuthorization.
-func (s *GetRouteAuthorizationOKApigw) GetRouteAuthorization() OptRouteAuthorizationDetailResponse {
-	return s.RouteAuthorization
-}
-
-// SetRouteAuthorization sets the value of RouteAuthorization.
-func (s *GetRouteAuthorizationOKApigw) SetRouteAuthorization(val OptRouteAuthorizationDetailResponse) {
-	s.RouteAuthorization = val
-}
-
-type GetRouteAuthorizationUnauthorized ErrorSchema
-
-func (*GetRouteAuthorizationUnauthorized) getRouteAuthorizationRes() {}
-
-type GetRouteBadRequest ErrorSchema
-
-func (*GetRouteBadRequest) getRouteRes() {}
-
-type GetRouteInternalServerError ErrorSchema
-
-func (*GetRouteInternalServerError) getRouteRes() {}
-
-type GetRouteNotFound ErrorSchema
-
-func (*GetRouteNotFound) getRouteRes() {}
-
-type GetRouteOK struct {
-	Apigw GetRouteOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetRouteOK) GetApigw() GetRouteOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetRouteOK) SetApigw(val GetRouteOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetRouteOK) getRouteRes() {}
-
-type GetRouteOKApigw struct {
-	Route OptRouteDetail `json:"route"`
-}
-
-// GetRoute returns the value of Route.
-func (s *GetRouteOKApigw) GetRoute() OptRouteDetail {
-	return s.Route
-}
-
-// SetRoute sets the value of Route.
-func (s *GetRouteOKApigw) SetRoute(val OptRouteDetail) {
-	s.Route = val
-}
-
-type GetRouteUnauthorized ErrorSchema
-
-func (*GetRouteUnauthorized) getRouteRes() {}
-
-type GetServiceByIdBadRequest ErrorSchema
-
-func (*GetServiceByIdBadRequest) getServiceByIdRes() {}
-
-type GetServiceByIdInternalServerError ErrorSchema
-
-func (*GetServiceByIdInternalServerError) getServiceByIdRes() {}
-
-type GetServiceByIdNotFound ErrorSchema
-
-func (*GetServiceByIdNotFound) getServiceByIdRes() {}
-
-type GetServiceByIdOK struct {
-	Apigw GetServiceByIdOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetServiceByIdOK) GetApigw() GetServiceByIdOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetServiceByIdOK) SetApigw(val GetServiceByIdOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetServiceByIdOK) getServiceByIdRes() {}
-
-type GetServiceByIdOKApigw struct {
-	Service OptServiceDetailResponse `json:"service"`
-}
-
-// GetService returns the value of Service.
-func (s *GetServiceByIdOKApigw) GetService() OptServiceDetailResponse {
-	return s.Service
-}
-
-// SetService sets the value of Service.
-func (s *GetServiceByIdOKApigw) SetService(val OptServiceDetailResponse) {
-	s.Service = val
-}
-
-type GetServiceRoutesBadRequest ErrorSchema
-
-func (*GetServiceRoutesBadRequest) getServiceRoutesRes() {}
-
-type GetServiceRoutesInternalServerError ErrorSchema
-
-func (*GetServiceRoutesInternalServerError) getServiceRoutesRes() {}
-
-type GetServiceRoutesNotFound ErrorSchema
-
-func (*GetServiceRoutesNotFound) getServiceRoutesRes() {}
-
-type GetServiceRoutesOK struct {
-	Apigw GetServiceRoutesOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetServiceRoutesOK) GetApigw() GetServiceRoutesOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetServiceRoutesOK) SetApigw(val GetServiceRoutesOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetServiceRoutesOK) getServiceRoutesRes() {}
-
-type GetServiceRoutesOKApigw struct {
-	Routes []Route `json:"routes"`
-}
-
-// GetRoutes returns the value of Routes.
-func (s *GetServiceRoutesOKApigw) GetRoutes() []Route {
-	return s.Routes
-}
-
-// SetRoutes sets the value of Routes.
-func (s *GetServiceRoutesOKApigw) SetRoutes(val []Route) {
-	s.Routes = val
-}
-
-type GetServiceRoutesUnauthorized ErrorSchema
-
-func (*GetServiceRoutesUnauthorized) getServiceRoutesRes() {}
-
-type GetServicesBadRequest ErrorSchema
-
-func (*GetServicesBadRequest) getServicesRes() {}
-
-type GetServicesInternalServerError ErrorSchema
-
-func (*GetServicesInternalServerError) getServicesRes() {}
-
-type GetServicesOK struct {
-	Apigw GetServicesOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetServicesOK) GetApigw() GetServicesOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetServicesOK) SetApigw(val GetServicesOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetServicesOK) getServicesRes() {}
-
-type GetServicesOKApigw struct {
-	Services []ServiceDetailResponse `json:"services"`
-}
-
-// GetServices returns the value of Services.
-func (s *GetServicesOKApigw) GetServices() []ServiceDetailResponse {
-	return s.Services
-}
-
-// SetServices sets the value of Services.
-func (s *GetServicesOKApigw) SetServices(val []ServiceDetailResponse) {
-	s.Services = val
-}
-
-type GetServicesUnauthorized ErrorSchema
-
-func (*GetServicesUnauthorized) getServicesRes() {}
-
-type GetSubscriptionByIdInternalServerError ErrorSchema
-
-func (*GetSubscriptionByIdInternalServerError) getSubscriptionByIdRes() {}
-
-type GetSubscriptionByIdNotFound ErrorSchema
-
-func (*GetSubscriptionByIdNotFound) getSubscriptionByIdRes() {}
-
-type GetSubscriptionByIdOK struct {
-	Apigw GetSubscriptionByIdOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetSubscriptionByIdOK) GetApigw() GetSubscriptionByIdOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetSubscriptionByIdOK) SetApigw(val GetSubscriptionByIdOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetSubscriptionByIdOK) getSubscriptionByIdRes() {}
-
-type GetSubscriptionByIdOKApigw struct {
-	Subscription OptSubscriptionDetailResponse `json:"subscription"`
-}
-
-// GetSubscription returns the value of Subscription.
-func (s *GetSubscriptionByIdOKApigw) GetSubscription() OptSubscriptionDetailResponse {
-	return s.Subscription
-}
-
-// SetSubscription sets the value of Subscription.
-func (s *GetSubscriptionByIdOKApigw) SetSubscription(val OptSubscriptionDetailResponse) {
-	s.Subscription = val
-}
-
-type GetSubscriptionsInternalServerError ErrorSchema
-
-func (*GetSubscriptionsInternalServerError) getSubscriptionsRes() {}
-
-type GetSubscriptionsOK struct {
-	Apigw SubscriptionList `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetSubscriptionsOK) GetApigw() SubscriptionList {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetSubscriptionsOK) SetApigw(val SubscriptionList) {
-	s.Apigw = val
-}
-
-func (*GetSubscriptionsOK) getSubscriptionsRes() {}
-
-type GetSubscriptionsUnauthorized ErrorSchema
-
-func (*GetSubscriptionsUnauthorized) getSubscriptionsRes() {}
-
-type GetUserAuthenticationBadRequest ErrorSchema
-
-func (*GetUserAuthenticationBadRequest) getUserAuthenticationRes() {}
-
-type GetUserAuthenticationInternalServerError ErrorSchema
-
-func (*GetUserAuthenticationInternalServerError) getUserAuthenticationRes() {}
-
-type GetUserAuthenticationNotFound ErrorSchema
-
-func (*GetUserAuthenticationNotFound) getUserAuthenticationRes() {}
-
-type GetUserAuthenticationOK struct {
-	Apigw GetUserAuthenticationOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetUserAuthenticationOK) GetApigw() GetUserAuthenticationOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetUserAuthenticationOK) SetApigw(val GetUserAuthenticationOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetUserAuthenticationOK) getUserAuthenticationRes() {}
-
-type GetUserAuthenticationOKApigw struct {
-	UserAuthentication OptUserAuthentication `json:"userAuthentication"`
-}
-
-// GetUserAuthentication returns the value of UserAuthentication.
-func (s *GetUserAuthenticationOKApigw) GetUserAuthentication() OptUserAuthentication {
-	return s.UserAuthentication
-}
-
-// SetUserAuthentication sets the value of UserAuthentication.
-func (s *GetUserAuthenticationOKApigw) SetUserAuthentication(val OptUserAuthentication) {
-	s.UserAuthentication = val
-}
-
-type GetUserAuthenticationUnauthorized ErrorSchema
-
-func (*GetUserAuthenticationUnauthorized) getUserAuthenticationRes() {}
-
-type GetUserBadRequest ErrorSchema
-
-func (*GetUserBadRequest) getUserRes() {}
-
-type GetUserGroupBadRequest ErrorSchema
-
-func (*GetUserGroupBadRequest) getUserGroupRes() {}
-
-type GetUserGroupInternalServerError ErrorSchema
-
-func (*GetUserGroupInternalServerError) getUserGroupRes() {}
-
-type GetUserGroupNotFound ErrorSchema
-
-func (*GetUserGroupNotFound) getUserGroupRes() {}
-
-type GetUserGroupOK struct {
-	Apigw GetUserGroupOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetUserGroupOK) GetApigw() GetUserGroupOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetUserGroupOK) SetApigw(val GetUserGroupOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetUserGroupOK) getUserGroupRes() {}
-
-type GetUserGroupOKApigw struct {
-	Groups []UserGroupDetail `json:"groups"`
-}
-
-// GetGroups returns the value of Groups.
-func (s *GetUserGroupOKApigw) GetGroups() []UserGroupDetail {
-	return s.Groups
-}
-
-// SetGroups sets the value of Groups.
-func (s *GetUserGroupOKApigw) SetGroups(val []UserGroupDetail) {
-	s.Groups = val
-}
-
-type GetUserInternalServerError ErrorSchema
-
-func (*GetUserInternalServerError) getUserRes() {}
-
-type GetUserNotFound ErrorSchema
-
-func (*GetUserNotFound) getUserRes() {}
-
-type GetUserOK struct {
-	Apigw GetUserOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetUserOK) GetApigw() GetUserOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetUserOK) SetApigw(val GetUserOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetUserOK) getUserRes() {}
-
-type GetUserOKApigw struct {
-	User OptUserDetail `json:"user"`
-}
-
-// GetUser returns the value of User.
-func (s *GetUserOKApigw) GetUser() OptUserDetail {
-	return s.User
-}
-
-// SetUser sets the value of User.
-func (s *GetUserOKApigw) SetUser(val OptUserDetail) {
-	s.User = val
-}
-
-type GetUserUnauthorized ErrorSchema
-
-func (*GetUserUnauthorized) getUserRes() {}
-
-type GetUsersBadRequest ErrorSchema
-
-func (*GetUsersBadRequest) getUsersRes() {}
-
-type GetUsersInternalServerError ErrorSchema
-
-func (*GetUsersInternalServerError) getUsersRes() {}
-
-type GetUsersOK struct {
-	Apigw GetUsersOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetUsersOK) GetApigw() GetUsersOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetUsersOK) SetApigw(val GetUsersOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetUsersOK) getUsersRes() {}
-
-type GetUsersOKApigw struct {
-	Users []User `json:"users"`
-}
-
-// GetUsers returns the value of Users.
-func (s *GetUsersOKApigw) GetUsers() []User {
-	return s.Users
-}
-
-// SetUsers sets the value of Users.
-func (s *GetUsersOKApigw) SetUsers(val []User) {
-	s.Users = val
-}
-
-type GetUsersUnauthorized ErrorSchema
-
-func (*GetUsersUnauthorized) getUsersRes() {}
 
 // Merged schema.
 // Ref: #/components/schemas/Group
@@ -2834,6 +2049,376 @@ func (s *JwtAlgorithm) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
+
+type ListCertificatesBadRequest ErrorSchema
+
+func (*ListCertificatesBadRequest) listCertificatesRes() {}
+
+type ListCertificatesInternalServerError ErrorSchema
+
+func (*ListCertificatesInternalServerError) listCertificatesRes() {}
+
+type ListCertificatesOK struct {
+	Apigw GetCertificates `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListCertificatesOK) GetApigw() GetCertificates {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListCertificatesOK) SetApigw(val GetCertificates) {
+	s.Apigw = val
+}
+
+func (*ListCertificatesOK) listCertificatesRes() {}
+
+type ListCertificatesUnauthorized ErrorSchema
+
+func (*ListCertificatesUnauthorized) listCertificatesRes() {}
+
+type ListDomainsBadRequest ErrorSchema
+
+func (*ListDomainsBadRequest) listDomainsRes() {}
+
+type ListDomainsInternalServerError ErrorSchema
+
+func (*ListDomainsInternalServerError) listDomainsRes() {}
+
+type ListDomainsOK struct {
+	Apigw DomainDTO `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListDomainsOK) GetApigw() DomainDTO {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListDomainsOK) SetApigw(val DomainDTO) {
+	s.Apigw = val
+}
+
+func (*ListDomainsOK) listDomainsRes() {}
+
+type ListDomainsUnauthorized ErrorSchema
+
+func (*ListDomainsUnauthorized) listDomainsRes() {}
+
+type ListGroupsBadRequest ErrorSchema
+
+func (*ListGroupsBadRequest) listGroupsRes() {}
+
+type ListGroupsInternalServerError ErrorSchema
+
+func (*ListGroupsInternalServerError) listGroupsRes() {}
+
+type ListGroupsOK struct {
+	Apigw ListGroupsOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListGroupsOK) GetApigw() ListGroupsOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListGroupsOK) SetApigw(val ListGroupsOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListGroupsOK) listGroupsRes() {}
+
+type ListGroupsOKApigw struct {
+	Groups []Group `json:"groups"`
+}
+
+// GetGroups returns the value of Groups.
+func (s *ListGroupsOKApigw) GetGroups() []Group {
+	return s.Groups
+}
+
+// SetGroups sets the value of Groups.
+func (s *ListGroupsOKApigw) SetGroups(val []Group) {
+	s.Groups = val
+}
+
+type ListGroupsUnauthorized ErrorSchema
+
+func (*ListGroupsUnauthorized) listGroupsRes() {}
+
+type ListOidcBadRequest ErrorSchema
+
+func (*ListOidcBadRequest) listOidcRes() {}
+
+type ListOidcInternalServerError ErrorSchema
+
+func (*ListOidcInternalServerError) listOidcRes() {}
+
+type ListOidcNotFound ErrorSchema
+
+func (*ListOidcNotFound) listOidcRes() {}
+
+type ListOidcOK struct {
+	Apigw ListOidcOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListOidcOK) GetApigw() ListOidcOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListOidcOK) SetApigw(val ListOidcOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListOidcOK) listOidcRes() {}
+
+type ListOidcOKApigw struct {
+	Oidcs []Oidc `json:"oidcs"`
+}
+
+// GetOidcs returns the value of Oidcs.
+func (s *ListOidcOKApigw) GetOidcs() []Oidc {
+	return s.Oidcs
+}
+
+// SetOidcs sets the value of Oidcs.
+func (s *ListOidcOKApigw) SetOidcs(val []Oidc) {
+	s.Oidcs = val
+}
+
+type ListOidcUnauthorized ErrorSchema
+
+func (*ListOidcUnauthorized) listOidcRes() {}
+
+type ListPlansOK struct {
+	Apigw ListPlansOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListPlansOK) GetApigw() ListPlansOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListPlansOK) SetApigw(val ListPlansOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListPlansOK) listPlansRes() {}
+
+type ListPlansOKApigw struct {
+	Plans []Plan `json:"plans"`
+}
+
+// GetPlans returns the value of Plans.
+func (s *ListPlansOKApigw) GetPlans() []Plan {
+	return s.Plans
+}
+
+// SetPlans sets the value of Plans.
+func (s *ListPlansOKApigw) SetPlans(val []Plan) {
+	s.Plans = val
+}
+
+type ListRoutesBadRequest ErrorSchema
+
+func (*ListRoutesBadRequest) listRoutesRes() {}
+
+type ListRoutesInternalServerError ErrorSchema
+
+func (*ListRoutesInternalServerError) listRoutesRes() {}
+
+type ListRoutesNotFound ErrorSchema
+
+func (*ListRoutesNotFound) listRoutesRes() {}
+
+type ListRoutesOK struct {
+	Apigw ListRoutesOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListRoutesOK) GetApigw() ListRoutesOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListRoutesOK) SetApigw(val ListRoutesOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListRoutesOK) listRoutesRes() {}
+
+type ListRoutesOKApigw struct {
+	Routes []Route `json:"routes"`
+}
+
+// GetRoutes returns the value of Routes.
+func (s *ListRoutesOKApigw) GetRoutes() []Route {
+	return s.Routes
+}
+
+// SetRoutes sets the value of Routes.
+func (s *ListRoutesOKApigw) SetRoutes(val []Route) {
+	s.Routes = val
+}
+
+type ListRoutesUnauthorized ErrorSchema
+
+func (*ListRoutesUnauthorized) listRoutesRes() {}
+
+type ListServicesBadRequest ErrorSchema
+
+func (*ListServicesBadRequest) listServicesRes() {}
+
+type ListServicesInternalServerError ErrorSchema
+
+func (*ListServicesInternalServerError) listServicesRes() {}
+
+type ListServicesOK struct {
+	Apigw ListServicesOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListServicesOK) GetApigw() ListServicesOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListServicesOK) SetApigw(val ListServicesOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListServicesOK) listServicesRes() {}
+
+type ListServicesOKApigw struct {
+	Services []ServiceDetailResponse `json:"services"`
+}
+
+// GetServices returns the value of Services.
+func (s *ListServicesOKApigw) GetServices() []ServiceDetailResponse {
+	return s.Services
+}
+
+// SetServices sets the value of Services.
+func (s *ListServicesOKApigw) SetServices(val []ServiceDetailResponse) {
+	s.Services = val
+}
+
+type ListServicesUnauthorized ErrorSchema
+
+func (*ListServicesUnauthorized) listServicesRes() {}
+
+type ListSubscriptionsInternalServerError ErrorSchema
+
+func (*ListSubscriptionsInternalServerError) listSubscriptionsRes() {}
+
+type ListSubscriptionsOK struct {
+	Apigw SubscriptionList `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListSubscriptionsOK) GetApigw() SubscriptionList {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListSubscriptionsOK) SetApigw(val SubscriptionList) {
+	s.Apigw = val
+}
+
+func (*ListSubscriptionsOK) listSubscriptionsRes() {}
+
+type ListSubscriptionsUnauthorized ErrorSchema
+
+func (*ListSubscriptionsUnauthorized) listSubscriptionsRes() {}
+
+type ListUserGroupsBadRequest ErrorSchema
+
+func (*ListUserGroupsBadRequest) listUserGroupsRes() {}
+
+type ListUserGroupsInternalServerError ErrorSchema
+
+func (*ListUserGroupsInternalServerError) listUserGroupsRes() {}
+
+type ListUserGroupsNotFound ErrorSchema
+
+func (*ListUserGroupsNotFound) listUserGroupsRes() {}
+
+type ListUserGroupsOK struct {
+	Apigw ListUserGroupsOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListUserGroupsOK) GetApigw() ListUserGroupsOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListUserGroupsOK) SetApigw(val ListUserGroupsOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListUserGroupsOK) listUserGroupsRes() {}
+
+type ListUserGroupsOKApigw struct {
+	Groups []UserGroupDetail `json:"groups"`
+}
+
+// GetGroups returns the value of Groups.
+func (s *ListUserGroupsOKApigw) GetGroups() []UserGroupDetail {
+	return s.Groups
+}
+
+// SetGroups sets the value of Groups.
+func (s *ListUserGroupsOKApigw) SetGroups(val []UserGroupDetail) {
+	s.Groups = val
+}
+
+type ListUsersBadRequest ErrorSchema
+
+func (*ListUsersBadRequest) listUsersRes() {}
+
+type ListUsersInternalServerError ErrorSchema
+
+func (*ListUsersInternalServerError) listUsersRes() {}
+
+type ListUsersOK struct {
+	Apigw ListUsersOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListUsersOK) GetApigw() ListUsersOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListUsersOK) SetApigw(val ListUsersOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListUsersOK) listUsersRes() {}
+
+type ListUsersOKApigw struct {
+	Users []User `json:"users"`
+}
+
+// GetUsers returns the value of Users.
+func (s *ListUsersOKApigw) GetUsers() []User {
+	return s.Users
+}
+
+// SetUsers sets the value of Users.
+func (s *ListUsersOKApigw) SetUsers(val []User) {
+	s.Users = val
+}
+
+type ListUsersUnauthorized ErrorSchema
+
+func (*ListUsersUnauthorized) listUsersRes() {}
 
 type Name string
 
@@ -6409,26 +5994,499 @@ func (s *PlanMaxRequestsUnit) UnmarshalText(data []byte) error {
 	}
 }
 
-// PostCertificatesAcmeAccepted is response for PostCertificatesAcme operation.
-type PostCertificatesAcmeAccepted struct{}
-
-func (*PostCertificatesAcmeAccepted) postCertificatesAcmeRes() {}
-
-type PostCertificatesAcmeBadRequest ErrorSchema
-
-func (*PostCertificatesAcmeBadRequest) postCertificatesAcmeRes() {}
-
-type PostCertificatesAcmeInternalServerError ErrorSchema
-
-func (*PostCertificatesAcmeInternalServerError) postCertificatesAcmeRes() {}
-
-type PostCertificatesAcmeUnauthorized ErrorSchema
-
-func (*PostCertificatesAcmeUnauthorized) postCertificatesAcmeRes() {}
-
 type QueryParamKey string
 
 type QueryParamValue string
+
+type ReadGroupBadRequest ErrorSchema
+
+func (*ReadGroupBadRequest) readGroupRes() {}
+
+type ReadGroupInternalServerError ErrorSchema
+
+func (*ReadGroupInternalServerError) readGroupRes() {}
+
+type ReadGroupNotFound ErrorSchema
+
+func (*ReadGroupNotFound) readGroupRes() {}
+
+type ReadGroupOK struct {
+	Apigw ReadGroupOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadGroupOK) GetApigw() ReadGroupOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadGroupOK) SetApigw(val ReadGroupOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadGroupOK) readGroupRes() {}
+
+type ReadGroupOKApigw struct {
+	Group OptGroup `json:"group"`
+}
+
+// GetGroup returns the value of Group.
+func (s *ReadGroupOKApigw) GetGroup() OptGroup {
+	return s.Group
+}
+
+// SetGroup sets the value of Group.
+func (s *ReadGroupOKApigw) SetGroup(val OptGroup) {
+	s.Group = val
+}
+
+type ReadOidcBadRequest ErrorSchema
+
+func (*ReadOidcBadRequest) readOidcRes() {}
+
+type ReadOidcInternalServerError ErrorSchema
+
+func (*ReadOidcInternalServerError) readOidcRes() {}
+
+type ReadOidcNotFound ErrorSchema
+
+func (*ReadOidcNotFound) readOidcRes() {}
+
+type ReadOidcOK struct {
+	Apigw ReadOidcOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadOidcOK) GetApigw() ReadOidcOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadOidcOK) SetApigw(val ReadOidcOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadOidcOK) readOidcRes() {}
+
+type ReadOidcOKApigw struct {
+	Oidc OptOidcDetail `json:"oidc"`
+}
+
+// GetOidc returns the value of Oidc.
+func (s *ReadOidcOKApigw) GetOidc() OptOidcDetail {
+	return s.Oidc
+}
+
+// SetOidc sets the value of Oidc.
+func (s *ReadOidcOKApigw) SetOidc(val OptOidcDetail) {
+	s.Oidc = val
+}
+
+type ReadOidcUnauthorized ErrorSchema
+
+func (*ReadOidcUnauthorized) readOidcRes() {}
+
+type ReadRequestTransformationBadRequest ErrorSchema
+
+func (*ReadRequestTransformationBadRequest) readRequestTransformationRes() {}
+
+type ReadRequestTransformationInternalServerError ErrorSchema
+
+func (*ReadRequestTransformationInternalServerError) readRequestTransformationRes() {}
+
+type ReadRequestTransformationNotFound ErrorSchema
+
+func (*ReadRequestTransformationNotFound) readRequestTransformationRes() {}
+
+type ReadRequestTransformationOK struct {
+	Apigw ReadRequestTransformationOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadRequestTransformationOK) GetApigw() ReadRequestTransformationOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadRequestTransformationOK) SetApigw(val ReadRequestTransformationOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadRequestTransformationOK) readRequestTransformationRes() {}
+
+type ReadRequestTransformationOKApigw struct {
+	RequestTransformation OptRequestTransformation `json:"requestTransformation"`
+}
+
+// GetRequestTransformation returns the value of RequestTransformation.
+func (s *ReadRequestTransformationOKApigw) GetRequestTransformation() OptRequestTransformation {
+	return s.RequestTransformation
+}
+
+// SetRequestTransformation sets the value of RequestTransformation.
+func (s *ReadRequestTransformationOKApigw) SetRequestTransformation(val OptRequestTransformation) {
+	s.RequestTransformation = val
+}
+
+type ReadRequestTransformationUnauthorized ErrorSchema
+
+func (*ReadRequestTransformationUnauthorized) readRequestTransformationRes() {}
+
+type ReadResponseTransformationBadRequest ErrorSchema
+
+func (*ReadResponseTransformationBadRequest) readResponseTransformationRes() {}
+
+type ReadResponseTransformationInternalServerError ErrorSchema
+
+func (*ReadResponseTransformationInternalServerError) readResponseTransformationRes() {}
+
+type ReadResponseTransformationNotFound ErrorSchema
+
+func (*ReadResponseTransformationNotFound) readResponseTransformationRes() {}
+
+type ReadResponseTransformationOK struct {
+	Apigw ReadResponseTransformationOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadResponseTransformationOK) GetApigw() ReadResponseTransformationOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadResponseTransformationOK) SetApigw(val ReadResponseTransformationOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadResponseTransformationOK) readResponseTransformationRes() {}
+
+type ReadResponseTransformationOKApigw struct {
+	ResponseTransformation OptResponseTransformation `json:"responseTransformation"`
+}
+
+// GetResponseTransformation returns the value of ResponseTransformation.
+func (s *ReadResponseTransformationOKApigw) GetResponseTransformation() OptResponseTransformation {
+	return s.ResponseTransformation
+}
+
+// SetResponseTransformation sets the value of ResponseTransformation.
+func (s *ReadResponseTransformationOKApigw) SetResponseTransformation(val OptResponseTransformation) {
+	s.ResponseTransformation = val
+}
+
+type ReadResponseTransformationUnauthorized ErrorSchema
+
+func (*ReadResponseTransformationUnauthorized) readResponseTransformationRes() {}
+
+type ReadRouteAuthorizationBadRequest ErrorSchema
+
+func (*ReadRouteAuthorizationBadRequest) readRouteAuthorizationRes() {}
+
+type ReadRouteAuthorizationInternalServerError ErrorSchema
+
+func (*ReadRouteAuthorizationInternalServerError) readRouteAuthorizationRes() {}
+
+type ReadRouteAuthorizationNotFound ErrorSchema
+
+func (*ReadRouteAuthorizationNotFound) readRouteAuthorizationRes() {}
+
+type ReadRouteAuthorizationOK struct {
+	Apigw ReadRouteAuthorizationOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadRouteAuthorizationOK) GetApigw() ReadRouteAuthorizationOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadRouteAuthorizationOK) SetApigw(val ReadRouteAuthorizationOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadRouteAuthorizationOK) readRouteAuthorizationRes() {}
+
+type ReadRouteAuthorizationOKApigw struct {
+	RouteAuthorization OptRouteAuthorizationDetailResponse `json:"routeAuthorization"`
+}
+
+// GetRouteAuthorization returns the value of RouteAuthorization.
+func (s *ReadRouteAuthorizationOKApigw) GetRouteAuthorization() OptRouteAuthorizationDetailResponse {
+	return s.RouteAuthorization
+}
+
+// SetRouteAuthorization sets the value of RouteAuthorization.
+func (s *ReadRouteAuthorizationOKApigw) SetRouteAuthorization(val OptRouteAuthorizationDetailResponse) {
+	s.RouteAuthorization = val
+}
+
+type ReadRouteAuthorizationUnauthorized ErrorSchema
+
+func (*ReadRouteAuthorizationUnauthorized) readRouteAuthorizationRes() {}
+
+type ReadRouteBadRequest ErrorSchema
+
+func (*ReadRouteBadRequest) readRouteRes() {}
+
+type ReadRouteInternalServerError ErrorSchema
+
+func (*ReadRouteInternalServerError) readRouteRes() {}
+
+type ReadRouteNotFound ErrorSchema
+
+func (*ReadRouteNotFound) readRouteRes() {}
+
+type ReadRouteOK struct {
+	Apigw ReadRouteOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadRouteOK) GetApigw() ReadRouteOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadRouteOK) SetApigw(val ReadRouteOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadRouteOK) readRouteRes() {}
+
+type ReadRouteOKApigw struct {
+	Route OptRouteDetail `json:"route"`
+}
+
+// GetRoute returns the value of Route.
+func (s *ReadRouteOKApigw) GetRoute() OptRouteDetail {
+	return s.Route
+}
+
+// SetRoute sets the value of Route.
+func (s *ReadRouteOKApigw) SetRoute(val OptRouteDetail) {
+	s.Route = val
+}
+
+type ReadRouteUnauthorized ErrorSchema
+
+func (*ReadRouteUnauthorized) readRouteRes() {}
+
+type ReadServiceBadRequest ErrorSchema
+
+func (*ReadServiceBadRequest) readServiceRes() {}
+
+type ReadServiceInternalServerError ErrorSchema
+
+func (*ReadServiceInternalServerError) readServiceRes() {}
+
+type ReadServiceNotFound ErrorSchema
+
+func (*ReadServiceNotFound) readServiceRes() {}
+
+type ReadServiceOK struct {
+	Apigw ReadServiceOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadServiceOK) GetApigw() ReadServiceOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadServiceOK) SetApigw(val ReadServiceOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadServiceOK) readServiceRes() {}
+
+type ReadServiceOKApigw struct {
+	Service OptServiceDetailResponse `json:"service"`
+}
+
+// GetService returns the value of Service.
+func (s *ReadServiceOKApigw) GetService() OptServiceDetailResponse {
+	return s.Service
+}
+
+// SetService sets the value of Service.
+func (s *ReadServiceOKApigw) SetService(val OptServiceDetailResponse) {
+	s.Service = val
+}
+
+type ReadSubscriptionInternalServerError ErrorSchema
+
+func (*ReadSubscriptionInternalServerError) readSubscriptionRes() {}
+
+type ReadSubscriptionNotFound ErrorSchema
+
+func (*ReadSubscriptionNotFound) readSubscriptionRes() {}
+
+type ReadSubscriptionOK struct {
+	Apigw ReadSubscriptionOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadSubscriptionOK) GetApigw() ReadSubscriptionOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadSubscriptionOK) SetApigw(val ReadSubscriptionOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadSubscriptionOK) readSubscriptionRes() {}
+
+type ReadSubscriptionOKApigw struct {
+	Subscription OptSubscriptionDetailResponse `json:"subscription"`
+}
+
+// GetSubscription returns the value of Subscription.
+func (s *ReadSubscriptionOKApigw) GetSubscription() OptSubscriptionDetailResponse {
+	return s.Subscription
+}
+
+// SetSubscription sets the value of Subscription.
+func (s *ReadSubscriptionOKApigw) SetSubscription(val OptSubscriptionDetailResponse) {
+	s.Subscription = val
+}
+
+type ReadUserAuthenticationBadRequest ErrorSchema
+
+func (*ReadUserAuthenticationBadRequest) readUserAuthenticationRes() {}
+
+type ReadUserAuthenticationInternalServerError ErrorSchema
+
+func (*ReadUserAuthenticationInternalServerError) readUserAuthenticationRes() {}
+
+type ReadUserAuthenticationNotFound ErrorSchema
+
+func (*ReadUserAuthenticationNotFound) readUserAuthenticationRes() {}
+
+type ReadUserAuthenticationOK struct {
+	Apigw ReadUserAuthenticationOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadUserAuthenticationOK) GetApigw() ReadUserAuthenticationOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadUserAuthenticationOK) SetApigw(val ReadUserAuthenticationOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadUserAuthenticationOK) readUserAuthenticationRes() {}
+
+type ReadUserAuthenticationOKApigw struct {
+	UserAuthentication OptUserAuthentication `json:"userAuthentication"`
+}
+
+// GetUserAuthentication returns the value of UserAuthentication.
+func (s *ReadUserAuthenticationOKApigw) GetUserAuthentication() OptUserAuthentication {
+	return s.UserAuthentication
+}
+
+// SetUserAuthentication sets the value of UserAuthentication.
+func (s *ReadUserAuthenticationOKApigw) SetUserAuthentication(val OptUserAuthentication) {
+	s.UserAuthentication = val
+}
+
+type ReadUserAuthenticationUnauthorized ErrorSchema
+
+func (*ReadUserAuthenticationUnauthorized) readUserAuthenticationRes() {}
+
+type ReadUserBadRequest ErrorSchema
+
+func (*ReadUserBadRequest) readUserRes() {}
+
+type ReadUserInternalServerError ErrorSchema
+
+func (*ReadUserInternalServerError) readUserRes() {}
+
+type ReadUserNotFound ErrorSchema
+
+func (*ReadUserNotFound) readUserRes() {}
+
+type ReadUserOK struct {
+	Apigw ReadUserOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadUserOK) GetApigw() ReadUserOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadUserOK) SetApigw(val ReadUserOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadUserOK) readUserRes() {}
+
+type ReadUserOKApigw struct {
+	User OptUserDetail `json:"user"`
+}
+
+// GetUser returns the value of User.
+func (s *ReadUserOKApigw) GetUser() OptUserDetail {
+	return s.User
+}
+
+// SetUser sets the value of User.
+func (s *ReadUserOKApigw) SetUser(val OptUserDetail) {
+	s.User = val
+}
+
+type ReadUserUnauthorized ErrorSchema
+
+func (*ReadUserUnauthorized) readUserRes() {}
+
+// ReissueAcmeCertificateAccepted is response for ReissueAcmeCertificate operation.
+type ReissueAcmeCertificateAccepted struct{}
+
+func (*ReissueAcmeCertificateAccepted) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateBadRequest ErrorSchema
+
+func (*ReissueAcmeCertificateBadRequest) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateConflict ErrorSchema
+
+func (*ReissueAcmeCertificateConflict) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateInternalServerError ErrorSchema
+
+func (*ReissueAcmeCertificateInternalServerError) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateNotFound ErrorSchema
+
+func (*ReissueAcmeCertificateNotFound) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateUnauthorized ErrorSchema
+
+func (*ReissueAcmeCertificateUnauthorized) reissueAcmeCertificateRes() {}
+
+// RenewAcmeCertificateAccepted is response for RenewAcmeCertificate operation.
+type RenewAcmeCertificateAccepted struct{}
+
+func (*RenewAcmeCertificateAccepted) renewAcmeCertificateRes() {}
+
+type RenewAcmeCertificateConflict ErrorSchema
+
+func (*RenewAcmeCertificateConflict) renewAcmeCertificateRes() {}
+
+type RenewAcmeCertificateInternalServerError ErrorSchema
+
+func (*RenewAcmeCertificateInternalServerError) renewAcmeCertificateRes() {}
+
+type RenewAcmeCertificateNotFound ErrorSchema
+
+func (*RenewAcmeCertificateNotFound) renewAcmeCertificateRes() {}
+
+type RenewAcmeCertificateUnauthorized ErrorSchema
+
+func (*RenewAcmeCertificateUnauthorized) renewAcmeCertificateRes() {}
 
 // Ref: #/components/schemas/RequestAllowDetail
 type RequestAllowDetail struct {
@@ -6960,7 +7018,6 @@ type ResponseRenameDetail struct {
 	// 特定のステータスコードの場合にリネームする.
 	IfStatusCode []int                             `json:"ifStatusCode"`
 	Headers      []ResponseRenameDetailHeadersItem `json:"headers"`
-	JSON         []ResponseRenameDetailJSONItem    `json:"json"`
 }
 
 // GetIfStatusCode returns the value of IfStatusCode.
@@ -6973,11 +7030,6 @@ func (s *ResponseRenameDetail) GetHeaders() []ResponseRenameDetailHeadersItem {
 	return s.Headers
 }
 
-// GetJSON returns the value of JSON.
-func (s *ResponseRenameDetail) GetJSON() []ResponseRenameDetailJSONItem {
-	return s.JSON
-}
-
 // SetIfStatusCode sets the value of IfStatusCode.
 func (s *ResponseRenameDetail) SetIfStatusCode(val []int) {
 	s.IfStatusCode = val
@@ -6986,11 +7038,6 @@ func (s *ResponseRenameDetail) SetIfStatusCode(val []int) {
 // SetHeaders sets the value of Headers.
 func (s *ResponseRenameDetail) SetHeaders(val []ResponseRenameDetailHeadersItem) {
 	s.Headers = val
-}
-
-// SetJSON sets the value of JSON.
-func (s *ResponseRenameDetail) SetJSON(val []ResponseRenameDetailJSONItem) {
-	s.JSON = val
 }
 
 // リネームするヘッダーのキー半角英数字、ハイフンのみを許可.
@@ -7016,33 +7063,6 @@ func (s *ResponseRenameDetailHeadersItem) SetFrom(val OptResponseHeaderKey) {
 
 // SetTo sets the value of To.
 func (s *ResponseRenameDetailHeadersItem) SetTo(val OptResponseHeaderKey) {
-	s.To = val
-}
-
-type ResponseRenameDetailJSONItem struct {
-	// リネームするJSONのキー.
-	From OptJSONKey `json:"from"`
-	// リネーム後のJSONのキー.
-	To OptJSONKey `json:"to"`
-}
-
-// GetFrom returns the value of From.
-func (s *ResponseRenameDetailJSONItem) GetFrom() OptJSONKey {
-	return s.From
-}
-
-// GetTo returns the value of To.
-func (s *ResponseRenameDetailJSONItem) GetTo() OptJSONKey {
-	return s.To
-}
-
-// SetFrom sets the value of From.
-func (s *ResponseRenameDetailJSONItem) SetFrom(val OptJSONKey) {
-	s.From = val
-}
-
-// SetTo sets the value of To.
-func (s *ResponseRenameDetailJSONItem) SetTo(val OptJSONKey) {
 	s.To = val
 }
 
@@ -7883,11 +7903,11 @@ type ServiceDetail struct {
 	Port OptInt `json:"port"`
 	// リトライ回数.
 	Retries OptInt `json:"retries"`
-	// 接続タイムアウト秒数.
+	// 接続タイムアウト秒数（ms）.
 	ConnectTimeout OptInt `json:"connectTimeout"`
-	// 書き込みタイムアウト秒数.
+	// 書き込みタイムアウト秒数（ms）.
 	WriteTimeout OptInt `json:"writeTimeout"`
-	// 読み込みタイムアウト秒数.
+	// 読み込みタイムアウト秒数（ms）.
 	ReadTimeout OptInt `json:"readTimeout"`
 	// 認証方式未指定の場合は認証なし.
 	Authentication OptServiceDetailAuthentication `json:"authentication"`
@@ -8206,11 +8226,11 @@ type ServiceDetailRequest struct {
 	Port OptInt `json:"port"`
 	// リトライ回数.
 	Retries OptInt `json:"retries"`
-	// 接続タイムアウト秒数.
+	// 接続タイムアウト秒数（ms）.
 	ConnectTimeout OptInt `json:"connectTimeout"`
-	// 書き込みタイムアウト秒数.
+	// 書き込みタイムアウト秒数（ms）.
 	WriteTimeout OptInt `json:"writeTimeout"`
-	// 読み込みタイムアウト秒数.
+	// 読み込みタイムアウト秒数（ms）.
 	ReadTimeout OptInt `json:"readTimeout"`
 	// 認証方式未指定の場合は認証なし.
 	Authentication OptServiceDetailRequestAuthentication `json:"authentication"`
@@ -8540,11 +8560,11 @@ type ServiceDetailResponse struct {
 	Port OptInt `json:"port"`
 	// リトライ回数.
 	Retries OptInt `json:"retries"`
-	// 接続タイムアウト秒数.
+	// 接続タイムアウト秒数（ms）.
 	ConnectTimeout OptInt `json:"connectTimeout"`
-	// 書き込みタイムアウト秒数.
+	// 書き込みタイムアウト秒数（ms）.
 	WriteTimeout OptInt `json:"writeTimeout"`
-	// 読み込みタイムアウト秒数.
+	// 読み込みタイムアウト秒数（ms）.
 	ReadTimeout OptInt `json:"readTimeout"`
 	// 認証方式未指定の場合は認証なし.
 	Authentication OptServiceDetailResponseAuthentication `json:"authentication"`
@@ -8922,23 +8942,6 @@ func (s *ServiceSummary) SetID(val OptUUID) {
 func (s *ServiceSummary) SetName(val OptName) {
 	s.Name = val
 }
-
-type SubscribeBadRequest ErrorSchema
-
-func (*SubscribeBadRequest) subscribeRes() {}
-
-type SubscribeInternalServerError ErrorSchema
-
-func (*SubscribeInternalServerError) subscribeRes() {}
-
-// SubscribeNoContent is response for Subscribe operation.
-type SubscribeNoContent struct{}
-
-func (*SubscribeNoContent) subscribeRes() {}
-
-type SubscribeUnauthorized ErrorSchema
-
-func (*SubscribeUnauthorized) subscribeRes() {}
 
 // Merged schema.
 // Ref: #/components/schemas/Subscription
@@ -9400,23 +9403,6 @@ func (s *SubscriptionUpdate) SetName(val string) {
 
 type Tags []string
 
-type UnsubscribeBadRequest ErrorSchema
-
-func (*UnsubscribeBadRequest) unsubscribeRes() {}
-
-type UnsubscribeInternalServerError ErrorSchema
-
-func (*UnsubscribeInternalServerError) unsubscribeRes() {}
-
-// UnsubscribeNoContent is response for Unsubscribe operation.
-type UnsubscribeNoContent struct{}
-
-func (*UnsubscribeNoContent) unsubscribeRes() {}
-
-type UnsubscribeNotFound ErrorSchema
-
-func (*UnsubscribeNotFound) unsubscribeRes() {}
-
 type UpdateCertificateBadRequest ErrorSchema
 
 func (*UpdateCertificateBadRequest) updateCertificateRes() {}
@@ -9521,6 +9507,65 @@ type UpdateOidcUnauthorized ErrorSchema
 
 func (*UpdateOidcUnauthorized) updateOidcRes() {}
 
+type UpdateRequestTransformationBadRequest ErrorSchema
+
+func (*UpdateRequestTransformationBadRequest) updateRequestTransformationRes() {}
+
+type UpdateRequestTransformationInternalServerError ErrorSchema
+
+func (*UpdateRequestTransformationInternalServerError) updateRequestTransformationRes() {}
+
+// UpdateRequestTransformationNoContent is response for UpdateRequestTransformation operation.
+type UpdateRequestTransformationNoContent struct{}
+
+func (*UpdateRequestTransformationNoContent) updateRequestTransformationRes() {}
+
+type UpdateRequestTransformationNotFound ErrorSchema
+
+func (*UpdateRequestTransformationNotFound) updateRequestTransformationRes() {}
+
+type UpdateResponseTransformationBadRequest ErrorSchema
+
+func (*UpdateResponseTransformationBadRequest) updateResponseTransformationRes() {}
+
+type UpdateResponseTransformationInternalServerError ErrorSchema
+
+func (*UpdateResponseTransformationInternalServerError) updateResponseTransformationRes() {}
+
+// UpdateResponseTransformationNoContent is response for UpdateResponseTransformation operation.
+type UpdateResponseTransformationNoContent struct{}
+
+func (*UpdateResponseTransformationNoContent) updateResponseTransformationRes() {}
+
+type UpdateResponseTransformationNotFound ErrorSchema
+
+func (*UpdateResponseTransformationNotFound) updateResponseTransformationRes() {}
+
+type UpdateResponseTransformationUnauthorized ErrorSchema
+
+func (*UpdateResponseTransformationUnauthorized) updateResponseTransformationRes() {}
+
+type UpdateRouteAuthorizationBadRequest ErrorSchema
+
+func (*UpdateRouteAuthorizationBadRequest) updateRouteAuthorizationRes() {}
+
+type UpdateRouteAuthorizationInternalServerError ErrorSchema
+
+func (*UpdateRouteAuthorizationInternalServerError) updateRouteAuthorizationRes() {}
+
+// UpdateRouteAuthorizationNoContent is response for UpdateRouteAuthorization operation.
+type UpdateRouteAuthorizationNoContent struct{}
+
+func (*UpdateRouteAuthorizationNoContent) updateRouteAuthorizationRes() {}
+
+type UpdateRouteAuthorizationNotFound ErrorSchema
+
+func (*UpdateRouteAuthorizationNotFound) updateRouteAuthorizationRes() {}
+
+type UpdateRouteAuthorizationUnauthorized ErrorSchema
+
+func (*UpdateRouteAuthorizationUnauthorized) updateRouteAuthorizationRes() {}
+
 type UpdateRouteBadRequest ErrorSchema
 
 func (*UpdateRouteBadRequest) updateRouteRes() {}
@@ -9588,6 +9633,27 @@ type UpdateSubscriptionUnauthorized ErrorSchema
 
 func (*UpdateSubscriptionUnauthorized) updateSubscriptionRes() {}
 
+type UpdateUserAuthenticationBadRequest ErrorSchema
+
+func (*UpdateUserAuthenticationBadRequest) updateUserAuthenticationRes() {}
+
+type UpdateUserAuthenticationInternalServerError ErrorSchema
+
+func (*UpdateUserAuthenticationInternalServerError) updateUserAuthenticationRes() {}
+
+// UpdateUserAuthenticationNoContent is response for UpdateUserAuthentication operation.
+type UpdateUserAuthenticationNoContent struct{}
+
+func (*UpdateUserAuthenticationNoContent) updateUserAuthenticationRes() {}
+
+type UpdateUserAuthenticationNotFound ErrorSchema
+
+func (*UpdateUserAuthenticationNotFound) updateUserAuthenticationRes() {}
+
+type UpdateUserAuthenticationUnauthorized ErrorSchema
+
+func (*UpdateUserAuthenticationUnauthorized) updateUserAuthenticationRes() {}
+
 type UpdateUserBadRequest ErrorSchema
 
 func (*UpdateUserBadRequest) updateUserRes() {}
@@ -9633,86 +9699,6 @@ func (*UpdateUserNotFound) updateUserRes() {}
 type UpdateUserUnauthorized ErrorSchema
 
 func (*UpdateUserUnauthorized) updateUserRes() {}
-
-type UpsertRequestTransformationBadRequest ErrorSchema
-
-func (*UpsertRequestTransformationBadRequest) upsertRequestTransformationRes() {}
-
-type UpsertRequestTransformationInternalServerError ErrorSchema
-
-func (*UpsertRequestTransformationInternalServerError) upsertRequestTransformationRes() {}
-
-// UpsertRequestTransformationNoContent is response for UpsertRequestTransformation operation.
-type UpsertRequestTransformationNoContent struct{}
-
-func (*UpsertRequestTransformationNoContent) upsertRequestTransformationRes() {}
-
-type UpsertRequestTransformationNotFound ErrorSchema
-
-func (*UpsertRequestTransformationNotFound) upsertRequestTransformationRes() {}
-
-type UpsertResponseTransformationBadRequest ErrorSchema
-
-func (*UpsertResponseTransformationBadRequest) upsertResponseTransformationRes() {}
-
-type UpsertResponseTransformationInternalServerError ErrorSchema
-
-func (*UpsertResponseTransformationInternalServerError) upsertResponseTransformationRes() {}
-
-// UpsertResponseTransformationNoContent is response for UpsertResponseTransformation operation.
-type UpsertResponseTransformationNoContent struct{}
-
-func (*UpsertResponseTransformationNoContent) upsertResponseTransformationRes() {}
-
-type UpsertResponseTransformationNotFound ErrorSchema
-
-func (*UpsertResponseTransformationNotFound) upsertResponseTransformationRes() {}
-
-type UpsertResponseTransformationUnauthorized ErrorSchema
-
-func (*UpsertResponseTransformationUnauthorized) upsertResponseTransformationRes() {}
-
-type UpsertRouteAuthorizationBadRequest ErrorSchema
-
-func (*UpsertRouteAuthorizationBadRequest) upsertRouteAuthorizationRes() {}
-
-type UpsertRouteAuthorizationInternalServerError ErrorSchema
-
-func (*UpsertRouteAuthorizationInternalServerError) upsertRouteAuthorizationRes() {}
-
-// UpsertRouteAuthorizationNoContent is response for UpsertRouteAuthorization operation.
-type UpsertRouteAuthorizationNoContent struct{}
-
-func (*UpsertRouteAuthorizationNoContent) upsertRouteAuthorizationRes() {}
-
-type UpsertRouteAuthorizationNotFound ErrorSchema
-
-func (*UpsertRouteAuthorizationNotFound) upsertRouteAuthorizationRes() {}
-
-type UpsertRouteAuthorizationUnauthorized ErrorSchema
-
-func (*UpsertRouteAuthorizationUnauthorized) upsertRouteAuthorizationRes() {}
-
-type UpsertUserAuthenticationBadRequest ErrorSchema
-
-func (*UpsertUserAuthenticationBadRequest) upsertUserAuthenticationRes() {}
-
-type UpsertUserAuthenticationInternalServerError ErrorSchema
-
-func (*UpsertUserAuthenticationInternalServerError) upsertUserAuthenticationRes() {}
-
-// UpsertUserAuthenticationNoContent is response for UpsertUserAuthentication operation.
-type UpsertUserAuthenticationNoContent struct{}
-
-func (*UpsertUserAuthenticationNoContent) upsertUserAuthenticationRes() {}
-
-type UpsertUserAuthenticationNotFound ErrorSchema
-
-func (*UpsertUserAuthenticationNotFound) upsertUserAuthenticationRes() {}
-
-type UpsertUserAuthenticationUnauthorized ErrorSchema
-
-func (*UpsertUserAuthenticationUnauthorized) upsertUserAuthenticationRes() {}
 
 // Merged schema.
 // Ref: #/components/schemas/User

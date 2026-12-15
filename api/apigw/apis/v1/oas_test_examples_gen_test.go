@@ -15,558 +15,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestAddCertificateBadRequest_EncodeDecode(t *testing.T) {
-	var typ AddCertificateBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddCertificateBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddCertificateCreated_EncodeDecode(t *testing.T) {
-	var typ AddCertificateCreated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddCertificateCreated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddCertificateCreatedApigw_EncodeDecode(t *testing.T) {
-	var typ AddCertificateCreatedApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddCertificateCreatedApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddCertificateInternalServerError_EncodeDecode(t *testing.T) {
-	var typ AddCertificateInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddCertificateInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddCertificateNotFound_EncodeDecode(t *testing.T) {
-	var typ AddCertificateNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddCertificateNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddCertificateUnauthorized_EncodeDecode(t *testing.T) {
-	var typ AddCertificateUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddCertificateUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddDomainBadRequest_EncodeDecode(t *testing.T) {
-	var typ AddDomainBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddDomainBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddDomainConflict_EncodeDecode(t *testing.T) {
-	var typ AddDomainConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddDomainConflict
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddDomainCreated_EncodeDecode(t *testing.T) {
-	var typ AddDomainCreated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddDomainCreated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddDomainCreatedApigw_EncodeDecode(t *testing.T) {
-	var typ AddDomainCreatedApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddDomainCreatedApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddDomainInternalServerError_EncodeDecode(t *testing.T) {
-	var typ AddDomainInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddDomainInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddDomainUnauthorized_EncodeDecode(t *testing.T) {
-	var typ AddDomainUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddDomainUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddGroupBadRequest_EncodeDecode(t *testing.T) {
-	var typ AddGroupBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddGroupBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddGroupConflict_EncodeDecode(t *testing.T) {
-	var typ AddGroupConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddGroupConflict
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddGroupCreated_EncodeDecode(t *testing.T) {
-	var typ AddGroupCreated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddGroupCreated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddGroupCreatedApigw_EncodeDecode(t *testing.T) {
-	var typ AddGroupCreatedApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddGroupCreatedApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddGroupInternalServerError_EncodeDecode(t *testing.T) {
-	var typ AddGroupInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddGroupInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddGroupUnauthorized_EncodeDecode(t *testing.T) {
-	var typ AddGroupUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddGroupUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddOidcBadRequest_EncodeDecode(t *testing.T) {
-	var typ AddOidcBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddOidcBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddOidcConflict_EncodeDecode(t *testing.T) {
-	var typ AddOidcConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddOidcConflict
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddOidcCreated_EncodeDecode(t *testing.T) {
-	var typ AddOidcCreated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddOidcCreated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddOidcCreatedApigw_EncodeDecode(t *testing.T) {
-	var typ AddOidcCreatedApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddOidcCreatedApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddOidcInternalServerError_EncodeDecode(t *testing.T) {
-	var typ AddOidcInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddOidcInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddOidcNotFound_EncodeDecode(t *testing.T) {
-	var typ AddOidcNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddOidcNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddOidcUnauthorized_EncodeDecode(t *testing.T) {
-	var typ AddOidcUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddOidcUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddOidcUnprocessableEntity_EncodeDecode(t *testing.T) {
-	var typ AddOidcUnprocessableEntity
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddOidcUnprocessableEntity
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddRouteBadRequest_EncodeDecode(t *testing.T) {
-	var typ AddRouteBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddRouteBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddRouteConflict_EncodeDecode(t *testing.T) {
-	var typ AddRouteConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddRouteConflict
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddRouteCreated_EncodeDecode(t *testing.T) {
-	var typ AddRouteCreated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddRouteCreated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddRouteCreatedApigw_EncodeDecode(t *testing.T) {
-	var typ AddRouteCreatedApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddRouteCreatedApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddRouteInternalServerError_EncodeDecode(t *testing.T) {
-	var typ AddRouteInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddRouteInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddRouteNotFound_EncodeDecode(t *testing.T) {
-	var typ AddRouteNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddRouteNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddRouteUnauthorized_EncodeDecode(t *testing.T) {
-	var typ AddRouteUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddRouteUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddServiceBadRequest_EncodeDecode(t *testing.T) {
-	var typ AddServiceBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddServiceBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddServiceConflict_EncodeDecode(t *testing.T) {
-	var typ AddServiceConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddServiceConflict
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddServiceCreated_EncodeDecode(t *testing.T) {
-	var typ AddServiceCreated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddServiceCreated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddServiceCreatedApigw_EncodeDecode(t *testing.T) {
-	var typ AddServiceCreatedApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddServiceCreatedApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddServiceInternalServerError_EncodeDecode(t *testing.T) {
-	var typ AddServiceInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddServiceInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddServiceNotFound_EncodeDecode(t *testing.T) {
-	var typ AddServiceNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddServiceNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddServiceUnauthorized_EncodeDecode(t *testing.T) {
-	var typ AddServiceUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddServiceUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddServiceUnprocessableEntity_EncodeDecode(t *testing.T) {
-	var typ AddServiceUnprocessableEntity
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddServiceUnprocessableEntity
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddUserBadRequest_EncodeDecode(t *testing.T) {
-	var typ AddUserBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddUserBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddUserConflict_EncodeDecode(t *testing.T) {
-	var typ AddUserConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddUserConflict
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddUserCreated_EncodeDecode(t *testing.T) {
-	var typ AddUserCreated
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddUserCreated
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddUserCreatedApigw_EncodeDecode(t *testing.T) {
-	var typ AddUserCreatedApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddUserCreatedApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestAddUserInternalServerError_EncodeDecode(t *testing.T) {
-	var typ AddUserInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 AddUserInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
 func TestAuthenticationMethods_EncodeDecode(t *testing.T) {
 	var typ AuthenticationMethods
 	typ.SetFake()
@@ -692,114 +140,6 @@ func TestCertificatesAcme_EncodeDecode(t *testing.T) {
 	var typ2 CertificatesAcme
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
-func TestCertificatesAcmeReissueBadRequest_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeReissueBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeReissueBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestCertificatesAcmeReissueConflict_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeReissueConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeReissueConflict
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestCertificatesAcmeReissueInternalServerError_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeReissueInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeReissueInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestCertificatesAcmeReissueNotFound_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeReissueNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeReissueNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestCertificatesAcmeReissueUnauthorized_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeReissueUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeReissueUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestCertificatesAcmeRenewConflict_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeRenewConflict
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeRenewConflict
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestCertificatesAcmeRenewInternalServerError_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeRenewInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeRenewInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestCertificatesAcmeRenewNotFound_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeRenewNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeRenewNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestCertificatesAcmeRenewUnauthorized_EncodeDecode(t *testing.T) {
-	var typ CertificatesAcmeRenewUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 CertificatesAcmeRenewUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
 func TestCorsConfig_EncodeDecode(t *testing.T) {
 	var typ CorsConfig
 	typ.SetFake()
@@ -810,6 +150,630 @@ func TestCorsConfig_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 CorsConfig
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateAcmeCertificateBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateAcmeCertificateBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateAcmeCertificateBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateAcmeCertificateInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateAcmeCertificateInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateAcmeCertificateInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateAcmeCertificateUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CreateAcmeCertificateUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateAcmeCertificateUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateCertificateBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateCertificateBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateCertificateBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateCertificateCreated_EncodeDecode(t *testing.T) {
+	var typ CreateCertificateCreated
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateCertificateCreated
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateCertificateCreatedApigw_EncodeDecode(t *testing.T) {
+	var typ CreateCertificateCreatedApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateCertificateCreatedApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateCertificateInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateCertificateInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateCertificateInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateCertificateNotFound_EncodeDecode(t *testing.T) {
+	var typ CreateCertificateNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateCertificateNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateCertificateUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CreateCertificateUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateCertificateUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateDomainBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateDomainBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateDomainBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateDomainConflict_EncodeDecode(t *testing.T) {
+	var typ CreateDomainConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateDomainConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateDomainCreated_EncodeDecode(t *testing.T) {
+	var typ CreateDomainCreated
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateDomainCreated
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateDomainCreatedApigw_EncodeDecode(t *testing.T) {
+	var typ CreateDomainCreatedApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateDomainCreatedApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateDomainInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateDomainInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateDomainInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateDomainUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CreateDomainUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateDomainUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateGroupBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateGroupBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateGroupBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateGroupConflict_EncodeDecode(t *testing.T) {
+	var typ CreateGroupConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateGroupConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateGroupCreated_EncodeDecode(t *testing.T) {
+	var typ CreateGroupCreated
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateGroupCreated
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateGroupCreatedApigw_EncodeDecode(t *testing.T) {
+	var typ CreateGroupCreatedApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateGroupCreatedApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateGroupInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateGroupInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateGroupInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateGroupUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CreateGroupUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateGroupUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateOidcBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateOidcBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateOidcBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateOidcConflict_EncodeDecode(t *testing.T) {
+	var typ CreateOidcConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateOidcConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateOidcCreated_EncodeDecode(t *testing.T) {
+	var typ CreateOidcCreated
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateOidcCreated
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateOidcCreatedApigw_EncodeDecode(t *testing.T) {
+	var typ CreateOidcCreatedApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateOidcCreatedApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateOidcInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateOidcInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateOidcInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateOidcNotFound_EncodeDecode(t *testing.T) {
+	var typ CreateOidcNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateOidcNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateOidcUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CreateOidcUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateOidcUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateOidcUnprocessableEntity_EncodeDecode(t *testing.T) {
+	var typ CreateOidcUnprocessableEntity
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateOidcUnprocessableEntity
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateRouteBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateRouteBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateRouteBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateRouteConflict_EncodeDecode(t *testing.T) {
+	var typ CreateRouteConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateRouteConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateRouteCreated_EncodeDecode(t *testing.T) {
+	var typ CreateRouteCreated
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateRouteCreated
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateRouteCreatedApigw_EncodeDecode(t *testing.T) {
+	var typ CreateRouteCreatedApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateRouteCreatedApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateRouteInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateRouteInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateRouteInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateRouteNotFound_EncodeDecode(t *testing.T) {
+	var typ CreateRouteNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateRouteNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateRouteUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CreateRouteUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateRouteUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateServiceBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateServiceBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateServiceBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateServiceConflict_EncodeDecode(t *testing.T) {
+	var typ CreateServiceConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateServiceConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateServiceCreated_EncodeDecode(t *testing.T) {
+	var typ CreateServiceCreated
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateServiceCreated
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateServiceCreatedApigw_EncodeDecode(t *testing.T) {
+	var typ CreateServiceCreatedApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateServiceCreatedApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateServiceInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateServiceInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateServiceInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateServiceNotFound_EncodeDecode(t *testing.T) {
+	var typ CreateServiceNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateServiceNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateServiceUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CreateServiceUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateServiceUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateServiceUnprocessableEntity_EncodeDecode(t *testing.T) {
+	var typ CreateServiceUnprocessableEntity
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateServiceUnprocessableEntity
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateSubscriptionBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateSubscriptionBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateSubscriptionBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateSubscriptionInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateSubscriptionInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateSubscriptionInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateSubscriptionUnauthorized_EncodeDecode(t *testing.T) {
+	var typ CreateSubscriptionUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateSubscriptionUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateUserBadRequest_EncodeDecode(t *testing.T) {
+	var typ CreateUserBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateUserBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateUserConflict_EncodeDecode(t *testing.T) {
+	var typ CreateUserConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateUserConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateUserCreated_EncodeDecode(t *testing.T) {
+	var typ CreateUserCreated
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateUserCreated
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateUserCreatedApigw_EncodeDecode(t *testing.T) {
+	var typ CreateUserCreatedApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateUserCreatedApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestCreateUserInternalServerError_EncodeDecode(t *testing.T) {
+	var typ CreateUserInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 CreateUserInternalServerError
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestDeleteCertificateBadRequest_EncodeDecode(t *testing.T) {
@@ -1112,6 +1076,42 @@ func TestDeleteServiceUnauthorized_EncodeDecode(t *testing.T) {
 	var typ2 DeleteServiceUnauthorized
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestDeleteSubscriptionBadRequest_EncodeDecode(t *testing.T) {
+	var typ DeleteSubscriptionBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 DeleteSubscriptionBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestDeleteSubscriptionInternalServerError_EncodeDecode(t *testing.T) {
+	var typ DeleteSubscriptionInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 DeleteSubscriptionInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestDeleteSubscriptionNotFound_EncodeDecode(t *testing.T) {
+	var typ DeleteSubscriptionNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 DeleteSubscriptionNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestDeleteUserBadRequest_EncodeDecode(t *testing.T) {
 	var typ DeleteUserBadRequest
 	typ.SetFake()
@@ -1206,18 +1206,6 @@ func TestGetCertificates_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 GetCertificates
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetCertificatesBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetCertificatesBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetCertificatesBadRequest
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestGetCertificatesCertificatesItem_EncodeDecode(t *testing.T) {
@@ -1337,1206 +1325,6 @@ func TestGetCertificatesCertificatesItemType_Examples(t *testing.T) {
 			require.NoError(t, typ2.Decode(jx.DecodeBytes(e.Bytes())))
 		})
 	}
-}
-func TestGetCertificatesInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetCertificatesInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetCertificatesInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetCertificatesOK_EncodeDecode(t *testing.T) {
-	var typ GetCertificatesOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetCertificatesOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetCertificatesUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetCertificatesUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetCertificatesUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetDomainsBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetDomainsBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetDomainsBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetDomainsInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetDomainsInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetDomainsInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetDomainsOK_EncodeDecode(t *testing.T) {
-	var typ GetDomainsOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetDomainsOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetDomainsUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetDomainsUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetDomainsUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetGroupBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetGroupInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupNotFound_EncodeDecode(t *testing.T) {
-	var typ GetGroupNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupOK_EncodeDecode(t *testing.T) {
-	var typ GetGroupOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetGroupOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupsBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetGroupsBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupsBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupsInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetGroupsInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupsInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupsOK_EncodeDecode(t *testing.T) {
-	var typ GetGroupsOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupsOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupsOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetGroupsOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupsOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetGroupsUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetGroupsUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetGroupsUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetOidcBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcByIdBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetOidcByIdBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcByIdBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcByIdInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetOidcByIdInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcByIdInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcByIdNotFound_EncodeDecode(t *testing.T) {
-	var typ GetOidcByIdNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcByIdNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcByIdOK_EncodeDecode(t *testing.T) {
-	var typ GetOidcByIdOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcByIdOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcByIdOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetOidcByIdOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcByIdOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcByIdUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetOidcByIdUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcByIdUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetOidcInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcNotFound_EncodeDecode(t *testing.T) {
-	var typ GetOidcNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcOK_EncodeDecode(t *testing.T) {
-	var typ GetOidcOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetOidcOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetOidcUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetOidcUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetOidcUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetPlansOK_EncodeDecode(t *testing.T) {
-	var typ GetPlansOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetPlansOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetPlansOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetPlansOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetPlansOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRequestTransformationBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetRequestTransformationBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRequestTransformationBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRequestTransformationInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetRequestTransformationInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRequestTransformationInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRequestTransformationNotFound_EncodeDecode(t *testing.T) {
-	var typ GetRequestTransformationNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRequestTransformationNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRequestTransformationOK_EncodeDecode(t *testing.T) {
-	var typ GetRequestTransformationOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRequestTransformationOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRequestTransformationOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetRequestTransformationOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRequestTransformationOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRequestTransformationUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetRequestTransformationUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRequestTransformationUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetResponseTransformationBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetResponseTransformationBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetResponseTransformationBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetResponseTransformationInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetResponseTransformationInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetResponseTransformationInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetResponseTransformationNotFound_EncodeDecode(t *testing.T) {
-	var typ GetResponseTransformationNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetResponseTransformationNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetResponseTransformationOK_EncodeDecode(t *testing.T) {
-	var typ GetResponseTransformationOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetResponseTransformationOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetResponseTransformationOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetResponseTransformationOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetResponseTransformationOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetResponseTransformationUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetResponseTransformationUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetResponseTransformationUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteAuthorizationBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetRouteAuthorizationBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteAuthorizationBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteAuthorizationInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetRouteAuthorizationInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteAuthorizationInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteAuthorizationNotFound_EncodeDecode(t *testing.T) {
-	var typ GetRouteAuthorizationNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteAuthorizationNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteAuthorizationOK_EncodeDecode(t *testing.T) {
-	var typ GetRouteAuthorizationOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteAuthorizationOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteAuthorizationOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetRouteAuthorizationOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteAuthorizationOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteAuthorizationUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetRouteAuthorizationUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteAuthorizationUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetRouteBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetRouteInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteNotFound_EncodeDecode(t *testing.T) {
-	var typ GetRouteNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteOK_EncodeDecode(t *testing.T) {
-	var typ GetRouteOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetRouteOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetRouteUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetRouteUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetRouteUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceByIdBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetServiceByIdBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceByIdBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceByIdInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetServiceByIdInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceByIdInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceByIdNotFound_EncodeDecode(t *testing.T) {
-	var typ GetServiceByIdNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceByIdNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceByIdOK_EncodeDecode(t *testing.T) {
-	var typ GetServiceByIdOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceByIdOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceByIdOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetServiceByIdOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceByIdOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceRoutesBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetServiceRoutesBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceRoutesBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceRoutesInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetServiceRoutesInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceRoutesInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceRoutesNotFound_EncodeDecode(t *testing.T) {
-	var typ GetServiceRoutesNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceRoutesNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceRoutesOK_EncodeDecode(t *testing.T) {
-	var typ GetServiceRoutesOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceRoutesOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceRoutesOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetServiceRoutesOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceRoutesOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServiceRoutesUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetServiceRoutesUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServiceRoutesUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServicesBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetServicesBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServicesBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServicesInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetServicesInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServicesInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServicesOK_EncodeDecode(t *testing.T) {
-	var typ GetServicesOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServicesOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServicesOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetServicesOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServicesOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetServicesUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetServicesUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetServicesUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetSubscriptionByIdInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetSubscriptionByIdInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetSubscriptionByIdInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetSubscriptionByIdNotFound_EncodeDecode(t *testing.T) {
-	var typ GetSubscriptionByIdNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetSubscriptionByIdNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetSubscriptionByIdOK_EncodeDecode(t *testing.T) {
-	var typ GetSubscriptionByIdOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetSubscriptionByIdOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetSubscriptionByIdOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetSubscriptionByIdOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetSubscriptionByIdOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetSubscriptionsInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetSubscriptionsInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetSubscriptionsInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetSubscriptionsOK_EncodeDecode(t *testing.T) {
-	var typ GetSubscriptionsOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetSubscriptionsOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetSubscriptionsUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetSubscriptionsUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetSubscriptionsUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserAuthenticationBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetUserAuthenticationBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserAuthenticationBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserAuthenticationInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetUserAuthenticationInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserAuthenticationInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserAuthenticationNotFound_EncodeDecode(t *testing.T) {
-	var typ GetUserAuthenticationNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserAuthenticationNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserAuthenticationOK_EncodeDecode(t *testing.T) {
-	var typ GetUserAuthenticationOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserAuthenticationOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserAuthenticationOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetUserAuthenticationOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserAuthenticationOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserAuthenticationUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetUserAuthenticationUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserAuthenticationUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetUserBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserGroupBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetUserGroupBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserGroupBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserGroupInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetUserGroupInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserGroupInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserGroupNotFound_EncodeDecode(t *testing.T) {
-	var typ GetUserGroupNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserGroupNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserGroupOK_EncodeDecode(t *testing.T) {
-	var typ GetUserGroupOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserGroupOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserGroupOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetUserGroupOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserGroupOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetUserInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserNotFound_EncodeDecode(t *testing.T) {
-	var typ GetUserNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserOK_EncodeDecode(t *testing.T) {
-	var typ GetUserOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetUserOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUserUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetUserUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUserUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUsersBadRequest_EncodeDecode(t *testing.T) {
-	var typ GetUsersBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUsersBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUsersInternalServerError_EncodeDecode(t *testing.T) {
-	var typ GetUsersInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUsersInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUsersOK_EncodeDecode(t *testing.T) {
-	var typ GetUsersOK
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUsersOK
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUsersOKApigw_EncodeDecode(t *testing.T) {
-	var typ GetUsersOKApigw
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUsersOKApigw
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestGetUsersUnauthorized_EncodeDecode(t *testing.T) {
-	var typ GetUsersUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 GetUsersUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestGroup_EncodeDecode(t *testing.T) {
 	var typ Group
@@ -2733,6 +1521,546 @@ func TestJwtAlgorithm_Examples(t *testing.T) {
 		})
 	}
 }
+func TestListCertificatesBadRequest_EncodeDecode(t *testing.T) {
+	var typ ListCertificatesBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListCertificatesBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListCertificatesInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListCertificatesInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListCertificatesInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListCertificatesOK_EncodeDecode(t *testing.T) {
+	var typ ListCertificatesOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListCertificatesOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListCertificatesUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ListCertificatesUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListCertificatesUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListDomainsBadRequest_EncodeDecode(t *testing.T) {
+	var typ ListDomainsBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListDomainsBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListDomainsInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListDomainsInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListDomainsInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListDomainsOK_EncodeDecode(t *testing.T) {
+	var typ ListDomainsOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListDomainsOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListDomainsUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ListDomainsUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListDomainsUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListGroupsBadRequest_EncodeDecode(t *testing.T) {
+	var typ ListGroupsBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListGroupsBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListGroupsInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListGroupsInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListGroupsInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListGroupsOK_EncodeDecode(t *testing.T) {
+	var typ ListGroupsOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListGroupsOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListGroupsOKApigw_EncodeDecode(t *testing.T) {
+	var typ ListGroupsOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListGroupsOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListGroupsUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ListGroupsUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListGroupsUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListOidcBadRequest_EncodeDecode(t *testing.T) {
+	var typ ListOidcBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListOidcBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListOidcInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListOidcInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListOidcInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListOidcNotFound_EncodeDecode(t *testing.T) {
+	var typ ListOidcNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListOidcNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListOidcOK_EncodeDecode(t *testing.T) {
+	var typ ListOidcOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListOidcOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListOidcOKApigw_EncodeDecode(t *testing.T) {
+	var typ ListOidcOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListOidcOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListOidcUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ListOidcUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListOidcUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListPlansOK_EncodeDecode(t *testing.T) {
+	var typ ListPlansOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListPlansOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListPlansOKApigw_EncodeDecode(t *testing.T) {
+	var typ ListPlansOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListPlansOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListRoutesBadRequest_EncodeDecode(t *testing.T) {
+	var typ ListRoutesBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListRoutesBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListRoutesInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListRoutesInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListRoutesInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListRoutesNotFound_EncodeDecode(t *testing.T) {
+	var typ ListRoutesNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListRoutesNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListRoutesOK_EncodeDecode(t *testing.T) {
+	var typ ListRoutesOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListRoutesOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListRoutesOKApigw_EncodeDecode(t *testing.T) {
+	var typ ListRoutesOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListRoutesOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListRoutesUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ListRoutesUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListRoutesUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListServicesBadRequest_EncodeDecode(t *testing.T) {
+	var typ ListServicesBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListServicesBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListServicesInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListServicesInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListServicesInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListServicesOK_EncodeDecode(t *testing.T) {
+	var typ ListServicesOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListServicesOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListServicesOKApigw_EncodeDecode(t *testing.T) {
+	var typ ListServicesOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListServicesOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListServicesUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ListServicesUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListServicesUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListSubscriptionsInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListSubscriptionsInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListSubscriptionsInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListSubscriptionsOK_EncodeDecode(t *testing.T) {
+	var typ ListSubscriptionsOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListSubscriptionsOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListSubscriptionsUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ListSubscriptionsUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListSubscriptionsUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUserGroupsBadRequest_EncodeDecode(t *testing.T) {
+	var typ ListUserGroupsBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUserGroupsBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUserGroupsInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListUserGroupsInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUserGroupsInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUserGroupsNotFound_EncodeDecode(t *testing.T) {
+	var typ ListUserGroupsNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUserGroupsNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUserGroupsOK_EncodeDecode(t *testing.T) {
+	var typ ListUserGroupsOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUserGroupsOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUserGroupsOKApigw_EncodeDecode(t *testing.T) {
+	var typ ListUserGroupsOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUserGroupsOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUsersBadRequest_EncodeDecode(t *testing.T) {
+	var typ ListUsersBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUsersBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUsersInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ListUsersInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUsersInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUsersOK_EncodeDecode(t *testing.T) {
+	var typ ListUsersOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUsersOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUsersOKApigw_EncodeDecode(t *testing.T) {
+	var typ ListUsersOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUsersOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestListUsersUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ListUsersUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ListUsersUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestName_EncodeDecode(t *testing.T) {
 	var typ Name
 	typ.SetFake()
@@ -2858,42 +2186,6 @@ func TestPlanMaxRequestsUnit_Examples(t *testing.T) {
 		})
 	}
 }
-func TestPostCertificatesAcmeBadRequest_EncodeDecode(t *testing.T) {
-	var typ PostCertificatesAcmeBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 PostCertificatesAcmeBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestPostCertificatesAcmeInternalServerError_EncodeDecode(t *testing.T) {
-	var typ PostCertificatesAcmeInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 PostCertificatesAcmeInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestPostCertificatesAcmeUnauthorized_EncodeDecode(t *testing.T) {
-	var typ PostCertificatesAcmeUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 PostCertificatesAcmeUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
 func TestQueryParamKey_EncodeDecode(t *testing.T) {
 	var typ QueryParamKey
 	typ.SetFake()
@@ -2916,6 +2208,786 @@ func TestQueryParamValue_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 QueryParamValue
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadGroupBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadGroupBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadGroupBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadGroupInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadGroupInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadGroupInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadGroupNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadGroupNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadGroupNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadGroupOK_EncodeDecode(t *testing.T) {
+	var typ ReadGroupOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadGroupOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadGroupOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadGroupOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadGroupOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadOidcBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadOidcBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadOidcBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadOidcInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadOidcInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadOidcInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadOidcNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadOidcNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadOidcNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadOidcOK_EncodeDecode(t *testing.T) {
+	var typ ReadOidcOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadOidcOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadOidcOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadOidcOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadOidcOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadOidcUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ReadOidcUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadOidcUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRequestTransformationBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadRequestTransformationBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRequestTransformationBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRequestTransformationInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadRequestTransformationInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRequestTransformationInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRequestTransformationNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadRequestTransformationNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRequestTransformationNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRequestTransformationOK_EncodeDecode(t *testing.T) {
+	var typ ReadRequestTransformationOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRequestTransformationOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRequestTransformationOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadRequestTransformationOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRequestTransformationOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRequestTransformationUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ReadRequestTransformationUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRequestTransformationUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadResponseTransformationBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadResponseTransformationBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadResponseTransformationBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadResponseTransformationInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadResponseTransformationInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadResponseTransformationInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadResponseTransformationNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadResponseTransformationNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadResponseTransformationNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadResponseTransformationOK_EncodeDecode(t *testing.T) {
+	var typ ReadResponseTransformationOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadResponseTransformationOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadResponseTransformationOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadResponseTransformationOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadResponseTransformationOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadResponseTransformationUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ReadResponseTransformationUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadResponseTransformationUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteAuthorizationBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadRouteAuthorizationBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteAuthorizationBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteAuthorizationInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadRouteAuthorizationInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteAuthorizationInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteAuthorizationNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadRouteAuthorizationNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteAuthorizationNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteAuthorizationOK_EncodeDecode(t *testing.T) {
+	var typ ReadRouteAuthorizationOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteAuthorizationOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteAuthorizationOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadRouteAuthorizationOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteAuthorizationOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteAuthorizationUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ReadRouteAuthorizationUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteAuthorizationUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadRouteBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadRouteInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadRouteNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteOK_EncodeDecode(t *testing.T) {
+	var typ ReadRouteOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadRouteOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadRouteUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ReadRouteUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadRouteUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadServiceBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadServiceBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadServiceBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadServiceInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadServiceInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadServiceInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadServiceNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadServiceNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadServiceNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadServiceOK_EncodeDecode(t *testing.T) {
+	var typ ReadServiceOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadServiceOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadServiceOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadServiceOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadServiceOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadSubscriptionInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadSubscriptionInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadSubscriptionInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadSubscriptionNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadSubscriptionNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadSubscriptionNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadSubscriptionOK_EncodeDecode(t *testing.T) {
+	var typ ReadSubscriptionOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadSubscriptionOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadSubscriptionOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadSubscriptionOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadSubscriptionOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserAuthenticationBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadUserAuthenticationBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserAuthenticationBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserAuthenticationInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadUserAuthenticationInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserAuthenticationInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserAuthenticationNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadUserAuthenticationNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserAuthenticationNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserAuthenticationOK_EncodeDecode(t *testing.T) {
+	var typ ReadUserAuthenticationOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserAuthenticationOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserAuthenticationOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadUserAuthenticationOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserAuthenticationOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserAuthenticationUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ReadUserAuthenticationUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserAuthenticationUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReadUserBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReadUserInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserNotFound_EncodeDecode(t *testing.T) {
+	var typ ReadUserNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserOK_EncodeDecode(t *testing.T) {
+	var typ ReadUserOK
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserOK
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserOKApigw_EncodeDecode(t *testing.T) {
+	var typ ReadUserOKApigw
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserOKApigw
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReadUserUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ReadUserUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReadUserUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReissueAcmeCertificateBadRequest_EncodeDecode(t *testing.T) {
+	var typ ReissueAcmeCertificateBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReissueAcmeCertificateBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReissueAcmeCertificateConflict_EncodeDecode(t *testing.T) {
+	var typ ReissueAcmeCertificateConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReissueAcmeCertificateConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReissueAcmeCertificateInternalServerError_EncodeDecode(t *testing.T) {
+	var typ ReissueAcmeCertificateInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReissueAcmeCertificateInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReissueAcmeCertificateNotFound_EncodeDecode(t *testing.T) {
+	var typ ReissueAcmeCertificateNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReissueAcmeCertificateNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestReissueAcmeCertificateUnauthorized_EncodeDecode(t *testing.T) {
+	var typ ReissueAcmeCertificateUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 ReissueAcmeCertificateUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestRenewAcmeCertificateConflict_EncodeDecode(t *testing.T) {
+	var typ RenewAcmeCertificateConflict
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 RenewAcmeCertificateConflict
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestRenewAcmeCertificateInternalServerError_EncodeDecode(t *testing.T) {
+	var typ RenewAcmeCertificateInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 RenewAcmeCertificateInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestRenewAcmeCertificateNotFound_EncodeDecode(t *testing.T) {
+	var typ RenewAcmeCertificateNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 RenewAcmeCertificateNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestRenewAcmeCertificateUnauthorized_EncodeDecode(t *testing.T) {
+	var typ RenewAcmeCertificateUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 RenewAcmeCertificateUnauthorized
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestRequestAllowDetail_EncodeDecode(t *testing.T) {
@@ -3168,18 +3240,6 @@ func TestResponseRenameDetailHeadersItem_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 ResponseRenameDetailHeadersItem
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestResponseRenameDetailJSONItem_EncodeDecode(t *testing.T) {
-	var typ ResponseRenameDetailJSONItem
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 ResponseRenameDetailJSONItem
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestResponseReplaceDetail_EncodeDecode(t *testing.T) {
@@ -3685,42 +3745,6 @@ func TestServiceSummary_EncodeDecode(t *testing.T) {
 	var typ2 ServiceSummary
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
-func TestSubscribeBadRequest_EncodeDecode(t *testing.T) {
-	var typ SubscribeBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 SubscribeBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestSubscribeInternalServerError_EncodeDecode(t *testing.T) {
-	var typ SubscribeInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 SubscribeInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestSubscribeUnauthorized_EncodeDecode(t *testing.T) {
-	var typ SubscribeUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 SubscribeUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
 func TestSubscription_EncodeDecode(t *testing.T) {
 	var typ Subscription
 	typ.SetFake()
@@ -3856,42 +3880,6 @@ func TestTags_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 Tags
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUnsubscribeBadRequest_EncodeDecode(t *testing.T) {
-	var typ UnsubscribeBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UnsubscribeBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUnsubscribeInternalServerError_EncodeDecode(t *testing.T) {
-	var typ UnsubscribeInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UnsubscribeInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUnsubscribeNotFound_EncodeDecode(t *testing.T) {
-	var typ UnsubscribeNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UnsubscribeNotFound
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestUpdateCertificateBadRequest_EncodeDecode(t *testing.T) {
@@ -4146,6 +4134,138 @@ func TestUpdateOidcUnauthorized_EncodeDecode(t *testing.T) {
 	var typ2 UpdateOidcUnauthorized
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestUpdateRequestTransformationBadRequest_EncodeDecode(t *testing.T) {
+	var typ UpdateRequestTransformationBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateRequestTransformationBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateRequestTransformationInternalServerError_EncodeDecode(t *testing.T) {
+	var typ UpdateRequestTransformationInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateRequestTransformationInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateRequestTransformationNotFound_EncodeDecode(t *testing.T) {
+	var typ UpdateRequestTransformationNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateRequestTransformationNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateResponseTransformationBadRequest_EncodeDecode(t *testing.T) {
+	var typ UpdateResponseTransformationBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateResponseTransformationBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateResponseTransformationInternalServerError_EncodeDecode(t *testing.T) {
+	var typ UpdateResponseTransformationInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateResponseTransformationInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateResponseTransformationNotFound_EncodeDecode(t *testing.T) {
+	var typ UpdateResponseTransformationNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateResponseTransformationNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateResponseTransformationUnauthorized_EncodeDecode(t *testing.T) {
+	var typ UpdateResponseTransformationUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateResponseTransformationUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateRouteAuthorizationBadRequest_EncodeDecode(t *testing.T) {
+	var typ UpdateRouteAuthorizationBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateRouteAuthorizationBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateRouteAuthorizationInternalServerError_EncodeDecode(t *testing.T) {
+	var typ UpdateRouteAuthorizationInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateRouteAuthorizationInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateRouteAuthorizationNotFound_EncodeDecode(t *testing.T) {
+	var typ UpdateRouteAuthorizationNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateRouteAuthorizationNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateRouteAuthorizationUnauthorized_EncodeDecode(t *testing.T) {
+	var typ UpdateRouteAuthorizationUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateRouteAuthorizationUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestUpdateRouteBadRequest_EncodeDecode(t *testing.T) {
 	var typ UpdateRouteBadRequest
 	typ.SetFake()
@@ -4302,6 +4422,54 @@ func TestUpdateSubscriptionUnauthorized_EncodeDecode(t *testing.T) {
 	var typ2 UpdateSubscriptionUnauthorized
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
+func TestUpdateUserAuthenticationBadRequest_EncodeDecode(t *testing.T) {
+	var typ UpdateUserAuthenticationBadRequest
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateUserAuthenticationBadRequest
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateUserAuthenticationInternalServerError_EncodeDecode(t *testing.T) {
+	var typ UpdateUserAuthenticationInternalServerError
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateUserAuthenticationInternalServerError
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateUserAuthenticationNotFound_EncodeDecode(t *testing.T) {
+	var typ UpdateUserAuthenticationNotFound
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateUserAuthenticationNotFound
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
+func TestUpdateUserAuthenticationUnauthorized_EncodeDecode(t *testing.T) {
+	var typ UpdateUserAuthenticationUnauthorized
+	typ.SetFake()
+
+	e := jx.Encoder{}
+	typ.Encode(&e)
+	data := e.Bytes()
+	require.True(t, std.Valid(data), "Encoded: %s", data)
+
+	var typ2 UpdateUserAuthenticationUnauthorized
+	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
+}
 func TestUpdateUserBadRequest_EncodeDecode(t *testing.T) {
 	var typ UpdateUserBadRequest
 	typ.SetFake()
@@ -4408,186 +4576,6 @@ func TestUpdateUserUnauthorized_EncodeDecode(t *testing.T) {
 	require.True(t, std.Valid(data), "Encoded: %s", data)
 
 	var typ2 UpdateUserUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertRequestTransformationBadRequest_EncodeDecode(t *testing.T) {
-	var typ UpsertRequestTransformationBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertRequestTransformationBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertRequestTransformationInternalServerError_EncodeDecode(t *testing.T) {
-	var typ UpsertRequestTransformationInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertRequestTransformationInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertRequestTransformationNotFound_EncodeDecode(t *testing.T) {
-	var typ UpsertRequestTransformationNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertRequestTransformationNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertResponseTransformationBadRequest_EncodeDecode(t *testing.T) {
-	var typ UpsertResponseTransformationBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertResponseTransformationBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertResponseTransformationInternalServerError_EncodeDecode(t *testing.T) {
-	var typ UpsertResponseTransformationInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertResponseTransformationInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertResponseTransformationNotFound_EncodeDecode(t *testing.T) {
-	var typ UpsertResponseTransformationNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertResponseTransformationNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertResponseTransformationUnauthorized_EncodeDecode(t *testing.T) {
-	var typ UpsertResponseTransformationUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertResponseTransformationUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertRouteAuthorizationBadRequest_EncodeDecode(t *testing.T) {
-	var typ UpsertRouteAuthorizationBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertRouteAuthorizationBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertRouteAuthorizationInternalServerError_EncodeDecode(t *testing.T) {
-	var typ UpsertRouteAuthorizationInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertRouteAuthorizationInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertRouteAuthorizationNotFound_EncodeDecode(t *testing.T) {
-	var typ UpsertRouteAuthorizationNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertRouteAuthorizationNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertRouteAuthorizationUnauthorized_EncodeDecode(t *testing.T) {
-	var typ UpsertRouteAuthorizationUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertRouteAuthorizationUnauthorized
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertUserAuthenticationBadRequest_EncodeDecode(t *testing.T) {
-	var typ UpsertUserAuthenticationBadRequest
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertUserAuthenticationBadRequest
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertUserAuthenticationInternalServerError_EncodeDecode(t *testing.T) {
-	var typ UpsertUserAuthenticationInternalServerError
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertUserAuthenticationInternalServerError
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertUserAuthenticationNotFound_EncodeDecode(t *testing.T) {
-	var typ UpsertUserAuthenticationNotFound
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertUserAuthenticationNotFound
-	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
-}
-func TestUpsertUserAuthenticationUnauthorized_EncodeDecode(t *testing.T) {
-	var typ UpsertUserAuthenticationUnauthorized
-	typ.SetFake()
-
-	e := jx.Encoder{}
-	typ.Encode(&e)
-	data := e.Bytes()
-	require.True(t, std.Valid(data), "Encoded: %s", data)
-
-	var typ2 UpsertUserAuthenticationUnauthorized
 	require.NoError(t, typ2.Decode(jx.DecodeBytes(data)))
 }
 func TestUser_EncodeDecode(t *testing.T) {
