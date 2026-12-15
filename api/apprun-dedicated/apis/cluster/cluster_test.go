@@ -38,6 +38,7 @@ func TestList(t *testing.T) {
 		for i := 0; i < len(expected.GetClusters()); i++ {
 			var cluster v1.ReadClusterSummary
 			cluster.SetFake()
+			cluster.SetCreated(apprun_test.FakeTime())
 			expected.Clusters[i] = cluster
 		}
 		assert, api := setup(t, &expected)

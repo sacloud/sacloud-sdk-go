@@ -131,6 +131,10 @@ func FakeCertificate() (ret v1.ReadCertificate) {
 	for i := range ret.SubjectAlternativeNames {
 		ret.SubjectAlternativeNames[i] = FakeCN()
 	}
+	ret.SetNotBeforeSec(FakeTime())
+	ret.SetNotAfterSec(FakeTime())
+	ret.SetCreated(FakeTime())
+	ret.SetUpdated(FakeTime())
 	return
 }
 
@@ -262,9 +266,17 @@ func FakeLoadBalancer() (ret v1.ReadLoadBalancerSummary) {
 	ret.SetName("test-lb")
 	ret.SetServiceClassPath("/is1a/load-balancer/1/core-2-2")
 	ret.SetNameServers([]v1.Ipv4{"133.242.0.3"})
-	ret.SetCreated(1234567890)
+	ret.SetCreated(FakeTime())
 	ret.SetDeleting(false)
 	return
+}
+
+// FakeTime returns a fake timestamp with second granularity.
+// Time fields in the API are encoded as UNIX seconds, so sub-second
+// precision does not survive a JSON round trip; fakes compared after
+// encoding/decoding must use this.
+func FakeTime() time.Time {
+	return time.Unix(1234567890, 0)
 }
 
 func FakeLoadBalancerDetail() (ret v1.ReadLoadBalancer) {
@@ -273,7 +285,7 @@ func FakeLoadBalancerDetail() (ret v1.ReadLoadBalancer) {
 	ret.SetServiceClassPath("/is1a/load-balancer/1/core-2-2")
 	ret.SetNameServers([]v1.Ipv4{"133.242.0.3"})
 	ret.SetInterfaces([]v1.LoadBalancerInterface{FakeLoadBalancerInterface()})
-	ret.SetCreated(1234567890)
+	ret.SetCreated(FakeTime())
 	ret.SetDeleting(false)
 	return
 }
@@ -299,7 +311,7 @@ func FakeLoadBalancerNode() (ret v1.LoadBalancerNode) {
 	ret.SetStatus(v1.LoadBalancerNodeStatusHealthy)
 	ret.ArchiveVersion.SetTo("1.0.0")
 	ret.CreateErrorMessage.Reset()
-	ret.SetCreated(1234567890)
+	ret.SetCreated(FakeTime())
 	return
 }
 
@@ -312,7 +324,7 @@ func FakeLoadBalancerNodeSummary() (ret v1.LoadBalancerNode) {
 	ret.SetStatus(v1.LoadBalancerNodeStatusHealthy)
 	ret.ArchiveVersion.SetTo("1.0.0")
 	ret.CreateErrorMessage.Reset()
-	ret.SetCreated(1234567890)
+	ret.SetCreated(FakeTime())
 	return
 }
 

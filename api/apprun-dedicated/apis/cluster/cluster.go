@@ -5,6 +5,7 @@ package cluster
 
 import (
 	"context"
+	"time"
 
 	v1 "github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated/common"
@@ -136,7 +137,7 @@ type ClusterDetail struct {
 	Ports               []v1.ClusterLoadBalancerPort `json:"ports"`
 	ServicePrincipalID  string                       `json:"servicePrincipalID"`
 	HasLetsEncryptEmail bool                         `json:"hasLetsEncryptEmail"`
-	Created             int                          `json:"created"`
+	Created             time.Time                    `json:"created"`
 }
 
 func (c *ClusterDetail) from(res *v1.ReadCluster) {

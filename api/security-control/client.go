@@ -55,3 +55,8 @@ func NewClientWithAPIRootURL(client saclient.ClientAPI, apiRootURL string) (*v1.
 		return v1.NewClient(apiRootURL, dummySecuritySource{}, v1.WithClient(augmented))
 	}
 }
+
+var acceptHeader = []string{
+	"application/problem+json",
+	"application/json",
+}

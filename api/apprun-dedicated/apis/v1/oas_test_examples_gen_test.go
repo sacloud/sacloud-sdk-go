@@ -566,7 +566,7 @@ func TestListApplicationContainersResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"nodes\":[{\"containersStats\":{\"collectedAtSec\":1721203200,\"containers\":[{\"applicationID\":\"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\"applicationVersion\":2,\"cpuUsagePercent\":12.5,\"id\":\"container-1\",\"image\":\"nginx:latest\",\"state\":\"running\",\"status\":\"Up 5 minutes\"}]},\"desired\":{\"containers\":[]},\"nodeID\":\"b7e6a1c2-3f4d-4e2a-9b1a-2c3d4e5f6a7b\"},{\"containersStats\":{\"collectedAtSec\":1721203200,\"containers\":[]},\"desired\":{\"containers\":[{\"applicationID\":\"9c858901-8a57-4791-81fe-4c455b099bc9\",\"applicationVersion\":1,\"cpuMillis\":250,\"image\":\"redis:alpine\",\"memoryMB\":128}]},\"nodeID\":\"c8f7b2d3-4e5f-5a6b-8c2d-3e4f5a6b7c8d\"}]}"},
+		{Input: "{\"nodes\":[{\"nodeID\":\"b7e6a1c2-3f4d-4e2a-9b1a-2c3d4e5f6a7b\",\"containersStats\":{\"collectedAtSec\":1721203200,\"containers\":[{\"id\":\"container-1\",\"image\":\"nginx:latest\",\"state\":\"running\",\"status\":\"Up 5 minutes\",\"cpuUsagePercent\":12.5,\"applicationID\":\"f47ac10b-58cc-4372-a567-0e02b2c3d479\",\"applicationVersion\":2}]},\"desired\":{\"containers\":[]}},{\"nodeID\":\"c8f7b2d3-4e5f-5a6b-8c2d-3e4f5a6b7c8d\",\"containersStats\":{\"collectedAtSec\":1721203200,\"containers\":[]},\"desired\":{\"containers\":[{\"applicationID\":\"9c858901-8a57-4791-81fe-4c455b099bc9\",\"applicationVersion\":1,\"cpuMillis\":250,\"memoryMB\":128,\"image\":\"redis:alpine\"}]}}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -607,7 +607,7 @@ func TestListApplicationVersionsResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"versions\":[{\"activeNodeCount\":1,\"created\":1577836800,\"image\":\"nginx:2\",\"version\":3},{\"activeNodeCount\":0,\"created\":1577836800,\"image\":\"nginx:2\",\"version\":2},{\"activeNodeCount\":0,\"created\":1577836800,\"image\":\"nginx:1\",\"version\":1}]}"},
+		{Input: "{\"versions\":[{\"version\":3,\"image\":\"nginx:2\",\"activeNodeCount\":1,\"created\":1577836800},{\"version\":2,\"image\":\"nginx:2\",\"activeNodeCount\":0,\"created\":1577836800},{\"version\":1,\"image\":\"nginx:1\",\"activeNodeCount\":0,\"created\":1577836800}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -648,7 +648,7 @@ func TestListApplicationsResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"applications\":[{\"activeVersion\":3,\"applicationID\":\"A0199B39-B361-45B9-8DF4-FC8BE494D690\",\"clusterID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"clusterName\":\"mock-cluster\",\"desiredCount\":3,\"enoughResources\":{\"cpu\":true,\"memory\":true},\"name\":\"my-app\",\"scalingCooldownSeconds\":300}]}"},
+		{Input: "{\"applications\":[{\"applicationID\":\"A0199B39-B361-45B9-8DF4-FC8BE494D690\",\"name\":\"my-app\",\"clusterID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"clusterName\":\"mock-cluster\",\"activeVersion\":3,\"desiredCount\":3,\"scalingCooldownSeconds\":300,\"enoughResources\":{\"cpu\":true,\"memory\":true}}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -689,7 +689,7 @@ func TestListAutoScalingGroupsResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"autoScalingGroups\":[{\"autoScalingGroupID\":\"123e4567-e89b-12d3-a456-426614174001\",\"deleting\":false,\"interfaces\":[{\"connectsToLB\":true,\"defaultGateway\":\"192.0.1.1\",\"interfaceIndex\":0,\"ipPool\":[{\"end\":\"192.0.1.255\",\"start\":\"192.0.1.0\"}],\"netmaskLen\":24,\"packetFilterID\":\"pf-123456\",\"upstream\":\"111111111111\"},{\"connectsToLB\":false,\"interfaceIndex\":1,\"ipPool\":[{\"end\":\"192.0.2.255\",\"start\":\"192.0.2.0\"}],\"netmaskLen\":24,\"upstream\":\"111111111112\"}],\"maxNodes\":10,\"minNodes\":2,\"name\":\"tokyo-asg\",\"workerNodeCount\":3,\"workerServiceClassPath\":\"cloud/apprun/dedicated/worker/1vcpu_2gb\",\"zone\":\"tk1b\"}]}"},
+		{Input: "{\"autoScalingGroups\":[{\"autoScalingGroupID\":\"123e4567-e89b-12d3-a456-426614174001\",\"name\":\"tokyo-asg\",\"zone\":\"tk1b\",\"minNodes\":2,\"maxNodes\":10,\"workerNodeCount\":3,\"workerServiceClassPath\":\"cloud/apprun/dedicated/worker/1vcpu_2gb\",\"deleting\":false,\"interfaces\":[{\"interfaceIndex\":0,\"ipPool\":[{\"start\":\"192.0.1.0\",\"end\":\"192.0.1.255\"}],\"netmaskLen\":24,\"upstream\":\"111111111111\",\"packetFilterID\":\"pf-123456\",\"defaultGateway\":\"192.0.1.1\",\"connectsToLB\":true},{\"interfaceIndex\":1,\"ipPool\":[{\"start\":\"192.0.2.0\",\"end\":\"192.0.2.255\"}],\"netmaskLen\":24,\"upstream\":\"111111111112\",\"connectsToLB\":false}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -730,7 +730,7 @@ func TestListCertificatesResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"certificates\":[{\"certificateID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"commonName\":\"example.com\",\"created\":1577836800,\"name\":\"example-certificate\",\"notAfterSec\":1640995200,\"notBeforeSec\":1577836800,\"subjectAlternativeNames\":[\"www.example.com\",\"api.example.com\"],\"updated\":1577836800}]}"},
+		{Input: "{\"certificates\":[{\"certificateID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"name\":\"example-certificate\",\"commonName\":\"example.com\",\"subjectAlternativeNames\":[\"www.example.com\",\"api.example.com\"],\"notBeforeSec\":1577836800,\"notAfterSec\":1640995200,\"created\":1577836800,\"updated\":1577836800}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -771,7 +771,7 @@ func TestListClustersResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"clusters\":[{\"clusterID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"created\":1577836800,\"name\":\"mock-cluster\"}]}"},
+		{Input: "{\"clusters\":[{\"clusterID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"name\":\"mock-cluster\",\"created\":1577836800}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -812,7 +812,7 @@ func TestListLoadBalancerNodesResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"loadBalancerNodes\":[{\"archiveVersion\":\"2025.1014.1\",\"created\":1577836800,\"interfaces\":[{\"addresses\":[{\"address\":\"10.0.0.8/24\",\"vip\":false},{\"address\":\"10.0.1.2/24\",\"vip\":true}],\"interfaceIndex\":1},{\"addresses\":[{\"address\":\"10.0.2.8/24\",\"vip\":false},{\"address\":\"10.0.3.4/24\",\"vip\":true}],\"interfaceIndex\":2}],\"loadBalancerNodeID\":\"550e8400-e29b-41d4-a716-446655440001\",\"resourceID\":\"12345678901\",\"status\":\"healthy\"},{\"createErrorMessage\":\"クラスタのサービスプリンシパルにさくらのクラウドの作成・削除権限が付与されているか確認してください\",\"created\":1577836800,\"interfaces\":[{\"addresses\":[{\"address\":\"10.0.0.9/24\",\"vip\":false}],\"interfaceIndex\":1}],\"loadBalancerNodeID\":\"660e8400-e29b-41d4-a716-446655440001\",\"resourceID\":\"12345678901\",\"status\":\"healthy\"}]}"},
+		{Input: "{\"loadBalancerNodes\":[{\"loadBalancerNodeID\":\"550e8400-e29b-41d4-a716-446655440001\",\"resourceID\":\"12345678901\",\"status\":\"healthy\",\"interfaces\":[{\"interfaceIndex\":1,\"addresses\":[{\"address\":\"10.0.0.8/24\",\"vip\":false},{\"address\":\"10.0.1.2/24\",\"vip\":true}]},{\"interfaceIndex\":2,\"addresses\":[{\"address\":\"10.0.2.8/24\",\"vip\":false},{\"address\":\"10.0.3.4/24\",\"vip\":true}]}],\"archiveVersion\":\"2025.1014.1\",\"created\":1577836800},{\"loadBalancerNodeID\":\"660e8400-e29b-41d4-a716-446655440001\",\"resourceID\":\"12345678901\",\"status\":\"healthy\",\"interfaces\":[{\"interfaceIndex\":1,\"addresses\":[{\"address\":\"10.0.0.9/24\",\"vip\":false}]}],\"createErrorMessage\":\"クラスタのサービスプリンシパルにさくらのクラウドの作成・削除権限が付与されているか確認してください\",\"created\":1577836800}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -894,7 +894,7 @@ func TestListLoadBalancersResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"loadBalancers\":[{\"created\":1577836800,\"deleting\":false,\"loadBalancerID\":\"550e8400-e29b-41d4-a716-446655440000\",\"name\":\"example-lb\",\"serviceClassPath\":\"cloud/apprun/dedicated/lb/1vcpu_2gb_1\"},{\"created\":1577836800,\"deleting\":true,\"loadBalancerID\":\"550e8400-e29b-41d4-a716-446655440001\",\"name\":\"another-lb\",\"serviceClassPath\":\"cloud/apprun/dedicated/lb/1vcpu_2gb_1\"}]}"},
+		{Input: "{\"loadBalancers\":[{\"loadBalancerID\":\"550e8400-e29b-41d4-a716-446655440000\",\"name\":\"example-lb\",\"serviceClassPath\":\"cloud/apprun/dedicated/lb/1vcpu_2gb_1\",\"created\":1577836800,\"deleting\":false},{\"loadBalancerID\":\"550e8400-e29b-41d4-a716-446655440001\",\"name\":\"another-lb\",\"serviceClassPath\":\"cloud/apprun/dedicated/lb/1vcpu_2gb_1\",\"created\":1577836800,\"deleting\":true}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -935,7 +935,7 @@ func TestListWorkerNodesResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"workerNodes\":[{\"archiveVersion\":\"2025.1014.1\",\"created\":1577836800,\"draining\":false,\"networkInterfaces\":[{\"addresses\":[{\"address\":\"192.168.0.1\"}],\"interfaceIndex\":0},{\"addresses\":[{\"address\":\"10.0.0.8\"}],\"interfaceIndex\":1}],\"resourceID\":\"worker-node-01\",\"status\":\"healthy\",\"workerNodeID\":\"123e4567-e89b-12d3-a456-426614174002\"},{\"archiveVersion\":\"2025.1014.2\",\"created\":1577836800,\"draining\":true,\"networkInterfaces\":[{\"addresses\":[{\"address\":\"192.168.0.1\"}],\"interfaceIndex\":0},{\"addresses\":[{\"address\":\"10.0.0.8\"}],\"interfaceIndex\":1}],\"resourceID\":\"worker-node-02\",\"status\":\"healthy\",\"workerNodeID\":\"987f6543-e21a-45c3-b123-554433221101\"},{\"archiveVersion\":\"2025.1014.3\",\"createErrorMessage\":\"クラスタのサービスプリンシパルにさくらのクラウドの作成・削除権限が付与されているか確認してください\",\"created\":1577836800,\"draining\":true,\"networkInterfaces\":[{\"addresses\":[{\"address\":\"192.168.0.1\"}],\"interfaceIndex\":0},{\"addresses\":[{\"address\":\"10.0.0.8\"}],\"interfaceIndex\":1}],\"resourceID\":\"worker-node-03\",\"status\":\"creating\",\"workerNodeID\":\"487f6543-e21a-45c3-b123-554433221101\"}]}"},
+		{Input: "{\"workerNodes\":[{\"workerNodeID\":\"123e4567-e89b-12d3-a456-426614174002\",\"resourceID\":\"worker-node-01\",\"draining\":false,\"status\":\"healthy\",\"networkInterfaces\":[{\"interfaceIndex\":0,\"addresses\":[{\"address\":\"192.168.0.1\"}]},{\"interfaceIndex\":1,\"addresses\":[{\"address\":\"10.0.0.8\"}]}],\"archiveVersion\":\"2025.1014.1\",\"created\":1577836800},{\"workerNodeID\":\"987f6543-e21a-45c3-b123-554433221101\",\"resourceID\":\"worker-node-02\",\"draining\":true,\"status\":\"healthy\",\"networkInterfaces\":[{\"interfaceIndex\":0,\"addresses\":[{\"address\":\"192.168.0.1\"}]},{\"interfaceIndex\":1,\"addresses\":[{\"address\":\"10.0.0.8\"}]}],\"archiveVersion\":\"2025.1014.2\",\"created\":1577836800},{\"workerNodeID\":\"487f6543-e21a-45c3-b123-554433221101\",\"resourceID\":\"worker-node-03\",\"draining\":true,\"status\":\"creating\",\"networkInterfaces\":[{\"interfaceIndex\":0,\"addresses\":[{\"address\":\"192.168.0.1\"}]},{\"interfaceIndex\":1,\"addresses\":[{\"address\":\"10.0.0.8\"}]}],\"archiveVersion\":\"2025.1014.3\",\"created\":1577836800,\"createErrorMessage\":\"クラスタのサービスプリンシパルにさくらのクラウドの作成・削除権限が付与されているか確認してください\"}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1161,7 +1161,7 @@ func TestReadApplicationResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"application\":{\"activeVersion\":3,\"applicationID\":\"A0199B39-B361-45B9-8DF4-FC8BE494D690\",\"clusterID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"clusterName\":\"mock-cluster\",\"desiredCount\":3,\"enoughResources\":{\"cpu\":true,\"memory\":true},\"name\":\"my-app\",\"scalingCooldownSeconds\":300}}"},
+		{Input: "{\"application\":{\"applicationID\":\"A0199B39-B361-45B9-8DF4-FC8BE494D690\",\"name\":\"my-app\",\"clusterID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"clusterName\":\"mock-cluster\",\"activeVersion\":3,\"desiredCount\":3,\"scalingCooldownSeconds\":300,\"enoughResources\":{\"cpu\":true,\"memory\":true}}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1202,7 +1202,7 @@ func TestReadApplicationVersion_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"activeNodeCount\":0,\"cpu\":500,\"created\":1577836800,\"env\":[{\"key\":\"DB_DSN\",\"secret\":false,\"value\":\"postgresql://192.168.0.1:5432/foobar\"},{\"key\":\"DB_PASSWORD\",\"secret\":true,\"value\":\"****\"}],\"exposedPorts\":[{\"healthCheck\":{\"intervalSeconds\":10,\"path\":\"/healthz2\",\"timeoutSeconds\":30},\"loadBalancerPort\":8080,\"targetPort\":8080,\"useLetsEncrypt\":false}],\"fixedScale\":2,\"image\":\"nginx:2\",\"memory\":500,\"registryPassword\":null,\"registryUsername\":null,\"scalingMode\":\"manual\",\"version\":2}"},
+		{Input: "{\"version\":2,\"cpu\":500,\"memory\":500,\"scalingMode\":\"manual\",\"fixedScale\":2,\"image\":\"nginx:2\",\"registryUsername\":null,\"registryPassword\":null,\"exposedPorts\":[{\"targetPort\":8080,\"loadBalancerPort\":8080,\"useLetsEncrypt\":false,\"healthCheck\":{\"path\":\"/healthz2\",\"intervalSeconds\":10,\"timeoutSeconds\":30}}],\"env\":[{\"key\":\"DB_DSN\",\"value\":\"postgresql://192.168.0.1:5432/foobar\",\"secret\":false},{\"key\":\"DB_PASSWORD\",\"value\":\"****\",\"secret\":true}],\"activeNodeCount\":0,\"created\":1577836800}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1243,7 +1243,7 @@ func TestReadApplicationVersionResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"applicationVersion\":{\"activeNodeCount\":1,\"cpu\":500,\"created\":1577836800,\"env\":[{\"key\":\"ENV_VAR\",\"secret\":false,\"value\":\"value\"},{\"key\":\"DB_PASSWORD\",\"secret\":true,\"value\":\"****\"}],\"exposedPorts\":[{\"healthCheck\":{\"intervalSeconds\":10,\"path\":\"/healthz\",\"timeoutSeconds\":30},\"loadBalancerPort\":80,\"targetPort\":8080,\"useLetsEncrypt\":false},{\"healthCheck\":{\"intervalSeconds\":10,\"path\":\"/monitoring/l7check\",\"timeoutSeconds\":30},\"host\":[\"example.com\"],\"loadBalancerPort\":443,\"targetPort\":8084,\"useLetsEncrypt\":true}],\"image\":\"nginx:2\",\"maxScale\":2,\"memory\":500,\"minScale\":1,\"registryPassword\":null,\"registryUsername\":null,\"scalingMode\":\"cpu\",\"version\":3}}"},
+		{Input: "{\"applicationVersion\":{\"version\":3,\"cpu\":500,\"memory\":500,\"scalingMode\":\"cpu\",\"minScale\":1,\"maxScale\":2,\"image\":\"nginx:2\",\"registryUsername\":null,\"registryPassword\":null,\"exposedPorts\":[{\"targetPort\":8080,\"loadBalancerPort\":80,\"useLetsEncrypt\":false,\"healthCheck\":{\"path\":\"/healthz\",\"intervalSeconds\":10,\"timeoutSeconds\":30}},{\"targetPort\":8084,\"loadBalancerPort\":443,\"host\":[\"example.com\"],\"useLetsEncrypt\":true,\"healthCheck\":{\"path\":\"/monitoring/l7check\",\"intervalSeconds\":10,\"timeoutSeconds\":30}}],\"env\":[{\"key\":\"ENV_VAR\",\"value\":\"value\",\"secret\":false},{\"key\":\"DB_PASSWORD\",\"value\":\"****\",\"secret\":true}],\"activeNodeCount\":1,\"created\":1577836800}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1296,7 +1296,7 @@ func TestReadAutoScalingGroupResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"autoScalingGroup\":{\"autoScalingGroupID\":\"123e4567-e89b-12d3-a456-426614174001\",\"deleting\":false,\"interfaces\":[{\"connectsToLB\":true,\"defaultGateway\":\"192.0.1.1\",\"interfaceIndex\":0,\"netmaskLen\":24,\"packetFilterID\":\"pf-123456\",\"upstream\":\"111111111111\"},{\"connectsToLB\":false,\"interfaceIndex\":1,\"netmaskLen\":24,\"upstream\":\"111111111112\"}],\"maxNodes\":10,\"minNodes\":2,\"name\":\"tokyo-asg\",\"nameServers\":[\"192.0.2.1\"],\"workerNodeCount\":3,\"workerServiceClassPath\":\"cloud/apprun/dedicated/worker/1vcpu_2gb\",\"zone\":\"tk1b\"}}"},
+		{Input: "{\"autoScalingGroup\":{\"autoScalingGroupID\":\"123e4567-e89b-12d3-a456-426614174001\",\"name\":\"tokyo-asg\",\"zone\":\"tk1b\",\"minNodes\":2,\"maxNodes\":10,\"workerNodeCount\":3,\"workerServiceClassPath\":\"cloud/apprun/dedicated/worker/1vcpu_2gb\",\"deleting\":false,\"nameServers\":[\"192.0.2.1\"],\"interfaces\":[{\"interfaceIndex\":0,\"netmaskLen\":24,\"upstream\":\"111111111111\",\"packetFilterID\":\"pf-123456\",\"defaultGateway\":\"192.0.1.1\",\"connectsToLB\":true},{\"interfaceIndex\":1,\"netmaskLen\":24,\"upstream\":\"111111111112\",\"connectsToLB\":false}]}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1349,7 +1349,7 @@ func TestReadCertificateResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"certificate\":{\"certificateID\":\"83B9EA83-DDB0-4385-9533-3D693A6A310F\",\"commonName\":\"example.com\",\"created\":1577836800,\"name\":\"my-certificate\",\"notAfterSec\":1640995200,\"notBeforeSec\":1577836800,\"subjectAlternativeNames\":[\"www.example.com\",\"api.example.com\"],\"updated\":1577836800}}"},
+		{Input: "{\"certificate\":{\"certificateID\":\"83B9EA83-DDB0-4385-9533-3D693A6A310F\",\"name\":\"my-certificate\",\"commonName\":\"example.com\",\"subjectAlternativeNames\":[\"www.example.com\",\"api.example.com\"],\"notBeforeSec\":1577836800,\"notAfterSec\":1640995200,\"created\":1577836800,\"updated\":1577836800}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1455,7 +1455,7 @@ func TestReadClusterResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"cluster\":{\"clusterID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"created\":1577836800,\"hasLetsEncryptEmail\":true,\"name\":\"mock-cluster\",\"ports\":[{\"port\":80,\"protocol\":\"http\"},{\"port\":443,\"protocol\":\"https\"}],\"servicePrincipalID\":\"123456789012\"}}"},
+		{Input: "{\"cluster\":{\"clusterID\":\"13B9EA83-DDB0-4385-9533-3D693A6A310F\",\"name\":\"mock-cluster\",\"hasLetsEncryptEmail\":true,\"ports\":[{\"port\":80,\"protocol\":\"http\"},{\"port\":443,\"protocol\":\"https\"}],\"servicePrincipalID\":\"123456789012\",\"created\":1577836800}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1520,7 +1520,7 @@ func TestReadLimitsResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"limit\":{\"applicationCount\":10,\"applicationVersionCountPerApplication\":50,\"autoScalingGroupCount\":6,\"clusterCount\":10,\"loadBalancerNodeCount\":6,\"workerNodeCount\":14}}"},
+		{Input: "{\"limit\":{\"clusterCount\":10,\"autoScalingGroupCount\":6,\"workerNodeCount\":14,\"loadBalancerNodeCount\":6,\"applicationCount\":10,\"applicationVersionCountPerApplication\":50}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1573,7 +1573,7 @@ func TestReadLoadBalancerNodeResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"loadBalancerNode\":{\"archiveVersion\":\"2025.1014.1\",\"createErrorMessage\":\"クラスタのサービスプリンシパルにさくらのクラウドの作成・削除権限が付与されているか確認してください\",\"created\":1577836800,\"interfaces\":[{\"addresses\":[{\"address\":\"10.0.0.2/24\",\"vip\":false},{\"address\":\"10.0.1.2/24\",\"vip\":true}],\"interfaceIndex\":1},{\"addresses\":[{\"address\":\"10.0.2.8/24\",\"vip\":false},{\"address\":\"10.0.3.4/24\",\"vip\":true}],\"interfaceIndex\":2}],\"loadBalancerNodeID\":\"550e8400-e29b-41d4-a716-446655440001\",\"resourceID\":\"12345678901\",\"status\":\"healthy\"}}"},
+		{Input: "{\"loadBalancerNode\":{\"loadBalancerNodeID\":\"550e8400-e29b-41d4-a716-446655440001\",\"resourceID\":\"12345678901\",\"status\":\"healthy\",\"interfaces\":[{\"interfaceIndex\":1,\"addresses\":[{\"address\":\"10.0.0.2/24\",\"vip\":false},{\"address\":\"10.0.1.2/24\",\"vip\":true}]},{\"interfaceIndex\":2,\"addresses\":[{\"address\":\"10.0.2.8/24\",\"vip\":false},{\"address\":\"10.0.3.4/24\",\"vip\":true}]}],\"archiveVersion\":\"2025.1014.1\",\"createErrorMessage\":\"クラスタのサービスプリンシパルにさくらのクラウドの作成・削除権限が付与されているか確認してください\",\"created\":1577836800}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1614,7 +1614,7 @@ func TestReadLoadBalancerResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"loadBalancer\":{\"created\":1577836800,\"deleting\":false,\"interfaces\":[{\"defaultGateway\":\"192.168.1.0/32\",\"interfaceIndex\":1,\"netmaskLen\":24,\"packetFilterID\":\"pf-123456\",\"upstream\":\"switch1\",\"vip\":\"192.168.1.100\",\"virtualRouterID\":51},{\"interfaceIndex\":2,\"netmaskLen\":24,\"upstream\":\"switch2\"}],\"loadBalancerID\":\"550e8400-e29b-41d4-a716-446655440000\",\"name\":\"example-lb\",\"serviceClassPath\":\"cloud/apprun/dedicated/lb/1vcpu_2gb_1\"}}"},
+		{Input: "{\"loadBalancer\":{\"loadBalancerID\":\"550e8400-e29b-41d4-a716-446655440000\",\"name\":\"example-lb\",\"serviceClassPath\":\"cloud/apprun/dedicated/lb/1vcpu_2gb_1\",\"deleting\":false,\"interfaces\":[{\"interfaceIndex\":1,\"vip\":\"192.168.1.100\",\"netmaskLen\":24,\"virtualRouterID\":51,\"upstream\":\"switch1\",\"packetFilterID\":\"pf-123456\",\"defaultGateway\":\"192.168.1.0/32\"},{\"interfaceIndex\":2,\"netmaskLen\":24,\"upstream\":\"switch2\"}],\"created\":1577836800}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1667,7 +1667,7 @@ func TestReadWorkerNodeResponse_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"workerNode\":{\"archiveVersion\":\"2025.1014.1\",\"createErrorMessage\":\"クラスタのサービスプリンシパルにさくらのクラウドの作成・削除権限が付与されているか確認してください\",\"created\":1577836800,\"creating\":false,\"draining\":false,\"healthy\":true,\"networkInterfaces\":[{\"addresses\":[{\"address\":\"10.0.0.1\"}],\"interfaceIndex\":0},{\"addresses\":[{\"address\":\"192.168.0.1\"}],\"interfaceIndex\":1}],\"resourceID\":\"worker-node-01\",\"runningContainers\":[{\"applicationID\":\"A0199B39-B361-45B9-8DF4-FC8BE494D690\",\"applicationVersion\":1,\"containerID\":\"container-01\",\"image\":\"nginx:latest\",\"name\":\"nginx\",\"startedAt\":1577836800,\"state\":\"running\",\"status\":\"running\"},{\"applicationID\":\"A0199B39-B361-45B9-8DF4-FC8BE494D690\",\"applicationVersion\":1,\"containerID\":\"container-02\",\"image\":\"redis:latest\",\"name\":\"redis\",\"startedAt\":1577836800,\"state\":\"running\",\"status\":\"running\"}],\"status\":\"healthy\",\"workerNodeID\":\"123e4567-e89b-12d3-a456-426614174002\"}}"},
+		{Input: "{\"workerNode\":{\"workerNodeID\":\"123e4567-e89b-12d3-a456-426614174002\",\"resourceID\":\"worker-node-01\",\"draining\":false,\"healthy\":true,\"creating\":false,\"status\":\"healthy\",\"created\":1577836800,\"runningContainers\":[{\"containerID\":\"container-01\",\"name\":\"nginx\",\"state\":\"running\",\"status\":\"running\",\"image\":\"nginx:latest\",\"startedAt\":1577836800,\"applicationID\":\"A0199B39-B361-45B9-8DF4-FC8BE494D690\",\"applicationVersion\":1},{\"containerID\":\"container-02\",\"name\":\"redis\",\"state\":\"running\",\"status\":\"running\",\"image\":\"redis:latest\",\"startedAt\":1577836800,\"applicationID\":\"A0199B39-B361-45B9-8DF4-FC8BE494D690\",\"applicationVersion\":1}],\"networkInterfaces\":[{\"interfaceIndex\":0,\"addresses\":[{\"address\":\"10.0.0.1\"}]},{\"interfaceIndex\":1,\"addresses\":[{\"address\":\"192.168.0.1\"}]}],\"archiveVersion\":\"2025.1014.1\",\"createErrorMessage\":\"クラスタのサービスプリンシパルにさくらのクラウドの作成・削除権限が付与されているか確認してください\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {

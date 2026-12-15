@@ -18692,6 +18692,9 @@ func (o *OptBool) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptBool) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18699,6 +18702,10 @@ func (s OptBool) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptBool) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptBool{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18725,6 +18732,9 @@ func (o *OptCancelExecutionAcceptedExecutionWorkflowConcurrencyMode) Decode(d *j
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCancelExecutionAcceptedExecutionWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18732,6 +18742,10 @@ func (s OptCancelExecutionAcceptedExecutionWorkflowConcurrencyMode) MarshalJSON(
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCancelExecutionAcceptedExecutionWorkflowConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCancelExecutionAcceptedExecutionWorkflowConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18758,6 +18772,9 @@ func (o *OptCancelExecutionAcceptedExecutionWorkflowServicePrincipalId) Decode(d
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCancelExecutionAcceptedExecutionWorkflowServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18765,6 +18782,10 @@ func (s OptCancelExecutionAcceptedExecutionWorkflowServicePrincipalId) MarshalJS
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCancelExecutionAcceptedExecutionWorkflowServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCancelExecutionAcceptedExecutionWorkflowServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18791,6 +18812,9 @@ func (o *OptCancelExecutionOKExecutionWorkflowConcurrencyMode) Decode(d *jx.Deco
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCancelExecutionOKExecutionWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18798,6 +18822,10 @@ func (s OptCancelExecutionOKExecutionWorkflowConcurrencyMode) MarshalJSON() ([]b
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCancelExecutionOKExecutionWorkflowConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCancelExecutionOKExecutionWorkflowConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18824,6 +18852,9 @@ func (o *OptCancelExecutionOKExecutionWorkflowServicePrincipalId) Decode(d *jx.D
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCancelExecutionOKExecutionWorkflowServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18831,6 +18862,10 @@ func (s OptCancelExecutionOKExecutionWorkflowServicePrincipalId) MarshalJSON() (
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCancelExecutionOKExecutionWorkflowServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCancelExecutionOKExecutionWorkflowServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18857,6 +18892,9 @@ func (o *OptCreateExecutionCreatedExecutionWorkflowConcurrencyMode) Decode(d *jx
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCreateExecutionCreatedExecutionWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18864,6 +18902,10 @@ func (s OptCreateExecutionCreatedExecutionWorkflowConcurrencyMode) MarshalJSON()
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCreateExecutionCreatedExecutionWorkflowConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCreateExecutionCreatedExecutionWorkflowConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18890,6 +18932,9 @@ func (o *OptCreateExecutionCreatedExecutionWorkflowServicePrincipalId) Decode(d 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCreateExecutionCreatedExecutionWorkflowServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18897,6 +18942,10 @@ func (s OptCreateExecutionCreatedExecutionWorkflowServicePrincipalId) MarshalJSO
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCreateExecutionCreatedExecutionWorkflowServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCreateExecutionCreatedExecutionWorkflowServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18923,6 +18972,9 @@ func (o *OptCreateExecutionReq) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCreateExecutionReq) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18930,6 +18982,10 @@ func (s OptCreateExecutionReq) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCreateExecutionReq) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCreateExecutionReq{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18956,6 +19012,9 @@ func (o *OptCreateWorkflowCreatedWorkflowConcurrencyMode) Decode(d *jx.Decoder) 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCreateWorkflowCreatedWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18963,6 +19022,10 @@ func (s OptCreateWorkflowCreatedWorkflowConcurrencyMode) MarshalJSON() ([]byte, 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCreateWorkflowCreatedWorkflowConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCreateWorkflowCreatedWorkflowConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -18989,6 +19052,9 @@ func (o *OptCreateWorkflowCreatedWorkflowServicePrincipalId) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCreateWorkflowCreatedWorkflowServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -18996,6 +19062,10 @@ func (s OptCreateWorkflowCreatedWorkflowServicePrincipalId) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCreateWorkflowCreatedWorkflowServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCreateWorkflowCreatedWorkflowServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19022,6 +19092,9 @@ func (o *OptCreateWorkflowReqConcurrencyMode) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCreateWorkflowReqConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19029,6 +19102,10 @@ func (s OptCreateWorkflowReqConcurrencyMode) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCreateWorkflowReqConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCreateWorkflowReqConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19055,6 +19132,9 @@ func (o *OptCreateWorkflowReqServicePrincipalId) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptCreateWorkflowReqServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19062,6 +19142,10 @@ func (s OptCreateWorkflowReqServicePrincipalId) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptCreateWorkflowReqServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptCreateWorkflowReqServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19090,6 +19174,9 @@ func (o *OptDateTime) Decode(d *jx.Decoder, format func(*jx.Decoder) (time.Time,
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptDateTime) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e, json.EncodeDateTime)
 	return e.Bytes(), nil
@@ -19097,6 +19184,10 @@ func (s OptDateTime) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptDateTime) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptDateTime{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d, json.DecodeDateTime)
 }
@@ -19125,6 +19216,9 @@ func (o *OptInt) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptInt) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19132,6 +19226,10 @@ func (s OptInt) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptInt) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptInt{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19158,6 +19256,9 @@ func (o *OptListExecutionsOKExecutionsItemWorkflowConcurrencyMode) Decode(d *jx.
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptListExecutionsOKExecutionsItemWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19165,6 +19266,10 @@ func (s OptListExecutionsOKExecutionsItemWorkflowConcurrencyMode) MarshalJSON() 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptListExecutionsOKExecutionsItemWorkflowConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptListExecutionsOKExecutionsItemWorkflowConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19191,6 +19296,9 @@ func (o *OptListExecutionsOKExecutionsItemWorkflowServicePrincipalId) Decode(d *
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptListExecutionsOKExecutionsItemWorkflowServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19198,6 +19306,10 @@ func (s OptListExecutionsOKExecutionsItemWorkflowServicePrincipalId) MarshalJSON
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptListExecutionsOKExecutionsItemWorkflowServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptListExecutionsOKExecutionsItemWorkflowServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19224,6 +19336,9 @@ func (o *OptListWorkflowsOKWorkflowsItemConcurrencyMode) Decode(d *jx.Decoder) e
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptListWorkflowsOKWorkflowsItemConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19231,6 +19346,10 @@ func (s OptListWorkflowsOKWorkflowsItemConcurrencyMode) MarshalJSON() ([]byte, e
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptListWorkflowsOKWorkflowsItemConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptListWorkflowsOKWorkflowsItemConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19257,6 +19376,9 @@ func (o *OptListWorkflowsOKWorkflowsItemServicePrincipalId) Decode(d *jx.Decoder
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptListWorkflowsOKWorkflowsItemServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19264,6 +19386,10 @@ func (s OptListWorkflowsOKWorkflowsItemServicePrincipalId) MarshalJSON() ([]byte
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptListWorkflowsOKWorkflowsItemServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptListWorkflowsOKWorkflowsItemServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19306,6 +19432,9 @@ func (o *OptNilReadSubscriptionOKCurrentPlan) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptNilReadSubscriptionOKCurrentPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19339,6 +19468,9 @@ func (o *OptPatchWorkflowOKWorkflowConcurrencyMode) Decode(d *jx.Decoder) error 
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptPatchWorkflowOKWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19346,6 +19478,10 @@ func (s OptPatchWorkflowOKWorkflowConcurrencyMode) MarshalJSON() ([]byte, error)
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptPatchWorkflowOKWorkflowConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptPatchWorkflowOKWorkflowConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19372,6 +19508,9 @@ func (o *OptPatchWorkflowOKWorkflowServicePrincipalId) Decode(d *jx.Decoder) err
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptPatchWorkflowOKWorkflowServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19379,6 +19518,10 @@ func (s OptPatchWorkflowOKWorkflowServicePrincipalId) MarshalJSON() ([]byte, err
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptPatchWorkflowOKWorkflowServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptPatchWorkflowOKWorkflowServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19405,6 +19548,9 @@ func (o *OptPatchWorkflowReqConcurrencyMode) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptPatchWorkflowReqConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19412,6 +19558,10 @@ func (s OptPatchWorkflowReqConcurrencyMode) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptPatchWorkflowReqConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptPatchWorkflowReqConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19438,6 +19588,9 @@ func (o *OptReadExecutionOKExecutionWorkflowConcurrencyMode) Decode(d *jx.Decode
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptReadExecutionOKExecutionWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19445,6 +19598,10 @@ func (s OptReadExecutionOKExecutionWorkflowConcurrencyMode) MarshalJSON() ([]byt
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptReadExecutionOKExecutionWorkflowConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptReadExecutionOKExecutionWorkflowConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19471,6 +19628,9 @@ func (o *OptReadExecutionOKExecutionWorkflowServicePrincipalId) Decode(d *jx.Dec
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptReadExecutionOKExecutionWorkflowServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19478,6 +19638,10 @@ func (s OptReadExecutionOKExecutionWorkflowServicePrincipalId) MarshalJSON() ([]
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptReadExecutionOKExecutionWorkflowServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptReadExecutionOKExecutionWorkflowServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19504,6 +19668,9 @@ func (o *OptReadSubscriptionOKMonthAppliedPlan) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptReadSubscriptionOKMonthAppliedPlan) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19511,6 +19678,10 @@ func (s OptReadSubscriptionOKMonthAppliedPlan) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptReadSubscriptionOKMonthAppliedPlan) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptReadSubscriptionOKMonthAppliedPlan{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19537,6 +19708,9 @@ func (o *OptReadWorkflowOKWorkflowConcurrencyMode) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptReadWorkflowOKWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19544,6 +19718,10 @@ func (s OptReadWorkflowOKWorkflowConcurrencyMode) MarshalJSON() ([]byte, error) 
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptReadWorkflowOKWorkflowConcurrencyMode) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptReadWorkflowOKWorkflowConcurrencyMode{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19570,6 +19748,9 @@ func (o *OptReadWorkflowOKWorkflowServicePrincipalId) Decode(d *jx.Decoder) erro
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptReadWorkflowOKWorkflowServicePrincipalId) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19577,6 +19758,10 @@ func (s OptReadWorkflowOKWorkflowServicePrincipalId) MarshalJSON() ([]byte, erro
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptReadWorkflowOKWorkflowServicePrincipalId) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptReadWorkflowOKWorkflowServicePrincipalId{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -19605,6 +19790,9 @@ func (o *OptString) Decode(d *jx.Decoder) error {
 
 // MarshalJSON implements stdjson.Marshaler.
 func (s OptString) MarshalJSON() ([]byte, error) {
+	if !s.Set {
+		return []byte("null"), nil
+	}
 	e := jx.Encoder{}
 	s.Encode(&e)
 	return e.Bytes(), nil
@@ -19612,6 +19800,10 @@ func (s OptString) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *OptString) UnmarshalJSON(data []byte) error {
+	if string(data) == "null" {
+		*s = OptString{}
+		return nil
+	}
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

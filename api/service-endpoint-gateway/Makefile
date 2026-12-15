@@ -9,7 +9,11 @@ SACLOUD_SDK_GO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../..)
 include $(SACLOUD_SDK_GO_ROOT)/makefiles/go/common.mk
 #====================
 
-default: $(DEFAULT_GOALS)
+default: gen $(DEFAULT_GOALS)
 tools: dev-tools
-ogen:
-	go tool ogen -package v1 -target apis/v1 -clean -config ogen-config.yaml ./openapi/openapi.json
+
+apis/v1/oas_schemas_gen.go: ogen-config.yaml openapi/openapi.json
+	$(GO) tool ogen -clean -v -package v1 -target apis/v1 -config $(^)
+
+.PHONY: gen
+gen: apis/v1/oas_schemas_gen.go

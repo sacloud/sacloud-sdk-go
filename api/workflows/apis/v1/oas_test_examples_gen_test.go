@@ -33,7 +33,7 @@ func TestCancelExecutionAccepted_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Execution\":{\"Args\":\"sampleString\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Error\":\"sampleString\",\"ExecutionId\":\"sampleString\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"Name\":\"sampleString\",\"Result\":\"sampleString\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"Status\":\"Queued\",\"StepCount\":0,\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"Workflow\":{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Execution\":{\"ExecutionId\":\"sampleString\",\"Name\":\"sampleString\",\"Workflow\":{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"},\"Status\":\"Queued\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"Args\":\"sampleString\",\"StepCount\":0,\"Result\":\"sampleString\",\"Error\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -146,7 +146,7 @@ func TestCancelExecutionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -187,7 +187,7 @@ func TestCancelExecutionConflict_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"sampleString\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"sampleString\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -228,7 +228,7 @@ func TestCancelExecutionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -269,7 +269,7 @@ func TestCancelExecutionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -310,7 +310,7 @@ func TestCancelExecutionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -351,7 +351,7 @@ func TestCancelExecutionOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Execution\":{\"Args\":\"sampleString\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Error\":\"sampleString\",\"ExecutionId\":\"sampleString\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"Name\":\"sampleString\",\"Result\":\"sampleString\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"Status\":\"Queued\",\"StepCount\":0,\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"Workflow\":{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Execution\":{\"ExecutionId\":\"sampleString\",\"Name\":\"sampleString\",\"Workflow\":{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"},\"Status\":\"Queued\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"Args\":\"sampleString\",\"StepCount\":0,\"Result\":\"sampleString\",\"Error\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -464,7 +464,7 @@ func TestCancelExecutionPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -505,7 +505,7 @@ func TestCancelExecutionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -546,7 +546,7 @@ func TestCreateExecutionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -587,7 +587,7 @@ func TestCreateExecutionConflict_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"sampleString\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"sampleString\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -628,7 +628,7 @@ func TestCreateExecutionCreated_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Execution\":{\"Args\":\"sampleString\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Error\":\"sampleString\",\"ExecutionId\":\"sampleString\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"Name\":\"sampleString\",\"Result\":\"sampleString\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"Status\":\"Queued\",\"StepCount\":0,\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"Workflow\":{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Execution\":{\"ExecutionId\":\"sampleString\",\"Name\":\"sampleString\",\"Workflow\":{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"},\"Status\":\"Queued\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"Args\":\"sampleString\",\"StepCount\":0,\"Result\":\"sampleString\",\"Error\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -741,7 +741,7 @@ func TestCreateExecutionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -782,7 +782,7 @@ func TestCreateExecutionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -823,7 +823,7 @@ func TestCreateExecutionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -864,7 +864,7 @@ func TestCreateExecutionPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -905,7 +905,7 @@ func TestCreateExecutionReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Args\":\"sampleString\",\"Name\":\"sampleString\",\"RevisionAlias\":\"sampleString\",\"RevisionId\":123}"},
+		{Input: "{\"RevisionId\":123,\"RevisionAlias\":\"sampleString\",\"Args\":\"sampleString\",\"Name\":\"sampleString\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -946,7 +946,7 @@ func TestCreateExecutionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -987,7 +987,7 @@ func TestCreateRevisionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1028,7 +1028,7 @@ func TestCreateRevisionConflict_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"sampleString\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"sampleString\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1069,7 +1069,7 @@ func TestCreateRevisionCreated_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Revision\":{\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"RevisionAlias\":\"sampleString\",\"RevisionId\":123,\"Runbook\":\"sampleString\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"WorkflowId\":\"sampleString\"},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Revision\":{\"RevisionId\":123,\"WorkflowId\":\"sampleString\",\"RevisionAlias\":\"sampleString\",\"Runbook\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1122,7 +1122,7 @@ func TestCreateRevisionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1163,7 +1163,7 @@ func TestCreateRevisionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1204,7 +1204,7 @@ func TestCreateRevisionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1245,7 +1245,7 @@ func TestCreateRevisionPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1286,7 +1286,7 @@ func TestCreateRevisionReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"RevisionAlias\":\"sampleString\",\"Runbook\":\"sampleString\"}"},
+		{Input: "{\"Runbook\":\"sampleString\",\"RevisionAlias\":\"sampleString\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1327,7 +1327,7 @@ func TestCreateRevisionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1368,7 +1368,7 @@ func TestCreateSubscriptionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1409,7 +1409,7 @@ func TestCreateSubscriptionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1450,7 +1450,7 @@ func TestCreateSubscriptionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1491,7 +1491,7 @@ func TestCreateSubscriptionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1573,7 +1573,7 @@ func TestCreateSubscriptionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1614,7 +1614,7 @@ func TestCreateWorkflowBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1655,7 +1655,7 @@ func TestCreateWorkflowCreated_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Workflow\":{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Workflow\":{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1744,7 +1744,7 @@ func TestCreateWorkflowForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1785,7 +1785,7 @@ func TestCreateWorkflowInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1826,7 +1826,7 @@ func TestCreateWorkflowNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1867,7 +1867,7 @@ func TestCreateWorkflowPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1908,7 +1908,7 @@ func TestCreateWorkflowReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"ConcurrencyMode\":\"parallel\",\"Description\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"RevisionAlias\":\"sampleString\",\"Runbook\":\"sampleString\",\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}]}"},
+		{Input: "{\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Runbook\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"RevisionAlias\":\"sampleString\",\"ServicePrincipalId\":\"sampleString\",\"ConcurrencyMode\":\"parallel\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1985,7 +1985,7 @@ func TestCreateWorkflowUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2026,7 +2026,7 @@ func TestDeleteExecutionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2067,7 +2067,7 @@ func TestDeleteExecutionConflict_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"sampleString\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"sampleString\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2108,7 +2108,7 @@ func TestDeleteExecutionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2149,7 +2149,7 @@ func TestDeleteExecutionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2190,7 +2190,7 @@ func TestDeleteExecutionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2272,7 +2272,7 @@ func TestDeleteExecutionPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2313,7 +2313,7 @@ func TestDeleteExecutionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2354,7 +2354,7 @@ func TestDeleteRevisionAliasBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2395,7 +2395,7 @@ func TestDeleteRevisionAliasForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2436,7 +2436,7 @@ func TestDeleteRevisionAliasInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2477,7 +2477,7 @@ func TestDeleteRevisionAliasNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2518,7 +2518,7 @@ func TestDeleteRevisionAliasOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Revision\":{\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"RevisionAlias\":\"sampleString\",\"RevisionId\":123,\"Runbook\":\"sampleString\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"WorkflowId\":\"sampleString\"},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Revision\":{\"RevisionId\":123,\"WorkflowId\":\"sampleString\",\"RevisionAlias\":\"sampleString\",\"Runbook\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2571,7 +2571,7 @@ func TestDeleteRevisionAliasPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2612,7 +2612,7 @@ func TestDeleteRevisionAliasUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2653,7 +2653,7 @@ func TestDeleteSubscriptionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2694,7 +2694,7 @@ func TestDeleteSubscriptionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2735,7 +2735,7 @@ func TestDeleteSubscriptionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2776,7 +2776,7 @@ func TestDeleteSubscriptionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2817,7 +2817,7 @@ func TestDeleteSubscriptionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2858,7 +2858,7 @@ func TestDeleteWorkflowBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2899,7 +2899,7 @@ func TestDeleteWorkflowConflict_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"sampleString\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"sampleString\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2940,7 +2940,7 @@ func TestDeleteWorkflowForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2981,7 +2981,7 @@ func TestDeleteWorkflowInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3022,7 +3022,7 @@ func TestDeleteWorkflowNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3104,7 +3104,7 @@ func TestDeleteWorkflowPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3145,7 +3145,7 @@ func TestDeleteWorkflowUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3186,7 +3186,7 @@ func TestListExecutionHistoriesBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3227,7 +3227,7 @@ func TestListExecutionHistoriesForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3268,7 +3268,7 @@ func TestListExecutionHistoriesInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3309,7 +3309,7 @@ func TestListExecutionHistoriesNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3350,7 +3350,7 @@ func TestListExecutionHistoriesOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Count\":0,\"From\":0,\"Histories\":[{\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"JobId\":\"sampleString\",\"Meta\":\"sampleString\",\"StackTrace\":\"sampleString\",\"ThreadId\":\"sampleString\",\"Type\":\"workflowWillStart\",\"Variables\":\"sampleString\",\"WorkflowExecutionId\":\"sampleString\"}],\"Total\":0,\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Total\":0,\"From\":0,\"Count\":0,\"Histories\":[{\"WorkflowExecutionId\":\"sampleString\",\"JobId\":\"sampleString\",\"ThreadId\":\"sampleString\",\"Type\":\"workflowWillStart\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Meta\":\"sampleString\",\"StackTrace\":\"sampleString\",\"Variables\":\"sampleString\"}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3415,7 +3415,7 @@ func TestListExecutionHistoriesPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3456,7 +3456,7 @@ func TestListExecutionHistoriesUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3497,7 +3497,7 @@ func TestListExecutionsBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3538,7 +3538,7 @@ func TestListExecutionsForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3579,7 +3579,7 @@ func TestListExecutionsInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3620,7 +3620,7 @@ func TestListExecutionsNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3661,7 +3661,7 @@ func TestListExecutionsOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Count\":0,\"Executions\":[{\"Args\":\"sampleString\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Error\":\"sampleString\",\"ExecutionId\":\"sampleString\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"Name\":\"sampleString\",\"Result\":\"sampleString\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"Status\":\"Queued\",\"StepCount\":0,\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"Workflow\":{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}}],\"From\":0,\"Total\":0,\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Total\":0,\"From\":0,\"Count\":0,\"Executions\":[{\"ExecutionId\":\"sampleString\",\"Name\":\"sampleString\",\"Workflow\":{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"},\"Status\":\"Queued\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"Args\":\"sampleString\",\"StepCount\":0,\"Result\":\"sampleString\",\"Error\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\"}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3774,7 +3774,7 @@ func TestListExecutionsPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3815,7 +3815,7 @@ func TestListExecutionsUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3856,7 +3856,7 @@ func TestListPlansBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3897,7 +3897,7 @@ func TestListPlansForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3938,7 +3938,7 @@ func TestListPlansInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -3979,7 +3979,7 @@ func TestListPlansNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4020,7 +4020,7 @@ func TestListPlansOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Plans\":[{\"basePrice\":123,\"grade\":123,\"id\":123,\"includedSteps\":123,\"name\":\"sampleString\",\"overagePricePerUnit\":123,\"overageStepUnit\":123,\"serviceClassPath\":\"sampleString\"}],\"TaxRate\":10,\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Plans\":[{\"id\":123,\"name\":\"sampleString\",\"grade\":123,\"serviceClassPath\":\"sampleString\",\"basePrice\":123,\"includedSteps\":123,\"overageStepUnit\":123,\"overagePricePerUnit\":123}],\"TaxRate\":10}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4073,7 +4073,7 @@ func TestListPlansUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4114,7 +4114,7 @@ func TestListRevisionsBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4155,7 +4155,7 @@ func TestListRevisionsForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4196,7 +4196,7 @@ func TestListRevisionsInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4237,7 +4237,7 @@ func TestListRevisionsNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4278,7 +4278,7 @@ func TestListRevisionsOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Count\":0,\"From\":0,\"Revisions\":[{\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"RevisionAlias\":\"sampleString\",\"RevisionId\":123,\"Runbook\":\"sampleString\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"WorkflowId\":\"sampleString\"}],\"Total\":0,\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Total\":0,\"From\":0,\"Count\":0,\"Revisions\":[{\"RevisionId\":123,\"WorkflowId\":\"sampleString\",\"RevisionAlias\":\"sampleString\",\"Runbook\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4331,7 +4331,7 @@ func TestListRevisionsPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4372,7 +4372,7 @@ func TestListRevisionsUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4413,7 +4413,7 @@ func TestListSuggestionsBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4454,7 +4454,7 @@ func TestListSuggestionsForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4495,7 +4495,7 @@ func TestListSuggestionsInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4536,7 +4536,7 @@ func TestListSuggestionsNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4577,7 +4577,7 @@ func TestListSuggestionsOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Count\":0,\"From\":0,\"Suggests\":[{\"Count\":123,\"Name\":\"sampleString\"}],\"Total\":0,\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Total\":0,\"From\":0,\"Count\":0,\"Suggests\":[{\"Name\":\"sampleString\",\"Count\":123}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4630,7 +4630,7 @@ func TestListSuggestionsPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4671,7 +4671,7 @@ func TestListSuggestionsUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4712,7 +4712,7 @@ func TestListWorkflowsBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4753,7 +4753,7 @@ func TestListWorkflowsForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4794,7 +4794,7 @@ func TestListWorkflowsInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4835,7 +4835,7 @@ func TestListWorkflowsNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4876,7 +4876,7 @@ func TestListWorkflowsOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Count\":0,\"From\":0,\"Total\":0,\"Workflows\":[{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}],\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Total\":0,\"From\":0,\"Count\":0,\"Workflows\":[{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -4965,7 +4965,7 @@ func TestListWorkflowsPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5006,7 +5006,7 @@ func TestListWorkflowsUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5047,7 +5047,7 @@ func TestPatchWorkflowBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5088,7 +5088,7 @@ func TestPatchWorkflowForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5129,7 +5129,7 @@ func TestPatchWorkflowInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5170,7 +5170,7 @@ func TestPatchWorkflowNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5211,7 +5211,7 @@ func TestPatchWorkflowOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Workflow\":{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Workflow\":{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5300,7 +5300,7 @@ func TestPatchWorkflowPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5341,7 +5341,7 @@ func TestPatchWorkflowReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"ConcurrencyMode\":\"parallel\",\"Description\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"Tags\":[{\"Name\":\"sampleString\"}]}"},
+		{Input: "{\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ConcurrencyMode\":\"parallel\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5406,7 +5406,7 @@ func TestPatchWorkflowUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5447,7 +5447,7 @@ func TestReadExecutionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5488,7 +5488,7 @@ func TestReadExecutionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5529,7 +5529,7 @@ func TestReadExecutionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5570,7 +5570,7 @@ func TestReadExecutionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5611,7 +5611,7 @@ func TestReadExecutionOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Execution\":{\"Args\":\"sampleString\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Error\":\"sampleString\",\"ExecutionId\":\"sampleString\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"Name\":\"sampleString\",\"Result\":\"sampleString\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"Status\":\"Queued\",\"StepCount\":0,\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"Workflow\":{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Execution\":{\"ExecutionId\":\"sampleString\",\"Name\":\"sampleString\",\"Workflow\":{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"},\"Status\":\"Queued\",\"Revision\":123,\"RevisionAlias\":\"sampleString\",\"Args\":\"sampleString\",\"StepCount\":0,\"Result\":\"sampleString\",\"Error\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"RunAt\":\"2020-01-01T00:00:00Z\",\"FailedAt\":\"2020-01-01T00:00:00Z\",\"SucceededAt\":\"2020-01-01T00:00:00Z\",\"CancelRequestedAt\":\"2020-01-01T00:00:00Z\",\"CanceledAt\":\"2020-01-01T00:00:00Z\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5724,7 +5724,7 @@ func TestReadExecutionPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5765,7 +5765,7 @@ func TestReadExecutionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5806,7 +5806,7 @@ func TestReadRevisionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5847,7 +5847,7 @@ func TestReadRevisionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5888,7 +5888,7 @@ func TestReadRevisionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5929,7 +5929,7 @@ func TestReadRevisionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -5970,7 +5970,7 @@ func TestReadRevisionOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Revision\":{\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"RevisionAlias\":\"sampleString\",\"RevisionId\":123,\"Runbook\":\"sampleString\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"WorkflowId\":\"sampleString\"},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Revision\":{\"RevisionId\":123,\"WorkflowId\":\"sampleString\",\"RevisionAlias\":\"sampleString\",\"Runbook\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6023,7 +6023,7 @@ func TestReadRevisionPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6064,7 +6064,7 @@ func TestReadRevisionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6105,7 +6105,7 @@ func TestReadSubscriptionBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6146,7 +6146,7 @@ func TestReadSubscriptionForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6187,7 +6187,7 @@ func TestReadSubscriptionInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6228,7 +6228,7 @@ func TestReadSubscriptionNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6269,7 +6269,7 @@ func TestReadSubscriptionOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"CurrentPlan\":{\"accountId\":\"sampleString\",\"activateFrom\":\"2020-01-01T00:00:00Z\",\"activateUntil\":\"2020-01-01T00:00:00Z\",\"contractId\":\"sampleString\",\"createdAt\":\"2020-01-01T00:00:00Z\",\"id\":\"sampleString\",\"planId\":123,\"planName\":\"sampleString\",\"updatedAt\":\"2020-01-01T00:00:00Z\"},\"MonthAppliedPlan\":{\"accountId\":\"sampleString\",\"activateFrom\":\"2020-01-01T00:00:00Z\",\"activateUntil\":\"2020-01-01T00:00:00Z\",\"basePrice\":123,\"contractId\":\"sampleString\",\"createdAt\":\"2020-01-01T00:00:00Z\",\"id\":\"sampleString\",\"includedSteps\":123,\"overagePricePerUnit\":123,\"overageStepUnit\":123,\"planGrade\":123,\"planId\":123,\"planName\":\"sampleString\",\"updatedAt\":\"2020-01-01T00:00:00Z\"},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"CurrentPlan\":{\"id\":\"sampleString\",\"accountId\":\"sampleString\",\"contractId\":\"sampleString\",\"planId\":123,\"activateFrom\":\"2020-01-01T00:00:00Z\",\"activateUntil\":\"2020-01-01T00:00:00Z\",\"createdAt\":\"2020-01-01T00:00:00Z\",\"updatedAt\":\"2020-01-01T00:00:00Z\",\"planName\":\"sampleString\"},\"MonthAppliedPlan\":{\"id\":\"sampleString\",\"accountId\":\"sampleString\",\"contractId\":\"sampleString\",\"planId\":123,\"activateFrom\":\"2020-01-01T00:00:00Z\",\"activateUntil\":\"2020-01-01T00:00:00Z\",\"createdAt\":\"2020-01-01T00:00:00Z\",\"updatedAt\":\"2020-01-01T00:00:00Z\",\"planName\":\"sampleString\",\"planGrade\":123,\"basePrice\":123,\"includedSteps\":123,\"overageStepUnit\":123,\"overagePricePerUnit\":123}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6334,7 +6334,7 @@ func TestReadSubscriptionUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6375,7 +6375,7 @@ func TestReadWorkflowBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6416,7 +6416,7 @@ func TestReadWorkflowForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6457,7 +6457,7 @@ func TestReadWorkflowInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6498,7 +6498,7 @@ func TestReadWorkflowNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6539,7 +6539,7 @@ func TestReadWorkflowOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Workflow\":{\"ConcurrencyMode\":\"parallel\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"Description\":\"sampleString\",\"Id\":\"sampleString\",\"Logging\":true,\"Name\":\"sampleString\",\"Publish\":true,\"ServicePrincipalId\":\"sampleString\",\"Tags\":[{\"Name\":\"sampleString\"}],\"UpdatedAt\":\"2020-01-01T00:00:00Z\"},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Workflow\":{\"Id\":\"sampleString\",\"Name\":\"sampleString\",\"Description\":\"sampleString\",\"Publish\":true,\"Logging\":true,\"Tags\":[{\"Name\":\"sampleString\"}],\"ServicePrincipalId\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"ConcurrencyMode\":\"parallel\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6628,7 +6628,7 @@ func TestReadWorkflowPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6669,7 +6669,7 @@ func TestReadWorkflowUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6710,7 +6710,7 @@ func TestUpdateRevisionAliasBadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Bad Request\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Bad Request\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6751,7 +6751,7 @@ func TestUpdateRevisionAliasConflict_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"sampleString\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"sampleString\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6792,7 +6792,7 @@ func TestUpdateRevisionAliasForbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Forbidden\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Forbidden\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6833,7 +6833,7 @@ func TestUpdateRevisionAliasInternalServerError_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Internal Server Error\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Internal Server Error\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6874,7 +6874,7 @@ func TestUpdateRevisionAliasNotFound_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Not Found\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Not Found\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6915,7 +6915,7 @@ func TestUpdateRevisionAliasOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Revision\":{\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"RevisionAlias\":\"sampleString\",\"RevisionId\":123,\"Runbook\":\"sampleString\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\",\"WorkflowId\":\"sampleString\"},\"is_ok\":true}"},
+		{Input: "{\"is_ok\":true,\"Revision\":{\"RevisionId\":123,\"WorkflowId\":\"sampleString\",\"RevisionAlias\":\"sampleString\",\"Runbook\":\"sampleString\",\"CreatedAt\":\"2020-01-01T00:00:00Z\",\"UpdatedAt\":\"2020-01-01T00:00:00Z\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -6968,7 +6968,7 @@ func TestUpdateRevisionAliasPaymentRequired_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Payment Required\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Payment Required\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -7050,7 +7050,7 @@ func TestUpdateRevisionAliasUnauthorized_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"Message\":\"Unauthorized\",\"is_ok\":false}"},
+		{Input: "{\"is_ok\":false,\"Message\":\"Unauthorized\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {

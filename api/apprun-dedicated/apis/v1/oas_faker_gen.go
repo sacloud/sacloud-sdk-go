@@ -3,6 +3,8 @@
 package v1
 
 import (
+	"time"
+
 	"github.com/google/uuid"
 )
 
@@ -49,7 +51,7 @@ func (s *ApplicationCurrentContainer) SetFake() {
 func (s *ApplicationCurrentContainers) SetFake() {
 	{
 		{
-			s.CollectedAtSec = int(0)
+			s.CollectedAtSec = time.Now()
 		}
 	}
 	{
@@ -166,7 +168,7 @@ func (s *ApplicationVersionSummary) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 }
@@ -1126,7 +1128,7 @@ func (s *LoadBalancerNode) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 }
@@ -1460,7 +1462,7 @@ func (s *ReadApplicationVersion) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 	{
@@ -1668,22 +1670,22 @@ func (s *ReadCertificate) SetFake() {
 	}
 	{
 		{
-			s.NotBeforeSec = int(0)
+			s.NotBeforeSec = time.Now()
 		}
 	}
 	{
 		{
-			s.NotAfterSec = int(0)
+			s.NotAfterSec = time.Now()
 		}
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 	{
 		{
-			s.Updated = int(0)
+			s.Updated = time.Now()
 		}
 	}
 }
@@ -1711,7 +1713,7 @@ func (s *ReadCluster) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 	{
@@ -1791,7 +1793,7 @@ func (s *ReadClusterSummary) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 }
@@ -1855,7 +1857,7 @@ func (s *ReadLoadBalancer) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 	{
@@ -1926,7 +1928,7 @@ func (s *ReadLoadBalancerSummary) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 	{
@@ -2073,7 +2075,7 @@ func (s *WorkerNode) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 	{
@@ -2192,7 +2194,7 @@ func (s *WorkerNodeRunningContainer) SetFake() {
 	}
 	{
 		{
-			s.StartedAt = int(0)
+			s.StartedAt = time.Now()
 		}
 	}
 	{
@@ -2253,7 +2255,7 @@ func (s *WorkerNodeSummary) SetFake() {
 	}
 	{
 		{
-			s.Created = int(0)
+			s.Created = time.Now()
 		}
 	}
 	{

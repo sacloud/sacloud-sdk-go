@@ -26,19 +26,23 @@ func NewEvaluationRulesOp(client *v1.Client) EvaluationRulesAPI {
 }
 
 func (op *evaluationRuleOp) List(ctx context.Context, params v1.ListEvaluationRulesParams) (*v1.ListEvaluationRulesOK, error) {
+	if params.Accept == nil {
+		params.Accept = acceptHeader
+	}
+
 	return errorFromDecodedResponse[v1.ListEvaluationRulesOK]("EvaluationRules.List", func() (any, error) { return op.client.ListEvaluationRules(ctx, params) })
 }
 
 func (op *evaluationRuleOp) Read(ctx context.Context, id string) (*v1.EvaluationRule, error) {
-	return errorFromDecodedResponse[v1.EvaluationRule]("EvaluationRules.Read", func() (any, error) {
-		return op.client.ReadEvaluationRule(ctx, v1.ReadEvaluationRuleParams{EvaluationRuleId: v1.EvaluationRuleID(id)})
-	})
+	var params = v1.ReadEvaluationRuleParams{Accept: acceptHeader, EvaluationRuleId: v1.EvaluationRuleID(id)}
+
+	return errorFromDecodedResponse[v1.EvaluationRule]("EvaluationRules.Read", func() (any, error) { return op.client.ReadEvaluationRule(ctx, params) })
 }
 
 func (op *evaluationRuleOp) Update(ctx context.Context, id string, req *v1.EvaluationRuleInput) (*v1.EvaluationRule, error) {
-	return errorFromDecodedResponse[v1.EvaluationRule]("EvaluationRules.Update", func() (any, error) {
-		return op.client.UpdateEvaluationRule(ctx, req, v1.UpdateEvaluationRuleParams{EvaluationRuleId: v1.EvaluationRuleID(id)})
-	})
+	var params = v1.UpdateEvaluationRuleParams{Accept: acceptHeader, EvaluationRuleId: v1.EvaluationRuleID(id)}
+
+	return errorFromDecodedResponse[v1.EvaluationRule]("EvaluationRules.Update", func() (any, error) { return op.client.UpdateEvaluationRule(ctx, req, params) })
 }
 
 type EvaluationRuleInputParams struct {

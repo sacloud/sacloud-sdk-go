@@ -59,7 +59,7 @@ an HTML error page or an unexpected unrelated API.
 
 1. Treat the package `Makefile` as the authoritative generation command.
    Most generated API packages use `go tool ogen` and keep its configuration in
-   `ogen-config.yaml` or `ogen-config.yml`.
+   `ogen-config.yaml`.
 2. Run the package's generation target from the repository root:
 
    ```bash

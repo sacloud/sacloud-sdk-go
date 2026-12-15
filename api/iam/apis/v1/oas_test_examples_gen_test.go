@@ -33,8 +33,8 @@ func TestAuthConditions_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"datetime_restriction\":{\"after\":\"2025-09-01T00:00:00+09:00\",\"before\":\"2025-10-01T00:00:00+09:00\"},\"ip_restriction\":{\"mode\":\"allow_all\"},\"require_two_factor_auth\":{\"enabled\":false}}"},
-		{Input: "{\"datetime_restriction\":{\"after\":\"2025-09-01T00:00:00+09:00\",\"before\":\"2025-10-01T00:00:00+09:00\"},\"ip_restriction\":{\"mode\":\"allow_list\",\"source_network\":[\"192.0.2.0/24\",\"198.51.100.0/24\",\"203.0.113.0/24\"]},\"require_two_factor_auth\":{\"enabled\":false}}"},
+		{Input: "{\"ip_restriction\":{\"mode\":\"allow_all\"},\"require_two_factor_auth\":{\"enabled\":false},\"datetime_restriction\":{\"after\":\"2025-09-01T00:00:00+09:00\",\"before\":\"2025-10-01T00:00:00+09:00\"}}"},
+		{Input: "{\"ip_restriction\":{\"mode\":\"allow_list\",\"source_network\":[\"192.0.2.0/24\",\"198.51.100.0/24\",\"203.0.113.0/24\"]},\"require_two_factor_auth\":{\"enabled\":false},\"datetime_restriction\":{\"after\":\"2025-09-01T00:00:00+09:00\",\"before\":\"2025-10-01T00:00:00+09:00\"}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -212,8 +212,8 @@ func TestCreateApiKeyReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"description\":\"シングルサーバコントロールパネル用\",\"iam_roles\":[\"viewer\",\"editor\"],\"name\":\"シングルサーバAPIキー\",\"project_id\":123456789123,\"server_resource_id\":\"111222333444\",\"zone_id\":\"is1a\"}"},
-		{Input: "{\"description\":\"通常のリソース操作用\",\"iam_roles\":[\"admin\"],\"name\":\"リソース操作APIキー\",\"project_id\":123456789123}"},
+		{Input: "{\"project_id\":123456789123,\"name\":\"シングルサーバAPIキー\",\"description\":\"シングルサーバコントロールパネル用\",\"server_resource_id\":\"111222333444\",\"iam_roles\":[\"viewer\",\"editor\"],\"zone_id\":\"is1a\"}"},
+		{Input: "{\"project_id\":123456789123,\"name\":\"リソース操作APIキー\",\"description\":\"通常のリソース操作用\",\"iam_roles\":[\"admin\"]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -314,8 +314,8 @@ func TestCreateSsoProfileReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"description\":\"SSOプロファイル1の説明\",\"idp_certificate\":\"\",\"idp_entity_id\":\"\",\"idp_login_url\":\"\",\"idp_logout_url\":\"\",\"name\":\"SSOプロファイル1\"}"},
-		{Input: "{\"description\":\"SSOプロファイル1の説明\",\"idp_certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIDqjCCApKgAwIBA\\u003csnip\\u003e\\n-----END CERTIFICATE-----\",\"idp_entity_id\":\"https://idp.example.com/ile2ephei7saeph6\",\"idp_login_url\":\"https://idp.example.com/ile2ephei7saeph6/sso/login\",\"idp_logout_url\":\"https://idp.example.com/ile2ephei7saeph6/sso/logout\",\"name\":\"SSOプロファイル1\"}"},
+		{Input: "{\"name\":\"SSOプロファイル1\",\"description\":\"SSOプロファイル1の説明\",\"idp_entity_id\":\"\",\"idp_login_url\":\"\",\"idp_logout_url\":\"\",\"idp_certificate\":\"\"}"},
+		{Input: "{\"name\":\"SSOプロファイル1\",\"description\":\"SSOプロファイル1の説明\",\"idp_entity_id\":\"https://idp.example.com/ile2ephei7saeph6\",\"idp_login_url\":\"https://idp.example.com/ile2ephei7saeph6/sso/login\",\"idp_logout_url\":\"https://idp.example.com/ile2ephei7saeph6/sso/logout\",\"idp_certificate\":\"-----BEGIN CERTIFICATE-----\\nMIIDqjCCApKgAwIBA<snip>\\n-----END CERTIFICATE-----\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -416,16 +416,16 @@ func TestHttp400BadRequest_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"detail\":\"Invalid input.\",\"errors\":{\"role\":[{\"code\":\"invalid\",\"message\":\"\\\"folder-admin\\\"はフォルダ階層以上にのみ付与可能です\"}]},\"status\":400,\"title\":\"invalid\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"Invalid input.\",\"errors\":{\"role\":[{\"code\":\"invalid\",\"message\":\"\\\"servicepolicy-admin\\\"は組織階層以上にのみ付与可能です\"}]},\"status\":400,\"title\":\"invalid\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"フォルダの登録数上限◯◯を超えています。\",\"errors\":{},\"status\":400,\"title\":\"folder_registration_limit_over\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"下の階層にフォルダまたはプロジェクトがあります。\",\"errors\":{},\"status\":400,\"title\":\"exist_dependency_folders_or_projects\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"同じ階層に同じ名前のフォルダを登録できません。\",\"errors\":{},\"status\":400,\"title\":\"duplicate_folder_names\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"同じ階層に同じ名前のフォルダを登録できません。\\nフォルダ名を変更してください。\\n\",\"errors\":{},\"status\":400,\"title\":\"duplicate_folder_names\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"同じ階層に同じ名前のプロジェクトを登録できません。\",\"errors\":{},\"status\":400,\"title\":\"duplicate_project_names\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"指定されたフォルダが見つかりません\",\"errors\":{},\"status\":400,\"title\":\"folder_not_found\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"指定されたプロジェクトが見つかりません。\",\"errors\":{},\"status\":400,\"title\":\"project_not_found\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"親フォルダが見つかりません。\",\"errors\":{},\"status\":400,\"title\":\"parant_not_found\",\"type\":\"about:blank\"}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"duplicate_folder_names\",\"detail\":\"同じ階層に同じ名前のフォルダを登録できません。\",\"errors\":{}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"duplicate_folder_names\",\"detail\":\"同じ階層に同じ名前のフォルダを登録できません。\\nフォルダ名を変更してください。\\n\",\"errors\":{}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"duplicate_project_names\",\"detail\":\"同じ階層に同じ名前のプロジェクトを登録できません。\",\"errors\":{}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"exist_dependency_folders_or_projects\",\"detail\":\"下の階層にフォルダまたはプロジェクトがあります。\",\"errors\":{}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"folder_not_found\",\"detail\":\"指定されたフォルダが見つかりません\",\"errors\":{}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"folder_registration_limit_over\",\"detail\":\"フォルダの登録数上限◯◯を超えています。\",\"errors\":{}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"invalid\",\"detail\":\"Invalid input.\",\"errors\":{\"role\":[{\"message\":\"\\\"folder-admin\\\"はフォルダ階層以上にのみ付与可能です\",\"code\":\"invalid\"}]}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"invalid\",\"detail\":\"Invalid input.\",\"errors\":{\"role\":[{\"message\":\"\\\"servicepolicy-admin\\\"は組織階層以上にのみ付与可能です\",\"code\":\"invalid\"}]}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"parant_not_found\",\"detail\":\"親フォルダが見つかりません。\",\"errors\":{}}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":400,\"title\":\"project_not_found\",\"detail\":\"指定されたプロジェクトが見つかりません。\",\"errors\":{}}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -466,7 +466,7 @@ func TestHttp400BadRequestErrors_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"key1\":[{\"code\":\"required\",\"message\":\"この項目は必須です。\"}],\"key2\":[{\"code\":\"invalid\",\"message\":\"有効な値ではありません。\"}],\"key3\":[{\"code\":\"min_length\",\"message\":\"この項目は少なくとも*文字以上にしてください。\"}],\"key4\":[{\"code\":\"max_length\",\"message\":\"この項目が*文字より長くならないようにしてください。\"}]}"},
+		{Input: "{\"key1\":[{\"message\":\"この項目は必須です。\",\"code\":\"required\"}],\"key2\":[{\"message\":\"有効な値ではありません。\",\"code\":\"invalid\"}],\"key3\":[{\"message\":\"この項目は少なくとも*文字以上にしてください。\",\"code\":\"min_length\"}],\"key4\":[{\"message\":\"この項目が*文字より長くならないようにしてください。\",\"code\":\"max_length\"}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -557,8 +557,8 @@ func TestHttp403Forbidden_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"detail\":\"このアクションを実行する権限がありません。\",\"status\":403,\"title\":\"permission_denied\",\"type\":\"about:blank\"}"},
-		{Input: "{\"detail\":\"要求された操作は許可されていません。サービスポリシーを違反しました。\\niam-disable-api-key-creationの内容を確認してください。\",\"status\":403,\"title\":\"permission_denied\",\"type\":\"about:blank\"}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":403,\"title\":\"permission_denied\",\"detail\":\"このアクションを実行する権限がありません。\"}"},
+		{Input: "{\"type\":\"about:blank\",\"status\":403,\"title\":\"permission_denied\",\"detail\":\"要求された操作は許可されていません。サービスポリシーを違反しました。\\niam-disable-api-key-creationの内容を確認してください。\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1024,8 +1024,8 @@ func TestProjectApiKey_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"access_token\":\"********\",\"created_at\":\"2024-05-01T14:30:00Z\",\"description\":\"シングルサーバコントロールパネル用\",\"iam_roles\":[\"viewer\",\"editor\",\"admin\"],\"id\":222333444555,\"name\":\"シングルサーバAPIキー\",\"project_id\":123456789123,\"server_resource_id\":\"321987654321\",\"updated_at\":\"2024-05-02T14:30:00Z\",\"zone_id\":\"is1a\"}"},
-		{Input: "{\"access_token\":\"********\",\"created_at\":\"2024-05-01T14:30:00Z\",\"description\":\"通常のリソース操作用\",\"iam_roles\":[\"viewer\",\"editor\",\"admin\"],\"id\":111222333444,\"name\":\"リソース操作APIキー\",\"project_id\":123456789123,\"server_resource_id\":null,\"updated_at\":\"2024-05-02T14:30:00Z\",\"zone_id\":null}"},
+		{Input: "{\"id\":111222333444,\"project_id\":123456789123,\"name\":\"リソース操作APIキー\",\"description\":\"通常のリソース操作用\",\"access_token\":\"********\",\"server_resource_id\":null,\"iam_roles\":[\"viewer\",\"editor\",\"admin\"],\"zone_id\":null,\"created_at\":\"2024-05-01T14:30:00Z\",\"updated_at\":\"2024-05-02T14:30:00Z\"}"},
+		{Input: "{\"id\":222333444555,\"project_id\":123456789123,\"name\":\"シングルサーバAPIキー\",\"description\":\"シングルサーバコントロールパネル用\",\"access_token\":\"********\",\"server_resource_id\":\"321987654321\",\"iam_roles\":[\"viewer\",\"editor\",\"admin\"],\"zone_id\":\"is1a\",\"created_at\":\"2024-05-01T14:30:00Z\",\"updated_at\":\"2024-05-02T14:30:00Z\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1143,7 +1143,7 @@ func TestReadFolderIamPolicyOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"bindings\":[{\"principals\":[{\"id\":111111111111,\"type\":\"user\"},{\"id\":1,\"type\":\"group\"},{\"id\":111111111111,\"type\":\"service-principal\"}],\"role\":{\"id\":\"admin\",\"type\":\"preset\"}}]}"},
+		{Input: "{\"bindings\":[{\"role\":{\"type\":\"preset\",\"id\":\"admin\"},\"principals\":[{\"type\":\"user\",\"id\":111111111111},{\"type\":\"group\",\"id\":1},{\"type\":\"service-principal\",\"id\":111111111111}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1184,7 +1184,7 @@ func TestReadOrganizationIamPolicyOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"bindings\":[{\"principals\":[{\"id\":111111111111,\"type\":\"user\"},{\"id\":1,\"type\":\"group\"},{\"id\":111111111111,\"type\":\"service-principal\"}],\"role\":{\"id\":\"admin\",\"type\":\"preset\"}}]}"},
+		{Input: "{\"bindings\":[{\"role\":{\"type\":\"preset\",\"id\":\"admin\"},\"principals\":[{\"type\":\"user\",\"id\":111111111111},{\"type\":\"group\",\"id\":1},{\"type\":\"service-principal\",\"id\":111111111111}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1225,7 +1225,7 @@ func TestReadOrganizationIdPolicyOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"bindings\":[{\"principals\":[{\"id\":111111111111,\"type\":\"user\"},{\"id\":1,\"type\":\"group\"},{\"id\":111111111111,\"type\":\"service-principal\"}],\"role\":{\"id\":\"identity-admin\",\"type\":\"preset\"}}]}"},
+		{Input: "{\"bindings\":[{\"role\":{\"type\":\"preset\",\"id\":\"identity-admin\"},\"principals\":[{\"type\":\"user\",\"id\":111111111111},{\"type\":\"group\",\"id\":1},{\"type\":\"service-principal\",\"id\":111111111111}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1266,14 +1266,14 @@ func TestReadOrganizationServicePolicyOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"rules\":[{\"code\":\"example.rule.code1\",\"dry_run_spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":true,\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]}}]},\"is_active\":false,\"is_dry_run\":false,\"name\":\"Example List Rule\",\"spec\":{\"contents\":[{\"allow_all\":true,\"deny_all\":true,\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]}}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.code1\",\"dry_run_spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":true,\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]}}]},\"is_active\":false,\"is_dry_run\":true,\"name\":\"Example List Rule\",\"spec\":{\"contents\":[{\"allow_all\":true,\"deny_all\":true,\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]}}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.code1\",\"dry_run_spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":true,\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]}}]},\"is_active\":true,\"is_dry_run\":false,\"name\":\"Example List Rule\",\"spec\":{\"contents\":[{\"allow_all\":true,\"deny_all\":true,\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]}}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.code1\",\"dry_run_spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":true,\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]}}]},\"is_active\":true,\"is_dry_run\":true,\"name\":\"Example List Rule\",\"spec\":{\"contents\":[{\"allow_all\":true,\"deny_all\":true,\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]}}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.code2\",\"dry_run_spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":false,\"is_dry_run\":false,\"name\":\"Example Bool Rule\",\"spec\":{\"contents\":[{\"enforce\":true}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.code2\",\"dry_run_spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":false,\"is_dry_run\":true,\"name\":\"Example Bool Rule\",\"spec\":{\"contents\":[{\"enforce\":true}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.code2\",\"dry_run_spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":true,\"is_dry_run\":false,\"name\":\"Example Bool Rule\",\"spec\":{\"contents\":[{\"enforce\":true}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.code2\",\"dry_run_spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":true,\"is_dry_run\":true,\"name\":\"Example Bool Rule\",\"spec\":{\"contents\":[{\"enforce\":true}]}}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.code1\",\"name\":\"Example List Rule\",\"spec\":{\"contents\":[{\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]},\"allow_all\":true,\"deny_all\":true}]},\"dry_run_spec\":{\"contents\":[{\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]},\"allow_all\":false,\"deny_all\":true}]},\"is_active\":false,\"is_dry_run\":false}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.code1\",\"name\":\"Example List Rule\",\"spec\":{\"contents\":[{\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]},\"allow_all\":true,\"deny_all\":true}]},\"dry_run_spec\":{\"contents\":[{\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]},\"allow_all\":false,\"deny_all\":true}]},\"is_active\":false,\"is_dry_run\":true}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.code1\",\"name\":\"Example List Rule\",\"spec\":{\"contents\":[{\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]},\"allow_all\":true,\"deny_all\":true}]},\"dry_run_spec\":{\"contents\":[{\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]},\"allow_all\":false,\"deny_all\":true}]},\"is_active\":true,\"is_dry_run\":false}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.code1\",\"name\":\"Example List Rule\",\"spec\":{\"contents\":[{\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]},\"allow_all\":true,\"deny_all\":true}]},\"dry_run_spec\":{\"contents\":[{\"values\":{\"allowed_values\":[\"example1\"],\"denied_values\":[\"example2\"]},\"allow_all\":false,\"deny_all\":true}]},\"is_active\":true,\"is_dry_run\":true}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.code2\",\"name\":\"Example Bool Rule\",\"spec\":{\"contents\":[{\"enforce\":true}]},\"dry_run_spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":false,\"is_dry_run\":false}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.code2\",\"name\":\"Example Bool Rule\",\"spec\":{\"contents\":[{\"enforce\":true}]},\"dry_run_spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":false,\"is_dry_run\":true}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.code2\",\"name\":\"Example Bool Rule\",\"spec\":{\"contents\":[{\"enforce\":true}]},\"dry_run_spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":true,\"is_dry_run\":false}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.code2\",\"name\":\"Example Bool Rule\",\"spec\":{\"contents\":[{\"enforce\":true}]},\"dry_run_spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":true,\"is_dry_run\":true}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1314,7 +1314,7 @@ func TestReadProjectIamPolicyOK_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"bindings\":[{\"principals\":[{\"id\":111111111111,\"type\":\"user\"},{\"id\":1,\"type\":\"group\"},{\"id\":111111111111,\"type\":\"service-principal\"}],\"role\":{\"id\":\"admin\",\"type\":\"preset\"}}]}"},
+		{Input: "{\"bindings\":[{\"role\":{\"type\":\"preset\",\"id\":\"admin\"},\"principals\":[{\"type\":\"user\",\"id\":111111111111},{\"type\":\"group\",\"id\":1},{\"type\":\"service-principal\",\"id\":111111111111}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1528,8 +1528,8 @@ func TestServicePrincipalKey_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"created_at\":\"2023-10-01T00:00:00Z\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"key_expires_at\":\"2024-10-01T00:00:00Z\",\"key_origin\":\"user\",\"kid\":\"1234567890abcdef1234567890abcdef12345678\",\"public_key\":\"BEGIN PUBLIC KEY\\\\n...\\\\nEND PUBLIC KEY\",\"status\":\"disabled\"}"},
-		{Input: "{\"created_at\":\"2023-10-01T00:00:00Z\",\"id\":\"00000000-0000-0000-0000-000000000000\",\"key_expires_at\":\"2024-10-01T00:00:00Z\",\"key_origin\":\"user\",\"kid\":\"1234567890abcdef1234567890abcdef12345678\",\"public_key\":\"BEGIN PUBLIC KEY\\\\n...\\\\nEND PUBLIC KEY\",\"status\":\"enabled\"}"},
+		{Input: "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"kid\":\"1234567890abcdef1234567890abcdef12345678\",\"status\":\"disabled\",\"key_origin\":\"user\",\"public_key\":\"BEGIN PUBLIC KEY\\\\n...\\\\nEND PUBLIC KEY\",\"created_at\":\"2023-10-01T00:00:00Z\",\"key_expires_at\":\"2024-10-01T00:00:00Z\"}"},
+		{Input: "{\"id\":\"00000000-0000-0000-0000-000000000000\",\"kid\":\"1234567890abcdef1234567890abcdef12345678\",\"status\":\"enabled\",\"key_origin\":\"user\",\"public_key\":\"BEGIN PUBLIC KEY\\\\n...\\\\nEND PUBLIC KEY\",\"created_at\":\"2023-10-01T00:00:00Z\",\"key_expires_at\":\"2024-10-01T00:00:00Z\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1676,8 +1676,8 @@ func TestUpdateApiKeyReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"description\":\"シングルサーバコントロールパネル用\",\"iam_roles\":[\"viewer\",\"editor\"],\"name\":\"シングルサーバAPIキー\",\"server_resource_id\":\"111222333444\",\"zone_id\":\"is1a\"}"},
-		{Input: "{\"description\":\"通常のリソース操作用\",\"iam_roles\":[\"admin\"],\"name\":\"リソース操作APIキー\"}"},
+		{Input: "{\"name\":\"シングルサーバAPIキー\",\"description\":\"シングルサーバコントロールパネル用\",\"server_resource_id\":\"111222333444\",\"iam_roles\":[\"viewer\",\"editor\"],\"zone_id\":\"is1a\"}"},
+		{Input: "{\"name\":\"リソース操作APIキー\",\"description\":\"通常のリソース操作用\",\"iam_roles\":[\"admin\"]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1730,7 +1730,7 @@ func TestUpdateFolderIamPolicyReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"bindings\":[{\"principals\":[{\"id\":111111111111,\"type\":\"user\"},{\"id\":1,\"type\":\"group\"},{\"id\":111111111111,\"type\":\"service-principal\"}],\"role\":{\"id\":\"admin\",\"type\":\"preset\"}}]}"},
+		{Input: "{\"bindings\":[{\"role\":{\"type\":\"preset\",\"id\":\"admin\"},\"principals\":[{\"type\":\"user\",\"id\":111111111111},{\"type\":\"group\",\"id\":1},{\"type\":\"service-principal\",\"id\":111111111111}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1831,7 +1831,7 @@ func TestUpdateOrganizationIamPolicyReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"bindings\":[{\"principals\":[{\"id\":111111111111,\"type\":\"user\"},{\"id\":1,\"type\":\"group\"},{\"id\":111111111111,\"type\":\"service-principal\"}],\"role\":{\"id\":\"admin\",\"type\":\"preset\"}}]}"},
+		{Input: "{\"bindings\":[{\"role\":{\"type\":\"preset\",\"id\":\"admin\"},\"principals\":[{\"type\":\"user\",\"id\":111111111111},{\"type\":\"group\",\"id\":1},{\"type\":\"service-principal\",\"id\":111111111111}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1884,7 +1884,7 @@ func TestUpdateOrganizationIdPolicyReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"bindings\":[{\"principals\":[{\"id\":111111111111,\"type\":\"user\"},{\"id\":1,\"type\":\"group\"},{\"id\":111111111111,\"type\":\"service-principal\"}],\"role\":{\"id\":\"identity-admin\",\"type\":\"preset\"}}]}"},
+		{Input: "{\"bindings\":[{\"role\":{\"type\":\"preset\",\"id\":\"identity-admin\"},\"principals\":[{\"type\":\"user\",\"id\":111111111111},{\"type\":\"group\",\"id\":1},{\"type\":\"service-principal\",\"id\":111111111111}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -1949,11 +1949,11 @@ func TestUpdateOrganizationServicePolicyReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"is_active\":true,\"is_dry_run\":false,\"spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":false,\"values\":{\"allowed_values\":[\"example1\",\"example2\"]}}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"is_active\":true,\"is_dry_run\":false,\"spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":false,\"values\":{\"denied_values\":[\"example1\",\"example2\"]}}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"is_active\":true,\"is_dry_run\":false,\"spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":true,\"values\":{}}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"is_active\":true,\"is_dry_run\":false,\"spec\":{\"contents\":[{\"allow_all\":true,\"deny_all\":false,\"values\":{\"allowed_values\":[\"example1\",\"example2\"]}}]}},{\"code\":\"example.rule.bool\",\"is_active\":false,\"is_dry_run\":false,\"spec\":{\"contents\":[{\"enforce\":true}]}}]}"},
-		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"is_active\":true,\"is_dry_run\":false,\"spec\":{\"contents\":[{\"allow_all\":true,\"deny_all\":false,\"values\":{}}]}}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":false,\"values\":{\"allowed_values\":[\"example1\",\"example2\"]}}]},\"is_active\":true,\"is_dry_run\":false}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":false,\"values\":{\"denied_values\":[\"example1\",\"example2\"]}}]},\"is_active\":true,\"is_dry_run\":false}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"spec\":{\"contents\":[{\"allow_all\":false,\"deny_all\":true,\"values\":{}}]},\"is_active\":true,\"is_dry_run\":false}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"spec\":{\"contents\":[{\"allow_all\":true,\"deny_all\":false,\"values\":{\"allowed_values\":[\"example1\",\"example2\"]}}]},\"is_active\":true,\"is_dry_run\":false},{\"code\":\"example.rule.bool\",\"spec\":{\"contents\":[{\"enforce\":true}]},\"is_active\":false,\"is_dry_run\":false}]}"},
+		{Input: "{\"rules\":[{\"code\":\"example.rule.list\",\"spec\":{\"contents\":[{\"allow_all\":true,\"deny_all\":false,\"values\":{}}]},\"is_active\":true,\"is_dry_run\":false}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2006,7 +2006,7 @@ func TestUpdateProjectIamPolicyReq_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"bindings\":[{\"principals\":[{\"id\":111111111111,\"type\":\"user\"},{\"id\":1,\"type\":\"group\"},{\"id\":111111111111,\"type\":\"service-principal\"}],\"role\":{\"id\":\"admin\",\"type\":\"preset\"}}]}"},
+		{Input: "{\"bindings\":[{\"role\":{\"type\":\"preset\",\"id\":\"admin\"},\"principals\":[{\"type\":\"user\",\"id\":111111111111},{\"type\":\"group\",\"id\":1},{\"type\":\"service-principal\",\"id\":111111111111}]}]}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {
@@ -2196,8 +2196,8 @@ func TestUserSecurityKey_Examples(t *testing.T) {
 	for i, tc := range []struct {
 		Input string
 	}{
-		{Input: "{\"aaguid\":\"00000000-0000-0000-0000-000000000000\",\"id\":1,\"last_used_at\":\"2025-08-27T11:00:00.123456+09:00\",\"name\":\"ユーザが設定した名前\",\"registered_at\":\"2025-08-27T10:00:00.123456+09:00\",\"sign_count\":1}"},
-		{Input: "{\"aaguid\":\"00000000-0000-0000-0000-000000000000\",\"id\":1,\"last_used_at\":null,\"name\":\"\",\"registered_at\":\"2025-08-27T10:00:00.123456+09:00\",\"sign_count\":0}"},
+		{Input: "{\"id\":1,\"name\":\"\",\"sign_count\":0,\"aaguid\":\"00000000-0000-0000-0000-000000000000\",\"registered_at\":\"2025-08-27T10:00:00.123456+09:00\",\"last_used_at\":null}"},
+		{Input: "{\"id\":1,\"name\":\"ユーザが設定した名前\",\"sign_count\":1,\"aaguid\":\"00000000-0000-0000-0000-000000000000\",\"registered_at\":\"2025-08-27T10:00:00.123456+09:00\",\"last_used_at\":\"2025-08-27T11:00:00.123456+09:00\"}"},
 	} {
 		tc := tc
 		t.Run(fmt.Sprintf("Test%d", i+1), func(t *testing.T) {

@@ -17,31 +17,22 @@
 #====================
 AUTHOR         ?= The sacloud/object-storage-api-go authors
 COPYRIGHT_YEAR ?= 2022-2026
+BIN            ?= object-storage-api-go
+GO_FILES       ?= $(shell find . -name '*.go')
 
 SACLOUD_SDK_GO_ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/../..)
 include $(SACLOUD_SDK_GO_ROOT)/makefiles/go/common.mk
+include $(SACLOUD_SDK_GO_ROOT)/makefiles/go/single.mk
 #====================
 
 default: gen $(DEFAULT_GOALS)
 tools: dev-tools
 
-.PHONY: tools
-tools: dev-tools
-	npm install -g @redocly/cli
-	go get -tool github.com/ogen-go/ogen/cmd/ogen@latest
+error_response_types_gen.go: error.go apis/v2/oas_schemas_gen.go gen/list_of_errors.go
+	$(GO) generate $(<)
 
-.PHONY: clean-all
-clean-all:
-	find . -type f -name "*_gen.go" -delete
-	rm -f apis/v2
+apis/v2/oas_schemas_gen.go: ogen-config.yaml openapi/openapi.json
+	$(GO) tool ogen -clean -v -package v1 -target apis/v2 -config $(^)
 
 .PHONY: gen
-gen: _gen fmt goimports set-license
-
-.PHONY: _gen
-_gen:
-	go tool ogen -package v1 -target apis/v2 -clean -config ogen-config.yaml openapi/openapi.json
-
-.PHONY: lint-def
-lint-def:
-	docker run --rm -v $$PWD:$$PWD -w $$PWD stoplight/spectral:latest lint -F warn openapi/openapi.yaml
+gen: error_response_types_gen.go
