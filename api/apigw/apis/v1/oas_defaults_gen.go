@@ -8,6 +8,73 @@ func (s *CorsConfig) setDefaults() {
 		val := int32(0)
 		s.MaxAge.SetTo(val)
 	}
+	{
+		var defaultVal0 []HTTPMethod
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("GET")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("POST")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("PUT")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("DELETE")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("PATCH")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("OPTIONS")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("HEAD")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("CONNECT")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("TRACE")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		s.AccessControlAllowMethods = defaultVal0
+	}
 }
 
 // setDefaults set default value of fields.
@@ -45,6 +112,73 @@ func (s *OidcDetail) setDefaults() {
 // setDefaults set default value of fields.
 func (s *Route) setDefaults() {
 	{
+		var defaultVal0 []HTTPMethod
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("GET")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("POST")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("PUT")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("DELETE")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("PATCH")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("OPTIONS")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("HEAD")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("CONNECT")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("TRACE")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		s.Methods = defaultVal0
+	}
+	{
 		val := RouteHttpsRedirectStatusCode(426)
 		s.HttpsRedirectStatusCode.SetTo(val)
 	}
@@ -72,6 +206,73 @@ func (s *Route) setDefaults() {
 
 // setDefaults set default value of fields.
 func (s *RouteDetail) setDefaults() {
+	{
+		var defaultVal0 []HTTPMethod
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("GET")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("POST")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("PUT")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("DELETE")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("PATCH")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("OPTIONS")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("HEAD")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("CONNECT")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		{
+			var defaultVal0Elem HTTPMethod
+
+			val := HTTPMethod("TRACE")
+			defaultVal0Elem = val
+			defaultVal0 = append(defaultVal0, defaultVal0Elem)
+		}
+		s.Methods = defaultVal0
+	}
 	{
 		val := RouteDetailHttpsRedirectStatusCode(426)
 		s.HttpsRedirectStatusCode.SetTo(val)

@@ -16,7 +16,6 @@ package apigw
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 
 	"github.com/google/uuid"
@@ -42,7 +41,7 @@ func NewUserOp(client *v1.Client) UserAPI {
 }
 
 func (op *userOp) List(ctx context.Context) ([]v1.User, error) {
-	res, err := errorFromDecodedResponse[v1.GetUsersOK]("User.List", func() (any, error) { return op.client.GetUsers(ctx) })
+	res, err := errorFromDecodedResponse[v1.ListUsersOK]("User.List", func() (any, error) { return op.client.ListUsers(ctx) })
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +50,7 @@ func (op *userOp) List(ctx context.Context) ([]v1.User, error) {
 }
 
 func (op *userOp) Create(ctx context.Context, request *v1.UserDetail) (*v1.UserDetail, error) {
-	res, err := errorFromDecodedResponse[v1.AddUserCreated]("User.Create", func() (any, error) { return op.client.AddUser(ctx, request) })
+	res, err := errorFromDecodedResponse[v1.CreateUserCreated]("User.Create", func() (any, error) { return op.client.CreateUser(ctx, request) })
 	if err != nil {
 		return nil, err
 	}
@@ -65,7 +64,7 @@ func (op *userOp) Create(ctx context.Context, request *v1.UserDetail) (*v1.UserD
 }
 
 func (op *userOp) Read(ctx context.Context, id uuid.UUID) (*v1.UserDetail, error) {
-	res, err := errorFromDecodedResponse[v1.GetUserOK]("User.Read", func() (any, error) { return op.client.GetUser(ctx, v1.GetUserParams{UserId: id}) })
+	res, err := errorFromDecodedResponse[v1.ReadUserOK]("User.Read", func() (any, error) { return op.client.ReadUser(ctx, v1.ReadUserParams{UserId: id}) })
 	if err != nil {
 		return nil, err
 	}
@@ -109,7 +108,7 @@ func NewUserExtraOp(client *v1.Client, userId uuid.UUID) UserExtraAPI {
 }
 
 func (op *userExtraOp) ListGroup(ctx context.Context) ([]v1.UserGroupDetail, error) {
-	res, err := errorFromDecodedResponse[v1.GetUserGroupOK]("UserExtra.ListGroup", func() (any, error) { return op.client.GetUserGroup(ctx, v1.GetUserGroupParams{UserId: op.userId}) })
+	res, err := errorFromDecodedResponse[v1.ListUserGroupsOK]("UserExtra.ListGroup", func() (any, error) { return op.client.ListUserGroups(ctx, v1.ListUserGroupsParams{UserId: op.userId}) })
 	if err != nil {
 		return nil, err
 	}
@@ -118,26 +117,30 @@ func (op *userExtraOp) ListGroup(ctx context.Context) ([]v1.UserGroupDetail, err
 }
 
 func (op *userExtraOp) UpdateGroup(ctx context.Context, groupIdOrName string, isAssigned bool) error {
-	var req []byte
+	var req []v1.UserGroupDetailUpdate
 	idOrName, err := uuid.Parse(groupIdOrName)
 	if err != nil {
-		temp := []struct {
-			IsAssigned bool   `json:"isAssigned"`
-			Name       string `json:"name"`
-		}{{
-			isAssigned,
-			groupIdOrName,
-		}}
-		req, _ = json.Marshal(temp)
+		var name v1.Name
+		var s1 v1.UserGroupDetailUpdateSum1
+		var update v1.UserGroupDetailUpdate
+		var sum v1.UserGroupDetailUpdateSum
+
+		name = v1.Name(groupIdOrName)
+		s1.SetName(name)
+		sum = v1.NewUserGroupDetailUpdateSum1UserGroupDetailUpdateSum(s1)
+		update.SetIsAssigned(isAssigned)
+		update.SetOneOf(sum)
+		req = append(req, update)
 	} else {
-		temp := []struct {
-			IsAssigned bool      `json:"isAssigned"`
-			Id         uuid.UUID `json:"id"`
-		}{{
-			isAssigned,
-			idOrName,
-		}}
-		req, _ = json.Marshal(temp)
+		var s0 v1.UserGroupDetailUpdateSum0
+		var sum v1.UserGroupDetailUpdateSum
+		var update v1.UserGroupDetailUpdate
+
+		s0.SetID(idOrName)
+		sum = v1.NewUserGroupDetailUpdateSum0UserGroupDetailUpdateSum(s0)
+		update.SetIsAssigned(isAssigned)
+		update.SetOneOf(sum)
+		req = append(req, update)
 	}
 
 	return errorFromDecodedResponseE[v1.UpdateUserGroupNoContent]("UserExtra.UpdateGroup", func() (any, error) {
@@ -146,8 +149,8 @@ func (op *userExtraOp) UpdateGroup(ctx context.Context, groupIdOrName string, is
 }
 
 func (op *userExtraOp) ReadAuth(ctx context.Context) (*v1.UserAuthentication, error) {
-	res, err := errorFromDecodedResponse[v1.GetUserAuthenticationOK]("UserExtra.ReadAuth", func() (any, error) {
-		return op.client.GetUserAuthentication(ctx, v1.GetUserAuthenticationParams{UserId: op.userId})
+	res, err := errorFromDecodedResponse[v1.ReadUserAuthenticationOK]("UserExtra.ReadAuth", func() (any, error) {
+		return op.client.ReadUserAuthentication(ctx, v1.ReadUserAuthenticationParams{UserId: op.userId})
 	})
 	if err != nil {
 		return nil, err
@@ -162,7 +165,7 @@ func (op *userExtraOp) ReadAuth(ctx context.Context) (*v1.UserAuthentication, er
 }
 
 func (op *userExtraOp) UpdateAuth(ctx context.Context, request v1.UserAuthentication) error {
-	return errorFromDecodedResponseE[v1.UpsertUserAuthenticationNoContent]("UserExtra.UpdateAuth", func() (any, error) {
-		return op.client.UpsertUserAuthentication(ctx, v1.NewOptUserAuthentication(request), v1.UpsertUserAuthenticationParams{UserId: op.userId})
+	return errorFromDecodedResponseE[v1.UpdateUserAuthenticationNoContent]("UserExtra.UpdateAuth", func() (any, error) {
+		return op.client.UpdateUserAuthentication(ctx, v1.NewOptUserAuthentication(request), v1.UpdateUserAuthenticationParams{UserId: op.userId})
 	})
 }

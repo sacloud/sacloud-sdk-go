@@ -4,14 +4,16 @@ package v1
 
 import (
 	"context"
+	"fmt"
+	"io"
 	"net/url"
 	"strings"
 
 	"github.com/go-faster/errors"
-	"github.com/go-faster/jx"
 	"github.com/ogen-go/ogen/conv"
 	ht "github.com/ogen-go/ogen/http"
 	"github.com/ogen-go/ogen/uri"
+	"github.com/ogen-go/ogen/validate"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -21,51 +23,63 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
-	// AddCertificate invokes addCertificate operation.
+	// CreateAcmeCertificate invokes createAcmeCertificate operation.
+	//
+	// 証明書を自動発行します。.
+	//
+	// POST /certificates/acme
+	CreateAcmeCertificate(ctx context.Context, request *CertificatesAcme) (CreateAcmeCertificateRes, error)
+	// CreateCertificate invokes createCertificate operation.
 	//
 	// SSL証明書を登録します。.
 	//
 	// POST /certificates
-	AddCertificate(ctx context.Context, request *Certificate) (AddCertificateRes, error)
-	// AddDomain invokes addDomain operation.
+	CreateCertificate(ctx context.Context, request *Certificate) (CreateCertificateRes, error)
+	// CreateDomain invokes createDomain operation.
 	//
 	// Route の host で使用するドメインを登録します。.
 	//
 	// POST /domains
-	AddDomain(ctx context.Context, request *Domain) (AddDomainRes, error)
-	// AddGroup invokes addGroup operation.
+	CreateDomain(ctx context.Context, request *Domain) (CreateDomainRes, error)
+	// CreateGroup invokes createGroup operation.
 	//
-	// 新しい Group を登録します。<br> Group は User
+	// 新しい Group を登録します。 Group は User
 	// を分類し、アクセス制御を管理するために使用されます。.
 	//
 	// POST /groups
-	AddGroup(ctx context.Context, request *Group) (AddGroupRes, error)
-	// AddOidc invokes addOidc operation.
+	CreateGroup(ctx context.Context, request *Group) (CreateGroupRes, error)
+	// CreateOidc invokes createOidc operation.
 	//
 	// OIDC認証の設定値を登録します。.
 	//
 	// POST /oidc
-	AddOidc(ctx context.Context, request *Oidc) (AddOidcRes, error)
-	// AddRoute invokes addRoute operation.
+	CreateOidc(ctx context.Context, request *Oidc) (CreateOidcRes, error)
+	// CreateRoute invokes createRoute operation.
 	//
 	// 登録した Service に対して、公開するエンドポイントとして Route
-	// を登録します。<br> 各 Route の認証設定は全て Service の設定に準じます。.
+	// を登録します。 各 Route の認証設定は全て Service の設定に準じます。.
 	//
 	// POST /services/{serviceId}/routes
-	AddRoute(ctx context.Context, request *RouteDetail, params AddRouteParams) (AddRouteRes, error)
-	// AddService invokes addService operation.
+	CreateRoute(ctx context.Context, request *RouteDetail, params CreateRouteParams) (CreateRouteRes, error)
+	// CreateService invokes createService operation.
 	//
 	// アップストリームのエンドポイント情報である Service を登録します。.
 	//
 	// POST /services
-	AddService(ctx context.Context, request *ServiceDetailRequest) (AddServiceRes, error)
-	// AddUser invokes addUser operation.
+	CreateService(ctx context.Context, request *ServiceDetailRequest) (CreateServiceRes, error)
+	// CreateSubscription invokes createSubscription operation.
 	//
-	// 認証情報を設定する User を登録します。<br> User のIP制限設定は、Route
+	// 選択したプランで API Gateway の利用契約を行います。.
+	//
+	// POST /subscriptions
+	CreateSubscription(ctx context.Context, request *SubscriptionCreate) (CreateSubscriptionRes, error)
+	// CreateUser invokes createUser operation.
+	//
+	// 認証情報を設定する User を登録します。 User のIP制限設定は、Route
 	// にIP制限が設定されていない場合に機能します。.
 	//
 	// POST /users
-	AddUser(ctx context.Context, request *UserDetail) (AddUserRes, error)
+	CreateUser(ctx context.Context, request *UserDetail) (CreateUserRes, error)
 	// DeleteCertificate invokes deleteCertificate operation.
 	//
 	// 登録した Certificate を削除します。.
@@ -102,147 +116,153 @@ type Invoker interface {
 	//
 	// DELETE /services/{serviceId}
 	DeleteService(ctx context.Context, params DeleteServiceParams) (DeleteServiceRes, error)
+	// DeleteSubscription invokes deleteSubscription operation.
+	//
+	// 登録した契約を解約します。.
+	//
+	// DELETE /subscriptions/{subscriptionId}
+	DeleteSubscription(ctx context.Context, params DeleteSubscriptionParams) (DeleteSubscriptionRes, error)
 	// DeleteUser invokes deleteUser operation.
 	//
 	// 登録した User を削除します。.
 	//
 	// DELETE /users/{userId}
 	DeleteUser(ctx context.Context, params DeleteUserParams) (DeleteUserRes, error)
-	// GetCertificates invokes getCertificates operation.
+	// ListCertificates invokes listCertificates operation.
 	//
 	// 登録した Certificate の一覧を取得します。.
 	//
 	// GET /certificates
-	GetCertificates(ctx context.Context) (GetCertificatesRes, error)
-	// GetDomains invokes getDomains operation.
+	ListCertificates(ctx context.Context) (ListCertificatesRes, error)
+	// ListDomains invokes listDomains operation.
 	//
 	// 登録した Domain の一覧を取得します。.
 	//
 	// GET /domains
-	GetDomains(ctx context.Context) (GetDomainsRes, error)
-	// GetGroup invokes getGroup operation.
-	//
-	// 登録した Group の詳細情報を取得します。.
-	//
-	// GET /groups/{groupId}
-	GetGroup(ctx context.Context, params GetGroupParams) (GetGroupRes, error)
-	// GetGroups invokes getGroups operation.
+	ListDomains(ctx context.Context) (ListDomainsRes, error)
+	// ListGroups invokes listGroups operation.
 	//
 	// 登録した Group の一覧を取得します。.
 	//
 	// GET /groups
-	GetGroups(ctx context.Context) (GetGroupsRes, error)
-	// GetOidc invokes getOidc operation.
+	ListGroups(ctx context.Context) (ListGroupsRes, error)
+	// ListOidc invokes listOidc operation.
 	//
 	// 登録した OIDC認証 の一覧を取得します。.
 	//
 	// GET /oidc
-	GetOidc(ctx context.Context) (GetOidcRes, error)
-	// GetOidcById invokes getOidcById operation.
-	//
-	// 登録した OIDC認証 の詳細を取得します。.
-	//
-	// GET /oidc/{oidcId}
-	GetOidcById(ctx context.Context, params GetOidcByIdParams) (GetOidcByIdRes, error)
-	// GetPlans invokes getPlans operation.
+	ListOidc(ctx context.Context) (ListOidcRes, error)
+	// ListPlans invokes listPlans operation.
 	//
 	// 現在契約可能な API Gateway の料金プランの一覧を取得します。.
 	//
 	// GET /plans
-	GetPlans(ctx context.Context) (GetPlansRes, error)
-	// GetRequestTransformation invokes getRequestTransformation operation.
-	//
-	// Route に登録したリクエスト変換情報を取得します。.
-	//
-	// GET /services/{serviceId}/routes/{routeId}/request
-	GetRequestTransformation(ctx context.Context, params GetRequestTransformationParams) (GetRequestTransformationRes, error)
-	// GetResponseTransformation invokes getResponseTransformation operation.
-	//
-	// Route に登録したレスポンス変換情報を取得します。.
-	//
-	// GET /services/{serviceId}/routes/{routeId}/response
-	GetResponseTransformation(ctx context.Context, params GetResponseTransformationParams) (GetResponseTransformationRes, error)
-	// GetRoute invokes getRoute operation.
-	//
-	// Service に登録した Route の詳細情報を取得します。.
-	//
-	// GET /services/{serviceId}/routes/{routeId}
-	GetRoute(ctx context.Context, params GetRouteParams) (GetRouteRes, error)
-	// GetRouteAuthorization invokes getRouteAuthorization operation.
-	//
-	// Route に登録した認可情報を取得します。.
-	//
-	// GET /services/{serviceId}/routes/{routeId}/authorization
-	GetRouteAuthorization(ctx context.Context, params GetRouteAuthorizationParams) (GetRouteAuthorizationRes, error)
-	// GetServiceById invokes getServiceById operation.
-	//
-	// 登録した Service の詳細情報を取得します。.
-	//
-	// GET /services/{serviceId}
-	GetServiceById(ctx context.Context, params GetServiceByIdParams) (GetServiceByIdRes, error)
-	// GetServiceRoutes invokes getServiceRoutes operation.
+	ListPlans(ctx context.Context) (ListPlansRes, error)
+	// ListRoutes invokes listRoutes operation.
 	//
 	// Service に登録した Route の一覧を取得します。.
 	//
 	// GET /services/{serviceId}/routes
-	GetServiceRoutes(ctx context.Context, params GetServiceRoutesParams) (GetServiceRoutesRes, error)
-	// GetServices invokes getServices operation.
+	ListRoutes(ctx context.Context, params ListRoutesParams) (ListRoutesRes, error)
+	// ListServices invokes listServices operation.
 	//
 	// 登録した Service の一覧を取得します。.
 	//
 	// GET /services
-	GetServices(ctx context.Context) (GetServicesRes, error)
-	// GetSubscriptionById invokes getSubscriptionById operation.
-	//
-	// お客様の API Gateway 契約情報を取得します。<br>
-	// 契約が存在する場合は、契約情報と利用中のプラン情報を返却します。.
-	//
-	// GET /subscriptions/{subscriptionId}
-	GetSubscriptionById(ctx context.Context, params GetSubscriptionByIdParams) (GetSubscriptionByIdRes, error)
-	// GetSubscriptions invokes getSubscriptions operation.
+	ListServices(ctx context.Context) (ListServicesRes, error)
+	// ListSubscriptions invokes listSubscriptions operation.
 	//
 	// お客様の API Gateway 契約情報の一覧を取得します。.
 	//
 	// GET /subscriptions
-	GetSubscriptions(ctx context.Context) (GetSubscriptionsRes, error)
-	// GetUser invokes getUser operation.
+	ListSubscriptions(ctx context.Context) (ListSubscriptionsRes, error)
+	// ListUserGroups invokes listUserGroups operation.
 	//
-	// 登録した User の詳細情報を取得します。.
-	//
-	// GET /users/{userId}
-	GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error)
-	// GetUserAuthentication invokes getUserAuthentication operation.
-	//
-	// User に登録された認証情報を取得します。<br>
-	// なお、パスワード、シークレットなどの機密情報は取得できません。.
-	//
-	// GET /users/{userId}/authentication
-	GetUserAuthentication(ctx context.Context, params GetUserAuthenticationParams) (GetUserAuthenticationRes, error)
-	// GetUserGroup invokes getUserGroup operation.
-	//
-	// 登録した Group の一覧を取得します。<br> 指定した User が各 Group
+	// 登録した Group の一覧を取得します。 指定した User が各 Group
 	// に所属しているかどうかの情報も含めて返却します。.
 	//
 	// GET /users/{userId}/groups
-	GetUserGroup(ctx context.Context, params GetUserGroupParams) (GetUserGroupRes, error)
-	// GetUsers invokes getUsers operation.
+	ListUserGroups(ctx context.Context, params ListUserGroupsParams) (ListUserGroupsRes, error)
+	// ListUsers invokes listUsers operation.
 	//
 	// 登録した User の一覧を取得します。.
 	//
 	// GET /users
-	GetUsers(ctx context.Context) (GetUsersRes, error)
-	// Subscribe invokes subscribe operation.
+	ListUsers(ctx context.Context) (ListUsersRes, error)
+	// ReadGroup invokes readGroup operation.
 	//
-	// 選択したプランで API Gateway の利用契約を行います。.
+	// 登録した Group の詳細情報を取得します。.
 	//
-	// POST /subscriptions
-	Subscribe(ctx context.Context, request *SubscriptionCreate) (SubscribeRes, error)
-	// Unsubscribe invokes unsubscribe operation.
+	// GET /groups/{groupId}
+	ReadGroup(ctx context.Context, params ReadGroupParams) (ReadGroupRes, error)
+	// ReadOidc invokes readOidc operation.
 	//
-	// 登録した契約を解約します。.
+	// 登録した OIDC認証 の詳細を取得します。.
 	//
-	// DELETE /subscriptions/{subscriptionId}
-	Unsubscribe(ctx context.Context, params UnsubscribeParams) (UnsubscribeRes, error)
+	// GET /oidc/{oidcId}
+	ReadOidc(ctx context.Context, params ReadOidcParams) (ReadOidcRes, error)
+	// ReadRequestTransformation invokes readRequestTransformation operation.
+	//
+	// Route に登録したリクエスト変換情報を取得します。.
+	//
+	// GET /services/{serviceId}/routes/{routeId}/request
+	ReadRequestTransformation(ctx context.Context, params ReadRequestTransformationParams) (ReadRequestTransformationRes, error)
+	// ReadResponseTransformation invokes readResponseTransformation operation.
+	//
+	// Route に登録したレスポンス変換情報を取得します。.
+	//
+	// GET /services/{serviceId}/routes/{routeId}/response
+	ReadResponseTransformation(ctx context.Context, params ReadResponseTransformationParams) (ReadResponseTransformationRes, error)
+	// ReadRoute invokes readRoute operation.
+	//
+	// Service に登録した Route の詳細情報を取得します。.
+	//
+	// GET /services/{serviceId}/routes/{routeId}
+	ReadRoute(ctx context.Context, params ReadRouteParams) (ReadRouteRes, error)
+	// ReadRouteAuthorization invokes readRouteAuthorization operation.
+	//
+	// Route に登録した認可情報を取得します。.
+	//
+	// GET /services/{serviceId}/routes/{routeId}/authorization
+	ReadRouteAuthorization(ctx context.Context, params ReadRouteAuthorizationParams) (ReadRouteAuthorizationRes, error)
+	// ReadService invokes readService operation.
+	//
+	// 登録した Service の詳細情報を取得します。.
+	//
+	// GET /services/{serviceId}
+	ReadService(ctx context.Context, params ReadServiceParams) (ReadServiceRes, error)
+	// ReadSubscription invokes readSubscription operation.
+	//
+	// お客様の API Gateway 契約情報を取得します。
+	// 契約が存在する場合は、契約情報と利用中のプラン情報を返却します。.
+	//
+	// GET /subscriptions/{subscriptionId}
+	ReadSubscription(ctx context.Context, params ReadSubscriptionParams) (ReadSubscriptionRes, error)
+	// ReadUser invokes readUser operation.
+	//
+	// 登録した User の詳細情報を取得します。.
+	//
+	// GET /users/{userId}
+	ReadUser(ctx context.Context, params ReadUserParams) (ReadUserRes, error)
+	// ReadUserAuthentication invokes readUserAuthentication operation.
+	//
+	// User に登録された認証情報を取得します。
+	// なお、パスワード、シークレットなどの機密情報は取得できません。.
+	//
+	// GET /users/{userId}/authentication
+	ReadUserAuthentication(ctx context.Context, params ReadUserAuthenticationParams) (ReadUserAuthenticationRes, error)
+	// ReissueAcmeCertificate invokes reissueAcmeCertificate operation.
+	//
+	// 証明書の識別名または証明書のSANに含めるドメインを更新します。.
+	//
+	// POST /certificates/{certificateId}/acme/reissue
+	ReissueAcmeCertificate(ctx context.Context, request *CertificatesAcme, params ReissueAcmeCertificateParams) (ReissueAcmeCertificateRes, error)
+	// RenewAcmeCertificate invokes renewAcmeCertificate operation.
+	//
+	// 自動発行の証明書有効期限を更新します。.
+	//
+	// POST /certificates/{certificateId}/acme/renew
+	RenewAcmeCertificate(ctx context.Context, params RenewAcmeCertificateParams) (RenewAcmeCertificateRes, error)
 	// UpdateCertificate invokes updateCertificate operation.
 	//
 	// 登録した Certificate の詳細情報を更新します。.
@@ -252,7 +272,7 @@ type Invoker interface {
 	// UpdateDomain invokes updateDomain operation.
 	//
 	// 登録した Domain
-	// の証明書情報を更新します。<br>ドメイン名の変更はできません。.
+	// の証明書情報を更新します。ドメイン名の変更はできません。.
 	//
 	// PUT /domains/{domainId}
 	UpdateDomain(ctx context.Context, request *DomainPUT, params UpdateDomainParams) (UpdateDomainRes, error)
@@ -268,12 +288,56 @@ type Invoker interface {
 	//
 	// PUT /oidc/{oidcId}
 	UpdateOidc(ctx context.Context, request *Oidc, params UpdateOidcParams) (UpdateOidcRes, error)
+	// UpdateRequestTransformation invokes updateRequestTransformation operation.
+	//
+	// Route から Service
+	// へ転送する際にリクエスト内容を変換する設定を登録します。
+	//
+	//  - httpMethod: 設定したHTTPメソッドへ変換します。
+	//  - allow: 設定した Key 以外をリクエストから取り除きます。
+	//  - remove: 設定した Key をリクエストから取り除きます。
+	//  - rename: 設定した From-To に従い、リクエストの Key を変更します。
+	//  - replace: 設定した Key と同名の Key がリクエストに存在する場合、Value
+	//    の値を置換します。
+	//  - add: 設定した値をリクエストに追加します。同名の Key
+	//    がリクエストに存在しない場合に機能します。
+	//  - append: 設定した値をリクエストに追加します。同名の Key
+	//    がリクエストに存在する場合は Value に追記します。
+	//
+	// PUT /services/{serviceId}/routes/{routeId}/request
+	UpdateRequestTransformation(ctx context.Context, request OptRequestTransformation, params UpdateRequestTransformationParams) (UpdateRequestTransformationRes, error)
+	// UpdateResponseTransformation invokes updateResponseTransformation operation.
+	//
+	// Route から Service
+	// へ転送する際にレスポンス内容を変換する設定を登録します。
+	//
+	//  - allow: 設定した Key 以外をレスポンスから取り除きます。
+	//  - remove: 設定した Key をレスポンスから取り除きます。
+	//  - rename: 設定した From-To に従い、レスポンスの Key を変更します。
+	//  - replace: 設定した Key と同名の Key がレスポンスに存在する場合、Value
+	//    の値を置換します。
+	//  - add: 設定した値をレスポンスに追加します。同名の Key
+	//    がレスポンスに存在しない場合に機能します。
+	//  - append: 設定した値をレスポンスに追加します。同名の Key
+	//    がレスポンスに存在する場合は Value に追記します。
+	//  - ifStatusCode:
+	//    設定した場合、アップストリームからのレスポンスコードが設定した値と一致する場合に、各種変換が機能します。
+	//
+	// PUT /services/{serviceId}/routes/{routeId}/response
+	UpdateResponseTransformation(ctx context.Context, request OptResponseTransformation, params UpdateResponseTransformationParams) (UpdateResponseTransformationRes, error)
 	// UpdateRoute invokes updateRoute operation.
 	//
 	// Service に登録した Route の詳細情報を更新します。.
 	//
 	// PUT /services/{serviceId}/routes/{routeId}
 	UpdateRoute(ctx context.Context, request *RouteDetail, params UpdateRouteParams) (UpdateRouteRes, error)
+	// UpdateRouteAuthorization invokes updateRouteAuthorization operation.
+	//
+	// 登録した Route に対してアクセス可能な Group を登録します。
+	// 登録しない場合は全てのUserがアクセス可能になります。.
+	//
+	// PUT /services/{serviceId}/routes/{routeId}/authorization
+	UpdateRouteAuthorization(ctx context.Context, request OptRouteAuthorizationDetail, params UpdateRouteAuthorizationParams) (UpdateRouteAuthorizationRes, error)
 	// UpdateService invokes updateService operation.
 	//
 	// 登録した Service の詳細情報を更新します。.
@@ -292,60 +356,18 @@ type Invoker interface {
 	//
 	// PUT /users/{userId}
 	UpdateUser(ctx context.Context, request *UserDetail, params UpdateUserParams) (UpdateUserRes, error)
+	// UpdateUserAuthentication invokes updateUserAuthentication operation.
+	//
+	// User に認証情報を登録します。.
+	//
+	// PUT /users/{userId}/authentication
+	UpdateUserAuthentication(ctx context.Context, request OptUserAuthentication, params UpdateUserAuthenticationParams) (UpdateUserAuthenticationRes, error)
 	// UpdateUserGroup invokes updateUserGroup operation.
 	//
 	// 登録した User を Group に所属させます。.
 	//
 	// PUT /users/{userId}/groups
-	UpdateUserGroup(ctx context.Context, request jx.Raw, params UpdateUserGroupParams) (UpdateUserGroupRes, error)
-	// UpsertRequestTransformation invokes upsertRequestTransformation operation.
-	//
-	// Route から Service
-	// へ転送する際にリクエスト内容を変換する設定を登録します。
-	// - **httpMethod**: 設定したHTTPメソッドへ変換します。
-	// - **allow**: 設定した Key 以外をリクエストから取り除きます。
-	// - **remove**: 設定した Key をリクエストから取り除きます。
-	// - **rename**: 設定した From-To に従い、リクエストの Key を変更します。
-	// - **replace**: 設定した Key と同名の Key がリクエストに存在する場合、Value
-	// の値を置換します。
-	// - **add**: 設定した値をリクエストに追加します。同名の Key
-	// がリクエストに存在しない場合に機能します。
-	// - **append**: 設定した値をリクエストに追加します。同名の Key
-	// がリクエストに存在する場合は Value に追記します。.
-	//
-	// PUT /services/{serviceId}/routes/{routeId}/request
-	UpsertRequestTransformation(ctx context.Context, request OptRequestTransformation, params UpsertRequestTransformationParams) (UpsertRequestTransformationRes, error)
-	// UpsertResponseTransformation invokes upsertResponseTransformation operation.
-	//
-	// Route から Service
-	// へ転送する際にレスポンス内容を変換する設定を登録します。
-	// - **allow**: 設定した Key 以外をレスポンスから取り除きます。
-	// - **remove**: 設定した Key をレスポンスから取り除きます。
-	// - **rename**: 設定した From-To に従い、レスポンスの Key を変更します。
-	// - **replace**: 設定した Key と同名の Key がレスポンスに存在する場合、Value
-	// の値を置換します。
-	// - **add**: 設定した値をレスポンスに追加します。同名の Key
-	// がレスポンスに存在しない場合に機能します。
-	// - **append**: 設定した値をレスポンスに追加します。同名の Key
-	// がレスポンスに存在する場合は Value に追記します。
-	// - **ifStatusCode**:
-	// 設定した場合、アップストリームからのレスポンスコードが設定した値と一致する場合に、各種変換が機能します。.
-	//
-	// PUT /services/{serviceId}/routes/{routeId}/response
-	UpsertResponseTransformation(ctx context.Context, request OptResponseTransformation, params UpsertResponseTransformationParams) (UpsertResponseTransformationRes, error)
-	// UpsertRouteAuthorization invokes upsertRouteAuthorization operation.
-	//
-	// 登録した Route に対してアクセス可能な Group を登録します。<br>
-	// 登録しない場合は全てのUserがアクセス可能になります。.
-	//
-	// PUT /services/{serviceId}/routes/{routeId}/authorization
-	UpsertRouteAuthorization(ctx context.Context, request OptRouteAuthorizationDetail, params UpsertRouteAuthorizationParams) (UpsertRouteAuthorizationRes, error)
-	// UpsertUserAuthentication invokes upsertUserAuthentication operation.
-	//
-	// User に認証情報を登録します。.
-	//
-	// PUT /users/{userId}/authentication
-	UpsertUserAuthentication(ctx context.Context, request OptUserAuthentication, params UpsertUserAuthenticationParams) (UpsertUserAuthenticationRes, error)
+	UpdateUserGroup(ctx context.Context, request []UserGroupDetailUpdate, params UpdateUserGroupParams) (UpdateUserGroupRes, error)
 }
 
 // Client implements OAS client.
@@ -387,17 +409,72 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 	return u
 }
 
-// AddCertificate invokes addCertificate operation.
+// CreateAcmeCertificate invokes createAcmeCertificate operation.
+//
+// 証明書を自動発行します。.
+//
+// POST /certificates/acme
+func (c *Client) CreateAcmeCertificate(ctx context.Context, request *CertificatesAcme) (CreateAcmeCertificateRes, error) {
+	res, err := c.sendCreateAcmeCertificate(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCreateAcmeCertificate(ctx context.Context, request *CertificatesAcme) (res CreateAcmeCertificateRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/certificates/acme"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateAcmeCertificateRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeCreateAcmeCertificateResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CreateCertificate invokes createCertificate operation.
 //
 // SSL証明書を登録します。.
 //
 // POST /certificates
-func (c *Client) AddCertificate(ctx context.Context, request *Certificate) (AddCertificateRes, error) {
-	res, err := c.sendAddCertificate(ctx, request)
+func (c *Client) CreateCertificate(ctx context.Context, request *Certificate) (CreateCertificateRes, error) {
+	res, err := c.sendCreateCertificate(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendAddCertificate(ctx context.Context, request *Certificate) (res AddCertificateRes, err error) {
+func (c *Client) sendCreateCertificate(ctx context.Context, request *Certificate) (res CreateCertificateRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -417,7 +494,7 @@ func (c *Client) sendAddCertificate(ctx context.Context, request *Certificate) (
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeAddCertificateRequest(request, r); err != nil {
+	if err := encodeCreateCertificateRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -425,9 +502,16 @@ func (c *Client) sendAddCertificate(ctx context.Context, request *Certificate) (
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeAddCertificateResponse(resp)
+	result, err := decodeCreateCertificateResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -435,17 +519,17 @@ func (c *Client) sendAddCertificate(ctx context.Context, request *Certificate) (
 	return result, nil
 }
 
-// AddDomain invokes addDomain operation.
+// CreateDomain invokes createDomain operation.
 //
 // Route の host で使用するドメインを登録します。.
 //
 // POST /domains
-func (c *Client) AddDomain(ctx context.Context, request *Domain) (AddDomainRes, error) {
-	res, err := c.sendAddDomain(ctx, request)
+func (c *Client) CreateDomain(ctx context.Context, request *Domain) (CreateDomainRes, error) {
+	res, err := c.sendCreateDomain(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendAddDomain(ctx context.Context, request *Domain) (res AddDomainRes, err error) {
+func (c *Client) sendCreateDomain(ctx context.Context, request *Domain) (res CreateDomainRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -465,7 +549,7 @@ func (c *Client) sendAddDomain(ctx context.Context, request *Domain) (res AddDom
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeAddDomainRequest(request, r); err != nil {
+	if err := encodeCreateDomainRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -473,9 +557,16 @@ func (c *Client) sendAddDomain(ctx context.Context, request *Domain) (res AddDom
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeAddDomainResponse(resp)
+	result, err := decodeCreateDomainResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -483,18 +574,18 @@ func (c *Client) sendAddDomain(ctx context.Context, request *Domain) (res AddDom
 	return result, nil
 }
 
-// AddGroup invokes addGroup operation.
+// CreateGroup invokes createGroup operation.
 //
-// 新しい Group を登録します。<br> Group は User
+// 新しい Group を登録します。 Group は User
 // を分類し、アクセス制御を管理するために使用されます。.
 //
 // POST /groups
-func (c *Client) AddGroup(ctx context.Context, request *Group) (AddGroupRes, error) {
-	res, err := c.sendAddGroup(ctx, request)
+func (c *Client) CreateGroup(ctx context.Context, request *Group) (CreateGroupRes, error) {
+	res, err := c.sendCreateGroup(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendAddGroup(ctx context.Context, request *Group) (res AddGroupRes, err error) {
+func (c *Client) sendCreateGroup(ctx context.Context, request *Group) (res CreateGroupRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -514,7 +605,7 @@ func (c *Client) sendAddGroup(ctx context.Context, request *Group) (res AddGroup
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeAddGroupRequest(request, r); err != nil {
+	if err := encodeCreateGroupRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -522,9 +613,16 @@ func (c *Client) sendAddGroup(ctx context.Context, request *Group) (res AddGroup
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeAddGroupResponse(resp)
+	result, err := decodeCreateGroupResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -532,17 +630,17 @@ func (c *Client) sendAddGroup(ctx context.Context, request *Group) (res AddGroup
 	return result, nil
 }
 
-// AddOidc invokes addOidc operation.
+// CreateOidc invokes createOidc operation.
 //
 // OIDC認証の設定値を登録します。.
 //
 // POST /oidc
-func (c *Client) AddOidc(ctx context.Context, request *Oidc) (AddOidcRes, error) {
-	res, err := c.sendAddOidc(ctx, request)
+func (c *Client) CreateOidc(ctx context.Context, request *Oidc) (CreateOidcRes, error) {
+	res, err := c.sendCreateOidc(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendAddOidc(ctx context.Context, request *Oidc) (res AddOidcRes, err error) {
+func (c *Client) sendCreateOidc(ctx context.Context, request *Oidc) (res CreateOidcRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -562,7 +660,7 @@ func (c *Client) sendAddOidc(ctx context.Context, request *Oidc) (res AddOidcRes
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeAddOidcRequest(request, r); err != nil {
+	if err := encodeCreateOidcRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -570,9 +668,16 @@ func (c *Client) sendAddOidc(ctx context.Context, request *Oidc) (res AddOidcRes
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeAddOidcResponse(resp)
+	result, err := decodeCreateOidcResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -580,18 +685,18 @@ func (c *Client) sendAddOidc(ctx context.Context, request *Oidc) (res AddOidcRes
 	return result, nil
 }
 
-// AddRoute invokes addRoute operation.
+// CreateRoute invokes createRoute operation.
 //
 // 登録した Service に対して、公開するエンドポイントとして Route
-// を登録します。<br> 各 Route の認証設定は全て Service の設定に準じます。.
+// を登録します。 各 Route の認証設定は全て Service の設定に準じます。.
 //
 // POST /services/{serviceId}/routes
-func (c *Client) AddRoute(ctx context.Context, request *RouteDetail, params AddRouteParams) (AddRouteRes, error) {
-	res, err := c.sendAddRoute(ctx, request, params)
+func (c *Client) CreateRoute(ctx context.Context, request *RouteDetail, params CreateRouteParams) (CreateRouteRes, error) {
+	res, err := c.sendCreateRoute(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendAddRoute(ctx context.Context, request *RouteDetail, params AddRouteParams) (res AddRouteRes, err error) {
+func (c *Client) sendCreateRoute(ctx context.Context, request *RouteDetail, params CreateRouteParams) (res CreateRouteRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -630,7 +735,7 @@ func (c *Client) sendAddRoute(ctx context.Context, request *RouteDetail, params 
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeAddRouteRequest(request, r); err != nil {
+	if err := encodeCreateRouteRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -638,9 +743,16 @@ func (c *Client) sendAddRoute(ctx context.Context, request *RouteDetail, params 
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeAddRouteResponse(resp)
+	result, err := decodeCreateRouteResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -648,17 +760,17 @@ func (c *Client) sendAddRoute(ctx context.Context, request *RouteDetail, params 
 	return result, nil
 }
 
-// AddService invokes addService operation.
+// CreateService invokes createService operation.
 //
 // アップストリームのエンドポイント情報である Service を登録します。.
 //
 // POST /services
-func (c *Client) AddService(ctx context.Context, request *ServiceDetailRequest) (AddServiceRes, error) {
-	res, err := c.sendAddService(ctx, request)
+func (c *Client) CreateService(ctx context.Context, request *ServiceDetailRequest) (CreateServiceRes, error) {
+	res, err := c.sendCreateService(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendAddService(ctx context.Context, request *ServiceDetailRequest) (res AddServiceRes, err error) {
+func (c *Client) sendCreateService(ctx context.Context, request *ServiceDetailRequest) (res CreateServiceRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -678,7 +790,7 @@ func (c *Client) sendAddService(ctx context.Context, request *ServiceDetailReque
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeAddServiceRequest(request, r); err != nil {
+	if err := encodeCreateServiceRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -686,9 +798,16 @@ func (c *Client) sendAddService(ctx context.Context, request *ServiceDetailReque
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeAddServiceResponse(resp)
+	result, err := decodeCreateServiceResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -696,18 +815,64 @@ func (c *Client) sendAddService(ctx context.Context, request *ServiceDetailReque
 	return result, nil
 }
 
-// AddUser invokes addUser operation.
+// CreateSubscription invokes createSubscription operation.
 //
-// 認証情報を設定する User を登録します。<br> User のIP制限設定は、Route
-// にIP制限が設定されていない場合に機能します。.
+// 選択したプランで API Gateway の利用契約を行います。.
 //
-// POST /users
-func (c *Client) AddUser(ctx context.Context, request *UserDetail) (AddUserRes, error) {
-	res, err := c.sendAddUser(ctx, request)
+// POST /subscriptions
+func (c *Client) CreateSubscription(ctx context.Context, request *SubscriptionCreate) (CreateSubscriptionRes, error) {
+	res, err := c.sendCreateSubscription(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendAddUser(ctx context.Context, request *UserDetail) (res AddUserRes, err error) {
+func (c *Client) sendCreateSubscription(ctx context.Context, request *SubscriptionCreate) (res CreateSubscriptionRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/subscriptions"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateSubscriptionRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeCreateSubscriptionResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// CreateUser invokes createUser operation.
+//
+// 認証情報を設定する User を登録します。 User のIP制限設定は、Route
+// にIP制限が設定されていない場合に機能します。.
+//
+// POST /users
+func (c *Client) CreateUser(ctx context.Context, request *UserDetail) (CreateUserRes, error) {
+	res, err := c.sendCreateUser(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendCreateUser(ctx context.Context, request *UserDetail) (res CreateUserRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if err := request.Validate(); err != nil {
@@ -727,7 +892,7 @@ func (c *Client) sendAddUser(ctx context.Context, request *UserDetail) (res AddU
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeAddUserRequest(request, r); err != nil {
+	if err := encodeCreateUserRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -735,9 +900,16 @@ func (c *Client) sendAddUser(ctx context.Context, request *UserDetail) (res AddU
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeAddUserResponse(resp)
+	result, err := decodeCreateUserResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -789,7 +961,14 @@ func (c *Client) sendDeleteCertificate(ctx context.Context, params DeleteCertifi
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeDeleteCertificateResponse(resp)
 	if err != nil {
@@ -843,7 +1022,14 @@ func (c *Client) sendDeleteDomain(ctx context.Context, params DeleteDomainParams
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeDeleteDomainResponse(resp)
 	if err != nil {
@@ -897,7 +1083,14 @@ func (c *Client) sendDeleteGroup(ctx context.Context, params DeleteGroupParams) 
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeDeleteGroupResponse(resp)
 	if err != nil {
@@ -951,7 +1144,14 @@ func (c *Client) sendDeleteOidc(ctx context.Context, params DeleteOidcParams) (r
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeDeleteOidcResponse(resp)
 	if err != nil {
@@ -1024,7 +1224,14 @@ func (c *Client) sendDeleteRoute(ctx context.Context, params DeleteRouteParams) 
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeDeleteRouteResponse(resp)
 	if err != nil {
@@ -1078,9 +1285,77 @@ func (c *Client) sendDeleteService(ctx context.Context, params DeleteServicePara
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeDeleteServiceResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// DeleteSubscription invokes deleteSubscription operation.
+//
+// 登録した契約を解約します。.
+//
+// DELETE /subscriptions/{subscriptionId}
+func (c *Client) DeleteSubscription(ctx context.Context, params DeleteSubscriptionParams) (DeleteSubscriptionRes, error) {
+	res, err := c.sendDeleteSubscription(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendDeleteSubscription(ctx context.Context, params DeleteSubscriptionParams) (res DeleteSubscriptionRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [2]string
+	pathParts[0] = "/subscriptions/"
+	{
+		// Encode "subscriptionId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "subscriptionId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.SubscriptionId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "DELETE", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeDeleteSubscriptionResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1132,7 +1407,14 @@ func (c *Client) sendDeleteUser(ctx context.Context, params DeleteUserParams) (r
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeDeleteUserResponse(resp)
 	if err != nil {
@@ -1142,17 +1424,17 @@ func (c *Client) sendDeleteUser(ctx context.Context, params DeleteUserParams) (r
 	return result, nil
 }
 
-// GetCertificates invokes getCertificates operation.
+// ListCertificates invokes listCertificates operation.
 //
 // 登録した Certificate の一覧を取得します。.
 //
 // GET /certificates
-func (c *Client) GetCertificates(ctx context.Context) (GetCertificatesRes, error) {
-	res, err := c.sendGetCertificates(ctx)
+func (c *Client) ListCertificates(ctx context.Context) (ListCertificatesRes, error) {
+	res, err := c.sendListCertificates(ctx)
 	return res, err
 }
 
-func (c *Client) sendGetCertificates(ctx context.Context) (res GetCertificatesRes, err error) {
+func (c *Client) sendListCertificates(ctx context.Context) (res ListCertificatesRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
@@ -1168,9 +1450,16 @@ func (c *Client) sendGetCertificates(ctx context.Context) (res GetCertificatesRe
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetCertificatesResponse(resp)
+	result, err := decodeListCertificatesResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1178,17 +1467,17 @@ func (c *Client) sendGetCertificates(ctx context.Context) (res GetCertificatesRe
 	return result, nil
 }
 
-// GetDomains invokes getDomains operation.
+// ListDomains invokes listDomains operation.
 //
 // 登録した Domain の一覧を取得します。.
 //
 // GET /domains
-func (c *Client) GetDomains(ctx context.Context) (GetDomainsRes, error) {
-	res, err := c.sendGetDomains(ctx)
+func (c *Client) ListDomains(ctx context.Context) (ListDomainsRes, error) {
+	res, err := c.sendListDomains(ctx)
 	return res, err
 }
 
-func (c *Client) sendGetDomains(ctx context.Context) (res GetDomainsRes, err error) {
+func (c *Client) sendListDomains(ctx context.Context) (res ListDomainsRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [1]string
@@ -1204,9 +1493,16 @@ func (c *Client) sendGetDomains(ctx context.Context) (res GetDomainsRes, err err
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetDomainsResponse(resp)
+	result, err := decodeListDomainsResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1214,17 +1510,400 @@ func (c *Client) sendGetDomains(ctx context.Context) (res GetDomainsRes, err err
 	return result, nil
 }
 
-// GetGroup invokes getGroup operation.
+// ListGroups invokes listGroups operation.
+//
+// 登録した Group の一覧を取得します。.
+//
+// GET /groups
+func (c *Client) ListGroups(ctx context.Context) (ListGroupsRes, error) {
+	res, err := c.sendListGroups(ctx)
+	return res, err
+}
+
+func (c *Client) sendListGroups(ctx context.Context) (res ListGroupsRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/groups"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeListGroupsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListOidc invokes listOidc operation.
+//
+// 登録した OIDC認証 の一覧を取得します。.
+//
+// GET /oidc
+func (c *Client) ListOidc(ctx context.Context) (ListOidcRes, error) {
+	res, err := c.sendListOidc(ctx)
+	return res, err
+}
+
+func (c *Client) sendListOidc(ctx context.Context) (res ListOidcRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/oidc"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeListOidcResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListPlans invokes listPlans operation.
+//
+// 現在契約可能な API Gateway の料金プランの一覧を取得します。.
+//
+// GET /plans
+func (c *Client) ListPlans(ctx context.Context) (ListPlansRes, error) {
+	res, err := c.sendListPlans(ctx)
+	return res, err
+}
+
+func (c *Client) sendListPlans(ctx context.Context) (res ListPlansRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/plans"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeListPlansResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListRoutes invokes listRoutes operation.
+//
+// Service に登録した Route の一覧を取得します。.
+//
+// GET /services/{serviceId}/routes
+func (c *Client) ListRoutes(ctx context.Context, params ListRoutesParams) (ListRoutesRes, error) {
+	res, err := c.sendListRoutes(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListRoutes(ctx context.Context, params ListRoutesParams) (res ListRoutesRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/services/"
+	{
+		// Encode "serviceId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "serviceId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ServiceId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/routes"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeListRoutesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListServices invokes listServices operation.
+//
+// 登録した Service の一覧を取得します。.
+//
+// GET /services
+func (c *Client) ListServices(ctx context.Context) (ListServicesRes, error) {
+	res, err := c.sendListServices(ctx)
+	return res, err
+}
+
+func (c *Client) sendListServices(ctx context.Context) (res ListServicesRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/services"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeListServicesResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListSubscriptions invokes listSubscriptions operation.
+//
+// お客様の API Gateway 契約情報の一覧を取得します。.
+//
+// GET /subscriptions
+func (c *Client) ListSubscriptions(ctx context.Context) (ListSubscriptionsRes, error) {
+	res, err := c.sendListSubscriptions(ctx)
+	return res, err
+}
+
+func (c *Client) sendListSubscriptions(ctx context.Context) (res ListSubscriptionsRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/subscriptions"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeListSubscriptionsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListUserGroups invokes listUserGroups operation.
+//
+// 登録した Group の一覧を取得します。 指定した User が各 Group
+// に所属しているかどうかの情報も含めて返却します。.
+//
+// GET /users/{userId}/groups
+func (c *Client) ListUserGroups(ctx context.Context, params ListUserGroupsParams) (ListUserGroupsRes, error) {
+	res, err := c.sendListUserGroups(ctx, params)
+	return res, err
+}
+
+func (c *Client) sendListUserGroups(ctx context.Context, params ListUserGroupsParams) (res ListUserGroupsRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/users/"
+	{
+		// Encode "userId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "userId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.UserId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/groups"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeListUserGroupsResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ListUsers invokes listUsers operation.
+//
+// 登録した User の一覧を取得します。.
+//
+// GET /users
+func (c *Client) ListUsers(ctx context.Context) (ListUsersRes, error) {
+	res, err := c.sendListUsers(ctx)
+	return res, err
+}
+
+func (c *Client) sendListUsers(ctx context.Context) (res ListUsersRes, err error) {
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/users"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "GET", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeListUsersResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// ReadGroup invokes readGroup operation.
 //
 // 登録した Group の詳細情報を取得します。.
 //
 // GET /groups/{groupId}
-func (c *Client) GetGroup(ctx context.Context, params GetGroupParams) (GetGroupRes, error) {
-	res, err := c.sendGetGroup(ctx, params)
+func (c *Client) ReadGroup(ctx context.Context, params ReadGroupParams) (ReadGroupRes, error) {
+	res, err := c.sendReadGroup(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetGroup(ctx context.Context, params GetGroupParams) (res GetGroupRes, err error) {
+func (c *Client) sendReadGroup(ctx context.Context, params ReadGroupParams) (res ReadGroupRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [2]string
@@ -1258,9 +1937,16 @@ func (c *Client) sendGetGroup(ctx context.Context, params GetGroupParams) (res G
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetGroupResponse(resp)
+	result, err := decodeReadGroupResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1268,89 +1954,17 @@ func (c *Client) sendGetGroup(ctx context.Context, params GetGroupParams) (res G
 	return result, nil
 }
 
-// GetGroups invokes getGroups operation.
-//
-// 登録した Group の一覧を取得します。.
-//
-// GET /groups
-func (c *Client) GetGroups(ctx context.Context) (GetGroupsRes, error) {
-	res, err := c.sendGetGroups(ctx)
-	return res, err
-}
-
-func (c *Client) sendGetGroups(ctx context.Context) (res GetGroupsRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/groups"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeGetGroupsResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// GetOidc invokes getOidc operation.
-//
-// 登録した OIDC認証 の一覧を取得します。.
-//
-// GET /oidc
-func (c *Client) GetOidc(ctx context.Context) (GetOidcRes, error) {
-	res, err := c.sendGetOidc(ctx)
-	return res, err
-}
-
-func (c *Client) sendGetOidc(ctx context.Context) (res GetOidcRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/oidc"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeGetOidcResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// GetOidcById invokes getOidcById operation.
+// ReadOidc invokes readOidc operation.
 //
 // 登録した OIDC認証 の詳細を取得します。.
 //
 // GET /oidc/{oidcId}
-func (c *Client) GetOidcById(ctx context.Context, params GetOidcByIdParams) (GetOidcByIdRes, error) {
-	res, err := c.sendGetOidcById(ctx, params)
+func (c *Client) ReadOidc(ctx context.Context, params ReadOidcParams) (ReadOidcRes, error) {
+	res, err := c.sendReadOidc(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetOidcById(ctx context.Context, params GetOidcByIdParams) (res GetOidcByIdRes, err error) {
+func (c *Client) sendReadOidc(ctx context.Context, params ReadOidcParams) (res ReadOidcRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [2]string
@@ -1384,9 +1998,16 @@ func (c *Client) sendGetOidcById(ctx context.Context, params GetOidcByIdParams) 
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetOidcByIdResponse(resp)
+	result, err := decodeReadOidcResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1394,53 +2015,17 @@ func (c *Client) sendGetOidcById(ctx context.Context, params GetOidcByIdParams) 
 	return result, nil
 }
 
-// GetPlans invokes getPlans operation.
-//
-// 現在契約可能な API Gateway の料金プランの一覧を取得します。.
-//
-// GET /plans
-func (c *Client) GetPlans(ctx context.Context) (GetPlansRes, error) {
-	res, err := c.sendGetPlans(ctx)
-	return res, err
-}
-
-func (c *Client) sendGetPlans(ctx context.Context) (res GetPlansRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/plans"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeGetPlansResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// GetRequestTransformation invokes getRequestTransformation operation.
+// ReadRequestTransformation invokes readRequestTransformation operation.
 //
 // Route に登録したリクエスト変換情報を取得します。.
 //
 // GET /services/{serviceId}/routes/{routeId}/request
-func (c *Client) GetRequestTransformation(ctx context.Context, params GetRequestTransformationParams) (GetRequestTransformationRes, error) {
-	res, err := c.sendGetRequestTransformation(ctx, params)
+func (c *Client) ReadRequestTransformation(ctx context.Context, params ReadRequestTransformationParams) (ReadRequestTransformationRes, error) {
+	res, err := c.sendReadRequestTransformation(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetRequestTransformation(ctx context.Context, params GetRequestTransformationParams) (res GetRequestTransformationRes, err error) {
+func (c *Client) sendReadRequestTransformation(ctx context.Context, params ReadRequestTransformationParams) (res ReadRequestTransformationRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [5]string
@@ -1494,9 +2079,16 @@ func (c *Client) sendGetRequestTransformation(ctx context.Context, params GetReq
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetRequestTransformationResponse(resp)
+	result, err := decodeReadRequestTransformationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1504,17 +2096,17 @@ func (c *Client) sendGetRequestTransformation(ctx context.Context, params GetReq
 	return result, nil
 }
 
-// GetResponseTransformation invokes getResponseTransformation operation.
+// ReadResponseTransformation invokes readResponseTransformation operation.
 //
 // Route に登録したレスポンス変換情報を取得します。.
 //
 // GET /services/{serviceId}/routes/{routeId}/response
-func (c *Client) GetResponseTransformation(ctx context.Context, params GetResponseTransformationParams) (GetResponseTransformationRes, error) {
-	res, err := c.sendGetResponseTransformation(ctx, params)
+func (c *Client) ReadResponseTransformation(ctx context.Context, params ReadResponseTransformationParams) (ReadResponseTransformationRes, error) {
+	res, err := c.sendReadResponseTransformation(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetResponseTransformation(ctx context.Context, params GetResponseTransformationParams) (res GetResponseTransformationRes, err error) {
+func (c *Client) sendReadResponseTransformation(ctx context.Context, params ReadResponseTransformationParams) (res ReadResponseTransformationRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [5]string
@@ -1568,9 +2160,16 @@ func (c *Client) sendGetResponseTransformation(ctx context.Context, params GetRe
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetResponseTransformationResponse(resp)
+	result, err := decodeReadResponseTransformationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1578,17 +2177,17 @@ func (c *Client) sendGetResponseTransformation(ctx context.Context, params GetRe
 	return result, nil
 }
 
-// GetRoute invokes getRoute operation.
+// ReadRoute invokes readRoute operation.
 //
 // Service に登録した Route の詳細情報を取得します。.
 //
 // GET /services/{serviceId}/routes/{routeId}
-func (c *Client) GetRoute(ctx context.Context, params GetRouteParams) (GetRouteRes, error) {
-	res, err := c.sendGetRoute(ctx, params)
+func (c *Client) ReadRoute(ctx context.Context, params ReadRouteParams) (ReadRouteRes, error) {
+	res, err := c.sendReadRoute(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetRoute(ctx context.Context, params GetRouteParams) (res GetRouteRes, err error) {
+func (c *Client) sendReadRoute(ctx context.Context, params ReadRouteParams) (res ReadRouteRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [4]string
@@ -1641,9 +2240,16 @@ func (c *Client) sendGetRoute(ctx context.Context, params GetRouteParams) (res G
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetRouteResponse(resp)
+	result, err := decodeReadRouteResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1651,17 +2257,17 @@ func (c *Client) sendGetRoute(ctx context.Context, params GetRouteParams) (res G
 	return result, nil
 }
 
-// GetRouteAuthorization invokes getRouteAuthorization operation.
+// ReadRouteAuthorization invokes readRouteAuthorization operation.
 //
 // Route に登録した認可情報を取得します。.
 //
 // GET /services/{serviceId}/routes/{routeId}/authorization
-func (c *Client) GetRouteAuthorization(ctx context.Context, params GetRouteAuthorizationParams) (GetRouteAuthorizationRes, error) {
-	res, err := c.sendGetRouteAuthorization(ctx, params)
+func (c *Client) ReadRouteAuthorization(ctx context.Context, params ReadRouteAuthorizationParams) (ReadRouteAuthorizationRes, error) {
+	res, err := c.sendReadRouteAuthorization(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetRouteAuthorization(ctx context.Context, params GetRouteAuthorizationParams) (res GetRouteAuthorizationRes, err error) {
+func (c *Client) sendReadRouteAuthorization(ctx context.Context, params ReadRouteAuthorizationParams) (res ReadRouteAuthorizationRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [5]string
@@ -1715,9 +2321,16 @@ func (c *Client) sendGetRouteAuthorization(ctx context.Context, params GetRouteA
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetRouteAuthorizationResponse(resp)
+	result, err := decodeReadRouteAuthorizationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1725,17 +2338,17 @@ func (c *Client) sendGetRouteAuthorization(ctx context.Context, params GetRouteA
 	return result, nil
 }
 
-// GetServiceById invokes getServiceById operation.
+// ReadService invokes readService operation.
 //
 // 登録した Service の詳細情報を取得します。.
 //
 // GET /services/{serviceId}
-func (c *Client) GetServiceById(ctx context.Context, params GetServiceByIdParams) (GetServiceByIdRes, error) {
-	res, err := c.sendGetServiceById(ctx, params)
+func (c *Client) ReadService(ctx context.Context, params ReadServiceParams) (ReadServiceRes, error) {
+	res, err := c.sendReadService(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetServiceById(ctx context.Context, params GetServiceByIdParams) (res GetServiceByIdRes, err error) {
+func (c *Client) sendReadService(ctx context.Context, params ReadServiceParams) (res ReadServiceRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [2]string
@@ -1769,9 +2382,16 @@ func (c *Client) sendGetServiceById(ctx context.Context, params GetServiceByIdPa
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetServiceByIdResponse(resp)
+	result, err := decodeReadServiceResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1779,109 +2399,18 @@ func (c *Client) sendGetServiceById(ctx context.Context, params GetServiceByIdPa
 	return result, nil
 }
 
-// GetServiceRoutes invokes getServiceRoutes operation.
+// ReadSubscription invokes readSubscription operation.
 //
-// Service に登録した Route の一覧を取得します。.
-//
-// GET /services/{serviceId}/routes
-func (c *Client) GetServiceRoutes(ctx context.Context, params GetServiceRoutesParams) (GetServiceRoutesRes, error) {
-	res, err := c.sendGetServiceRoutes(ctx, params)
-	return res, err
-}
-
-func (c *Client) sendGetServiceRoutes(ctx context.Context, params GetServiceRoutesParams) (res GetServiceRoutesRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [3]string
-	pathParts[0] = "/services/"
-	{
-		// Encode "serviceId" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "serviceId",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ServiceId))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/routes"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeGetServiceRoutesResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// GetServices invokes getServices operation.
-//
-// 登録した Service の一覧を取得します。.
-//
-// GET /services
-func (c *Client) GetServices(ctx context.Context) (GetServicesRes, error) {
-	res, err := c.sendGetServices(ctx)
-	return res, err
-}
-
-func (c *Client) sendGetServices(ctx context.Context) (res GetServicesRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/services"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeGetServicesResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// GetSubscriptionById invokes getSubscriptionById operation.
-//
-// お客様の API Gateway 契約情報を取得します。<br>
+// お客様の API Gateway 契約情報を取得します。
 // 契約が存在する場合は、契約情報と利用中のプラン情報を返却します。.
 //
 // GET /subscriptions/{subscriptionId}
-func (c *Client) GetSubscriptionById(ctx context.Context, params GetSubscriptionByIdParams) (GetSubscriptionByIdRes, error) {
-	res, err := c.sendGetSubscriptionById(ctx, params)
+func (c *Client) ReadSubscription(ctx context.Context, params ReadSubscriptionParams) (ReadSubscriptionRes, error) {
+	res, err := c.sendReadSubscription(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetSubscriptionById(ctx context.Context, params GetSubscriptionByIdParams) (res GetSubscriptionByIdRes, err error) {
+func (c *Client) sendReadSubscription(ctx context.Context, params ReadSubscriptionParams) (res ReadSubscriptionRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [2]string
@@ -1915,9 +2444,16 @@ func (c *Client) sendGetSubscriptionById(ctx context.Context, params GetSubscrip
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetSubscriptionByIdResponse(resp)
+	result, err := decodeReadSubscriptionResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -1925,53 +2461,17 @@ func (c *Client) sendGetSubscriptionById(ctx context.Context, params GetSubscrip
 	return result, nil
 }
 
-// GetSubscriptions invokes getSubscriptions operation.
-//
-// お客様の API Gateway 契約情報の一覧を取得します。.
-//
-// GET /subscriptions
-func (c *Client) GetSubscriptions(ctx context.Context) (GetSubscriptionsRes, error) {
-	res, err := c.sendGetSubscriptions(ctx)
-	return res, err
-}
-
-func (c *Client) sendGetSubscriptions(ctx context.Context) (res GetSubscriptionsRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/subscriptions"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeGetSubscriptionsResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// GetUser invokes getUser operation.
+// ReadUser invokes readUser operation.
 //
 // 登録した User の詳細情報を取得します。.
 //
 // GET /users/{userId}
-func (c *Client) GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error) {
-	res, err := c.sendGetUser(ctx, params)
+func (c *Client) ReadUser(ctx context.Context, params ReadUserParams) (ReadUserRes, error) {
+	res, err := c.sendReadUser(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetUser(ctx context.Context, params GetUserParams) (res GetUserRes, err error) {
+func (c *Client) sendReadUser(ctx context.Context, params ReadUserParams) (res ReadUserRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [2]string
@@ -2005,9 +2505,16 @@ func (c *Client) sendGetUser(ctx context.Context, params GetUserParams) (res Get
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetUserResponse(resp)
+	result, err := decodeReadUserResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -2015,18 +2522,18 @@ func (c *Client) sendGetUser(ctx context.Context, params GetUserParams) (res Get
 	return result, nil
 }
 
-// GetUserAuthentication invokes getUserAuthentication operation.
+// ReadUserAuthentication invokes readUserAuthentication operation.
 //
-// User に登録された認証情報を取得します。<br>
+// User に登録された認証情報を取得します。
 // なお、パスワード、シークレットなどの機密情報は取得できません。.
 //
 // GET /users/{userId}/authentication
-func (c *Client) GetUserAuthentication(ctx context.Context, params GetUserAuthenticationParams) (GetUserAuthenticationRes, error) {
-	res, err := c.sendGetUserAuthentication(ctx, params)
+func (c *Client) ReadUserAuthentication(ctx context.Context, params ReadUserAuthenticationParams) (ReadUserAuthenticationRes, error) {
+	res, err := c.sendReadUserAuthentication(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendGetUserAuthentication(ctx context.Context, params GetUserAuthenticationParams) (res GetUserAuthenticationRes, err error) {
+func (c *Client) sendReadUserAuthentication(ctx context.Context, params ReadUserAuthenticationParams) (res ReadUserAuthenticationRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [3]string
@@ -2061,9 +2568,16 @@ func (c *Client) sendGetUserAuthentication(ctx context.Context, params GetUserAu
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeGetUserAuthenticationResponse(resp)
+	result, err := decodeReadUserAuthenticationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -2071,31 +2585,39 @@ func (c *Client) sendGetUserAuthentication(ctx context.Context, params GetUserAu
 	return result, nil
 }
 
-// GetUserGroup invokes getUserGroup operation.
+// ReissueAcmeCertificate invokes reissueAcmeCertificate operation.
 //
-// 登録した Group の一覧を取得します。<br> 指定した User が各 Group
-// に所属しているかどうかの情報も含めて返却します。.
+// 証明書の識別名または証明書のSANに含めるドメインを更新します。.
 //
-// GET /users/{userId}/groups
-func (c *Client) GetUserGroup(ctx context.Context, params GetUserGroupParams) (GetUserGroupRes, error) {
-	res, err := c.sendGetUserGroup(ctx, params)
+// POST /certificates/{certificateId}/acme/reissue
+func (c *Client) ReissueAcmeCertificate(ctx context.Context, request *CertificatesAcme, params ReissueAcmeCertificateParams) (ReissueAcmeCertificateRes, error) {
+	res, err := c.sendReissueAcmeCertificate(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendGetUserGroup(ctx context.Context, params GetUserGroupParams) (res GetUserGroupRes, err error) {
+func (c *Client) sendReissueAcmeCertificate(ctx context.Context, request *CertificatesAcme, params ReissueAcmeCertificateParams) (res ReissueAcmeCertificateRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if err := request.Validate(); err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
 
 	u := uri.Clone(c.requestURL(ctx))
 	var pathParts [3]string
-	pathParts[0] = "/users/"
+	pathParts[0] = "/certificates/"
 	{
-		// Encode "userId" parameter.
+		// Encode "certificateId" parameter.
 		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "userId",
+			Param:   "certificateId",
 			Style:   uri.PathStyleSimple,
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.UserId))
+			return e.EncodeValue(conv.UUIDToString(params.CertificateId))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -2105,86 +2627,14 @@ func (c *Client) sendGetUserGroup(ctx context.Context, params GetUserGroupParams
 		}
 		pathParts[1] = encoded
 	}
-	pathParts[2] = "/groups"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeGetUserGroupResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// GetUsers invokes getUsers operation.
-//
-// 登録した User の一覧を取得します。.
-//
-// GET /users
-func (c *Client) GetUsers(ctx context.Context) (GetUsersRes, error) {
-	res, err := c.sendGetUsers(ctx)
-	return res, err
-}
-
-func (c *Client) sendGetUsers(ctx context.Context) (res GetUsersRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/users"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "GET", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeGetUsersResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// Subscribe invokes subscribe operation.
-//
-// 選択したプランで API Gateway の利用契約を行います。.
-//
-// POST /subscriptions
-func (c *Client) Subscribe(ctx context.Context, request *SubscriptionCreate) (SubscribeRes, error) {
-	res, err := c.sendSubscribe(ctx, request)
-	return res, err
-}
-
-func (c *Client) sendSubscribe(ctx context.Context, request *SubscriptionCreate) (res SubscribeRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [1]string
-	pathParts[0] = "/subscriptions"
+	pathParts[2] = "/acme/reissue"
 	uri.AddPathParts(u, pathParts[:]...)
 
 	r, err := ht.NewRequest(ctx, "POST", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeSubscribeRequest(request, r); err != nil {
+	if err := encodeReissueAcmeCertificateRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -2192,9 +2642,16 @@ func (c *Client) sendSubscribe(ctx context.Context, request *SubscriptionCreate)
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeSubscribeResponse(resp)
+	result, err := decodeReissueAcmeCertificateResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -2202,30 +2659,30 @@ func (c *Client) sendSubscribe(ctx context.Context, request *SubscriptionCreate)
 	return result, nil
 }
 
-// Unsubscribe invokes unsubscribe operation.
+// RenewAcmeCertificate invokes renewAcmeCertificate operation.
 //
-// 登録した契約を解約します。.
+// 自動発行の証明書有効期限を更新します。.
 //
-// DELETE /subscriptions/{subscriptionId}
-func (c *Client) Unsubscribe(ctx context.Context, params UnsubscribeParams) (UnsubscribeRes, error) {
-	res, err := c.sendUnsubscribe(ctx, params)
+// POST /certificates/{certificateId}/acme/renew
+func (c *Client) RenewAcmeCertificate(ctx context.Context, params RenewAcmeCertificateParams) (RenewAcmeCertificateRes, error) {
+	res, err := c.sendRenewAcmeCertificate(ctx, params)
 	return res, err
 }
 
-func (c *Client) sendUnsubscribe(ctx context.Context, params UnsubscribeParams) (res UnsubscribeRes, err error) {
+func (c *Client) sendRenewAcmeCertificate(ctx context.Context, params RenewAcmeCertificateParams) (res RenewAcmeCertificateRes, err error) {
 
 	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [2]string
-	pathParts[0] = "/subscriptions/"
+	var pathParts [3]string
+	pathParts[0] = "/certificates/"
 	{
-		// Encode "subscriptionId" parameter.
+		// Encode "certificateId" parameter.
 		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "subscriptionId",
+			Param:   "certificateId",
 			Style:   uri.PathStyleSimple,
 			Explode: false,
 		})
 		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.SubscriptionId))
+			return e.EncodeValue(conv.UUIDToString(params.CertificateId))
 		}(); err != nil {
 			return res, errors.Wrap(err, "encode path")
 		}
@@ -2235,9 +2692,10 @@ func (c *Client) sendUnsubscribe(ctx context.Context, params UnsubscribeParams) 
 		}
 		pathParts[1] = encoded
 	}
+	pathParts[2] = "/acme/renew"
 	uri.AddPathParts(u, pathParts[:]...)
 
-	r, err := ht.NewRequest(ctx, "DELETE", u)
+	r, err := ht.NewRequest(ctx, "POST", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
@@ -2246,9 +2704,16 @@ func (c *Client) sendUnsubscribe(ctx context.Context, params UnsubscribeParams) 
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeUnsubscribeResponse(resp)
+	result, err := decodeRenewAcmeCertificateResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -2312,7 +2777,14 @@ func (c *Client) sendUpdateCertificate(ctx context.Context, request *Certificate
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeUpdateCertificateResponse(resp)
 	if err != nil {
@@ -2325,7 +2797,7 @@ func (c *Client) sendUpdateCertificate(ctx context.Context, request *Certificate
 // UpdateDomain invokes updateDomain operation.
 //
 // 登録した Domain
-// の証明書情報を更新します。<br>ドメイン名の変更はできません。.
+// の証明書情報を更新します。ドメイン名の変更はできません。.
 //
 // PUT /domains/{domainId}
 func (c *Client) UpdateDomain(ctx context.Context, request *DomainPUT, params UpdateDomainParams) (UpdateDomainRes, error) {
@@ -2370,7 +2842,14 @@ func (c *Client) sendUpdateDomain(ctx context.Context, request *DomainPUT, param
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeUpdateDomainResponse(resp)
 	if err != nil {
@@ -2436,7 +2915,14 @@ func (c *Client) sendUpdateGroup(ctx context.Context, request *Group, params Upd
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeUpdateGroupResponse(resp)
 	if err != nil {
@@ -2502,9 +2988,241 @@ func (c *Client) sendUpdateOidc(ctx context.Context, request *Oidc, params Updat
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeUpdateOidcResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// UpdateRequestTransformation invokes updateRequestTransformation operation.
+//
+// Route から Service
+// へ転送する際にリクエスト内容を変換する設定を登録します。
+//
+//   - httpMethod: 設定したHTTPメソッドへ変換します。
+//   - allow: 設定した Key 以外をリクエストから取り除きます。
+//   - remove: 設定した Key をリクエストから取り除きます。
+//   - rename: 設定した From-To に従い、リクエストの Key を変更します。
+//   - replace: 設定した Key と同名の Key がリクエストに存在する場合、Value
+//     の値を置換します。
+//   - add: 設定した値をリクエストに追加します。同名の Key
+//     がリクエストに存在しない場合に機能します。
+//   - append: 設定した値をリクエストに追加します。同名の Key
+//     がリクエストに存在する場合は Value に追記します。
+//
+// PUT /services/{serviceId}/routes/{routeId}/request
+func (c *Client) UpdateRequestTransformation(ctx context.Context, request OptRequestTransformation, params UpdateRequestTransformationParams) (UpdateRequestTransformationRes, error) {
+	res, err := c.sendUpdateRequestTransformation(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendUpdateRequestTransformation(ctx context.Context, request OptRequestTransformation, params UpdateRequestTransformationParams) (res UpdateRequestTransformationRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if value, ok := request.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [5]string
+	pathParts[0] = "/services/"
+	{
+		// Encode "serviceId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "serviceId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ServiceId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/routes/"
+	{
+		// Encode "routeId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "routeId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.RouteId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/request"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateRequestTransformationRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeUpdateRequestTransformationResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// UpdateResponseTransformation invokes updateResponseTransformation operation.
+//
+// Route から Service
+// へ転送する際にレスポンス内容を変換する設定を登録します。
+//
+//   - allow: 設定した Key 以外をレスポンスから取り除きます。
+//   - remove: 設定した Key をレスポンスから取り除きます。
+//   - rename: 設定した From-To に従い、レスポンスの Key を変更します。
+//   - replace: 設定した Key と同名の Key がレスポンスに存在する場合、Value
+//     の値を置換します。
+//   - add: 設定した値をレスポンスに追加します。同名の Key
+//     がレスポンスに存在しない場合に機能します。
+//   - append: 設定した値をレスポンスに追加します。同名の Key
+//     がレスポンスに存在する場合は Value に追記します。
+//   - ifStatusCode:
+//     設定した場合、アップストリームからのレスポンスコードが設定した値と一致する場合に、各種変換が機能します。
+//
+// PUT /services/{serviceId}/routes/{routeId}/response
+func (c *Client) UpdateResponseTransformation(ctx context.Context, request OptResponseTransformation, params UpdateResponseTransformationParams) (UpdateResponseTransformationRes, error) {
+	res, err := c.sendUpdateResponseTransformation(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendUpdateResponseTransformation(ctx context.Context, request OptResponseTransformation, params UpdateResponseTransformationParams) (res UpdateResponseTransformationRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if value, ok := request.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [5]string
+	pathParts[0] = "/services/"
+	{
+		// Encode "serviceId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "serviceId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ServiceId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/routes/"
+	{
+		// Encode "routeId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "routeId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.RouteId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/response"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateResponseTransformationRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeUpdateResponseTransformationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -2587,9 +3305,117 @@ func (c *Client) sendUpdateRoute(ctx context.Context, request *RouteDetail, para
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeUpdateRouteResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// UpdateRouteAuthorization invokes updateRouteAuthorization operation.
+//
+// 登録した Route に対してアクセス可能な Group を登録します。
+// 登録しない場合は全てのUserがアクセス可能になります。.
+//
+// PUT /services/{serviceId}/routes/{routeId}/authorization
+func (c *Client) UpdateRouteAuthorization(ctx context.Context, request OptRouteAuthorizationDetail, params UpdateRouteAuthorizationParams) (UpdateRouteAuthorizationRes, error) {
+	res, err := c.sendUpdateRouteAuthorization(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendUpdateRouteAuthorization(ctx context.Context, request OptRouteAuthorizationDetail, params UpdateRouteAuthorizationParams) (res UpdateRouteAuthorizationRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if value, ok := request.Get(); ok {
+			if err := func() error {
+				if err := value.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return err
+			}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [5]string
+	pathParts[0] = "/services/"
+	{
+		// Encode "serviceId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "serviceId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.ServiceId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/routes/"
+	{
+		// Encode "routeId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "routeId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.RouteId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[3] = encoded
+	}
+	pathParts[4] = "/authorization"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateRouteAuthorizationRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeUpdateRouteAuthorizationResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}
@@ -2653,7 +3479,14 @@ func (c *Client) sendUpdateService(ctx context.Context, request *ServiceDetail, 
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeUpdateServiceResponse(resp)
 	if err != nil {
@@ -2710,7 +3543,14 @@ func (c *Client) sendUpdateSubscription(ctx context.Context, request *Subscripti
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeUpdateSubscriptionResponse(resp)
 	if err != nil {
@@ -2776,7 +3616,14 @@ func (c *Client) sendUpdateUser(ctx context.Context, request *UserDetail, params
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
 	result, err := decodeUpdateUserResponse(resp)
 	if err != nil {
@@ -2786,378 +3633,17 @@ func (c *Client) sendUpdateUser(ctx context.Context, request *UserDetail, params
 	return result, nil
 }
 
-// UpdateUserGroup invokes updateUserGroup operation.
-//
-// 登録した User を Group に所属させます。.
-//
-// PUT /users/{userId}/groups
-func (c *Client) UpdateUserGroup(ctx context.Context, request jx.Raw, params UpdateUserGroupParams) (UpdateUserGroupRes, error) {
-	res, err := c.sendUpdateUserGroup(ctx, request, params)
-	return res, err
-}
-
-func (c *Client) sendUpdateUserGroup(ctx context.Context, request jx.Raw, params UpdateUserGroupParams) (res UpdateUserGroupRes, err error) {
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [3]string
-	pathParts[0] = "/users/"
-	{
-		// Encode "userId" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "userId",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.UserId))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/groups"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "PUT", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-	if err := encodeUpdateUserGroupRequest(request, r); err != nil {
-		return res, errors.Wrap(err, "encode request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeUpdateUserGroupResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// UpsertRequestTransformation invokes upsertRequestTransformation operation.
-//
-// Route から Service
-// へ転送する際にリクエスト内容を変換する設定を登録します。
-// - **httpMethod**: 設定したHTTPメソッドへ変換します。
-// - **allow**: 設定した Key 以外をリクエストから取り除きます。
-// - **remove**: 設定した Key をリクエストから取り除きます。
-// - **rename**: 設定した From-To に従い、リクエストの Key を変更します。
-// - **replace**: 設定した Key と同名の Key がリクエストに存在する場合、Value
-// の値を置換します。
-// - **add**: 設定した値をリクエストに追加します。同名の Key
-// がリクエストに存在しない場合に機能します。
-// - **append**: 設定した値をリクエストに追加します。同名の Key
-// がリクエストに存在する場合は Value に追記します。.
-//
-// PUT /services/{serviceId}/routes/{routeId}/request
-func (c *Client) UpsertRequestTransformation(ctx context.Context, request OptRequestTransformation, params UpsertRequestTransformationParams) (UpsertRequestTransformationRes, error) {
-	res, err := c.sendUpsertRequestTransformation(ctx, request, params)
-	return res, err
-}
-
-func (c *Client) sendUpsertRequestTransformation(ctx context.Context, request OptRequestTransformation, params UpsertRequestTransformationParams) (res UpsertRequestTransformationRes, err error) {
-	// Validate request before sending.
-	if err := func() error {
-		if value, ok := request.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		return res, errors.Wrap(err, "validate")
-	}
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [5]string
-	pathParts[0] = "/services/"
-	{
-		// Encode "serviceId" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "serviceId",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ServiceId))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/routes/"
-	{
-		// Encode "routeId" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "routeId",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.RouteId))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[3] = encoded
-	}
-	pathParts[4] = "/request"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "PUT", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-	if err := encodeUpsertRequestTransformationRequest(request, r); err != nil {
-		return res, errors.Wrap(err, "encode request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeUpsertRequestTransformationResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// UpsertResponseTransformation invokes upsertResponseTransformation operation.
-//
-// Route から Service
-// へ転送する際にレスポンス内容を変換する設定を登録します。
-// - **allow**: 設定した Key 以外をレスポンスから取り除きます。
-// - **remove**: 設定した Key をレスポンスから取り除きます。
-// - **rename**: 設定した From-To に従い、レスポンスの Key を変更します。
-// - **replace**: 設定した Key と同名の Key がレスポンスに存在する場合、Value
-// の値を置換します。
-// - **add**: 設定した値をレスポンスに追加します。同名の Key
-// がレスポンスに存在しない場合に機能します。
-// - **append**: 設定した値をレスポンスに追加します。同名の Key
-// がレスポンスに存在する場合は Value に追記します。
-// - **ifStatusCode**:
-// 設定した場合、アップストリームからのレスポンスコードが設定した値と一致する場合に、各種変換が機能します。.
-//
-// PUT /services/{serviceId}/routes/{routeId}/response
-func (c *Client) UpsertResponseTransformation(ctx context.Context, request OptResponseTransformation, params UpsertResponseTransformationParams) (UpsertResponseTransformationRes, error) {
-	res, err := c.sendUpsertResponseTransformation(ctx, request, params)
-	return res, err
-}
-
-func (c *Client) sendUpsertResponseTransformation(ctx context.Context, request OptResponseTransformation, params UpsertResponseTransformationParams) (res UpsertResponseTransformationRes, err error) {
-	// Validate request before sending.
-	if err := func() error {
-		if value, ok := request.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		return res, errors.Wrap(err, "validate")
-	}
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [5]string
-	pathParts[0] = "/services/"
-	{
-		// Encode "serviceId" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "serviceId",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ServiceId))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/routes/"
-	{
-		// Encode "routeId" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "routeId",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.RouteId))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[3] = encoded
-	}
-	pathParts[4] = "/response"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "PUT", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-	if err := encodeUpsertResponseTransformationRequest(request, r); err != nil {
-		return res, errors.Wrap(err, "encode request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeUpsertResponseTransformationResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// UpsertRouteAuthorization invokes upsertRouteAuthorization operation.
-//
-// 登録した Route に対してアクセス可能な Group を登録します。<br>
-// 登録しない場合は全てのUserがアクセス可能になります。.
-//
-// PUT /services/{serviceId}/routes/{routeId}/authorization
-func (c *Client) UpsertRouteAuthorization(ctx context.Context, request OptRouteAuthorizationDetail, params UpsertRouteAuthorizationParams) (UpsertRouteAuthorizationRes, error) {
-	res, err := c.sendUpsertRouteAuthorization(ctx, request, params)
-	return res, err
-}
-
-func (c *Client) sendUpsertRouteAuthorization(ctx context.Context, request OptRouteAuthorizationDetail, params UpsertRouteAuthorizationParams) (res UpsertRouteAuthorizationRes, err error) {
-	// Validate request before sending.
-	if err := func() error {
-		if value, ok := request.Get(); ok {
-			if err := func() error {
-				if err := value.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return err
-			}
-		}
-		return nil
-	}(); err != nil {
-		return res, errors.Wrap(err, "validate")
-	}
-
-	u := uri.Clone(c.requestURL(ctx))
-	var pathParts [5]string
-	pathParts[0] = "/services/"
-	{
-		// Encode "serviceId" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "serviceId",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.ServiceId))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[1] = encoded
-	}
-	pathParts[2] = "/routes/"
-	{
-		// Encode "routeId" parameter.
-		e := uri.NewPathEncoder(uri.PathEncoderConfig{
-			Param:   "routeId",
-			Style:   uri.PathStyleSimple,
-			Explode: false,
-		})
-		if err := func() error {
-			return e.EncodeValue(conv.UUIDToString(params.RouteId))
-		}(); err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		encoded, err := e.Result()
-		if err != nil {
-			return res, errors.Wrap(err, "encode path")
-		}
-		pathParts[3] = encoded
-	}
-	pathParts[4] = "/authorization"
-	uri.AddPathParts(u, pathParts[:]...)
-
-	r, err := ht.NewRequest(ctx, "PUT", u)
-	if err != nil {
-		return res, errors.Wrap(err, "create request")
-	}
-	if err := encodeUpsertRouteAuthorizationRequest(request, r); err != nil {
-		return res, errors.Wrap(err, "encode request")
-	}
-
-	resp, err := c.cfg.Client.Do(r)
-	if err != nil {
-		return res, errors.Wrap(err, "do request")
-	}
-	defer resp.Body.Close()
-
-	result, err := decodeUpsertRouteAuthorizationResponse(resp)
-	if err != nil {
-		return res, errors.Wrap(err, "decode response")
-	}
-
-	return result, nil
-}
-
-// UpsertUserAuthentication invokes upsertUserAuthentication operation.
+// UpdateUserAuthentication invokes updateUserAuthentication operation.
 //
 // User に認証情報を登録します。.
 //
 // PUT /users/{userId}/authentication
-func (c *Client) UpsertUserAuthentication(ctx context.Context, request OptUserAuthentication, params UpsertUserAuthenticationParams) (UpsertUserAuthenticationRes, error) {
-	res, err := c.sendUpsertUserAuthentication(ctx, request, params)
+func (c *Client) UpdateUserAuthentication(ctx context.Context, request OptUserAuthentication, params UpdateUserAuthenticationParams) (UpdateUserAuthenticationRes, error) {
+	res, err := c.sendUpdateUserAuthentication(ctx, request, params)
 	return res, err
 }
 
-func (c *Client) sendUpsertUserAuthentication(ctx context.Context, request OptUserAuthentication, params UpsertUserAuthenticationParams) (res UpsertUserAuthenticationRes, err error) {
+func (c *Client) sendUpdateUserAuthentication(ctx context.Context, request OptUserAuthentication, params UpdateUserAuthenticationParams) (res UpdateUserAuthenticationRes, err error) {
 	// Validate request before sending.
 	if err := func() error {
 		if value, ok := request.Get(); ok {
@@ -3203,7 +3689,7 @@ func (c *Client) sendUpsertUserAuthentication(ctx context.Context, request OptUs
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
 	}
-	if err := encodeUpsertUserAuthenticationRequest(request, r); err != nil {
+	if err := encodeUpdateUserAuthenticationRequest(request, r); err != nil {
 		return res, errors.Wrap(err, "encode request")
 	}
 
@@ -3211,9 +3697,107 @@ func (c *Client) sendUpsertUserAuthentication(ctx context.Context, request OptUs
 	if err != nil {
 		return res, errors.Wrap(err, "do request")
 	}
-	defer resp.Body.Close()
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
 
-	result, err := decodeUpsertUserAuthenticationResponse(resp)
+	result, err := decodeUpdateUserAuthenticationResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
+}
+
+// UpdateUserGroup invokes updateUserGroup operation.
+//
+// 登録した User を Group に所属させます。.
+//
+// PUT /users/{userId}/groups
+func (c *Client) UpdateUserGroup(ctx context.Context, request []UserGroupDetailUpdate, params UpdateUserGroupParams) (UpdateUserGroupRes, error) {
+	res, err := c.sendUpdateUserGroup(ctx, request, params)
+	return res, err
+}
+
+func (c *Client) sendUpdateUserGroup(ctx context.Context, request []UserGroupDetailUpdate, params UpdateUserGroupParams) (res UpdateUserGroupRes, err error) {
+	// Validate request before sending.
+	if err := func() error {
+		if request == nil {
+			return errors.New("nil is invalid value")
+		}
+		var failures []validate.FieldError
+		for i, elem := range request {
+			if err := func() error {
+				if err := elem.Validate(); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				failures = append(failures, validate.FieldError{
+					Name:  fmt.Sprintf("[%d]", i),
+					Error: err,
+				})
+			}
+		}
+		if len(failures) > 0 {
+			return &validate.Error{Fields: failures}
+		}
+		return nil
+	}(); err != nil {
+		return res, errors.Wrap(err, "validate")
+	}
+
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [3]string
+	pathParts[0] = "/users/"
+	{
+		// Encode "userId" parameter.
+		e := uri.NewPathEncoder(uri.PathEncoderConfig{
+			Param:   "userId",
+			Style:   uri.PathStyleSimple,
+			Explode: false,
+		})
+		if err := func() error {
+			return e.EncodeValue(conv.UUIDToString(params.UserId))
+		}(); err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		encoded, err := e.Result()
+		if err != nil {
+			return res, errors.Wrap(err, "encode path")
+		}
+		pathParts[1] = encoded
+	}
+	pathParts[2] = "/groups"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	r, err := ht.NewRequest(ctx, "PUT", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeUpdateUserGroupRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	result, err := decodeUpdateUserGroupResponse(resp)
 	if err != nil {
 		return res, errors.Wrap(err, "decode response")
 	}

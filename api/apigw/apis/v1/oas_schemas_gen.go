@@ -6,350 +6,9 @@ import (
 	"time"
 
 	"github.com/go-faster/errors"
+	"github.com/go-faster/jx"
 	"github.com/google/uuid"
 )
-
-type AddCertificateBadRequest ErrorSchema
-
-func (*AddCertificateBadRequest) addCertificateRes() {}
-
-type AddCertificateConflict ErrorSchema
-
-func (*AddCertificateConflict) addCertificateRes() {}
-
-type AddCertificateCreated struct {
-	Apigw AddCertificateCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddCertificateCreated) GetApigw() AddCertificateCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddCertificateCreated) SetApigw(val AddCertificateCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddCertificateCreated) addCertificateRes() {}
-
-type AddCertificateCreatedApigw struct {
-	Certificate OptCertificate `json:"certificate"`
-}
-
-// GetCertificate returns the value of Certificate.
-func (s *AddCertificateCreatedApigw) GetCertificate() OptCertificate {
-	return s.Certificate
-}
-
-// SetCertificate sets the value of Certificate.
-func (s *AddCertificateCreatedApigw) SetCertificate(val OptCertificate) {
-	s.Certificate = val
-}
-
-type AddCertificateInternalServerError ErrorSchema
-
-func (*AddCertificateInternalServerError) addCertificateRes() {}
-
-type AddCertificateUnauthorized ErrorSchema
-
-func (*AddCertificateUnauthorized) addCertificateRes() {}
-
-type AddCertificateUnprocessableEntity ErrorSchema
-
-func (*AddCertificateUnprocessableEntity) addCertificateRes() {}
-
-type AddDomainBadRequest ErrorSchema
-
-func (*AddDomainBadRequest) addDomainRes() {}
-
-type AddDomainConflict ErrorSchema
-
-func (*AddDomainConflict) addDomainRes() {}
-
-type AddDomainCreated struct {
-	Apigw AddDomainCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddDomainCreated) GetApigw() AddDomainCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddDomainCreated) SetApigw(val AddDomainCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddDomainCreated) addDomainRes() {}
-
-type AddDomainCreatedApigw struct {
-	Domain OptDomain `json:"domain"`
-}
-
-// GetDomain returns the value of Domain.
-func (s *AddDomainCreatedApigw) GetDomain() OptDomain {
-	return s.Domain
-}
-
-// SetDomain sets the value of Domain.
-func (s *AddDomainCreatedApigw) SetDomain(val OptDomain) {
-	s.Domain = val
-}
-
-type AddDomainInternalServerError ErrorSchema
-
-func (*AddDomainInternalServerError) addDomainRes() {}
-
-type AddDomainUnauthorized ErrorSchema
-
-func (*AddDomainUnauthorized) addDomainRes() {}
-
-type AddGroupBadRequest ErrorSchema
-
-func (*AddGroupBadRequest) addGroupRes() {}
-
-type AddGroupConflict ErrorSchema
-
-func (*AddGroupConflict) addGroupRes() {}
-
-type AddGroupCreated struct {
-	Apigw AddGroupCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddGroupCreated) GetApigw() AddGroupCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddGroupCreated) SetApigw(val AddGroupCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddGroupCreated) addGroupRes() {}
-
-type AddGroupCreatedApigw struct {
-	Group OptGroup `json:"group"`
-}
-
-// GetGroup returns the value of Group.
-func (s *AddGroupCreatedApigw) GetGroup() OptGroup {
-	return s.Group
-}
-
-// SetGroup sets the value of Group.
-func (s *AddGroupCreatedApigw) SetGroup(val OptGroup) {
-	s.Group = val
-}
-
-type AddGroupInternalServerError ErrorSchema
-
-func (*AddGroupInternalServerError) addGroupRes() {}
-
-type AddGroupUnauthorized ErrorSchema
-
-func (*AddGroupUnauthorized) addGroupRes() {}
-
-type AddOidcBadRequest ErrorSchema
-
-func (*AddOidcBadRequest) addOidcRes() {}
-
-type AddOidcConflict ErrorSchema
-
-func (*AddOidcConflict) addOidcRes() {}
-
-type AddOidcCreated struct {
-	Apigw AddOidcCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddOidcCreated) GetApigw() AddOidcCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddOidcCreated) SetApigw(val AddOidcCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddOidcCreated) addOidcRes() {}
-
-type AddOidcCreatedApigw struct {
-	Oidc OptOidc `json:"oidc"`
-}
-
-// GetOidc returns the value of Oidc.
-func (s *AddOidcCreatedApigw) GetOidc() OptOidc {
-	return s.Oidc
-}
-
-// SetOidc sets the value of Oidc.
-func (s *AddOidcCreatedApigw) SetOidc(val OptOidc) {
-	s.Oidc = val
-}
-
-type AddOidcInternalServerError ErrorSchema
-
-func (*AddOidcInternalServerError) addOidcRes() {}
-
-type AddOidcNotFound ErrorSchema
-
-func (*AddOidcNotFound) addOidcRes() {}
-
-type AddOidcUnauthorized ErrorSchema
-
-func (*AddOidcUnauthorized) addOidcRes() {}
-
-type AddOidcUnprocessableEntity ErrorSchema
-
-func (*AddOidcUnprocessableEntity) addOidcRes() {}
-
-type AddRouteBadRequest ErrorSchema
-
-func (*AddRouteBadRequest) addRouteRes() {}
-
-type AddRouteConflict ErrorSchema
-
-func (*AddRouteConflict) addRouteRes() {}
-
-type AddRouteCreated struct {
-	Apigw AddRouteCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddRouteCreated) GetApigw() AddRouteCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddRouteCreated) SetApigw(val AddRouteCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddRouteCreated) addRouteRes() {}
-
-type AddRouteCreatedApigw struct {
-	Route OptRouteDetail `json:"route"`
-}
-
-// GetRoute returns the value of Route.
-func (s *AddRouteCreatedApigw) GetRoute() OptRouteDetail {
-	return s.Route
-}
-
-// SetRoute sets the value of Route.
-func (s *AddRouteCreatedApigw) SetRoute(val OptRouteDetail) {
-	s.Route = val
-}
-
-type AddRouteInternalServerError ErrorSchema
-
-func (*AddRouteInternalServerError) addRouteRes() {}
-
-type AddRouteNotFound ErrorSchema
-
-func (*AddRouteNotFound) addRouteRes() {}
-
-type AddRouteUnauthorized ErrorSchema
-
-func (*AddRouteUnauthorized) addRouteRes() {}
-
-type AddServiceBadRequest ErrorSchema
-
-func (*AddServiceBadRequest) addServiceRes() {}
-
-type AddServiceConflict ErrorSchema
-
-func (*AddServiceConflict) addServiceRes() {}
-
-type AddServiceCreated struct {
-	Apigw AddServiceCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddServiceCreated) GetApigw() AddServiceCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddServiceCreated) SetApigw(val AddServiceCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddServiceCreated) addServiceRes() {}
-
-type AddServiceCreatedApigw struct {
-	Service OptServiceDetailRequest `json:"service"`
-}
-
-// GetService returns the value of Service.
-func (s *AddServiceCreatedApigw) GetService() OptServiceDetailRequest {
-	return s.Service
-}
-
-// SetService sets the value of Service.
-func (s *AddServiceCreatedApigw) SetService(val OptServiceDetailRequest) {
-	s.Service = val
-}
-
-type AddServiceInternalServerError ErrorSchema
-
-func (*AddServiceInternalServerError) addServiceRes() {}
-
-type AddServiceNotFound ErrorSchema
-
-func (*AddServiceNotFound) addServiceRes() {}
-
-type AddServiceUnauthorized ErrorSchema
-
-func (*AddServiceUnauthorized) addServiceRes() {}
-
-type AddServiceUnprocessableEntity ErrorSchema
-
-func (*AddServiceUnprocessableEntity) addServiceRes() {}
-
-type AddUserBadRequest ErrorSchema
-
-func (*AddUserBadRequest) addUserRes() {}
-
-type AddUserConflict ErrorSchema
-
-func (*AddUserConflict) addUserRes() {}
-
-type AddUserCreated struct {
-	Apigw AddUserCreatedApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *AddUserCreated) GetApigw() AddUserCreatedApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *AddUserCreated) SetApigw(val AddUserCreatedApigw) {
-	s.Apigw = val
-}
-
-func (*AddUserCreated) addUserRes() {}
-
-type AddUserCreatedApigw struct {
-	User OptUserDetail `json:"user"`
-}
-
-// GetUser returns the value of User.
-func (s *AddUserCreatedApigw) GetUser() OptUserDetail {
-	return s.User
-}
-
-// SetUser sets the value of User.
-func (s *AddUserCreatedApigw) SetUser(val OptUserDetail) {
-	s.User = val
-}
-
-type AddUserInternalServerError ErrorSchema
-
-func (*AddUserInternalServerError) addUserRes() {}
 
 type AuthenticationMethods []AuthenticationMethodsItem
 
@@ -406,7 +65,7 @@ type BasicAuth struct {
 	// ユーザ名.
 	UserName string `json:"userName"`
 	// パスワード.
-	Password string `json:"password" mask:"true"`
+	Password OptString `json:"password" mask:"true"`
 }
 
 // GetID returns the value of ID.
@@ -430,7 +89,7 @@ func (s *BasicAuth) GetUserName() string {
 }
 
 // GetPassword returns the value of Password.
-func (s *BasicAuth) GetPassword() string {
+func (s *BasicAuth) GetPassword() OptString {
 	return s.Password
 }
 
@@ -455,7 +114,7 @@ func (s *BasicAuth) SetUserName(val string) {
 }
 
 // SetPassword sets the value of Password.
-func (s *BasicAuth) SetPassword(val string) {
+func (s *BasicAuth) SetPassword(val OptString) {
 	s.Password = val
 }
 
@@ -468,12 +127,10 @@ type Certificate struct {
 	CreatedAt OptDateTime `json:"createdAt"`
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
-	// 証明書の識別名<br>証明書名はUnicode文字、数字、ハイフン、アンダースコア、ピリオドのみ許可.
-	Name OptName `json:"name"`
-	// RSA証明書情報.
-	Rsa OptCertificateDetails `json:"rsa"`
-	// ECDSA証明書情報.
-	Ecdsa OptCertificateDetails `json:"ecdsa"`
+	// 証明書の識別名証明書名はUnicode文字、数字、ハイフン、アンダースコア、ピリオドのみ許可.
+	Name  OptName             `json:"name"`
+	Rsa   OptCertificateRsa   `json:"rsa"`
+	Ecdsa OptCertificateEcdsa `json:"ecdsa"`
 }
 
 // GetID returns the value of ID.
@@ -497,12 +154,12 @@ func (s *Certificate) GetName() OptName {
 }
 
 // GetRsa returns the value of Rsa.
-func (s *Certificate) GetRsa() OptCertificateDetails {
+func (s *Certificate) GetRsa() OptCertificateRsa {
 	return s.Rsa
 }
 
 // GetEcdsa returns the value of Ecdsa.
-func (s *Certificate) GetEcdsa() OptCertificateDetails {
+func (s *Certificate) GetEcdsa() OptCertificateEcdsa {
 	return s.Ecdsa
 }
 
@@ -527,35 +184,20 @@ func (s *Certificate) SetName(val OptName) {
 }
 
 // SetRsa sets the value of Rsa.
-func (s *Certificate) SetRsa(val OptCertificateDetails) {
+func (s *Certificate) SetRsa(val OptCertificateRsa) {
 	s.Rsa = val
 }
 
 // SetEcdsa sets the value of Ecdsa.
-func (s *Certificate) SetEcdsa(val OptCertificateDetails) {
+func (s *Certificate) SetEcdsa(val OptCertificateEcdsa) {
 	s.Ecdsa = val
-}
-
-// Ref: #/components/schemas/CertificateDTO
-type CertificateDTO struct {
-	Certificates []Certificate `json:"certificates"`
-}
-
-// GetCertificates returns the value of Certificates.
-func (s *CertificateDTO) GetCertificates() []Certificate {
-	return s.Certificates
-}
-
-// SetCertificates sets the value of Certificates.
-func (s *CertificateDTO) SetCertificates(val []Certificate) {
-	s.Certificates = val
 }
 
 // Ref: #/components/schemas/CertificateDetails
 type CertificateDetails struct {
-	// 証明書<br>改行コード（\n）はエスケープ文字に変換して指定する.
+	// 証明書改行コード（\n）はエスケープ文字に変換して指定する.
 	Cert OptString `json:"cert" mask:"true"`
-	// 秘密鍵<br>改行コード（\n）はエスケープ文字に変換して指定する.
+	// 秘密鍵改行コード（\n）はエスケープ文字に変換して指定する.
 	Key OptString `json:"key" mask:"true"`
 	// 証明書の有効期限.
 	ExpiredAt OptDateTime `json:"expiredAt"`
@@ -591,7 +233,169 @@ func (s *CertificateDetails) SetExpiredAt(val OptDateTime) {
 	s.ExpiredAt = val
 }
 
-// CORS設定.
+// CertificateEcdsa represents sum type.
+type CertificateEcdsa struct {
+	// Type selects the active sum variant, switch on this field.
+	Type               CertificateEcdsaType
+	AnyArray           []jx.Raw
+	CertificateDetails CertificateDetails
+}
+
+// CertificateEcdsaType is oneOf type of CertificateEcdsa.
+type CertificateEcdsaType string
+
+// Possible values for CertificateEcdsaType.
+const (
+	AnyArrayCertificateEcdsa           CertificateEcdsaType = "[]jx.Raw"
+	CertificateDetailsCertificateEcdsa CertificateEcdsaType = "CertificateDetails"
+)
+
+// IsAnyArray reports whether CertificateEcdsa is []jx.Raw.
+func (s CertificateEcdsa) IsAnyArray() bool { return s.Type == AnyArrayCertificateEcdsa }
+
+// IsCertificateDetails reports whether CertificateEcdsa is CertificateDetails.
+func (s CertificateEcdsa) IsCertificateDetails() bool {
+	return s.Type == CertificateDetailsCertificateEcdsa
+}
+
+// SetAnyArray sets CertificateEcdsa to []jx.Raw.
+func (s *CertificateEcdsa) SetAnyArray(v []jx.Raw) {
+	s.Type = AnyArrayCertificateEcdsa
+	s.AnyArray = v
+}
+
+// GetAnyArray returns []jx.Raw and true boolean if CertificateEcdsa is []jx.Raw.
+func (s CertificateEcdsa) GetAnyArray() (v []jx.Raw, ok bool) {
+	if !s.IsAnyArray() {
+		return v, false
+	}
+	return s.AnyArray, true
+}
+
+// NewAnyArrayCertificateEcdsa returns new CertificateEcdsa from []jx.Raw.
+func NewAnyArrayCertificateEcdsa(v []jx.Raw) CertificateEcdsa {
+	var s CertificateEcdsa
+	s.SetAnyArray(v)
+	return s
+}
+
+// SetCertificateDetails sets CertificateEcdsa to CertificateDetails.
+func (s *CertificateEcdsa) SetCertificateDetails(v CertificateDetails) {
+	s.Type = CertificateDetailsCertificateEcdsa
+	s.CertificateDetails = v
+}
+
+// GetCertificateDetails returns CertificateDetails and true boolean if CertificateEcdsa is CertificateDetails.
+func (s CertificateEcdsa) GetCertificateDetails() (v CertificateDetails, ok bool) {
+	if !s.IsCertificateDetails() {
+		return v, false
+	}
+	return s.CertificateDetails, true
+}
+
+// NewCertificateDetailsCertificateEcdsa returns new CertificateEcdsa from CertificateDetails.
+func NewCertificateDetailsCertificateEcdsa(v CertificateDetails) CertificateEcdsa {
+	var s CertificateEcdsa
+	s.SetCertificateDetails(v)
+	return s
+}
+
+// CertificateRsa represents sum type.
+type CertificateRsa struct {
+	// Type selects the active sum variant, switch on this field.
+	Type               CertificateRsaType
+	AnyArray           []jx.Raw
+	CertificateDetails CertificateDetails
+}
+
+// CertificateRsaType is oneOf type of CertificateRsa.
+type CertificateRsaType string
+
+// Possible values for CertificateRsaType.
+const (
+	AnyArrayCertificateRsa           CertificateRsaType = "[]jx.Raw"
+	CertificateDetailsCertificateRsa CertificateRsaType = "CertificateDetails"
+)
+
+// IsAnyArray reports whether CertificateRsa is []jx.Raw.
+func (s CertificateRsa) IsAnyArray() bool { return s.Type == AnyArrayCertificateRsa }
+
+// IsCertificateDetails reports whether CertificateRsa is CertificateDetails.
+func (s CertificateRsa) IsCertificateDetails() bool {
+	return s.Type == CertificateDetailsCertificateRsa
+}
+
+// SetAnyArray sets CertificateRsa to []jx.Raw.
+func (s *CertificateRsa) SetAnyArray(v []jx.Raw) {
+	s.Type = AnyArrayCertificateRsa
+	s.AnyArray = v
+}
+
+// GetAnyArray returns []jx.Raw and true boolean if CertificateRsa is []jx.Raw.
+func (s CertificateRsa) GetAnyArray() (v []jx.Raw, ok bool) {
+	if !s.IsAnyArray() {
+		return v, false
+	}
+	return s.AnyArray, true
+}
+
+// NewAnyArrayCertificateRsa returns new CertificateRsa from []jx.Raw.
+func NewAnyArrayCertificateRsa(v []jx.Raw) CertificateRsa {
+	var s CertificateRsa
+	s.SetAnyArray(v)
+	return s
+}
+
+// SetCertificateDetails sets CertificateRsa to CertificateDetails.
+func (s *CertificateRsa) SetCertificateDetails(v CertificateDetails) {
+	s.Type = CertificateDetailsCertificateRsa
+	s.CertificateDetails = v
+}
+
+// GetCertificateDetails returns CertificateDetails and true boolean if CertificateRsa is CertificateDetails.
+func (s CertificateRsa) GetCertificateDetails() (v CertificateDetails, ok bool) {
+	if !s.IsCertificateDetails() {
+		return v, false
+	}
+	return s.CertificateDetails, true
+}
+
+// NewCertificateDetailsCertificateRsa returns new CertificateRsa from CertificateDetails.
+func NewCertificateDetailsCertificateRsa(v CertificateDetails) CertificateRsa {
+	var s CertificateRsa
+	s.SetCertificateDetails(v)
+	return s
+}
+
+// Ref: #/components/schemas/CertificatesAcme
+type CertificatesAcme struct {
+	// 証明書の識別名証明書名はUnicode文字、数字、ハイフン、アンダースコア、ピリオドのみ許可.
+	Name OptString `json:"name"`
+	// 証明書の Subject Alternative Name (SAN) に設定するドメイン一覧
+	// ワイルドカードドメイン（*.example.com）は指定不可.
+	Sans []string `json:"sans"`
+}
+
+// GetName returns the value of Name.
+func (s *CertificatesAcme) GetName() OptString {
+	return s.Name
+}
+
+// GetSans returns the value of Sans.
+func (s *CertificatesAcme) GetSans() []string {
+	return s.Sans
+}
+
+// SetName sets the value of Name.
+func (s *CertificatesAcme) SetName(val OptString) {
+	s.Name = val
+}
+
+// SetSans sets the value of Sans.
+func (s *CertificatesAcme) SetSans(val []string) {
+	s.Sans = val
+}
+
 // Ref: #/components/schemas/CorsConfig
 type CorsConfig struct {
 	// ブラウザがクロスオリジンリクエストに対してクレデンシャルを含めるかどうか.
@@ -602,9 +406,9 @@ type CorsConfig struct {
 	AccessControlAllowHeaders OptString `json:"accessControlAllowHeaders"`
 	// CORS許可の有効期限.
 	MaxAge OptInt32 `json:"maxAge"`
-	// CORS許可メソッド<br>未指定の場合は全メソッドを許可.
+	// CORS許可メソッド未指定の場合は全メソッドを許可.
 	AccessControlAllowMethods []HTTPMethod `json:"accessControlAllowMethods"`
-	// CORSで許可するOrigin<br>未指定の場合は全Originを許可.
+	// CORSで許可するOrigin未指定の場合は全Originを許可.
 	AccessControlAllowOrigins OptString `json:"accessControlAllowOrigins"`
 	// CORSのPreflightリクエストを処理するかどうか.
 	PreflightContinue OptBool `json:"preflightContinue"`
@@ -691,6 +495,378 @@ func (s *CorsConfig) SetPreflightContinue(val OptBool) {
 func (s *CorsConfig) SetPrivateNetwork(val OptBool) {
 	s.PrivateNetwork = val
 }
+
+// CreateAcmeCertificateAccepted is response for CreateAcmeCertificate operation.
+type CreateAcmeCertificateAccepted struct{}
+
+func (*CreateAcmeCertificateAccepted) createAcmeCertificateRes() {}
+
+type CreateAcmeCertificateBadRequest ErrorSchema
+
+func (*CreateAcmeCertificateBadRequest) createAcmeCertificateRes() {}
+
+type CreateAcmeCertificateInternalServerError ErrorSchema
+
+func (*CreateAcmeCertificateInternalServerError) createAcmeCertificateRes() {}
+
+type CreateAcmeCertificateUnauthorized ErrorSchema
+
+func (*CreateAcmeCertificateUnauthorized) createAcmeCertificateRes() {}
+
+type CreateCertificateBadRequest ErrorSchema
+
+func (*CreateCertificateBadRequest) createCertificateRes() {}
+
+type CreateCertificateCreated struct {
+	Apigw CreateCertificateCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateCertificateCreated) GetApigw() CreateCertificateCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateCertificateCreated) SetApigw(val CreateCertificateCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateCertificateCreated) createCertificateRes() {}
+
+type CreateCertificateCreatedApigw struct {
+	Certificate OptCertificate `json:"certificate"`
+}
+
+// GetCertificate returns the value of Certificate.
+func (s *CreateCertificateCreatedApigw) GetCertificate() OptCertificate {
+	return s.Certificate
+}
+
+// SetCertificate sets the value of Certificate.
+func (s *CreateCertificateCreatedApigw) SetCertificate(val OptCertificate) {
+	s.Certificate = val
+}
+
+type CreateCertificateInternalServerError ErrorSchema
+
+func (*CreateCertificateInternalServerError) createCertificateRes() {}
+
+type CreateCertificateNotFound ErrorSchema
+
+func (*CreateCertificateNotFound) createCertificateRes() {}
+
+type CreateCertificateUnauthorized ErrorSchema
+
+func (*CreateCertificateUnauthorized) createCertificateRes() {}
+
+type CreateDomainBadRequest ErrorSchema
+
+func (*CreateDomainBadRequest) createDomainRes() {}
+
+type CreateDomainConflict ErrorSchema
+
+func (*CreateDomainConflict) createDomainRes() {}
+
+type CreateDomainCreated struct {
+	Apigw CreateDomainCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateDomainCreated) GetApigw() CreateDomainCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateDomainCreated) SetApigw(val CreateDomainCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateDomainCreated) createDomainRes() {}
+
+type CreateDomainCreatedApigw struct {
+	Domain OptDomain `json:"domain"`
+}
+
+// GetDomain returns the value of Domain.
+func (s *CreateDomainCreatedApigw) GetDomain() OptDomain {
+	return s.Domain
+}
+
+// SetDomain sets the value of Domain.
+func (s *CreateDomainCreatedApigw) SetDomain(val OptDomain) {
+	s.Domain = val
+}
+
+type CreateDomainInternalServerError ErrorSchema
+
+func (*CreateDomainInternalServerError) createDomainRes() {}
+
+type CreateDomainUnauthorized ErrorSchema
+
+func (*CreateDomainUnauthorized) createDomainRes() {}
+
+type CreateGroupBadRequest ErrorSchema
+
+func (*CreateGroupBadRequest) createGroupRes() {}
+
+type CreateGroupConflict ErrorSchema
+
+func (*CreateGroupConflict) createGroupRes() {}
+
+type CreateGroupCreated struct {
+	Apigw CreateGroupCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateGroupCreated) GetApigw() CreateGroupCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateGroupCreated) SetApigw(val CreateGroupCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateGroupCreated) createGroupRes() {}
+
+type CreateGroupCreatedApigw struct {
+	Group OptGroup `json:"group"`
+}
+
+// GetGroup returns the value of Group.
+func (s *CreateGroupCreatedApigw) GetGroup() OptGroup {
+	return s.Group
+}
+
+// SetGroup sets the value of Group.
+func (s *CreateGroupCreatedApigw) SetGroup(val OptGroup) {
+	s.Group = val
+}
+
+type CreateGroupInternalServerError ErrorSchema
+
+func (*CreateGroupInternalServerError) createGroupRes() {}
+
+type CreateGroupUnauthorized ErrorSchema
+
+func (*CreateGroupUnauthorized) createGroupRes() {}
+
+type CreateOidcBadRequest ErrorSchema
+
+func (*CreateOidcBadRequest) createOidcRes() {}
+
+type CreateOidcConflict ErrorSchema
+
+func (*CreateOidcConflict) createOidcRes() {}
+
+type CreateOidcCreated struct {
+	Apigw CreateOidcCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateOidcCreated) GetApigw() CreateOidcCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateOidcCreated) SetApigw(val CreateOidcCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateOidcCreated) createOidcRes() {}
+
+type CreateOidcCreatedApigw struct {
+	Oidc OptOidc `json:"oidc"`
+}
+
+// GetOidc returns the value of Oidc.
+func (s *CreateOidcCreatedApigw) GetOidc() OptOidc {
+	return s.Oidc
+}
+
+// SetOidc sets the value of Oidc.
+func (s *CreateOidcCreatedApigw) SetOidc(val OptOidc) {
+	s.Oidc = val
+}
+
+type CreateOidcInternalServerError ErrorSchema
+
+func (*CreateOidcInternalServerError) createOidcRes() {}
+
+type CreateOidcNotFound ErrorSchema
+
+func (*CreateOidcNotFound) createOidcRes() {}
+
+type CreateOidcUnauthorized ErrorSchema
+
+func (*CreateOidcUnauthorized) createOidcRes() {}
+
+type CreateOidcUnprocessableEntity ErrorSchema
+
+func (*CreateOidcUnprocessableEntity) createOidcRes() {}
+
+type CreateRouteBadRequest ErrorSchema
+
+func (*CreateRouteBadRequest) createRouteRes() {}
+
+type CreateRouteConflict ErrorSchema
+
+func (*CreateRouteConflict) createRouteRes() {}
+
+type CreateRouteCreated struct {
+	Apigw CreateRouteCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateRouteCreated) GetApigw() CreateRouteCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateRouteCreated) SetApigw(val CreateRouteCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateRouteCreated) createRouteRes() {}
+
+type CreateRouteCreatedApigw struct {
+	Route OptRouteDetail `json:"route"`
+}
+
+// GetRoute returns the value of Route.
+func (s *CreateRouteCreatedApigw) GetRoute() OptRouteDetail {
+	return s.Route
+}
+
+// SetRoute sets the value of Route.
+func (s *CreateRouteCreatedApigw) SetRoute(val OptRouteDetail) {
+	s.Route = val
+}
+
+type CreateRouteInternalServerError ErrorSchema
+
+func (*CreateRouteInternalServerError) createRouteRes() {}
+
+type CreateRouteNotFound ErrorSchema
+
+func (*CreateRouteNotFound) createRouteRes() {}
+
+type CreateRouteUnauthorized ErrorSchema
+
+func (*CreateRouteUnauthorized) createRouteRes() {}
+
+type CreateServiceBadRequest ErrorSchema
+
+func (*CreateServiceBadRequest) createServiceRes() {}
+
+type CreateServiceConflict ErrorSchema
+
+func (*CreateServiceConflict) createServiceRes() {}
+
+type CreateServiceCreated struct {
+	Apigw CreateServiceCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateServiceCreated) GetApigw() CreateServiceCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateServiceCreated) SetApigw(val CreateServiceCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateServiceCreated) createServiceRes() {}
+
+type CreateServiceCreatedApigw struct {
+	Service OptServiceDetailRequest `json:"service"`
+}
+
+// GetService returns the value of Service.
+func (s *CreateServiceCreatedApigw) GetService() OptServiceDetailRequest {
+	return s.Service
+}
+
+// SetService sets the value of Service.
+func (s *CreateServiceCreatedApigw) SetService(val OptServiceDetailRequest) {
+	s.Service = val
+}
+
+type CreateServiceInternalServerError ErrorSchema
+
+func (*CreateServiceInternalServerError) createServiceRes() {}
+
+type CreateServiceNotFound ErrorSchema
+
+func (*CreateServiceNotFound) createServiceRes() {}
+
+type CreateServiceUnauthorized ErrorSchema
+
+func (*CreateServiceUnauthorized) createServiceRes() {}
+
+type CreateServiceUnprocessableEntity ErrorSchema
+
+func (*CreateServiceUnprocessableEntity) createServiceRes() {}
+
+type CreateSubscriptionBadRequest ErrorSchema
+
+func (*CreateSubscriptionBadRequest) createSubscriptionRes() {}
+
+type CreateSubscriptionInternalServerError ErrorSchema
+
+func (*CreateSubscriptionInternalServerError) createSubscriptionRes() {}
+
+// CreateSubscriptionNoContent is response for CreateSubscription operation.
+type CreateSubscriptionNoContent struct{}
+
+func (*CreateSubscriptionNoContent) createSubscriptionRes() {}
+
+type CreateSubscriptionUnauthorized ErrorSchema
+
+func (*CreateSubscriptionUnauthorized) createSubscriptionRes() {}
+
+type CreateUserBadRequest ErrorSchema
+
+func (*CreateUserBadRequest) createUserRes() {}
+
+type CreateUserConflict ErrorSchema
+
+func (*CreateUserConflict) createUserRes() {}
+
+type CreateUserCreated struct {
+	Apigw CreateUserCreatedApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *CreateUserCreated) GetApigw() CreateUserCreatedApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *CreateUserCreated) SetApigw(val CreateUserCreatedApigw) {
+	s.Apigw = val
+}
+
+func (*CreateUserCreated) createUserRes() {}
+
+type CreateUserCreatedApigw struct {
+	User OptUserDetail `json:"user"`
+}
+
+// GetUser returns the value of User.
+func (s *CreateUserCreatedApigw) GetUser() OptUserDetail {
+	return s.User
+}
+
+// SetUser sets the value of User.
+func (s *CreateUserCreatedApigw) SetUser(val OptUserDetail) {
+	s.User = val
+}
+
+type CreateUserInternalServerError ErrorSchema
+
+func (*CreateUserInternalServerError) createUserRes() {}
 
 type DeleteCertificateBadRequest ErrorSchema
 
@@ -822,6 +998,23 @@ type DeleteServiceUnauthorized ErrorSchema
 
 func (*DeleteServiceUnauthorized) deleteServiceRes() {}
 
+type DeleteSubscriptionBadRequest ErrorSchema
+
+func (*DeleteSubscriptionBadRequest) deleteSubscriptionRes() {}
+
+type DeleteSubscriptionInternalServerError ErrorSchema
+
+func (*DeleteSubscriptionInternalServerError) deleteSubscriptionRes() {}
+
+// DeleteSubscriptionNoContent is response for DeleteSubscription operation.
+type DeleteSubscriptionNoContent struct{}
+
+func (*DeleteSubscriptionNoContent) deleteSubscriptionRes() {}
+
+type DeleteSubscriptionNotFound ErrorSchema
+
+func (*DeleteSubscriptionNotFound) deleteSubscriptionRes() {}
+
 type DeleteUserBadRequest ErrorSchema
 
 func (*DeleteUserBadRequest) deleteUserRes() {}
@@ -848,7 +1041,7 @@ type Domain struct {
 	CreatedAt OptDateTime `json:"createdAt"`
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
-	// ドメイン名<br>ドメイン名はドメイン名形式を指定する<br>IPv4アドレス及びワイルドカード（*）を指定できない<br>大文字を含めることはできない.
+	// ドメイン名ドメイン名はドメイン名形式を指定するIPv4アドレス及びワイルドカード（*）を指定できない大文字を含めることはできない.
 	DomainName string `json:"domainName"`
 	// 証明書のID.
 	CertificateId OptUUID `json:"certificateId"`
@@ -918,12 +1111,24 @@ func (s *Domain) SetCertificateName(val OptString) {
 
 // Ref: #/components/schemas/DomainDTO
 type DomainDTO struct {
-	Domains []Domain `json:"domains"`
+	// DNS TXTレコード検証用の値.
+	TxtRecord OptString `json:"txtRecord"`
+	Domains   []Domain  `json:"domains"`
+}
+
+// GetTxtRecord returns the value of TxtRecord.
+func (s *DomainDTO) GetTxtRecord() OptString {
+	return s.TxtRecord
 }
 
 // GetDomains returns the value of Domains.
 func (s *DomainDTO) GetDomains() []Domain {
 	return s.Domains
+}
+
+// SetTxtRecord sets the value of TxtRecord.
+func (s *DomainDTO) SetTxtRecord(val OptString) {
+	s.TxtRecord = val
 }
 
 // SetDomains sets the value of Domains.
@@ -963,821 +1168,421 @@ func (s *ErrorSchema) SetMessage(val OptString) {
 	s.Message = val
 }
 
-func (*ErrorSchema) getPlansRes() {}
+func (*ErrorSchema) listPlansRes() {}
 
-type GetCertificatesBadRequest ErrorSchema
-
-func (*GetCertificatesBadRequest) getCertificatesRes() {}
-
-type GetCertificatesInternalServerError ErrorSchema
-
-func (*GetCertificatesInternalServerError) getCertificatesRes() {}
-
-type GetCertificatesOK struct {
-	Apigw CertificateDTO `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetCertificatesOK) GetApigw() CertificateDTO {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetCertificatesOK) SetApigw(val CertificateDTO) {
-	s.Apigw = val
-}
-
-func (*GetCertificatesOK) getCertificatesRes() {}
-
-type GetCertificatesUnauthorized ErrorSchema
-
-func (*GetCertificatesUnauthorized) getCertificatesRes() {}
-
-type GetDomainsBadRequest ErrorSchema
-
-func (*GetDomainsBadRequest) getDomainsRes() {}
-
-type GetDomainsInternalServerError ErrorSchema
-
-func (*GetDomainsInternalServerError) getDomainsRes() {}
-
-type GetDomainsOK struct {
-	Apigw DomainDTO `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetDomainsOK) GetApigw() DomainDTO {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetDomainsOK) SetApigw(val DomainDTO) {
-	s.Apigw = val
-}
-
-func (*GetDomainsOK) getDomainsRes() {}
-
-type GetDomainsUnauthorized ErrorSchema
-
-func (*GetDomainsUnauthorized) getDomainsRes() {}
-
-type GetGroupBadRequest ErrorSchema
-
-func (*GetGroupBadRequest) getGroupRes() {}
-
-type GetGroupInternalServerError ErrorSchema
-
-func (*GetGroupInternalServerError) getGroupRes() {}
-
-type GetGroupNotFound ErrorSchema
-
-func (*GetGroupNotFound) getGroupRes() {}
-
-type GetGroupOK struct {
-	Apigw GetGroupOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetGroupOK) GetApigw() GetGroupOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetGroupOK) SetApigw(val GetGroupOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetGroupOK) getGroupRes() {}
-
-type GetGroupOKApigw struct {
-	Group OptGroup `json:"group"`
-}
-
-// GetGroup returns the value of Group.
-func (s *GetGroupOKApigw) GetGroup() OptGroup {
-	return s.Group
-}
-
-// SetGroup sets the value of Group.
-func (s *GetGroupOKApigw) SetGroup(val OptGroup) {
-	s.Group = val
-}
-
-type GetGroupsBadRequest ErrorSchema
-
-func (*GetGroupsBadRequest) getGroupsRes() {}
-
-type GetGroupsInternalServerError ErrorSchema
-
-func (*GetGroupsInternalServerError) getGroupsRes() {}
-
-type GetGroupsOK struct {
-	Apigw GetGroupsOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetGroupsOK) GetApigw() GetGroupsOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetGroupsOK) SetApigw(val GetGroupsOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetGroupsOK) getGroupsRes() {}
-
-type GetGroupsOKApigw struct {
-	Groups []Group `json:"groups"`
-}
-
-// GetGroups returns the value of Groups.
-func (s *GetGroupsOKApigw) GetGroups() []Group {
-	return s.Groups
-}
-
-// SetGroups sets the value of Groups.
-func (s *GetGroupsOKApigw) SetGroups(val []Group) {
-	s.Groups = val
-}
-
-type GetGroupsUnauthorized ErrorSchema
-
-func (*GetGroupsUnauthorized) getGroupsRes() {}
-
-type GetOidcBadRequest ErrorSchema
-
-func (*GetOidcBadRequest) getOidcRes() {}
-
-type GetOidcByIdBadRequest ErrorSchema
-
-func (*GetOidcByIdBadRequest) getOidcByIdRes() {}
-
-type GetOidcByIdInternalServerError ErrorSchema
-
-func (*GetOidcByIdInternalServerError) getOidcByIdRes() {}
-
-type GetOidcByIdNotFound ErrorSchema
-
-func (*GetOidcByIdNotFound) getOidcByIdRes() {}
-
-type GetOidcByIdOK struct {
-	Apigw GetOidcByIdOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetOidcByIdOK) GetApigw() GetOidcByIdOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetOidcByIdOK) SetApigw(val GetOidcByIdOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetOidcByIdOK) getOidcByIdRes() {}
-
-type GetOidcByIdOKApigw struct {
-	Oidc OptOidcDetail `json:"oidc"`
-}
-
-// GetOidc returns the value of Oidc.
-func (s *GetOidcByIdOKApigw) GetOidc() OptOidcDetail {
-	return s.Oidc
-}
-
-// SetOidc sets the value of Oidc.
-func (s *GetOidcByIdOKApigw) SetOidc(val OptOidcDetail) {
-	s.Oidc = val
-}
-
-type GetOidcByIdUnauthorized ErrorSchema
-
-func (*GetOidcByIdUnauthorized) getOidcByIdRes() {}
-
-type GetOidcInternalServerError ErrorSchema
-
-func (*GetOidcInternalServerError) getOidcRes() {}
-
-type GetOidcNotFound ErrorSchema
-
-func (*GetOidcNotFound) getOidcRes() {}
-
-type GetOidcOK struct {
-	Apigw GetOidcOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetOidcOK) GetApigw() GetOidcOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetOidcOK) SetApigw(val GetOidcOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetOidcOK) getOidcRes() {}
-
-type GetOidcOKApigw struct {
-	Oidcs []Oidc `json:"oidcs"`
-}
-
-// GetOidcs returns the value of Oidcs.
-func (s *GetOidcOKApigw) GetOidcs() []Oidc {
-	return s.Oidcs
-}
-
-// SetOidcs sets the value of Oidcs.
-func (s *GetOidcOKApigw) SetOidcs(val []Oidc) {
-	s.Oidcs = val
-}
-
-type GetOidcUnauthorized ErrorSchema
-
-func (*GetOidcUnauthorized) getOidcRes() {}
-
-type GetPlansOK struct {
-	Apigw GetPlansOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetPlansOK) GetApigw() GetPlansOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetPlansOK) SetApigw(val GetPlansOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetPlansOK) getPlansRes() {}
-
-type GetPlansOKApigw struct {
-	Plans []Plan `json:"plans"`
-}
-
-// GetPlans returns the value of Plans.
-func (s *GetPlansOKApigw) GetPlans() []Plan {
-	return s.Plans
-}
-
-// SetPlans sets the value of Plans.
-func (s *GetPlansOKApigw) SetPlans(val []Plan) {
-	s.Plans = val
-}
-
-type GetRequestTransformationBadRequest ErrorSchema
-
-func (*GetRequestTransformationBadRequest) getRequestTransformationRes() {}
-
-type GetRequestTransformationInternalServerError ErrorSchema
-
-func (*GetRequestTransformationInternalServerError) getRequestTransformationRes() {}
-
-type GetRequestTransformationNotFound ErrorSchema
-
-func (*GetRequestTransformationNotFound) getRequestTransformationRes() {}
-
-type GetRequestTransformationOK struct {
-	Apigw GetRequestTransformationOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetRequestTransformationOK) GetApigw() GetRequestTransformationOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetRequestTransformationOK) SetApigw(val GetRequestTransformationOKApigw) {
-	s.Apigw = val
+// Merged schema.
+// Ref: #/components/schemas/GetCertificates
+type GetCertificates struct {
+	// 自動発行可能な証明書の上限数.
+	AutoIssueLimit OptInt `json:"autoIssueLimit"`
+	// DNS TXTレコード検証用の値.
+	TxtRecord    OptString                         `json:"txtRecord"`
+	Certificates []GetCertificatesCertificatesItem `json:"certificates"`
 }
 
-func (*GetRequestTransformationOK) getRequestTransformationRes() {}
-
-type GetRequestTransformationOKApigw struct {
-	RequestTransformation OptRequestTransformation `json:"requestTransformation"`
-}
-
-// GetRequestTransformation returns the value of RequestTransformation.
-func (s *GetRequestTransformationOKApigw) GetRequestTransformation() OptRequestTransformation {
-	return s.RequestTransformation
-}
-
-// SetRequestTransformation sets the value of RequestTransformation.
-func (s *GetRequestTransformationOKApigw) SetRequestTransformation(val OptRequestTransformation) {
-	s.RequestTransformation = val
-}
-
-type GetRequestTransformationUnauthorized ErrorSchema
-
-func (*GetRequestTransformationUnauthorized) getRequestTransformationRes() {}
-
-type GetResponseTransformationBadRequest ErrorSchema
-
-func (*GetResponseTransformationBadRequest) getResponseTransformationRes() {}
-
-type GetResponseTransformationInternalServerError ErrorSchema
-
-func (*GetResponseTransformationInternalServerError) getResponseTransformationRes() {}
-
-type GetResponseTransformationNotFound ErrorSchema
-
-func (*GetResponseTransformationNotFound) getResponseTransformationRes() {}
-
-type GetResponseTransformationOK struct {
-	Apigw GetResponseTransformationOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetResponseTransformationOK) GetApigw() GetResponseTransformationOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetResponseTransformationOK) SetApigw(val GetResponseTransformationOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetResponseTransformationOK) getResponseTransformationRes() {}
-
-type GetResponseTransformationOKApigw struct {
-	ResponseTransformation OptResponseTransformation `json:"responseTransformation"`
-}
-
-// GetResponseTransformation returns the value of ResponseTransformation.
-func (s *GetResponseTransformationOKApigw) GetResponseTransformation() OptResponseTransformation {
-	return s.ResponseTransformation
-}
-
-// SetResponseTransformation sets the value of ResponseTransformation.
-func (s *GetResponseTransformationOKApigw) SetResponseTransformation(val OptResponseTransformation) {
-	s.ResponseTransformation = val
-}
-
-type GetResponseTransformationUnauthorized ErrorSchema
-
-func (*GetResponseTransformationUnauthorized) getResponseTransformationRes() {}
-
-type GetRouteAuthorizationBadRequest ErrorSchema
-
-func (*GetRouteAuthorizationBadRequest) getRouteAuthorizationRes() {}
-
-type GetRouteAuthorizationInternalServerError ErrorSchema
-
-func (*GetRouteAuthorizationInternalServerError) getRouteAuthorizationRes() {}
-
-type GetRouteAuthorizationNotFound ErrorSchema
-
-func (*GetRouteAuthorizationNotFound) getRouteAuthorizationRes() {}
-
-type GetRouteAuthorizationOK struct {
-	Apigw GetRouteAuthorizationOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetRouteAuthorizationOK) GetApigw() GetRouteAuthorizationOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetRouteAuthorizationOK) SetApigw(val GetRouteAuthorizationOKApigw) {
-	s.Apigw = val
-}
-
-func (*GetRouteAuthorizationOK) getRouteAuthorizationRes() {}
-
-type GetRouteAuthorizationOKApigw struct {
-	RouteAuthorization OptRouteAuthorizationDetailResponse `json:"routeAuthorization"`
-}
-
-// GetRouteAuthorization returns the value of RouteAuthorization.
-func (s *GetRouteAuthorizationOKApigw) GetRouteAuthorization() OptRouteAuthorizationDetailResponse {
-	return s.RouteAuthorization
-}
-
-// SetRouteAuthorization sets the value of RouteAuthorization.
-func (s *GetRouteAuthorizationOKApigw) SetRouteAuthorization(val OptRouteAuthorizationDetailResponse) {
-	s.RouteAuthorization = val
-}
-
-type GetRouteAuthorizationUnauthorized ErrorSchema
-
-func (*GetRouteAuthorizationUnauthorized) getRouteAuthorizationRes() {}
-
-type GetRouteBadRequest ErrorSchema
-
-func (*GetRouteBadRequest) getRouteRes() {}
-
-type GetRouteInternalServerError ErrorSchema
-
-func (*GetRouteInternalServerError) getRouteRes() {}
-
-type GetRouteNotFound ErrorSchema
-
-func (*GetRouteNotFound) getRouteRes() {}
-
-type GetRouteOK struct {
-	Apigw GetRouteOKApigw `json:"apigw"`
-}
-
-// GetApigw returns the value of Apigw.
-func (s *GetRouteOK) GetApigw() GetRouteOKApigw {
-	return s.Apigw
-}
-
-// SetApigw sets the value of Apigw.
-func (s *GetRouteOK) SetApigw(val GetRouteOKApigw) {
-	s.Apigw = val
+// GetAutoIssueLimit returns the value of AutoIssueLimit.
+func (s *GetCertificates) GetAutoIssueLimit() OptInt {
+	return s.AutoIssueLimit
 }
-
-func (*GetRouteOK) getRouteRes() {}
 
-type GetRouteOKApigw struct {
-	Route OptRouteDetail `json:"route"`
+// GetTxtRecord returns the value of TxtRecord.
+func (s *GetCertificates) GetTxtRecord() OptString {
+	return s.TxtRecord
 }
 
-// GetRoute returns the value of Route.
-func (s *GetRouteOKApigw) GetRoute() OptRouteDetail {
-	return s.Route
+// GetCertificates returns the value of Certificates.
+func (s *GetCertificates) GetCertificates() []GetCertificatesCertificatesItem {
+	return s.Certificates
 }
 
-// SetRoute sets the value of Route.
-func (s *GetRouteOKApigw) SetRoute(val OptRouteDetail) {
-	s.Route = val
+// SetAutoIssueLimit sets the value of AutoIssueLimit.
+func (s *GetCertificates) SetAutoIssueLimit(val OptInt) {
+	s.AutoIssueLimit = val
 }
-
-type GetRouteUnauthorized ErrorSchema
-
-func (*GetRouteUnauthorized) getRouteRes() {}
 
-type GetServiceByIdBadRequest ErrorSchema
-
-func (*GetServiceByIdBadRequest) getServiceByIdRes() {}
-
-type GetServiceByIdInternalServerError ErrorSchema
-
-func (*GetServiceByIdInternalServerError) getServiceByIdRes() {}
-
-type GetServiceByIdNotFound ErrorSchema
-
-func (*GetServiceByIdNotFound) getServiceByIdRes() {}
-
-type GetServiceByIdOK struct {
-	Apigw GetServiceByIdOKApigw `json:"apigw"`
+// SetTxtRecord sets the value of TxtRecord.
+func (s *GetCertificates) SetTxtRecord(val OptString) {
+	s.TxtRecord = val
 }
 
-// GetApigw returns the value of Apigw.
-func (s *GetServiceByIdOK) GetApigw() GetServiceByIdOKApigw {
-	return s.Apigw
+// SetCertificates sets the value of Certificates.
+func (s *GetCertificates) SetCertificates(val []GetCertificatesCertificatesItem) {
+	s.Certificates = val
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetServiceByIdOK) SetApigw(val GetServiceByIdOKApigw) {
-	s.Apigw = val
+// Merged schema.
+type GetCertificatesCertificatesItem struct {
+	// Entityを識別するためのID.
+	ID OptUUID `json:"id"`
+	// 作成日時.
+	CreatedAt OptDateTime `json:"createdAt"`
+	// 更新日時.
+	UpdatedAt OptDateTime `json:"updatedAt"`
+	// 証明書の識別名証明書名はUnicode文字、数字、ハイフン、アンダースコア、ピリオドのみ許可.
+	Name  OptName                                 `json:"name"`
+	Rsa   OptGetCertificatesCertificatesItemRsa   `json:"rsa"`
+	Ecdsa OptGetCertificatesCertificatesItemEcdsa `json:"ecdsa"`
+	// 証明書のタイプ.
+	Type OptGetCertificatesCertificatesItemType `json:"type"`
+	// 証明書の状態.
+	Status OptGetCertificatesCertificatesItemStatus `json:"status"`
+	// Status が issuance_failed・renewal_failed
+	// の場合、詳細なステータスメッセージが返却される。.
+	StatusMessage OptString `json:"statusMessage"`
+	// 証明書の Subject Alternative Name (SAN) に設定するドメイン一覧
+	// ワイルドカードドメイン（*.example.com）は指定不可.
+	Sans []string `json:"sans"`
 }
 
-func (*GetServiceByIdOK) getServiceByIdRes() {}
-
-type GetServiceByIdOKApigw struct {
-	Service OptServiceDetailResponse `json:"service"`
+// GetID returns the value of ID.
+func (s *GetCertificatesCertificatesItem) GetID() OptUUID {
+	return s.ID
 }
 
-// GetService returns the value of Service.
-func (s *GetServiceByIdOKApigw) GetService() OptServiceDetailResponse {
-	return s.Service
+// GetCreatedAt returns the value of CreatedAt.
+func (s *GetCertificatesCertificatesItem) GetCreatedAt() OptDateTime {
+	return s.CreatedAt
 }
 
-// SetService sets the value of Service.
-func (s *GetServiceByIdOKApigw) SetService(val OptServiceDetailResponse) {
-	s.Service = val
+// GetUpdatedAt returns the value of UpdatedAt.
+func (s *GetCertificatesCertificatesItem) GetUpdatedAt() OptDateTime {
+	return s.UpdatedAt
 }
-
-type GetServiceRoutesBadRequest ErrorSchema
 
-func (*GetServiceRoutesBadRequest) getServiceRoutesRes() {}
-
-type GetServiceRoutesInternalServerError ErrorSchema
-
-func (*GetServiceRoutesInternalServerError) getServiceRoutesRes() {}
-
-type GetServiceRoutesNotFound ErrorSchema
-
-func (*GetServiceRoutesNotFound) getServiceRoutesRes() {}
-
-type GetServiceRoutesOK struct {
-	Apigw GetServiceRoutesOKApigw `json:"apigw"`
+// GetName returns the value of Name.
+func (s *GetCertificatesCertificatesItem) GetName() OptName {
+	return s.Name
 }
 
-// GetApigw returns the value of Apigw.
-func (s *GetServiceRoutesOK) GetApigw() GetServiceRoutesOKApigw {
-	return s.Apigw
+// GetRsa returns the value of Rsa.
+func (s *GetCertificatesCertificatesItem) GetRsa() OptGetCertificatesCertificatesItemRsa {
+	return s.Rsa
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetServiceRoutesOK) SetApigw(val GetServiceRoutesOKApigw) {
-	s.Apigw = val
+// GetEcdsa returns the value of Ecdsa.
+func (s *GetCertificatesCertificatesItem) GetEcdsa() OptGetCertificatesCertificatesItemEcdsa {
+	return s.Ecdsa
 }
-
-func (*GetServiceRoutesOK) getServiceRoutesRes() {}
 
-type GetServiceRoutesOKApigw struct {
-	Routes []Route `json:"routes"`
+// GetType returns the value of Type.
+func (s *GetCertificatesCertificatesItem) GetType() OptGetCertificatesCertificatesItemType {
+	return s.Type
 }
 
-// GetRoutes returns the value of Routes.
-func (s *GetServiceRoutesOKApigw) GetRoutes() []Route {
-	return s.Routes
+// GetStatus returns the value of Status.
+func (s *GetCertificatesCertificatesItem) GetStatus() OptGetCertificatesCertificatesItemStatus {
+	return s.Status
 }
 
-// SetRoutes sets the value of Routes.
-func (s *GetServiceRoutesOKApigw) SetRoutes(val []Route) {
-	s.Routes = val
+// GetStatusMessage returns the value of StatusMessage.
+func (s *GetCertificatesCertificatesItem) GetStatusMessage() OptString {
+	return s.StatusMessage
 }
-
-type GetServiceRoutesUnauthorized ErrorSchema
-
-func (*GetServiceRoutesUnauthorized) getServiceRoutesRes() {}
 
-type GetServicesBadRequest ErrorSchema
-
-func (*GetServicesBadRequest) getServicesRes() {}
-
-type GetServicesInternalServerError ErrorSchema
-
-func (*GetServicesInternalServerError) getServicesRes() {}
-
-type GetServicesOK struct {
-	Apigw GetServicesOKApigw `json:"apigw"`
+// GetSans returns the value of Sans.
+func (s *GetCertificatesCertificatesItem) GetSans() []string {
+	return s.Sans
 }
 
-// GetApigw returns the value of Apigw.
-func (s *GetServicesOK) GetApigw() GetServicesOKApigw {
-	return s.Apigw
+// SetID sets the value of ID.
+func (s *GetCertificatesCertificatesItem) SetID(val OptUUID) {
+	s.ID = val
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetServicesOK) SetApigw(val GetServicesOKApigw) {
-	s.Apigw = val
+// SetCreatedAt sets the value of CreatedAt.
+func (s *GetCertificatesCertificatesItem) SetCreatedAt(val OptDateTime) {
+	s.CreatedAt = val
 }
 
-func (*GetServicesOK) getServicesRes() {}
-
-type GetServicesOKApigw struct {
-	Services []ServiceDetailResponse `json:"services"`
+// SetUpdatedAt sets the value of UpdatedAt.
+func (s *GetCertificatesCertificatesItem) SetUpdatedAt(val OptDateTime) {
+	s.UpdatedAt = val
 }
 
-// GetServices returns the value of Services.
-func (s *GetServicesOKApigw) GetServices() []ServiceDetailResponse {
-	return s.Services
+// SetName sets the value of Name.
+func (s *GetCertificatesCertificatesItem) SetName(val OptName) {
+	s.Name = val
 }
 
-// SetServices sets the value of Services.
-func (s *GetServicesOKApigw) SetServices(val []ServiceDetailResponse) {
-	s.Services = val
+// SetRsa sets the value of Rsa.
+func (s *GetCertificatesCertificatesItem) SetRsa(val OptGetCertificatesCertificatesItemRsa) {
+	s.Rsa = val
 }
-
-type GetServicesUnauthorized ErrorSchema
-
-func (*GetServicesUnauthorized) getServicesRes() {}
-
-type GetSubscriptionByIdInternalServerError ErrorSchema
 
-func (*GetSubscriptionByIdInternalServerError) getSubscriptionByIdRes() {}
-
-type GetSubscriptionByIdNotFound ErrorSchema
-
-func (*GetSubscriptionByIdNotFound) getSubscriptionByIdRes() {}
-
-type GetSubscriptionByIdOK struct {
-	Apigw GetSubscriptionByIdOKApigw `json:"apigw"`
+// SetEcdsa sets the value of Ecdsa.
+func (s *GetCertificatesCertificatesItem) SetEcdsa(val OptGetCertificatesCertificatesItemEcdsa) {
+	s.Ecdsa = val
 }
 
-// GetApigw returns the value of Apigw.
-func (s *GetSubscriptionByIdOK) GetApigw() GetSubscriptionByIdOKApigw {
-	return s.Apigw
+// SetType sets the value of Type.
+func (s *GetCertificatesCertificatesItem) SetType(val OptGetCertificatesCertificatesItemType) {
+	s.Type = val
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetSubscriptionByIdOK) SetApigw(val GetSubscriptionByIdOKApigw) {
-	s.Apigw = val
+// SetStatus sets the value of Status.
+func (s *GetCertificatesCertificatesItem) SetStatus(val OptGetCertificatesCertificatesItemStatus) {
+	s.Status = val
 }
-
-func (*GetSubscriptionByIdOK) getSubscriptionByIdRes() {}
 
-type GetSubscriptionByIdOKApigw struct {
-	Subscription OptSubscriptionDetailResponse `json:"subscription"`
+// SetStatusMessage sets the value of StatusMessage.
+func (s *GetCertificatesCertificatesItem) SetStatusMessage(val OptString) {
+	s.StatusMessage = val
 }
 
-// GetSubscription returns the value of Subscription.
-func (s *GetSubscriptionByIdOKApigw) GetSubscription() OptSubscriptionDetailResponse {
-	return s.Subscription
+// SetSans sets the value of Sans.
+func (s *GetCertificatesCertificatesItem) SetSans(val []string) {
+	s.Sans = val
 }
 
-// SetSubscription sets the value of Subscription.
-func (s *GetSubscriptionByIdOKApigw) SetSubscription(val OptSubscriptionDetailResponse) {
-	s.Subscription = val
+// GetCertificatesCertificatesItemEcdsa represents sum type.
+type GetCertificatesCertificatesItemEcdsa struct {
+	// Type selects the active sum variant, switch on this field.
+	Type               GetCertificatesCertificatesItemEcdsaType
+	AnyArray           []jx.Raw
+	CertificateDetails CertificateDetails
 }
 
-type GetSubscriptionsInternalServerError ErrorSchema
+// GetCertificatesCertificatesItemEcdsaType is oneOf type of GetCertificatesCertificatesItemEcdsa.
+type GetCertificatesCertificatesItemEcdsaType string
 
-func (*GetSubscriptionsInternalServerError) getSubscriptionsRes() {}
+// Possible values for GetCertificatesCertificatesItemEcdsaType.
+const (
+	AnyArrayGetCertificatesCertificatesItemEcdsa           GetCertificatesCertificatesItemEcdsaType = "[]jx.Raw"
+	CertificateDetailsGetCertificatesCertificatesItemEcdsa GetCertificatesCertificatesItemEcdsaType = "CertificateDetails"
+)
 
-type GetSubscriptionsOK struct {
-	Apigw SubscriptionList `json:"apigw"`
+// IsAnyArray reports whether GetCertificatesCertificatesItemEcdsa is []jx.Raw.
+func (s GetCertificatesCertificatesItemEcdsa) IsAnyArray() bool {
+	return s.Type == AnyArrayGetCertificatesCertificatesItemEcdsa
 }
 
-// GetApigw returns the value of Apigw.
-func (s *GetSubscriptionsOK) GetApigw() SubscriptionList {
-	return s.Apigw
+// IsCertificateDetails reports whether GetCertificatesCertificatesItemEcdsa is CertificateDetails.
+func (s GetCertificatesCertificatesItemEcdsa) IsCertificateDetails() bool {
+	return s.Type == CertificateDetailsGetCertificatesCertificatesItemEcdsa
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetSubscriptionsOK) SetApigw(val SubscriptionList) {
-	s.Apigw = val
+// SetAnyArray sets GetCertificatesCertificatesItemEcdsa to []jx.Raw.
+func (s *GetCertificatesCertificatesItemEcdsa) SetAnyArray(v []jx.Raw) {
+	s.Type = AnyArrayGetCertificatesCertificatesItemEcdsa
+	s.AnyArray = v
 }
-
-func (*GetSubscriptionsOK) getSubscriptionsRes() {}
-
-type GetSubscriptionsUnauthorized ErrorSchema
-
-func (*GetSubscriptionsUnauthorized) getSubscriptionsRes() {}
-
-type GetUserAuthenticationBadRequest ErrorSchema
 
-func (*GetUserAuthenticationBadRequest) getUserAuthenticationRes() {}
-
-type GetUserAuthenticationInternalServerError ErrorSchema
-
-func (*GetUserAuthenticationInternalServerError) getUserAuthenticationRes() {}
-
-type GetUserAuthenticationNotFound ErrorSchema
-
-func (*GetUserAuthenticationNotFound) getUserAuthenticationRes() {}
-
-type GetUserAuthenticationOK struct {
-	Apigw GetUserAuthenticationOKApigw `json:"apigw"`
+// GetAnyArray returns []jx.Raw and true boolean if GetCertificatesCertificatesItemEcdsa is []jx.Raw.
+func (s GetCertificatesCertificatesItemEcdsa) GetAnyArray() (v []jx.Raw, ok bool) {
+	if !s.IsAnyArray() {
+		return v, false
+	}
+	return s.AnyArray, true
 }
 
-// GetApigw returns the value of Apigw.
-func (s *GetUserAuthenticationOK) GetApigw() GetUserAuthenticationOKApigw {
-	return s.Apigw
+// NewAnyArrayGetCertificatesCertificatesItemEcdsa returns new GetCertificatesCertificatesItemEcdsa from []jx.Raw.
+func NewAnyArrayGetCertificatesCertificatesItemEcdsa(v []jx.Raw) GetCertificatesCertificatesItemEcdsa {
+	var s GetCertificatesCertificatesItemEcdsa
+	s.SetAnyArray(v)
+	return s
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetUserAuthenticationOK) SetApigw(val GetUserAuthenticationOKApigw) {
-	s.Apigw = val
+// SetCertificateDetails sets GetCertificatesCertificatesItemEcdsa to CertificateDetails.
+func (s *GetCertificatesCertificatesItemEcdsa) SetCertificateDetails(v CertificateDetails) {
+	s.Type = CertificateDetailsGetCertificatesCertificatesItemEcdsa
+	s.CertificateDetails = v
 }
-
-func (*GetUserAuthenticationOK) getUserAuthenticationRes() {}
 
-type GetUserAuthenticationOKApigw struct {
-	UserAuthentication OptUserAuthentication `json:"userAuthentication"`
+// GetCertificateDetails returns CertificateDetails and true boolean if GetCertificatesCertificatesItemEcdsa is CertificateDetails.
+func (s GetCertificatesCertificatesItemEcdsa) GetCertificateDetails() (v CertificateDetails, ok bool) {
+	if !s.IsCertificateDetails() {
+		return v, false
+	}
+	return s.CertificateDetails, true
 }
 
-// GetUserAuthentication returns the value of UserAuthentication.
-func (s *GetUserAuthenticationOKApigw) GetUserAuthentication() OptUserAuthentication {
-	return s.UserAuthentication
+// NewCertificateDetailsGetCertificatesCertificatesItemEcdsa returns new GetCertificatesCertificatesItemEcdsa from CertificateDetails.
+func NewCertificateDetailsGetCertificatesCertificatesItemEcdsa(v CertificateDetails) GetCertificatesCertificatesItemEcdsa {
+	var s GetCertificatesCertificatesItemEcdsa
+	s.SetCertificateDetails(v)
+	return s
 }
 
-// SetUserAuthentication sets the value of UserAuthentication.
-func (s *GetUserAuthenticationOKApigw) SetUserAuthentication(val OptUserAuthentication) {
-	s.UserAuthentication = val
+// GetCertificatesCertificatesItemRsa represents sum type.
+type GetCertificatesCertificatesItemRsa struct {
+	// Type selects the active sum variant, switch on this field.
+	Type               GetCertificatesCertificatesItemRsaType
+	AnyArray           []jx.Raw
+	CertificateDetails CertificateDetails
 }
-
-type GetUserAuthenticationUnauthorized ErrorSchema
-
-func (*GetUserAuthenticationUnauthorized) getUserAuthenticationRes() {}
 
-type GetUserBadRequest ErrorSchema
+// GetCertificatesCertificatesItemRsaType is oneOf type of GetCertificatesCertificatesItemRsa.
+type GetCertificatesCertificatesItemRsaType string
 
-func (*GetUserBadRequest) getUserRes() {}
-
-type GetUserGroupBadRequest ErrorSchema
-
-func (*GetUserGroupBadRequest) getUserGroupRes() {}
-
-type GetUserGroupInternalServerError ErrorSchema
-
-func (*GetUserGroupInternalServerError) getUserGroupRes() {}
-
-type GetUserGroupNotFound ErrorSchema
-
-func (*GetUserGroupNotFound) getUserGroupRes() {}
-
-type GetUserGroupOK struct {
-	Apigw GetUserGroupOKApigw `json:"apigw"`
-}
+// Possible values for GetCertificatesCertificatesItemRsaType.
+const (
+	AnyArrayGetCertificatesCertificatesItemRsa           GetCertificatesCertificatesItemRsaType = "[]jx.Raw"
+	CertificateDetailsGetCertificatesCertificatesItemRsa GetCertificatesCertificatesItemRsaType = "CertificateDetails"
+)
 
-// GetApigw returns the value of Apigw.
-func (s *GetUserGroupOK) GetApigw() GetUserGroupOKApigw {
-	return s.Apigw
+// IsAnyArray reports whether GetCertificatesCertificatesItemRsa is []jx.Raw.
+func (s GetCertificatesCertificatesItemRsa) IsAnyArray() bool {
+	return s.Type == AnyArrayGetCertificatesCertificatesItemRsa
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetUserGroupOK) SetApigw(val GetUserGroupOKApigw) {
-	s.Apigw = val
+// IsCertificateDetails reports whether GetCertificatesCertificatesItemRsa is CertificateDetails.
+func (s GetCertificatesCertificatesItemRsa) IsCertificateDetails() bool {
+	return s.Type == CertificateDetailsGetCertificatesCertificatesItemRsa
 }
 
-func (*GetUserGroupOK) getUserGroupRes() {}
-
-type GetUserGroupOKApigw struct {
-	Groups []UserGroupDetail `json:"groups"`
+// SetAnyArray sets GetCertificatesCertificatesItemRsa to []jx.Raw.
+func (s *GetCertificatesCertificatesItemRsa) SetAnyArray(v []jx.Raw) {
+	s.Type = AnyArrayGetCertificatesCertificatesItemRsa
+	s.AnyArray = v
 }
 
-// GetGroups returns the value of Groups.
-func (s *GetUserGroupOKApigw) GetGroups() []UserGroupDetail {
-	return s.Groups
+// GetAnyArray returns []jx.Raw and true boolean if GetCertificatesCertificatesItemRsa is []jx.Raw.
+func (s GetCertificatesCertificatesItemRsa) GetAnyArray() (v []jx.Raw, ok bool) {
+	if !s.IsAnyArray() {
+		return v, false
+	}
+	return s.AnyArray, true
 }
 
-// SetGroups sets the value of Groups.
-func (s *GetUserGroupOKApigw) SetGroups(val []UserGroupDetail) {
-	s.Groups = val
+// NewAnyArrayGetCertificatesCertificatesItemRsa returns new GetCertificatesCertificatesItemRsa from []jx.Raw.
+func NewAnyArrayGetCertificatesCertificatesItemRsa(v []jx.Raw) GetCertificatesCertificatesItemRsa {
+	var s GetCertificatesCertificatesItemRsa
+	s.SetAnyArray(v)
+	return s
 }
-
-type GetUserInternalServerError ErrorSchema
-
-func (*GetUserInternalServerError) getUserRes() {}
-
-type GetUserNotFound ErrorSchema
 
-func (*GetUserNotFound) getUserRes() {}
-
-type GetUserOK struct {
-	Apigw GetUserOKApigw `json:"apigw"`
+// SetCertificateDetails sets GetCertificatesCertificatesItemRsa to CertificateDetails.
+func (s *GetCertificatesCertificatesItemRsa) SetCertificateDetails(v CertificateDetails) {
+	s.Type = CertificateDetailsGetCertificatesCertificatesItemRsa
+	s.CertificateDetails = v
 }
 
-// GetApigw returns the value of Apigw.
-func (s *GetUserOK) GetApigw() GetUserOKApigw {
-	return s.Apigw
+// GetCertificateDetails returns CertificateDetails and true boolean if GetCertificatesCertificatesItemRsa is CertificateDetails.
+func (s GetCertificatesCertificatesItemRsa) GetCertificateDetails() (v CertificateDetails, ok bool) {
+	if !s.IsCertificateDetails() {
+		return v, false
+	}
+	return s.CertificateDetails, true
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetUserOK) SetApigw(val GetUserOKApigw) {
-	s.Apigw = val
+// NewCertificateDetailsGetCertificatesCertificatesItemRsa returns new GetCertificatesCertificatesItemRsa from CertificateDetails.
+func NewCertificateDetailsGetCertificatesCertificatesItemRsa(v CertificateDetails) GetCertificatesCertificatesItemRsa {
+	var s GetCertificatesCertificatesItemRsa
+	s.SetCertificateDetails(v)
+	return s
 }
-
-func (*GetUserOK) getUserRes() {}
 
-type GetUserOKApigw struct {
-	User OptUserDetail `json:"user"`
-}
+// 証明書の状態.
+type GetCertificatesCertificatesItemStatus string
 
-// GetUser returns the value of User.
-func (s *GetUserOKApigw) GetUser() OptUserDetail {
-	return s.User
-}
+const (
+	GetCertificatesCertificatesItemStatusValid          GetCertificatesCertificatesItemStatus = "valid"
+	GetCertificatesCertificatesItemStatusExpired        GetCertificatesCertificatesItemStatus = "expired"
+	GetCertificatesCertificatesItemStatusIssuing        GetCertificatesCertificatesItemStatus = "issuing"
+	GetCertificatesCertificatesItemStatusRenewing       GetCertificatesCertificatesItemStatus = "renewing"
+	GetCertificatesCertificatesItemStatusIssuanceFailed GetCertificatesCertificatesItemStatus = "issuance_failed"
+	GetCertificatesCertificatesItemStatusRenewalFailed  GetCertificatesCertificatesItemStatus = "renewal_failed"
+)
 
-// SetUser sets the value of User.
-func (s *GetUserOKApigw) SetUser(val OptUserDetail) {
-	s.User = val
+// AllValues returns all GetCertificatesCertificatesItemStatus values.
+func (GetCertificatesCertificatesItemStatus) AllValues() []GetCertificatesCertificatesItemStatus {
+	return []GetCertificatesCertificatesItemStatus{
+		GetCertificatesCertificatesItemStatusValid,
+		GetCertificatesCertificatesItemStatusExpired,
+		GetCertificatesCertificatesItemStatusIssuing,
+		GetCertificatesCertificatesItemStatusRenewing,
+		GetCertificatesCertificatesItemStatusIssuanceFailed,
+		GetCertificatesCertificatesItemStatusRenewalFailed,
+	}
 }
 
-type GetUserUnauthorized ErrorSchema
-
-func (*GetUserUnauthorized) getUserRes() {}
-
-type GetUsersBadRequest ErrorSchema
-
-func (*GetUsersBadRequest) getUsersRes() {}
-
-type GetUsersInternalServerError ErrorSchema
-
-func (*GetUsersInternalServerError) getUsersRes() {}
-
-type GetUsersOK struct {
-	Apigw GetUsersOKApigw `json:"apigw"`
+// MarshalText implements encoding.TextMarshaler.
+func (s GetCertificatesCertificatesItemStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case GetCertificatesCertificatesItemStatusValid:
+		return []byte(s), nil
+	case GetCertificatesCertificatesItemStatusExpired:
+		return []byte(s), nil
+	case GetCertificatesCertificatesItemStatusIssuing:
+		return []byte(s), nil
+	case GetCertificatesCertificatesItemStatusRenewing:
+		return []byte(s), nil
+	case GetCertificatesCertificatesItemStatusIssuanceFailed:
+		return []byte(s), nil
+	case GetCertificatesCertificatesItemStatusRenewalFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
 }
 
-// GetApigw returns the value of Apigw.
-func (s *GetUsersOK) GetApigw() GetUsersOKApigw {
-	return s.Apigw
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *GetCertificatesCertificatesItemStatus) UnmarshalText(data []byte) error {
+	switch GetCertificatesCertificatesItemStatus(data) {
+	case GetCertificatesCertificatesItemStatusValid:
+		*s = GetCertificatesCertificatesItemStatusValid
+		return nil
+	case GetCertificatesCertificatesItemStatusExpired:
+		*s = GetCertificatesCertificatesItemStatusExpired
+		return nil
+	case GetCertificatesCertificatesItemStatusIssuing:
+		*s = GetCertificatesCertificatesItemStatusIssuing
+		return nil
+	case GetCertificatesCertificatesItemStatusRenewing:
+		*s = GetCertificatesCertificatesItemStatusRenewing
+		return nil
+	case GetCertificatesCertificatesItemStatusIssuanceFailed:
+		*s = GetCertificatesCertificatesItemStatusIssuanceFailed
+		return nil
+	case GetCertificatesCertificatesItemStatusRenewalFailed:
+		*s = GetCertificatesCertificatesItemStatusRenewalFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
-// SetApigw sets the value of Apigw.
-func (s *GetUsersOK) SetApigw(val GetUsersOKApigw) {
-	s.Apigw = val
-}
+// 証明書のタイプ.
+type GetCertificatesCertificatesItemType string
 
-func (*GetUsersOK) getUsersRes() {}
+const (
+	GetCertificatesCertificatesItemTypeAuto   GetCertificatesCertificatesItemType = "auto"
+	GetCertificatesCertificatesItemTypeManual GetCertificatesCertificatesItemType = "manual"
+)
 
-type GetUsersOKApigw struct {
-	Users []User `json:"users"`
+// AllValues returns all GetCertificatesCertificatesItemType values.
+func (GetCertificatesCertificatesItemType) AllValues() []GetCertificatesCertificatesItemType {
+	return []GetCertificatesCertificatesItemType{
+		GetCertificatesCertificatesItemTypeAuto,
+		GetCertificatesCertificatesItemTypeManual,
+	}
 }
 
-// GetUsers returns the value of Users.
-func (s *GetUsersOKApigw) GetUsers() []User {
-	return s.Users
+// MarshalText implements encoding.TextMarshaler.
+func (s GetCertificatesCertificatesItemType) MarshalText() ([]byte, error) {
+	switch s {
+	case GetCertificatesCertificatesItemTypeAuto:
+		return []byte(s), nil
+	case GetCertificatesCertificatesItemTypeManual:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
 }
 
-// SetUsers sets the value of Users.
-func (s *GetUsersOKApigw) SetUsers(val []User) {
-	s.Users = val
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *GetCertificatesCertificatesItemType) UnmarshalText(data []byte) error {
+	switch GetCertificatesCertificatesItemType(data) {
+	case GetCertificatesCertificatesItemTypeAuto:
+		*s = GetCertificatesCertificatesItemTypeAuto
+		return nil
+	case GetCertificatesCertificatesItemTypeManual:
+		*s = GetCertificatesCertificatesItemTypeManual
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
-
-type GetUsersUnauthorized ErrorSchema
-
-func (*GetUsersUnauthorized) getUsersRes() {}
 
 // Merged schema.
 // Ref: #/components/schemas/Group
@@ -1788,7 +1593,7 @@ type Group struct {
 	CreatedAt OptDateTime `json:"createdAt"`
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
-	Name      OptName     `json:"name"`
+	Name      Name        `json:"name"`
 	// Groupを検索するためのタグ.
 	Tags Tags `json:"tags"`
 }
@@ -1809,7 +1614,7 @@ func (s *Group) GetUpdatedAt() OptDateTime {
 }
 
 // GetName returns the value of Name.
-func (s *Group) GetName() OptName {
+func (s *Group) GetName() Name {
 	return s.Name
 }
 
@@ -1834,7 +1639,7 @@ func (s *Group) SetUpdatedAt(val OptDateTime) {
 }
 
 // SetName sets the value of Name.
-func (s *Group) SetName(val OptName) {
+func (s *Group) SetName(val Name) {
 	s.Name = val
 }
 
@@ -1947,7 +1752,7 @@ type HmacAuth struct {
 	// ユーザ名.
 	UserName string `json:"userName"`
 	// HMACのシークレット.
-	Secret string `json:"secret" mask:"true"`
+	Secret OptString `json:"secret" mask:"true"`
 }
 
 // GetID returns the value of ID.
@@ -1971,7 +1776,7 @@ func (s *HmacAuth) GetUserName() string {
 }
 
 // GetSecret returns the value of Secret.
-func (s *HmacAuth) GetSecret() string {
+func (s *HmacAuth) GetSecret() OptString {
 	return s.Secret
 }
 
@@ -1996,18 +1801,17 @@ func (s *HmacAuth) SetUserName(val string) {
 }
 
 // SetSecret sets the value of Secret.
-func (s *HmacAuth) SetSecret(val string) {
+func (s *HmacAuth) SetSecret(val OptString) {
 	s.Secret = val
 }
 
-// IP制限.
 // Ref: #/components/schemas/IpRestrictionConfig
 type IpRestrictionConfig struct {
 	// IP制限を設定するプロトコル.
 	Protocols IpRestrictionConfigProtocols `json:"protocols"`
 	// IP制限の種別.
 	RestrictedBy IpRestrictionConfigRestrictedBy `json:"restrictedBy"`
-	// 対象IPアドレス<br>IPアドレスはIPv4のみを許可.
+	// 対象IPアドレスIPアドレスはIPv4のみを許可.
 	Ips []string `json:"ips"`
 }
 
@@ -2045,16 +1849,12 @@ func (s *IpRestrictionConfig) SetIps(val []string) {
 type IpRestrictionConfigProtocols string
 
 const (
-	IpRestrictionConfigProtocolsHTTPHTTPS IpRestrictionConfigProtocols = "http,https"
-	IpRestrictionConfigProtocolsHTTP      IpRestrictionConfigProtocols = "http"
-	IpRestrictionConfigProtocolsHTTPS     IpRestrictionConfigProtocols = "https"
+	IpRestrictionConfigProtocolsHTTPS IpRestrictionConfigProtocols = "https"
 )
 
 // AllValues returns all IpRestrictionConfigProtocols values.
 func (IpRestrictionConfigProtocols) AllValues() []IpRestrictionConfigProtocols {
 	return []IpRestrictionConfigProtocols{
-		IpRestrictionConfigProtocolsHTTPHTTPS,
-		IpRestrictionConfigProtocolsHTTP,
 		IpRestrictionConfigProtocolsHTTPS,
 	}
 }
@@ -2062,10 +1862,6 @@ func (IpRestrictionConfigProtocols) AllValues() []IpRestrictionConfigProtocols {
 // MarshalText implements encoding.TextMarshaler.
 func (s IpRestrictionConfigProtocols) MarshalText() ([]byte, error) {
 	switch s {
-	case IpRestrictionConfigProtocolsHTTPHTTPS:
-		return []byte(s), nil
-	case IpRestrictionConfigProtocolsHTTP:
-		return []byte(s), nil
 	case IpRestrictionConfigProtocolsHTTPS:
 		return []byte(s), nil
 	default:
@@ -2076,12 +1872,6 @@ func (s IpRestrictionConfigProtocols) MarshalText() ([]byte, error) {
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *IpRestrictionConfigProtocols) UnmarshalText(data []byte) error {
 	switch IpRestrictionConfigProtocols(data) {
-	case IpRestrictionConfigProtocolsHTTPHTTPS:
-		*s = IpRestrictionConfigProtocolsHTTPHTTPS
-		return nil
-	case IpRestrictionConfigProtocolsHTTP:
-		*s = IpRestrictionConfigProtocolsHTTP
-		return nil
 	case IpRestrictionConfigProtocolsHTTPS:
 		*s = IpRestrictionConfigProtocolsHTTPS
 		return nil
@@ -2146,7 +1936,7 @@ type Jwt struct {
 	// JWTの署名キー.
 	Key string `json:"key" mask:"true"`
 	// JWTの署名シークレット.
-	Secret string `json:"secret" mask:"true"`
+	Secret OptString `json:"secret" mask:"true"`
 	// JWTの署名アルゴリズム.
 	Algorithm JwtAlgorithm `json:"algorithm"`
 }
@@ -2172,7 +1962,7 @@ func (s *Jwt) GetKey() string {
 }
 
 // GetSecret returns the value of Secret.
-func (s *Jwt) GetSecret() string {
+func (s *Jwt) GetSecret() OptString {
 	return s.Secret
 }
 
@@ -2202,7 +1992,7 @@ func (s *Jwt) SetKey(val string) {
 }
 
 // SetSecret sets the value of Secret.
-func (s *Jwt) SetSecret(val string) {
+func (s *Jwt) SetSecret(val OptString) {
 	s.Secret = val
 }
 
@@ -2260,9 +2050,378 @@ func (s *JwtAlgorithm) UnmarshalText(data []byte) error {
 	}
 }
 
+type ListCertificatesBadRequest ErrorSchema
+
+func (*ListCertificatesBadRequest) listCertificatesRes() {}
+
+type ListCertificatesInternalServerError ErrorSchema
+
+func (*ListCertificatesInternalServerError) listCertificatesRes() {}
+
+type ListCertificatesOK struct {
+	Apigw GetCertificates `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListCertificatesOK) GetApigw() GetCertificates {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListCertificatesOK) SetApigw(val GetCertificates) {
+	s.Apigw = val
+}
+
+func (*ListCertificatesOK) listCertificatesRes() {}
+
+type ListCertificatesUnauthorized ErrorSchema
+
+func (*ListCertificatesUnauthorized) listCertificatesRes() {}
+
+type ListDomainsBadRequest ErrorSchema
+
+func (*ListDomainsBadRequest) listDomainsRes() {}
+
+type ListDomainsInternalServerError ErrorSchema
+
+func (*ListDomainsInternalServerError) listDomainsRes() {}
+
+type ListDomainsOK struct {
+	Apigw DomainDTO `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListDomainsOK) GetApigw() DomainDTO {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListDomainsOK) SetApigw(val DomainDTO) {
+	s.Apigw = val
+}
+
+func (*ListDomainsOK) listDomainsRes() {}
+
+type ListDomainsUnauthorized ErrorSchema
+
+func (*ListDomainsUnauthorized) listDomainsRes() {}
+
+type ListGroupsBadRequest ErrorSchema
+
+func (*ListGroupsBadRequest) listGroupsRes() {}
+
+type ListGroupsInternalServerError ErrorSchema
+
+func (*ListGroupsInternalServerError) listGroupsRes() {}
+
+type ListGroupsOK struct {
+	Apigw ListGroupsOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListGroupsOK) GetApigw() ListGroupsOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListGroupsOK) SetApigw(val ListGroupsOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListGroupsOK) listGroupsRes() {}
+
+type ListGroupsOKApigw struct {
+	Groups []Group `json:"groups"`
+}
+
+// GetGroups returns the value of Groups.
+func (s *ListGroupsOKApigw) GetGroups() []Group {
+	return s.Groups
+}
+
+// SetGroups sets the value of Groups.
+func (s *ListGroupsOKApigw) SetGroups(val []Group) {
+	s.Groups = val
+}
+
+type ListGroupsUnauthorized ErrorSchema
+
+func (*ListGroupsUnauthorized) listGroupsRes() {}
+
+type ListOidcBadRequest ErrorSchema
+
+func (*ListOidcBadRequest) listOidcRes() {}
+
+type ListOidcInternalServerError ErrorSchema
+
+func (*ListOidcInternalServerError) listOidcRes() {}
+
+type ListOidcNotFound ErrorSchema
+
+func (*ListOidcNotFound) listOidcRes() {}
+
+type ListOidcOK struct {
+	Apigw ListOidcOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListOidcOK) GetApigw() ListOidcOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListOidcOK) SetApigw(val ListOidcOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListOidcOK) listOidcRes() {}
+
+type ListOidcOKApigw struct {
+	Oidcs []Oidc `json:"oidcs"`
+}
+
+// GetOidcs returns the value of Oidcs.
+func (s *ListOidcOKApigw) GetOidcs() []Oidc {
+	return s.Oidcs
+}
+
+// SetOidcs sets the value of Oidcs.
+func (s *ListOidcOKApigw) SetOidcs(val []Oidc) {
+	s.Oidcs = val
+}
+
+type ListOidcUnauthorized ErrorSchema
+
+func (*ListOidcUnauthorized) listOidcRes() {}
+
+type ListPlansOK struct {
+	Apigw ListPlansOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListPlansOK) GetApigw() ListPlansOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListPlansOK) SetApigw(val ListPlansOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListPlansOK) listPlansRes() {}
+
+type ListPlansOKApigw struct {
+	Plans []Plan `json:"plans"`
+}
+
+// GetPlans returns the value of Plans.
+func (s *ListPlansOKApigw) GetPlans() []Plan {
+	return s.Plans
+}
+
+// SetPlans sets the value of Plans.
+func (s *ListPlansOKApigw) SetPlans(val []Plan) {
+	s.Plans = val
+}
+
+type ListRoutesBadRequest ErrorSchema
+
+func (*ListRoutesBadRequest) listRoutesRes() {}
+
+type ListRoutesInternalServerError ErrorSchema
+
+func (*ListRoutesInternalServerError) listRoutesRes() {}
+
+type ListRoutesNotFound ErrorSchema
+
+func (*ListRoutesNotFound) listRoutesRes() {}
+
+type ListRoutesOK struct {
+	Apigw ListRoutesOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListRoutesOK) GetApigw() ListRoutesOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListRoutesOK) SetApigw(val ListRoutesOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListRoutesOK) listRoutesRes() {}
+
+type ListRoutesOKApigw struct {
+	Routes []Route `json:"routes"`
+}
+
+// GetRoutes returns the value of Routes.
+func (s *ListRoutesOKApigw) GetRoutes() []Route {
+	return s.Routes
+}
+
+// SetRoutes sets the value of Routes.
+func (s *ListRoutesOKApigw) SetRoutes(val []Route) {
+	s.Routes = val
+}
+
+type ListRoutesUnauthorized ErrorSchema
+
+func (*ListRoutesUnauthorized) listRoutesRes() {}
+
+type ListServicesBadRequest ErrorSchema
+
+func (*ListServicesBadRequest) listServicesRes() {}
+
+type ListServicesInternalServerError ErrorSchema
+
+func (*ListServicesInternalServerError) listServicesRes() {}
+
+type ListServicesOK struct {
+	Apigw ListServicesOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListServicesOK) GetApigw() ListServicesOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListServicesOK) SetApigw(val ListServicesOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListServicesOK) listServicesRes() {}
+
+type ListServicesOKApigw struct {
+	Services []ServiceDetailResponse `json:"services"`
+}
+
+// GetServices returns the value of Services.
+func (s *ListServicesOKApigw) GetServices() []ServiceDetailResponse {
+	return s.Services
+}
+
+// SetServices sets the value of Services.
+func (s *ListServicesOKApigw) SetServices(val []ServiceDetailResponse) {
+	s.Services = val
+}
+
+type ListServicesUnauthorized ErrorSchema
+
+func (*ListServicesUnauthorized) listServicesRes() {}
+
+type ListSubscriptionsInternalServerError ErrorSchema
+
+func (*ListSubscriptionsInternalServerError) listSubscriptionsRes() {}
+
+type ListSubscriptionsOK struct {
+	Apigw SubscriptionList `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListSubscriptionsOK) GetApigw() SubscriptionList {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListSubscriptionsOK) SetApigw(val SubscriptionList) {
+	s.Apigw = val
+}
+
+func (*ListSubscriptionsOK) listSubscriptionsRes() {}
+
+type ListSubscriptionsUnauthorized ErrorSchema
+
+func (*ListSubscriptionsUnauthorized) listSubscriptionsRes() {}
+
+type ListUserGroupsBadRequest ErrorSchema
+
+func (*ListUserGroupsBadRequest) listUserGroupsRes() {}
+
+type ListUserGroupsInternalServerError ErrorSchema
+
+func (*ListUserGroupsInternalServerError) listUserGroupsRes() {}
+
+type ListUserGroupsNotFound ErrorSchema
+
+func (*ListUserGroupsNotFound) listUserGroupsRes() {}
+
+type ListUserGroupsOK struct {
+	Apigw ListUserGroupsOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListUserGroupsOK) GetApigw() ListUserGroupsOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListUserGroupsOK) SetApigw(val ListUserGroupsOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListUserGroupsOK) listUserGroupsRes() {}
+
+type ListUserGroupsOKApigw struct {
+	Groups []UserGroupDetail `json:"groups"`
+}
+
+// GetGroups returns the value of Groups.
+func (s *ListUserGroupsOKApigw) GetGroups() []UserGroupDetail {
+	return s.Groups
+}
+
+// SetGroups sets the value of Groups.
+func (s *ListUserGroupsOKApigw) SetGroups(val []UserGroupDetail) {
+	s.Groups = val
+}
+
+type ListUsersBadRequest ErrorSchema
+
+func (*ListUsersBadRequest) listUsersRes() {}
+
+type ListUsersInternalServerError ErrorSchema
+
+func (*ListUsersInternalServerError) listUsersRes() {}
+
+type ListUsersOK struct {
+	Apigw ListUsersOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ListUsersOK) GetApigw() ListUsersOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ListUsersOK) SetApigw(val ListUsersOKApigw) {
+	s.Apigw = val
+}
+
+func (*ListUsersOK) listUsersRes() {}
+
+type ListUsersOKApigw struct {
+	Users []User `json:"users"`
+}
+
+// GetUsers returns the value of Users.
+func (s *ListUsersOKApigw) GetUsers() []User {
+	return s.Users
+}
+
+// SetUsers sets the value of Users.
+func (s *ListUsersOKApigw) SetUsers(val []User) {
+	s.Users = val
+}
+
+type ListUsersUnauthorized ErrorSchema
+
+func (*ListUsersUnauthorized) listUsersRes() {}
+
 type Name string
 
-// Object Storage設定.
 // Ref: #/components/schemas/ObjectStorageConfig
 type ObjectStorageConfig struct {
 	// バケット名.
@@ -2274,9 +2433,9 @@ type ObjectStorageConfig struct {
 	// S3互換のリージョン名.
 	Region string `json:"region"`
 	// アクセスキーID.
-	AccessKeyID string `json:"accessKeyID" mask:"true"`
+	AccessKeyID OptString `json:"accessKeyID" mask:"true"`
 	// シークレットアクセスキー.
-	SecretAccessKey string `json:"secretAccessKey" mask:"true"`
+	SecretAccessKey OptString `json:"secretAccessKey" mask:"true"`
 	// ドキュメントインデックスを有効にするかどうか.
 	UseDocumentIndex bool `json:"useDocumentIndex"`
 }
@@ -2302,12 +2461,12 @@ func (s *ObjectStorageConfig) GetRegion() string {
 }
 
 // GetAccessKeyID returns the value of AccessKeyID.
-func (s *ObjectStorageConfig) GetAccessKeyID() string {
+func (s *ObjectStorageConfig) GetAccessKeyID() OptString {
 	return s.AccessKeyID
 }
 
 // GetSecretAccessKey returns the value of SecretAccessKey.
-func (s *ObjectStorageConfig) GetSecretAccessKey() string {
+func (s *ObjectStorageConfig) GetSecretAccessKey() OptString {
 	return s.SecretAccessKey
 }
 
@@ -2337,12 +2496,12 @@ func (s *ObjectStorageConfig) SetRegion(val string) {
 }
 
 // SetAccessKeyID sets the value of AccessKeyID.
-func (s *ObjectStorageConfig) SetAccessKeyID(val string) {
+func (s *ObjectStorageConfig) SetAccessKeyID(val OptString) {
 	s.AccessKeyID = val
 }
 
 // SetSecretAccessKey sets the value of SecretAccessKey.
-func (s *ObjectStorageConfig) SetSecretAccessKey(val string) {
+func (s *ObjectStorageConfig) SetSecretAccessKey(val OptString) {
 	s.SecretAccessKey = val
 }
 
@@ -2360,7 +2519,7 @@ type Oidc struct {
 	CreatedAt OptDateTime `json:"createdAt"`
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
-	// 認証名<br>認証名は半角英数字およびアンダースコアのみを許可.
+	// 認証名認証名は半角英数字およびアンダースコアのみを許可.
 	Name                  Name                  `json:"name"`
 	AuthenticationMethods AuthenticationMethods `json:"authenticationMethods"`
 	// IdPに紐づくエンドポイント.
@@ -2377,7 +2536,7 @@ type Oidc struct {
 	TokenAudiences []string `json:"tokenAudiences"`
 	// 認証情報をセッションとしてAPIゲートウェイへの保存を有効にするかどうか.
 	UseSession OptBool `json:"useSession"`
-	// この項目は現在、指定することができない<br>リフレッシュトークンパラメータ名<br>指定がない場合は"refresh_token"が設定される<br>※authenticationMethodsに"refreshToken"が含まれる場合に使用される.
+	// この項目は現在、指定することができないリフレッシュトークンパラメータ名指定がない場合は"refresh_token"が設定される※authenticationMethodsに"refreshToken"が含まれる場合に使用される.
 	//
 	// Deprecated: schema marks this property as deprecated.
 	RefreshTokenParamName OptString `json:"refreshTokenParamName"`
@@ -2522,7 +2681,7 @@ type OidcDetail struct {
 	CreatedAt OptDateTime `json:"createdAt"`
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
-	// 認証名<br>認証名は半角英数字およびアンダースコアのみを許可.
+	// 認証名認証名は半角英数字およびアンダースコアのみを許可.
 	Name                  Name                  `json:"name"`
 	AuthenticationMethods AuthenticationMethods `json:"authenticationMethods"`
 	// IdPに紐づくエンドポイント.
@@ -2539,7 +2698,7 @@ type OidcDetail struct {
 	TokenAudiences []string `json:"tokenAudiences"`
 	// 認証情報をセッションとしてAPIゲートウェイへの保存を有効にするかどうか.
 	UseSession OptBool `json:"useSession"`
-	// この項目は現在、指定することができない<br>リフレッシュトークンパラメータ名<br>指定がない場合は"refresh_token"が設定される<br>※authenticationMethodsに"refreshToken"が含まれる場合に使用される.
+	// この項目は現在、指定することができないリフレッシュトークンパラメータ名指定がない場合は"refresh_token"が設定される※authenticationMethodsに"refreshToken"が含まれる場合に使用される.
 	//
 	// Deprecated: schema marks this property as deprecated.
 	RefreshTokenParamName OptString `json:"refreshTokenParamName"`
@@ -2687,7 +2846,6 @@ func (s *OidcDetail) SetServices(val []ServiceSummary) {
 	s.Services = val
 }
 
-// OIDC認証要約情報.
 // Ref: #/components/schemas/OidcSummary
 type OidcSummary struct {
 	// Entityを識別するためのID.
@@ -2854,38 +3012,38 @@ func (o OptCertificate) Or(d Certificate) Certificate {
 	return d
 }
 
-// NewOptCertificateDetails returns new OptCertificateDetails with value set to v.
-func NewOptCertificateDetails(v CertificateDetails) OptCertificateDetails {
-	return OptCertificateDetails{
+// NewOptCertificateEcdsa returns new OptCertificateEcdsa with value set to v.
+func NewOptCertificateEcdsa(v CertificateEcdsa) OptCertificateEcdsa {
+	return OptCertificateEcdsa{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptCertificateDetails is optional CertificateDetails.
-type OptCertificateDetails struct {
-	Value CertificateDetails
+// OptCertificateEcdsa is optional CertificateEcdsa.
+type OptCertificateEcdsa struct {
+	Value CertificateEcdsa
 	Set   bool
 }
 
-// IsSet returns true if OptCertificateDetails was set.
-func (o OptCertificateDetails) IsSet() bool { return o.Set }
+// IsSet returns true if OptCertificateEcdsa was set.
+func (o OptCertificateEcdsa) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptCertificateDetails) Reset() {
-	var v CertificateDetails
+func (o *OptCertificateEcdsa) Reset() {
+	var v CertificateEcdsa
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptCertificateDetails) SetTo(v CertificateDetails) {
+func (o *OptCertificateEcdsa) SetTo(v CertificateEcdsa) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptCertificateDetails) Get() (v CertificateDetails, ok bool) {
+func (o OptCertificateEcdsa) Get() (v CertificateEcdsa, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -2893,7 +3051,53 @@ func (o OptCertificateDetails) Get() (v CertificateDetails, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptCertificateDetails) Or(d CertificateDetails) CertificateDetails {
+func (o OptCertificateEcdsa) Or(d CertificateEcdsa) CertificateEcdsa {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptCertificateRsa returns new OptCertificateRsa with value set to v.
+func NewOptCertificateRsa(v CertificateRsa) OptCertificateRsa {
+	return OptCertificateRsa{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptCertificateRsa is optional CertificateRsa.
+type OptCertificateRsa struct {
+	Value CertificateRsa
+	Set   bool
+}
+
+// IsSet returns true if OptCertificateRsa was set.
+func (o OptCertificateRsa) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptCertificateRsa) Reset() {
+	var v CertificateRsa
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptCertificateRsa) SetTo(v CertificateRsa) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptCertificateRsa) Get() (v CertificateRsa, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptCertificateRsa) Or(d CertificateRsa) CertificateRsa {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -3032,6 +3236,190 @@ func (o OptDomain) Get() (v Domain, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptDomain) Or(d Domain) Domain {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptGetCertificatesCertificatesItemEcdsa returns new OptGetCertificatesCertificatesItemEcdsa with value set to v.
+func NewOptGetCertificatesCertificatesItemEcdsa(v GetCertificatesCertificatesItemEcdsa) OptGetCertificatesCertificatesItemEcdsa {
+	return OptGetCertificatesCertificatesItemEcdsa{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptGetCertificatesCertificatesItemEcdsa is optional GetCertificatesCertificatesItemEcdsa.
+type OptGetCertificatesCertificatesItemEcdsa struct {
+	Value GetCertificatesCertificatesItemEcdsa
+	Set   bool
+}
+
+// IsSet returns true if OptGetCertificatesCertificatesItemEcdsa was set.
+func (o OptGetCertificatesCertificatesItemEcdsa) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptGetCertificatesCertificatesItemEcdsa) Reset() {
+	var v GetCertificatesCertificatesItemEcdsa
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptGetCertificatesCertificatesItemEcdsa) SetTo(v GetCertificatesCertificatesItemEcdsa) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptGetCertificatesCertificatesItemEcdsa) Get() (v GetCertificatesCertificatesItemEcdsa, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptGetCertificatesCertificatesItemEcdsa) Or(d GetCertificatesCertificatesItemEcdsa) GetCertificatesCertificatesItemEcdsa {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptGetCertificatesCertificatesItemRsa returns new OptGetCertificatesCertificatesItemRsa with value set to v.
+func NewOptGetCertificatesCertificatesItemRsa(v GetCertificatesCertificatesItemRsa) OptGetCertificatesCertificatesItemRsa {
+	return OptGetCertificatesCertificatesItemRsa{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptGetCertificatesCertificatesItemRsa is optional GetCertificatesCertificatesItemRsa.
+type OptGetCertificatesCertificatesItemRsa struct {
+	Value GetCertificatesCertificatesItemRsa
+	Set   bool
+}
+
+// IsSet returns true if OptGetCertificatesCertificatesItemRsa was set.
+func (o OptGetCertificatesCertificatesItemRsa) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptGetCertificatesCertificatesItemRsa) Reset() {
+	var v GetCertificatesCertificatesItemRsa
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptGetCertificatesCertificatesItemRsa) SetTo(v GetCertificatesCertificatesItemRsa) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptGetCertificatesCertificatesItemRsa) Get() (v GetCertificatesCertificatesItemRsa, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptGetCertificatesCertificatesItemRsa) Or(d GetCertificatesCertificatesItemRsa) GetCertificatesCertificatesItemRsa {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptGetCertificatesCertificatesItemStatus returns new OptGetCertificatesCertificatesItemStatus with value set to v.
+func NewOptGetCertificatesCertificatesItemStatus(v GetCertificatesCertificatesItemStatus) OptGetCertificatesCertificatesItemStatus {
+	return OptGetCertificatesCertificatesItemStatus{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptGetCertificatesCertificatesItemStatus is optional GetCertificatesCertificatesItemStatus.
+type OptGetCertificatesCertificatesItemStatus struct {
+	Value GetCertificatesCertificatesItemStatus
+	Set   bool
+}
+
+// IsSet returns true if OptGetCertificatesCertificatesItemStatus was set.
+func (o OptGetCertificatesCertificatesItemStatus) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptGetCertificatesCertificatesItemStatus) Reset() {
+	var v GetCertificatesCertificatesItemStatus
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptGetCertificatesCertificatesItemStatus) SetTo(v GetCertificatesCertificatesItemStatus) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptGetCertificatesCertificatesItemStatus) Get() (v GetCertificatesCertificatesItemStatus, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptGetCertificatesCertificatesItemStatus) Or(d GetCertificatesCertificatesItemStatus) GetCertificatesCertificatesItemStatus {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptGetCertificatesCertificatesItemType returns new OptGetCertificatesCertificatesItemType with value set to v.
+func NewOptGetCertificatesCertificatesItemType(v GetCertificatesCertificatesItemType) OptGetCertificatesCertificatesItemType {
+	return OptGetCertificatesCertificatesItemType{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptGetCertificatesCertificatesItemType is optional GetCertificatesCertificatesItemType.
+type OptGetCertificatesCertificatesItemType struct {
+	Value GetCertificatesCertificatesItemType
+	Set   bool
+}
+
+// IsSet returns true if OptGetCertificatesCertificatesItemType was set.
+func (o OptGetCertificatesCertificatesItemType) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptGetCertificatesCertificatesItemType) Reset() {
+	var v GetCertificatesCertificatesItemType
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptGetCertificatesCertificatesItemType) SetTo(v GetCertificatesCertificatesItemType) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptGetCertificatesCertificatesItemType) Get() (v GetCertificatesCertificatesItemType, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptGetCertificatesCertificatesItemType) Or(d GetCertificatesCertificatesItemType) GetCertificatesCertificatesItemType {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -4786,52 +5174,6 @@ func (o OptRouteHttpsRedirectStatusCode) Or(d RouteHttpsRedirectStatusCode) Rout
 	return d
 }
 
-// NewOptRouteProtocols returns new OptRouteProtocols with value set to v.
-func NewOptRouteProtocols(v RouteProtocols) OptRouteProtocols {
-	return OptRouteProtocols{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptRouteProtocols is optional RouteProtocols.
-type OptRouteProtocols struct {
-	Value RouteProtocols
-	Set   bool
-}
-
-// IsSet returns true if OptRouteProtocols was set.
-func (o OptRouteProtocols) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptRouteProtocols) Reset() {
-	var v RouteProtocols
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptRouteProtocols) SetTo(v RouteProtocols) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptRouteProtocols) Get() (v RouteProtocols, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptRouteProtocols) Or(d RouteProtocols) RouteProtocols {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
 // NewOptServiceDetailAuthentication returns new OptServiceDetailAuthentication with value set to v.
 func NewOptServiceDetailAuthentication(v ServiceDetailAuthentication) OptServiceDetailAuthentication {
 	return OptServiceDetailAuthentication{
@@ -5656,9 +5998,499 @@ type QueryParamKey string
 
 type QueryParamValue string
 
+type ReadGroupBadRequest ErrorSchema
+
+func (*ReadGroupBadRequest) readGroupRes() {}
+
+type ReadGroupInternalServerError ErrorSchema
+
+func (*ReadGroupInternalServerError) readGroupRes() {}
+
+type ReadGroupNotFound ErrorSchema
+
+func (*ReadGroupNotFound) readGroupRes() {}
+
+type ReadGroupOK struct {
+	Apigw ReadGroupOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadGroupOK) GetApigw() ReadGroupOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadGroupOK) SetApigw(val ReadGroupOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadGroupOK) readGroupRes() {}
+
+type ReadGroupOKApigw struct {
+	Group OptGroup `json:"group"`
+}
+
+// GetGroup returns the value of Group.
+func (s *ReadGroupOKApigw) GetGroup() OptGroup {
+	return s.Group
+}
+
+// SetGroup sets the value of Group.
+func (s *ReadGroupOKApigw) SetGroup(val OptGroup) {
+	s.Group = val
+}
+
+type ReadOidcBadRequest ErrorSchema
+
+func (*ReadOidcBadRequest) readOidcRes() {}
+
+type ReadOidcInternalServerError ErrorSchema
+
+func (*ReadOidcInternalServerError) readOidcRes() {}
+
+type ReadOidcNotFound ErrorSchema
+
+func (*ReadOidcNotFound) readOidcRes() {}
+
+type ReadOidcOK struct {
+	Apigw ReadOidcOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadOidcOK) GetApigw() ReadOidcOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadOidcOK) SetApigw(val ReadOidcOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadOidcOK) readOidcRes() {}
+
+type ReadOidcOKApigw struct {
+	Oidc OptOidcDetail `json:"oidc"`
+}
+
+// GetOidc returns the value of Oidc.
+func (s *ReadOidcOKApigw) GetOidc() OptOidcDetail {
+	return s.Oidc
+}
+
+// SetOidc sets the value of Oidc.
+func (s *ReadOidcOKApigw) SetOidc(val OptOidcDetail) {
+	s.Oidc = val
+}
+
+type ReadOidcUnauthorized ErrorSchema
+
+func (*ReadOidcUnauthorized) readOidcRes() {}
+
+type ReadRequestTransformationBadRequest ErrorSchema
+
+func (*ReadRequestTransformationBadRequest) readRequestTransformationRes() {}
+
+type ReadRequestTransformationInternalServerError ErrorSchema
+
+func (*ReadRequestTransformationInternalServerError) readRequestTransformationRes() {}
+
+type ReadRequestTransformationNotFound ErrorSchema
+
+func (*ReadRequestTransformationNotFound) readRequestTransformationRes() {}
+
+type ReadRequestTransformationOK struct {
+	Apigw ReadRequestTransformationOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadRequestTransformationOK) GetApigw() ReadRequestTransformationOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadRequestTransformationOK) SetApigw(val ReadRequestTransformationOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadRequestTransformationOK) readRequestTransformationRes() {}
+
+type ReadRequestTransformationOKApigw struct {
+	RequestTransformation OptRequestTransformation `json:"requestTransformation"`
+}
+
+// GetRequestTransformation returns the value of RequestTransformation.
+func (s *ReadRequestTransformationOKApigw) GetRequestTransformation() OptRequestTransformation {
+	return s.RequestTransformation
+}
+
+// SetRequestTransformation sets the value of RequestTransformation.
+func (s *ReadRequestTransformationOKApigw) SetRequestTransformation(val OptRequestTransformation) {
+	s.RequestTransformation = val
+}
+
+type ReadRequestTransformationUnauthorized ErrorSchema
+
+func (*ReadRequestTransformationUnauthorized) readRequestTransformationRes() {}
+
+type ReadResponseTransformationBadRequest ErrorSchema
+
+func (*ReadResponseTransformationBadRequest) readResponseTransformationRes() {}
+
+type ReadResponseTransformationInternalServerError ErrorSchema
+
+func (*ReadResponseTransformationInternalServerError) readResponseTransformationRes() {}
+
+type ReadResponseTransformationNotFound ErrorSchema
+
+func (*ReadResponseTransformationNotFound) readResponseTransformationRes() {}
+
+type ReadResponseTransformationOK struct {
+	Apigw ReadResponseTransformationOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadResponseTransformationOK) GetApigw() ReadResponseTransformationOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadResponseTransformationOK) SetApigw(val ReadResponseTransformationOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadResponseTransformationOK) readResponseTransformationRes() {}
+
+type ReadResponseTransformationOKApigw struct {
+	ResponseTransformation OptResponseTransformation `json:"responseTransformation"`
+}
+
+// GetResponseTransformation returns the value of ResponseTransformation.
+func (s *ReadResponseTransformationOKApigw) GetResponseTransformation() OptResponseTransformation {
+	return s.ResponseTransformation
+}
+
+// SetResponseTransformation sets the value of ResponseTransformation.
+func (s *ReadResponseTransformationOKApigw) SetResponseTransformation(val OptResponseTransformation) {
+	s.ResponseTransformation = val
+}
+
+type ReadResponseTransformationUnauthorized ErrorSchema
+
+func (*ReadResponseTransformationUnauthorized) readResponseTransformationRes() {}
+
+type ReadRouteAuthorizationBadRequest ErrorSchema
+
+func (*ReadRouteAuthorizationBadRequest) readRouteAuthorizationRes() {}
+
+type ReadRouteAuthorizationInternalServerError ErrorSchema
+
+func (*ReadRouteAuthorizationInternalServerError) readRouteAuthorizationRes() {}
+
+type ReadRouteAuthorizationNotFound ErrorSchema
+
+func (*ReadRouteAuthorizationNotFound) readRouteAuthorizationRes() {}
+
+type ReadRouteAuthorizationOK struct {
+	Apigw ReadRouteAuthorizationOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadRouteAuthorizationOK) GetApigw() ReadRouteAuthorizationOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadRouteAuthorizationOK) SetApigw(val ReadRouteAuthorizationOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadRouteAuthorizationOK) readRouteAuthorizationRes() {}
+
+type ReadRouteAuthorizationOKApigw struct {
+	RouteAuthorization OptRouteAuthorizationDetailResponse `json:"routeAuthorization"`
+}
+
+// GetRouteAuthorization returns the value of RouteAuthorization.
+func (s *ReadRouteAuthorizationOKApigw) GetRouteAuthorization() OptRouteAuthorizationDetailResponse {
+	return s.RouteAuthorization
+}
+
+// SetRouteAuthorization sets the value of RouteAuthorization.
+func (s *ReadRouteAuthorizationOKApigw) SetRouteAuthorization(val OptRouteAuthorizationDetailResponse) {
+	s.RouteAuthorization = val
+}
+
+type ReadRouteAuthorizationUnauthorized ErrorSchema
+
+func (*ReadRouteAuthorizationUnauthorized) readRouteAuthorizationRes() {}
+
+type ReadRouteBadRequest ErrorSchema
+
+func (*ReadRouteBadRequest) readRouteRes() {}
+
+type ReadRouteInternalServerError ErrorSchema
+
+func (*ReadRouteInternalServerError) readRouteRes() {}
+
+type ReadRouteNotFound ErrorSchema
+
+func (*ReadRouteNotFound) readRouteRes() {}
+
+type ReadRouteOK struct {
+	Apigw ReadRouteOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadRouteOK) GetApigw() ReadRouteOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadRouteOK) SetApigw(val ReadRouteOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadRouteOK) readRouteRes() {}
+
+type ReadRouteOKApigw struct {
+	Route OptRouteDetail `json:"route"`
+}
+
+// GetRoute returns the value of Route.
+func (s *ReadRouteOKApigw) GetRoute() OptRouteDetail {
+	return s.Route
+}
+
+// SetRoute sets the value of Route.
+func (s *ReadRouteOKApigw) SetRoute(val OptRouteDetail) {
+	s.Route = val
+}
+
+type ReadRouteUnauthorized ErrorSchema
+
+func (*ReadRouteUnauthorized) readRouteRes() {}
+
+type ReadServiceBadRequest ErrorSchema
+
+func (*ReadServiceBadRequest) readServiceRes() {}
+
+type ReadServiceInternalServerError ErrorSchema
+
+func (*ReadServiceInternalServerError) readServiceRes() {}
+
+type ReadServiceNotFound ErrorSchema
+
+func (*ReadServiceNotFound) readServiceRes() {}
+
+type ReadServiceOK struct {
+	Apigw ReadServiceOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadServiceOK) GetApigw() ReadServiceOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadServiceOK) SetApigw(val ReadServiceOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadServiceOK) readServiceRes() {}
+
+type ReadServiceOKApigw struct {
+	Service OptServiceDetailResponse `json:"service"`
+}
+
+// GetService returns the value of Service.
+func (s *ReadServiceOKApigw) GetService() OptServiceDetailResponse {
+	return s.Service
+}
+
+// SetService sets the value of Service.
+func (s *ReadServiceOKApigw) SetService(val OptServiceDetailResponse) {
+	s.Service = val
+}
+
+type ReadSubscriptionInternalServerError ErrorSchema
+
+func (*ReadSubscriptionInternalServerError) readSubscriptionRes() {}
+
+type ReadSubscriptionNotFound ErrorSchema
+
+func (*ReadSubscriptionNotFound) readSubscriptionRes() {}
+
+type ReadSubscriptionOK struct {
+	Apigw ReadSubscriptionOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadSubscriptionOK) GetApigw() ReadSubscriptionOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadSubscriptionOK) SetApigw(val ReadSubscriptionOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadSubscriptionOK) readSubscriptionRes() {}
+
+type ReadSubscriptionOKApigw struct {
+	Subscription OptSubscriptionDetailResponse `json:"subscription"`
+}
+
+// GetSubscription returns the value of Subscription.
+func (s *ReadSubscriptionOKApigw) GetSubscription() OptSubscriptionDetailResponse {
+	return s.Subscription
+}
+
+// SetSubscription sets the value of Subscription.
+func (s *ReadSubscriptionOKApigw) SetSubscription(val OptSubscriptionDetailResponse) {
+	s.Subscription = val
+}
+
+type ReadUserAuthenticationBadRequest ErrorSchema
+
+func (*ReadUserAuthenticationBadRequest) readUserAuthenticationRes() {}
+
+type ReadUserAuthenticationInternalServerError ErrorSchema
+
+func (*ReadUserAuthenticationInternalServerError) readUserAuthenticationRes() {}
+
+type ReadUserAuthenticationNotFound ErrorSchema
+
+func (*ReadUserAuthenticationNotFound) readUserAuthenticationRes() {}
+
+type ReadUserAuthenticationOK struct {
+	Apigw ReadUserAuthenticationOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadUserAuthenticationOK) GetApigw() ReadUserAuthenticationOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadUserAuthenticationOK) SetApigw(val ReadUserAuthenticationOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadUserAuthenticationOK) readUserAuthenticationRes() {}
+
+type ReadUserAuthenticationOKApigw struct {
+	UserAuthentication OptUserAuthentication `json:"userAuthentication"`
+}
+
+// GetUserAuthentication returns the value of UserAuthentication.
+func (s *ReadUserAuthenticationOKApigw) GetUserAuthentication() OptUserAuthentication {
+	return s.UserAuthentication
+}
+
+// SetUserAuthentication sets the value of UserAuthentication.
+func (s *ReadUserAuthenticationOKApigw) SetUserAuthentication(val OptUserAuthentication) {
+	s.UserAuthentication = val
+}
+
+type ReadUserAuthenticationUnauthorized ErrorSchema
+
+func (*ReadUserAuthenticationUnauthorized) readUserAuthenticationRes() {}
+
+type ReadUserBadRequest ErrorSchema
+
+func (*ReadUserBadRequest) readUserRes() {}
+
+type ReadUserInternalServerError ErrorSchema
+
+func (*ReadUserInternalServerError) readUserRes() {}
+
+type ReadUserNotFound ErrorSchema
+
+func (*ReadUserNotFound) readUserRes() {}
+
+type ReadUserOK struct {
+	Apigw ReadUserOKApigw `json:"apigw"`
+}
+
+// GetApigw returns the value of Apigw.
+func (s *ReadUserOK) GetApigw() ReadUserOKApigw {
+	return s.Apigw
+}
+
+// SetApigw sets the value of Apigw.
+func (s *ReadUserOK) SetApigw(val ReadUserOKApigw) {
+	s.Apigw = val
+}
+
+func (*ReadUserOK) readUserRes() {}
+
+type ReadUserOKApigw struct {
+	User OptUserDetail `json:"user"`
+}
+
+// GetUser returns the value of User.
+func (s *ReadUserOKApigw) GetUser() OptUserDetail {
+	return s.User
+}
+
+// SetUser sets the value of User.
+func (s *ReadUserOKApigw) SetUser(val OptUserDetail) {
+	s.User = val
+}
+
+type ReadUserUnauthorized ErrorSchema
+
+func (*ReadUserUnauthorized) readUserRes() {}
+
+// ReissueAcmeCertificateAccepted is response for ReissueAcmeCertificate operation.
+type ReissueAcmeCertificateAccepted struct{}
+
+func (*ReissueAcmeCertificateAccepted) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateBadRequest ErrorSchema
+
+func (*ReissueAcmeCertificateBadRequest) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateConflict ErrorSchema
+
+func (*ReissueAcmeCertificateConflict) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateInternalServerError ErrorSchema
+
+func (*ReissueAcmeCertificateInternalServerError) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateNotFound ErrorSchema
+
+func (*ReissueAcmeCertificateNotFound) reissueAcmeCertificateRes() {}
+
+type ReissueAcmeCertificateUnauthorized ErrorSchema
+
+func (*ReissueAcmeCertificateUnauthorized) reissueAcmeCertificateRes() {}
+
+// RenewAcmeCertificateAccepted is response for RenewAcmeCertificate operation.
+type RenewAcmeCertificateAccepted struct{}
+
+func (*RenewAcmeCertificateAccepted) renewAcmeCertificateRes() {}
+
+type RenewAcmeCertificateConflict ErrorSchema
+
+func (*RenewAcmeCertificateConflict) renewAcmeCertificateRes() {}
+
+type RenewAcmeCertificateInternalServerError ErrorSchema
+
+func (*RenewAcmeCertificateInternalServerError) renewAcmeCertificateRes() {}
+
+type RenewAcmeCertificateNotFound ErrorSchema
+
+func (*RenewAcmeCertificateNotFound) renewAcmeCertificateRes() {}
+
+type RenewAcmeCertificateUnauthorized ErrorSchema
+
+func (*RenewAcmeCertificateUnauthorized) renewAcmeCertificateRes() {}
+
 // Ref: #/components/schemas/RequestAllowDetail
 type RequestAllowDetail struct {
-	// 許可するボディのキー<br>半角英数字、アンダースコア、ハイフンのみを許可.
+	// 許可するボディのキー半角英数字、アンダースコア、ハイフンのみを許可.
 	Body []JSONKey `json:"body"`
 }
 
@@ -5796,11 +6628,11 @@ func (s *RequestModificationDetailQueryParamsItem) SetValue(val OptQueryParamVal
 
 // Ref: #/components/schemas/RequestRemoveDetail
 type RequestRemoveDetail struct {
-	// 削除するヘッダのキー<br>半角英数字、アンダースコア、ハイフンのみを許可.
+	// 削除するヘッダのキー半角英数字、アンダースコア、ハイフンのみを許可.
 	HeaderKeys []RequestHeaderKey `json:"headerKeys"`
-	// 削除するクエリパラメータのキー<br>半角英数字、アンダースコア、ハイフンのみを許可.
+	// 削除するクエリパラメータのキー半角英数字、アンダースコア、ハイフンのみを許可.
 	QueryParams []QueryParamKey `json:"queryParams"`
-	// 削除するボディのキー<br>半角英数字、アンダースコア、ハイフンのみを許可.
+	// 削除するボディのキー半角英数字、アンダースコア、ハイフンのみを許可.
 	Body []JSONKey `json:"body"`
 }
 
@@ -6031,7 +6863,7 @@ func (s *RequestTransformation) SetAppend(val OptRequestModificationDetail) {
 	s.Append = val
 }
 
-// 許可するJSONのキー<br>半角英数字、ハイフン、アンダースコア、ピリオド繋ぎを許可.
+// 許可するJSONのキー半角英数字、ハイフン、アンダースコア、ピリオド繋ぎを許可.
 // Ref: #/components/schemas/ResponseAllowDetail
 type ResponseAllowDetail struct {
 	JsonKeys []JSONKey `json:"jsonKeys"`
@@ -6145,9 +6977,9 @@ func (s *ResponseModificationDetailJSONItem) SetValue(val OptString) {
 type ResponseRemoveDetail struct {
 	// 特定のステータスコードの場合に削除する.
 	IfStatusCode []int `json:"ifStatusCode"`
-	// 削除するヘッダのキー<br>半角英数字、ハイフンのみを許可.
+	// 削除するヘッダのキー半角英数字、ハイフンのみを許可.
 	HeaderKeys []ResponseHeaderKey `json:"headerKeys"`
-	// 削除するJSONのキー<br>半角英数字、ハイフン、アンダースコア、ピリオド繋ぎを許可.
+	// 削除するJSONのキー半角英数字、ハイフン、アンダースコア、ピリオド繋ぎを許可.
 	JsonKeys []JSONKey `json:"jsonKeys"`
 }
 
@@ -6186,7 +7018,6 @@ type ResponseRenameDetail struct {
 	// 特定のステータスコードの場合にリネームする.
 	IfStatusCode []int                             `json:"ifStatusCode"`
 	Headers      []ResponseRenameDetailHeadersItem `json:"headers"`
-	JSON         []ResponseRenameDetailJSONItem    `json:"json"`
 }
 
 // GetIfStatusCode returns the value of IfStatusCode.
@@ -6199,11 +7030,6 @@ func (s *ResponseRenameDetail) GetHeaders() []ResponseRenameDetailHeadersItem {
 	return s.Headers
 }
 
-// GetJSON returns the value of JSON.
-func (s *ResponseRenameDetail) GetJSON() []ResponseRenameDetailJSONItem {
-	return s.JSON
-}
-
 // SetIfStatusCode sets the value of IfStatusCode.
 func (s *ResponseRenameDetail) SetIfStatusCode(val []int) {
 	s.IfStatusCode = val
@@ -6214,12 +7040,7 @@ func (s *ResponseRenameDetail) SetHeaders(val []ResponseRenameDetailHeadersItem)
 	s.Headers = val
 }
 
-// SetJSON sets the value of JSON.
-func (s *ResponseRenameDetail) SetJSON(val []ResponseRenameDetailJSONItem) {
-	s.JSON = val
-}
-
-// リネームするヘッダーのキー<br>半角英数字、ハイフンのみを許可.
+// リネームするヘッダーのキー半角英数字、ハイフンのみを許可.
 type ResponseRenameDetailHeadersItem struct {
 	From OptResponseHeaderKey `json:"from"`
 	To   OptResponseHeaderKey `json:"to"`
@@ -6242,33 +7063,6 @@ func (s *ResponseRenameDetailHeadersItem) SetFrom(val OptResponseHeaderKey) {
 
 // SetTo sets the value of To.
 func (s *ResponseRenameDetailHeadersItem) SetTo(val OptResponseHeaderKey) {
-	s.To = val
-}
-
-type ResponseRenameDetailJSONItem struct {
-	// リネームするJSONのキー.
-	From OptJSONKey `json:"from"`
-	// リネーム後のJSONのキー.
-	To OptJSONKey `json:"to"`
-}
-
-// GetFrom returns the value of From.
-func (s *ResponseRenameDetailJSONItem) GetFrom() OptJSONKey {
-	return s.From
-}
-
-// GetTo returns the value of To.
-func (s *ResponseRenameDetailJSONItem) GetTo() OptJSONKey {
-	return s.To
-}
-
-// SetFrom sets the value of From.
-func (s *ResponseRenameDetailJSONItem) SetFrom(val OptJSONKey) {
-	s.From = val
-}
-
-// SetTo sets the value of To.
-func (s *ResponseRenameDetailJSONItem) SetTo(val OptJSONKey) {
 	s.To = val
 }
 
@@ -6456,22 +7250,22 @@ type Route struct {
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
 	ServiceId OptUUID     `json:"serviceId"`
-	Name      OptName     `json:"name"`
+	Name      Name        `json:"name"`
 	// Routeを検索するためのタグ.
 	Tags Tags `json:"tags"`
 	// Routeにアクセスするためのプロトコル.
-	Protocols OptRouteProtocols `json:"protocols"`
-	// Routeにアクセスするためのパス<br>パスはスラッシュまたはチルダスラッシュで始まるパス文字列のみを許可.
+	Protocols RouteProtocols `json:"protocols"`
+	// Routeにアクセスするためのパスパスはスラッシュまたはチルダスラッシュで始まるパス文字列のみを許可.
 	Path OptString `json:"path"`
-	// 自動発行されたホスト<br>hostsに値が設定されていない場合に有効.
+	// 自動発行されたホストhostsに値が設定されていない場合に有効.
 	Host OptString `json:"host"`
-	// ホスト名<br>自動発行されたホストまたは設定したドメインを指定する<br>自動発行されたホストはService詳細照会APIで確認できる<br>作成したドメインはDomain一覧照会APIで確認できる.
+	// ホスト名自動発行されたホストまたは設定したドメインを指定する自動発行されたホストはService詳細照会APIで確認できる作成したドメインはDomain一覧照会APIで確認できる.
 	Hosts []string `json:"hosts"`
-	// RouteにアクセスするためのHTTPメソッド<br>未指定の場合は全メソッドを許可<br>オブジェクトストレージ形式のサービスに紐づく場合は、GET・HEAD・OPTIONSメソッドのみを許可.
+	// RouteにアクセスするためのHTTPメソッド未指定の場合は全メソッドを許可オブジェクトストレージ形式のサービスに紐づく場合は、GET・HEAD・OPTIONSメソッドのみを許可.
 	Methods []HTTPMethod `json:"methods"`
 	// HTTPSリダイレクト時のステータスコード.
 	HttpsRedirectStatusCode OptRouteHttpsRedirectStatusCode `json:"httpsRedirectStatusCode"`
-	// パスを正規表現で指定した場合の優先度<br>0が最優先.
+	// パスを正規表現で指定した場合の優先度0が最優先.
 	RegexPriority OptInt `json:"regexPriority"`
 	// リクエストのパスからルートのパスを削除するかどうか.
 	StripPath OptBool `json:"stripPath"`
@@ -6504,7 +7298,7 @@ func (s *Route) GetServiceId() OptUUID {
 }
 
 // GetName returns the value of Name.
-func (s *Route) GetName() OptName {
+func (s *Route) GetName() Name {
 	return s.Name
 }
 
@@ -6514,7 +7308,7 @@ func (s *Route) GetTags() Tags {
 }
 
 // GetProtocols returns the value of Protocols.
-func (s *Route) GetProtocols() OptRouteProtocols {
+func (s *Route) GetProtocols() RouteProtocols {
 	return s.Protocols
 }
 
@@ -6589,7 +7383,7 @@ func (s *Route) SetServiceId(val OptUUID) {
 }
 
 // SetName sets the value of Name.
-func (s *Route) SetName(val OptName) {
+func (s *Route) SetName(val Name) {
 	s.Name = val
 }
 
@@ -6599,7 +7393,7 @@ func (s *Route) SetTags(val Tags) {
 }
 
 // SetProtocols sets the value of Protocols.
-func (s *Route) SetProtocols(val OptRouteProtocols) {
+func (s *Route) SetProtocols(val RouteProtocols) {
 	s.Protocols = val
 }
 
@@ -6657,7 +7451,7 @@ func (s *Route) SetResponseBuffering(val OptBool) {
 type RouteAuthorization struct {
 	// GroupのEntityを識別するためのID.
 	ID OptUUID `json:"id"`
-	// Group名 <br>
+	// Group名
 	// Group名はUnicode文字、数字、ハイフン、アンダースコア、ピリオド、チルダのみ許可.
 	Name OptName `json:"name"`
 	// 対象の Group が許可されているかどうか.
@@ -6695,142 +7489,31 @@ func (s *RouteAuthorization) SetEnabled(val OptBool) {
 }
 
 // Ref: #/components/schemas/RouteAuthorizationDetail
-// RouteAuthorizationDetail represents sum type.
 type RouteAuthorizationDetail struct {
-	Type                      RouteAuthorizationDetailType // switch on this field
-	RouteAuthorizationDetail0 RouteAuthorizationDetail0
-	RouteAuthorizationDetail1 RouteAuthorizationDetail1
-}
-
-// RouteAuthorizationDetailType is oneOf type of RouteAuthorizationDetail.
-type RouteAuthorizationDetailType string
-
-// Possible values for RouteAuthorizationDetailType.
-const (
-	RouteAuthorizationDetail0RouteAuthorizationDetail RouteAuthorizationDetailType = "RouteAuthorizationDetail0"
-	RouteAuthorizationDetail1RouteAuthorizationDetail RouteAuthorizationDetailType = "RouteAuthorizationDetail1"
-)
-
-// IsRouteAuthorizationDetail0 reports whether RouteAuthorizationDetail is RouteAuthorizationDetail0.
-func (s RouteAuthorizationDetail) IsRouteAuthorizationDetail0() bool {
-	return s.Type == RouteAuthorizationDetail0RouteAuthorizationDetail
-}
-
-// IsRouteAuthorizationDetail1 reports whether RouteAuthorizationDetail is RouteAuthorizationDetail1.
-func (s RouteAuthorizationDetail) IsRouteAuthorizationDetail1() bool {
-	return s.Type == RouteAuthorizationDetail1RouteAuthorizationDetail
-}
-
-// SetRouteAuthorizationDetail0 sets RouteAuthorizationDetail to RouteAuthorizationDetail0.
-func (s *RouteAuthorizationDetail) SetRouteAuthorizationDetail0(v RouteAuthorizationDetail0) {
-	s.Type = RouteAuthorizationDetail0RouteAuthorizationDetail
-	s.RouteAuthorizationDetail0 = v
-}
-
-// GetRouteAuthorizationDetail0 returns RouteAuthorizationDetail0 and true boolean if RouteAuthorizationDetail is RouteAuthorizationDetail0.
-func (s RouteAuthorizationDetail) GetRouteAuthorizationDetail0() (v RouteAuthorizationDetail0, ok bool) {
-	if !s.IsRouteAuthorizationDetail0() {
-		return v, false
-	}
-	return s.RouteAuthorizationDetail0, true
-}
-
-// NewRouteAuthorizationDetail0RouteAuthorizationDetail returns new RouteAuthorizationDetail from RouteAuthorizationDetail0.
-func NewRouteAuthorizationDetail0RouteAuthorizationDetail(v RouteAuthorizationDetail0) RouteAuthorizationDetail {
-	var s RouteAuthorizationDetail
-	s.SetRouteAuthorizationDetail0(v)
-	return s
-}
-
-// SetRouteAuthorizationDetail1 sets RouteAuthorizationDetail to RouteAuthorizationDetail1.
-func (s *RouteAuthorizationDetail) SetRouteAuthorizationDetail1(v RouteAuthorizationDetail1) {
-	s.Type = RouteAuthorizationDetail1RouteAuthorizationDetail
-	s.RouteAuthorizationDetail1 = v
-}
-
-// GetRouteAuthorizationDetail1 returns RouteAuthorizationDetail1 and true boolean if RouteAuthorizationDetail is RouteAuthorizationDetail1.
-func (s RouteAuthorizationDetail) GetRouteAuthorizationDetail1() (v RouteAuthorizationDetail1, ok bool) {
-	if !s.IsRouteAuthorizationDetail1() {
-		return v, false
-	}
-	return s.RouteAuthorizationDetail1, true
-}
-
-// NewRouteAuthorizationDetail1RouteAuthorizationDetail returns new RouteAuthorizationDetail from RouteAuthorizationDetail1.
-func NewRouteAuthorizationDetail1RouteAuthorizationDetail(v RouteAuthorizationDetail1) RouteAuthorizationDetail {
-	var s RouteAuthorizationDetail
-	s.SetRouteAuthorizationDetail1(v)
-	return s
-}
-
-type RouteAuthorizationDetail0 struct {
-	// 認可設定を無効にする.
-	IsACLEnabled RouteAuthorizationDetail0IsACLEnabled `json:"isACLEnabled"`
-}
-
-// GetIsACLEnabled returns the value of IsACLEnabled.
-func (s *RouteAuthorizationDetail0) GetIsACLEnabled() RouteAuthorizationDetail0IsACLEnabled {
-	return s.IsACLEnabled
-}
-
-// SetIsACLEnabled sets the value of IsACLEnabled.
-func (s *RouteAuthorizationDetail0) SetIsACLEnabled(val RouteAuthorizationDetail0IsACLEnabled) {
-	s.IsACLEnabled = val
-}
-
-// 認可設定を無効にする.
-type RouteAuthorizationDetail0IsACLEnabled bool
-
-const (
-	RouteAuthorizationDetail0IsACLEnabledFalse RouteAuthorizationDetail0IsACLEnabled = false
-)
-
-// AllValues returns all RouteAuthorizationDetail0IsACLEnabled values.
-func (RouteAuthorizationDetail0IsACLEnabled) AllValues() []RouteAuthorizationDetail0IsACLEnabled {
-	return []RouteAuthorizationDetail0IsACLEnabled{
-		RouteAuthorizationDetail0IsACLEnabledFalse,
-	}
-}
-
-type RouteAuthorizationDetail1 struct {
-	// 認可設定を有効にする.
-	IsACLEnabled RouteAuthorizationDetail1IsACLEnabled `json:"isACLEnabled"`
+	// 認可設定を有効にするかどうか.
+	IsACLEnabled bool `json:"isACLEnabled"`
 	// 認可するGroupのリスト.
 	Groups []RouteAuthorization `json:"groups"`
 }
 
 // GetIsACLEnabled returns the value of IsACLEnabled.
-func (s *RouteAuthorizationDetail1) GetIsACLEnabled() RouteAuthorizationDetail1IsACLEnabled {
+func (s *RouteAuthorizationDetail) GetIsACLEnabled() bool {
 	return s.IsACLEnabled
 }
 
 // GetGroups returns the value of Groups.
-func (s *RouteAuthorizationDetail1) GetGroups() []RouteAuthorization {
+func (s *RouteAuthorizationDetail) GetGroups() []RouteAuthorization {
 	return s.Groups
 }
 
 // SetIsACLEnabled sets the value of IsACLEnabled.
-func (s *RouteAuthorizationDetail1) SetIsACLEnabled(val RouteAuthorizationDetail1IsACLEnabled) {
+func (s *RouteAuthorizationDetail) SetIsACLEnabled(val bool) {
 	s.IsACLEnabled = val
 }
 
 // SetGroups sets the value of Groups.
-func (s *RouteAuthorizationDetail1) SetGroups(val []RouteAuthorization) {
+func (s *RouteAuthorizationDetail) SetGroups(val []RouteAuthorization) {
 	s.Groups = val
-}
-
-// 認可設定を有効にする.
-type RouteAuthorizationDetail1IsACLEnabled bool
-
-const (
-	RouteAuthorizationDetail1IsACLEnabledTrue RouteAuthorizationDetail1IsACLEnabled = true
-)
-
-// AllValues returns all RouteAuthorizationDetail1IsACLEnabled values.
-func (RouteAuthorizationDetail1IsACLEnabled) AllValues() []RouteAuthorizationDetail1IsACLEnabled {
-	return []RouteAuthorizationDetail1IsACLEnabled{
-		RouteAuthorizationDetail1IsACLEnabledTrue,
-	}
 }
 
 // Ref: #/components/schemas/RouteAuthorizationDetailResponse
@@ -6876,17 +7559,17 @@ type RouteDetail struct {
 	Tags Tags `json:"tags"`
 	// Routeにアクセスするためのプロトコル.
 	Protocols OptRouteDetailProtocols `json:"protocols"`
-	// Routeにアクセスするためのパス<br>パスはスラッシュまたはチルダスラッシュで始まるパス文字列のみを許可.
+	// Routeにアクセスするためのパスパスはスラッシュまたはチルダスラッシュで始まるパス文字列のみを許可.
 	Path OptString `json:"path"`
-	// 自動発行されたホスト<br>hostsに値が設定されていない場合に有効.
+	// 自動発行されたホストhostsに値が設定されていない場合に有効.
 	Host OptString `json:"host"`
-	// ホスト名<br>自動発行されたホストまたは設定したドメインを指定する<br>自動発行されたホストはService詳細照会APIで確認できる<br>作成したドメインはDomain一覧照会APIで確認できる.
+	// ホスト名自動発行されたホストまたは設定したドメインを指定する自動発行されたホストはService詳細照会APIで確認できる作成したドメインはDomain一覧照会APIで確認できる.
 	Hosts []string `json:"hosts"`
-	// RouteにアクセスするためのHTTPメソッド<br>未指定の場合は全メソッドを許可<br>オブジェクトストレージ形式のサービスに紐づく場合は、GET・HEAD・OPTIONSメソッドのみを許可.
+	// RouteにアクセスするためのHTTPメソッド未指定の場合は全メソッドを許可オブジェクトストレージ形式のサービスに紐づく場合は、GET・HEAD・OPTIONSメソッドのみを許可.
 	Methods []HTTPMethod `json:"methods"`
 	// HTTPSリダイレクト時のステータスコード.
 	HttpsRedirectStatusCode OptRouteDetailHttpsRedirectStatusCode `json:"httpsRedirectStatusCode"`
-	// パスを正規表現で指定した場合の優先度<br>0が最優先.
+	// パスを正規表現で指定した場合の優先度0が最優先.
 	RegexPriority OptInt `json:"regexPriority"`
 	// リクエストのパスからルートのパスを削除するかどうか.
 	StripPath OptBool `json:"stripPath"`
@@ -7107,16 +7790,12 @@ func (RouteDetailHttpsRedirectStatusCode) AllValues() []RouteDetailHttpsRedirect
 type RouteDetailProtocols string
 
 const (
-	RouteDetailProtocolsHTTPHTTPS RouteDetailProtocols = "http,https"
-	RouteDetailProtocolsHTTP      RouteDetailProtocols = "http"
-	RouteDetailProtocolsHTTPS     RouteDetailProtocols = "https"
+	RouteDetailProtocolsHTTPS RouteDetailProtocols = "https"
 )
 
 // AllValues returns all RouteDetailProtocols values.
 func (RouteDetailProtocols) AllValues() []RouteDetailProtocols {
 	return []RouteDetailProtocols{
-		RouteDetailProtocolsHTTPHTTPS,
-		RouteDetailProtocolsHTTP,
 		RouteDetailProtocolsHTTPS,
 	}
 }
@@ -7124,10 +7803,6 @@ func (RouteDetailProtocols) AllValues() []RouteDetailProtocols {
 // MarshalText implements encoding.TextMarshaler.
 func (s RouteDetailProtocols) MarshalText() ([]byte, error) {
 	switch s {
-	case RouteDetailProtocolsHTTPHTTPS:
-		return []byte(s), nil
-	case RouteDetailProtocolsHTTP:
-		return []byte(s), nil
 	case RouteDetailProtocolsHTTPS:
 		return []byte(s), nil
 	default:
@@ -7138,12 +7813,6 @@ func (s RouteDetailProtocols) MarshalText() ([]byte, error) {
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *RouteDetailProtocols) UnmarshalText(data []byte) error {
 	switch RouteDetailProtocols(data) {
-	case RouteDetailProtocolsHTTPHTTPS:
-		*s = RouteDetailProtocolsHTTPHTTPS
-		return nil
-	case RouteDetailProtocolsHTTP:
-		*s = RouteDetailProtocolsHTTP
-		return nil
 	case RouteDetailProtocolsHTTPS:
 		*s = RouteDetailProtocolsHTTPS
 		return nil
@@ -7180,16 +7849,12 @@ func (RouteHttpsRedirectStatusCode) AllValues() []RouteHttpsRedirectStatusCode {
 type RouteProtocols string
 
 const (
-	RouteProtocolsHTTPHTTPS RouteProtocols = "http,https"
-	RouteProtocolsHTTP      RouteProtocols = "http"
-	RouteProtocolsHTTPS     RouteProtocols = "https"
+	RouteProtocolsHTTPS RouteProtocols = "https"
 )
 
 // AllValues returns all RouteProtocols values.
 func (RouteProtocols) AllValues() []RouteProtocols {
 	return []RouteProtocols{
-		RouteProtocolsHTTPHTTPS,
-		RouteProtocolsHTTP,
 		RouteProtocolsHTTPS,
 	}
 }
@@ -7197,10 +7862,6 @@ func (RouteProtocols) AllValues() []RouteProtocols {
 // MarshalText implements encoding.TextMarshaler.
 func (s RouteProtocols) MarshalText() ([]byte, error) {
 	switch s {
-	case RouteProtocolsHTTPHTTPS:
-		return []byte(s), nil
-	case RouteProtocolsHTTP:
-		return []byte(s), nil
 	case RouteProtocolsHTTPS:
 		return []byte(s), nil
 	default:
@@ -7211,12 +7872,6 @@ func (s RouteProtocols) MarshalText() ([]byte, error) {
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *RouteProtocols) UnmarshalText(data []byte) error {
 	switch RouteProtocols(data) {
-	case RouteProtocolsHTTPHTTPS:
-		*s = RouteProtocolsHTTPHTTPS
-		return nil
-	case RouteProtocolsHTTP:
-		*s = RouteProtocolsHTTP
-		return nil
 	case RouteProtocolsHTTPS:
 		*s = RouteProtocolsHTTPS
 		return nil
@@ -7234,27 +7889,27 @@ type ServiceDetail struct {
 	CreatedAt OptDateTime `json:"createdAt"`
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
-	// Service名<br>Service名は半角英数字およびアンダースコアのみを許可.
+	// Service名Service名は半角英数字およびアンダースコアのみを許可.
 	Name Name `json:"name"`
 	// Serviceを検索するためのタグ.
 	Tags Tags `json:"tags"`
 	// Serviceにアクセスするためのプロトコル.
 	Protocol ServiceDetailProtocol `json:"protocol"`
-	// Serviceにアクセスするためのホスト名<br>ホスト名はドメイン名またはIPアドレスを指定する<br>プライベート/ループバックIPアドレスは指定できない.
+	// Serviceにアクセスするためのホスト名ホスト名はドメイン名またはIPアドレスを指定するプライベート/ループバックIPアドレスは指定できない.
 	Host string `json:"host"`
-	// Serviceにアクセスするためのパス<br>パスは/から始まり、半角英数字、アンダースコア、ハイフン、スラッシュ、一部記号（!.*'()-）のみを許可.
+	// Serviceにアクセスするためのパスパスは/から始まり、半角英数字、アンダースコア、ハイフン、スラッシュ、一部記号（!.*'()-）のみを許可.
 	Path OptString `json:"path"`
-	// Serviceにアクセスするためのポート番号<br>省略した場合はプロトコルに応じたデフォルトポートが設定される.
+	// Serviceにアクセスするためのポート番号省略した場合はプロトコルに応じたデフォルトポートが設定される.
 	Port OptInt `json:"port"`
 	// リトライ回数.
 	Retries OptInt `json:"retries"`
-	// 接続タイムアウト秒数.
+	// 接続タイムアウト秒数（ms）.
 	ConnectTimeout OptInt `json:"connectTimeout"`
-	// 書き込みタイムアウト秒数.
+	// 書き込みタイムアウト秒数（ms）.
 	WriteTimeout OptInt `json:"writeTimeout"`
-	// 読み込みタイムアウト秒数.
+	// 読み込みタイムアウト秒数（ms）.
 	ReadTimeout OptInt `json:"readTimeout"`
-	// 認証方式<br>未指定の場合は認証なし.
+	// 認証方式未指定の場合は認証なし.
 	Authentication OptServiceDetailAuthentication `json:"authentication"`
 	Oidc           OptOidcSummary                 `json:"oidc"`
 	// 自動発行したRouteのホスト.
@@ -7443,7 +8098,7 @@ func (s *ServiceDetail) SetObjectStorageConfig(val OptObjectStorageConfig) {
 	s.ObjectStorageConfig = val
 }
 
-// 認証方式<br>未指定の場合は認証なし.
+// 認証方式未指定の場合は認証なし.
 type ServiceDetailAuthentication string
 
 const (
@@ -7557,27 +8212,27 @@ type ServiceDetailRequest struct {
 	CreatedAt OptDateTime `json:"createdAt"`
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
-	// Service名<br>Service名は半角英数字およびアンダースコアのみを許可.
+	// Service名Service名は半角英数字およびアンダースコアのみを許可.
 	Name Name `json:"name"`
 	// Serviceを検索するためのタグ.
 	Tags Tags `json:"tags"`
 	// Serviceにアクセスするためのプロトコル.
 	Protocol ServiceDetailRequestProtocol `json:"protocol"`
-	// Serviceにアクセスするためのホスト名<br>ホスト名はドメイン名またはIPアドレスを指定する<br>プライベート/ループバックIPアドレスは指定できない.
+	// Serviceにアクセスするためのホスト名ホスト名はドメイン名またはIPアドレスを指定するプライベート/ループバックIPアドレスは指定できない.
 	Host string `json:"host"`
-	// Serviceにアクセスするためのパス<br>パスは/から始まり、半角英数字、アンダースコア、ハイフン、スラッシュ、一部記号（!.*'()-）のみを許可.
+	// Serviceにアクセスするためのパスパスは/から始まり、半角英数字、アンダースコア、ハイフン、スラッシュ、一部記号（!.*'()-）のみを許可.
 	Path OptString `json:"path"`
-	// Serviceにアクセスするためのポート番号<br>省略した場合はプロトコルに応じたデフォルトポートが設定される.
+	// Serviceにアクセスするためのポート番号省略した場合はプロトコルに応じたデフォルトポートが設定される.
 	Port OptInt `json:"port"`
 	// リトライ回数.
 	Retries OptInt `json:"retries"`
-	// 接続タイムアウト秒数.
+	// 接続タイムアウト秒数（ms）.
 	ConnectTimeout OptInt `json:"connectTimeout"`
-	// 書き込みタイムアウト秒数.
+	// 書き込みタイムアウト秒数（ms）.
 	WriteTimeout OptInt `json:"writeTimeout"`
-	// 読み込みタイムアウト秒数.
+	// 読み込みタイムアウト秒数（ms）.
 	ReadTimeout OptInt `json:"readTimeout"`
-	// 認証方式<br>未指定の場合は認証なし.
+	// 認証方式未指定の場合は認証なし.
 	Authentication OptServiceDetailRequestAuthentication `json:"authentication"`
 	Oidc           OptOidcSummary                        `json:"oidc"`
 	// 自動発行したRouteのホスト.
@@ -7777,7 +8432,7 @@ func (s *ServiceDetailRequest) SetSubscription(val ServiceSubscriptionRequest) {
 	s.Subscription = val
 }
 
-// 認証方式<br>未指定の場合は認証なし.
+// 認証方式未指定の場合は認証なし.
 type ServiceDetailRequestAuthentication string
 
 const (
@@ -7891,27 +8546,27 @@ type ServiceDetailResponse struct {
 	CreatedAt OptDateTime `json:"createdAt"`
 	// 更新日時.
 	UpdatedAt OptDateTime `json:"updatedAt"`
-	// Service名<br>Service名は半角英数字およびアンダースコアのみを許可.
+	// Service名Service名は半角英数字およびアンダースコアのみを許可.
 	Name Name `json:"name"`
 	// Serviceを検索するためのタグ.
 	Tags Tags `json:"tags"`
 	// Serviceにアクセスするためのプロトコル.
 	Protocol ServiceDetailResponseProtocol `json:"protocol"`
-	// Serviceにアクセスするためのホスト名<br>ホスト名はドメイン名またはIPアドレスを指定する<br>プライベート/ループバックIPアドレスは指定できない.
+	// Serviceにアクセスするためのホスト名ホスト名はドメイン名またはIPアドレスを指定するプライベート/ループバックIPアドレスは指定できない.
 	Host string `json:"host"`
-	// Serviceにアクセスするためのパス<br>パスは/から始まり、半角英数字、アンダースコア、ハイフン、スラッシュ、一部記号（!.*'()-）のみを許可.
+	// Serviceにアクセスするためのパスパスは/から始まり、半角英数字、アンダースコア、ハイフン、スラッシュ、一部記号（!.*'()-）のみを許可.
 	Path OptString `json:"path"`
-	// Serviceにアクセスするためのポート番号<br>省略した場合はプロトコルに応じたデフォルトポートが設定される.
+	// Serviceにアクセスするためのポート番号省略した場合はプロトコルに応じたデフォルトポートが設定される.
 	Port OptInt `json:"port"`
 	// リトライ回数.
 	Retries OptInt `json:"retries"`
-	// 接続タイムアウト秒数.
+	// 接続タイムアウト秒数（ms）.
 	ConnectTimeout OptInt `json:"connectTimeout"`
-	// 書き込みタイムアウト秒数.
+	// 書き込みタイムアウト秒数（ms）.
 	WriteTimeout OptInt `json:"writeTimeout"`
-	// 読み込みタイムアウト秒数.
+	// 読み込みタイムアウト秒数（ms）.
 	ReadTimeout OptInt `json:"readTimeout"`
-	// 認証方式<br>未指定の場合は認証なし.
+	// 認証方式未指定の場合は認証なし.
 	Authentication OptServiceDetailResponseAuthentication `json:"authentication"`
 	Oidc           OptOidcSummary                         `json:"oidc"`
 	// 自動発行したRouteのホスト.
@@ -8111,7 +8766,7 @@ func (s *ServiceDetailResponse) SetSubscription(val ServiceSubscriptionResponse)
 	s.Subscription = val
 }
 
-// 認証方式<br>未指定の場合は認証なし.
+// 認証方式未指定の場合は認証なし.
 type ServiceDetailResponseAuthentication string
 
 const (
@@ -8260,12 +8915,11 @@ func (s *ServiceSubscriptionResponse) SetName(val string) {
 	s.Name = val
 }
 
-// Service要約情報.
 // Ref: #/components/schemas/ServiceSummary
 type ServiceSummary struct {
 	// Entityを識別するためのID.
 	ID OptUUID `json:"id"`
-	// Service名<br>Service名は半角英数字およびアンダースコアのみを許可.
+	// Service名Service名は半角英数字およびアンダースコアのみを許可.
 	Name OptName `json:"name"`
 }
 
@@ -8288,23 +8942,6 @@ func (s *ServiceSummary) SetID(val OptUUID) {
 func (s *ServiceSummary) SetName(val OptName) {
 	s.Name = val
 }
-
-type SubscribeBadRequest ErrorSchema
-
-func (*SubscribeBadRequest) subscribeRes() {}
-
-type SubscribeInternalServerError ErrorSchema
-
-func (*SubscribeInternalServerError) subscribeRes() {}
-
-// SubscribeNoContent is response for Subscribe operation.
-type SubscribeNoContent struct{}
-
-func (*SubscribeNoContent) subscribeRes() {}
-
-type SubscribeUnauthorized ErrorSchema
-
-func (*SubscribeUnauthorized) subscribeRes() {}
 
 // Merged schema.
 // Ref: #/components/schemas/Subscription
@@ -8563,7 +9200,6 @@ func (s *SubscriptionList) SetMaxSubscription(val OptInt) {
 	s.MaxSubscription = val
 }
 
-// 料金プラン.
 // Ref: #/components/schemas/SubscriptionPlanResponse
 type SubscriptionPlanResponse struct {
 	// プランID.
@@ -8767,23 +9403,6 @@ func (s *SubscriptionUpdate) SetName(val string) {
 
 type Tags []string
 
-type UnsubscribeBadRequest ErrorSchema
-
-func (*UnsubscribeBadRequest) unsubscribeRes() {}
-
-type UnsubscribeInternalServerError ErrorSchema
-
-func (*UnsubscribeInternalServerError) unsubscribeRes() {}
-
-// UnsubscribeNoContent is response for Unsubscribe operation.
-type UnsubscribeNoContent struct{}
-
-func (*UnsubscribeNoContent) unsubscribeRes() {}
-
-type UnsubscribeNotFound ErrorSchema
-
-func (*UnsubscribeNotFound) unsubscribeRes() {}
-
 type UpdateCertificateBadRequest ErrorSchema
 
 func (*UpdateCertificateBadRequest) updateCertificateRes() {}
@@ -8888,6 +9507,65 @@ type UpdateOidcUnauthorized ErrorSchema
 
 func (*UpdateOidcUnauthorized) updateOidcRes() {}
 
+type UpdateRequestTransformationBadRequest ErrorSchema
+
+func (*UpdateRequestTransformationBadRequest) updateRequestTransformationRes() {}
+
+type UpdateRequestTransformationInternalServerError ErrorSchema
+
+func (*UpdateRequestTransformationInternalServerError) updateRequestTransformationRes() {}
+
+// UpdateRequestTransformationNoContent is response for UpdateRequestTransformation operation.
+type UpdateRequestTransformationNoContent struct{}
+
+func (*UpdateRequestTransformationNoContent) updateRequestTransformationRes() {}
+
+type UpdateRequestTransformationNotFound ErrorSchema
+
+func (*UpdateRequestTransformationNotFound) updateRequestTransformationRes() {}
+
+type UpdateResponseTransformationBadRequest ErrorSchema
+
+func (*UpdateResponseTransformationBadRequest) updateResponseTransformationRes() {}
+
+type UpdateResponseTransformationInternalServerError ErrorSchema
+
+func (*UpdateResponseTransformationInternalServerError) updateResponseTransformationRes() {}
+
+// UpdateResponseTransformationNoContent is response for UpdateResponseTransformation operation.
+type UpdateResponseTransformationNoContent struct{}
+
+func (*UpdateResponseTransformationNoContent) updateResponseTransformationRes() {}
+
+type UpdateResponseTransformationNotFound ErrorSchema
+
+func (*UpdateResponseTransformationNotFound) updateResponseTransformationRes() {}
+
+type UpdateResponseTransformationUnauthorized ErrorSchema
+
+func (*UpdateResponseTransformationUnauthorized) updateResponseTransformationRes() {}
+
+type UpdateRouteAuthorizationBadRequest ErrorSchema
+
+func (*UpdateRouteAuthorizationBadRequest) updateRouteAuthorizationRes() {}
+
+type UpdateRouteAuthorizationInternalServerError ErrorSchema
+
+func (*UpdateRouteAuthorizationInternalServerError) updateRouteAuthorizationRes() {}
+
+// UpdateRouteAuthorizationNoContent is response for UpdateRouteAuthorization operation.
+type UpdateRouteAuthorizationNoContent struct{}
+
+func (*UpdateRouteAuthorizationNoContent) updateRouteAuthorizationRes() {}
+
+type UpdateRouteAuthorizationNotFound ErrorSchema
+
+func (*UpdateRouteAuthorizationNotFound) updateRouteAuthorizationRes() {}
+
+type UpdateRouteAuthorizationUnauthorized ErrorSchema
+
+func (*UpdateRouteAuthorizationUnauthorized) updateRouteAuthorizationRes() {}
+
 type UpdateRouteBadRequest ErrorSchema
 
 func (*UpdateRouteBadRequest) updateRouteRes() {}
@@ -8955,6 +9633,27 @@ type UpdateSubscriptionUnauthorized ErrorSchema
 
 func (*UpdateSubscriptionUnauthorized) updateSubscriptionRes() {}
 
+type UpdateUserAuthenticationBadRequest ErrorSchema
+
+func (*UpdateUserAuthenticationBadRequest) updateUserAuthenticationRes() {}
+
+type UpdateUserAuthenticationInternalServerError ErrorSchema
+
+func (*UpdateUserAuthenticationInternalServerError) updateUserAuthenticationRes() {}
+
+// UpdateUserAuthenticationNoContent is response for UpdateUserAuthentication operation.
+type UpdateUserAuthenticationNoContent struct{}
+
+func (*UpdateUserAuthenticationNoContent) updateUserAuthenticationRes() {}
+
+type UpdateUserAuthenticationNotFound ErrorSchema
+
+func (*UpdateUserAuthenticationNotFound) updateUserAuthenticationRes() {}
+
+type UpdateUserAuthenticationUnauthorized ErrorSchema
+
+func (*UpdateUserAuthenticationUnauthorized) updateUserAuthenticationRes() {}
+
 type UpdateUserBadRequest ErrorSchema
 
 func (*UpdateUserBadRequest) updateUserRes() {}
@@ -9000,86 +9699,6 @@ func (*UpdateUserNotFound) updateUserRes() {}
 type UpdateUserUnauthorized ErrorSchema
 
 func (*UpdateUserUnauthorized) updateUserRes() {}
-
-type UpsertRequestTransformationBadRequest ErrorSchema
-
-func (*UpsertRequestTransformationBadRequest) upsertRequestTransformationRes() {}
-
-type UpsertRequestTransformationInternalServerError ErrorSchema
-
-func (*UpsertRequestTransformationInternalServerError) upsertRequestTransformationRes() {}
-
-// UpsertRequestTransformationNoContent is response for UpsertRequestTransformation operation.
-type UpsertRequestTransformationNoContent struct{}
-
-func (*UpsertRequestTransformationNoContent) upsertRequestTransformationRes() {}
-
-type UpsertRequestTransformationNotFound ErrorSchema
-
-func (*UpsertRequestTransformationNotFound) upsertRequestTransformationRes() {}
-
-type UpsertResponseTransformationBadRequest ErrorSchema
-
-func (*UpsertResponseTransformationBadRequest) upsertResponseTransformationRes() {}
-
-type UpsertResponseTransformationInternalServerError ErrorSchema
-
-func (*UpsertResponseTransformationInternalServerError) upsertResponseTransformationRes() {}
-
-// UpsertResponseTransformationNoContent is response for UpsertResponseTransformation operation.
-type UpsertResponseTransformationNoContent struct{}
-
-func (*UpsertResponseTransformationNoContent) upsertResponseTransformationRes() {}
-
-type UpsertResponseTransformationNotFound ErrorSchema
-
-func (*UpsertResponseTransformationNotFound) upsertResponseTransformationRes() {}
-
-type UpsertResponseTransformationUnauthorized ErrorSchema
-
-func (*UpsertResponseTransformationUnauthorized) upsertResponseTransformationRes() {}
-
-type UpsertRouteAuthorizationBadRequest ErrorSchema
-
-func (*UpsertRouteAuthorizationBadRequest) upsertRouteAuthorizationRes() {}
-
-type UpsertRouteAuthorizationInternalServerError ErrorSchema
-
-func (*UpsertRouteAuthorizationInternalServerError) upsertRouteAuthorizationRes() {}
-
-// UpsertRouteAuthorizationNoContent is response for UpsertRouteAuthorization operation.
-type UpsertRouteAuthorizationNoContent struct{}
-
-func (*UpsertRouteAuthorizationNoContent) upsertRouteAuthorizationRes() {}
-
-type UpsertRouteAuthorizationNotFound ErrorSchema
-
-func (*UpsertRouteAuthorizationNotFound) upsertRouteAuthorizationRes() {}
-
-type UpsertRouteAuthorizationUnauthorized ErrorSchema
-
-func (*UpsertRouteAuthorizationUnauthorized) upsertRouteAuthorizationRes() {}
-
-type UpsertUserAuthenticationBadRequest ErrorSchema
-
-func (*UpsertUserAuthenticationBadRequest) upsertUserAuthenticationRes() {}
-
-type UpsertUserAuthenticationInternalServerError ErrorSchema
-
-func (*UpsertUserAuthenticationInternalServerError) upsertUserAuthenticationRes() {}
-
-// UpsertUserAuthenticationNoContent is response for UpsertUserAuthentication operation.
-type UpsertUserAuthenticationNoContent struct{}
-
-func (*UpsertUserAuthenticationNoContent) upsertUserAuthenticationRes() {}
-
-type UpsertUserAuthenticationNotFound ErrorSchema
-
-func (*UpsertUserAuthenticationNotFound) upsertUserAuthenticationRes() {}
-
-type UpsertUserAuthenticationUnauthorized ErrorSchema
-
-func (*UpsertUserAuthenticationUnauthorized) upsertUserAuthenticationRes() {}
 
 // Merged schema.
 // Ref: #/components/schemas/User
@@ -9343,4 +9962,130 @@ func (s *UserGroupDetail) SetName(val Name) {
 // SetIsAssigned sets the value of IsAssigned.
 func (s *UserGroupDetail) SetIsAssigned(val bool) {
 	s.IsAssigned = val
+}
+
+// Merged schema.
+// Ref: #/components/schemas/UserGroupDetailUpdate
+type UserGroupDetailUpdate struct {
+	// UserがGroupに所属しているかどうか.
+	IsAssigned bool `json:"isAssigned"`
+	OneOf      UserGroupDetailUpdateSum
+}
+
+// GetIsAssigned returns the value of IsAssigned.
+func (s *UserGroupDetailUpdate) GetIsAssigned() bool {
+	return s.IsAssigned
+}
+
+// GetOneOf returns the value of OneOf.
+func (s *UserGroupDetailUpdate) GetOneOf() UserGroupDetailUpdateSum {
+	return s.OneOf
+}
+
+// SetIsAssigned sets the value of IsAssigned.
+func (s *UserGroupDetailUpdate) SetIsAssigned(val bool) {
+	s.IsAssigned = val
+}
+
+// SetOneOf sets the value of OneOf.
+func (s *UserGroupDetailUpdate) SetOneOf(val UserGroupDetailUpdateSum) {
+	s.OneOf = val
+}
+
+// UserGroupDetailUpdateSum represents sum type.
+type UserGroupDetailUpdateSum struct {
+	// Type selects the active sum variant, switch on this field.
+	Type                      UserGroupDetailUpdateSumType
+	UserGroupDetailUpdateSum0 UserGroupDetailUpdateSum0
+	UserGroupDetailUpdateSum1 UserGroupDetailUpdateSum1
+}
+
+// UserGroupDetailUpdateSumType is oneOf type of UserGroupDetailUpdateSum.
+type UserGroupDetailUpdateSumType string
+
+// Possible values for UserGroupDetailUpdateSumType.
+const (
+	UserGroupDetailUpdateSum0UserGroupDetailUpdateSum UserGroupDetailUpdateSumType = "UserGroupDetailUpdateSum0"
+	UserGroupDetailUpdateSum1UserGroupDetailUpdateSum UserGroupDetailUpdateSumType = "UserGroupDetailUpdateSum1"
+)
+
+// IsUserGroupDetailUpdateSum0 reports whether UserGroupDetailUpdateSum is UserGroupDetailUpdateSum0.
+func (s UserGroupDetailUpdateSum) IsUserGroupDetailUpdateSum0() bool {
+	return s.Type == UserGroupDetailUpdateSum0UserGroupDetailUpdateSum
+}
+
+// IsUserGroupDetailUpdateSum1 reports whether UserGroupDetailUpdateSum is UserGroupDetailUpdateSum1.
+func (s UserGroupDetailUpdateSum) IsUserGroupDetailUpdateSum1() bool {
+	return s.Type == UserGroupDetailUpdateSum1UserGroupDetailUpdateSum
+}
+
+// SetUserGroupDetailUpdateSum0 sets UserGroupDetailUpdateSum to UserGroupDetailUpdateSum0.
+func (s *UserGroupDetailUpdateSum) SetUserGroupDetailUpdateSum0(v UserGroupDetailUpdateSum0) {
+	s.Type = UserGroupDetailUpdateSum0UserGroupDetailUpdateSum
+	s.UserGroupDetailUpdateSum0 = v
+}
+
+// GetUserGroupDetailUpdateSum0 returns UserGroupDetailUpdateSum0 and true boolean if UserGroupDetailUpdateSum is UserGroupDetailUpdateSum0.
+func (s UserGroupDetailUpdateSum) GetUserGroupDetailUpdateSum0() (v UserGroupDetailUpdateSum0, ok bool) {
+	if !s.IsUserGroupDetailUpdateSum0() {
+		return v, false
+	}
+	return s.UserGroupDetailUpdateSum0, true
+}
+
+// NewUserGroupDetailUpdateSum0UserGroupDetailUpdateSum returns new UserGroupDetailUpdateSum from UserGroupDetailUpdateSum0.
+func NewUserGroupDetailUpdateSum0UserGroupDetailUpdateSum(v UserGroupDetailUpdateSum0) UserGroupDetailUpdateSum {
+	var s UserGroupDetailUpdateSum
+	s.SetUserGroupDetailUpdateSum0(v)
+	return s
+}
+
+// SetUserGroupDetailUpdateSum1 sets UserGroupDetailUpdateSum to UserGroupDetailUpdateSum1.
+func (s *UserGroupDetailUpdateSum) SetUserGroupDetailUpdateSum1(v UserGroupDetailUpdateSum1) {
+	s.Type = UserGroupDetailUpdateSum1UserGroupDetailUpdateSum
+	s.UserGroupDetailUpdateSum1 = v
+}
+
+// GetUserGroupDetailUpdateSum1 returns UserGroupDetailUpdateSum1 and true boolean if UserGroupDetailUpdateSum is UserGroupDetailUpdateSum1.
+func (s UserGroupDetailUpdateSum) GetUserGroupDetailUpdateSum1() (v UserGroupDetailUpdateSum1, ok bool) {
+	if !s.IsUserGroupDetailUpdateSum1() {
+		return v, false
+	}
+	return s.UserGroupDetailUpdateSum1, true
+}
+
+// NewUserGroupDetailUpdateSum1UserGroupDetailUpdateSum returns new UserGroupDetailUpdateSum from UserGroupDetailUpdateSum1.
+func NewUserGroupDetailUpdateSum1UserGroupDetailUpdateSum(v UserGroupDetailUpdateSum1) UserGroupDetailUpdateSum {
+	var s UserGroupDetailUpdateSum
+	s.SetUserGroupDetailUpdateSum1(v)
+	return s
+}
+
+type UserGroupDetailUpdateSum0 struct {
+	// GroupのID.
+	ID uuid.UUID `json:"id"`
+}
+
+// GetID returns the value of ID.
+func (s *UserGroupDetailUpdateSum0) GetID() uuid.UUID {
+	return s.ID
+}
+
+// SetID sets the value of ID.
+func (s *UserGroupDetailUpdateSum0) SetID(val uuid.UUID) {
+	s.ID = val
+}
+
+type UserGroupDetailUpdateSum1 struct {
+	Name Name `json:"name"`
+}
+
+// GetName returns the value of Name.
+func (s *UserGroupDetailUpdateSum1) GetName() Name {
+	return s.Name
+}
+
+// SetName sets the value of Name.
+func (s *UserGroupDetailUpdateSum1) SetName(val Name) {
+	s.Name = val
 }

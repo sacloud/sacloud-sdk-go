@@ -42,7 +42,7 @@ func NewSubscriptionOp(client *v1.Client) SubscriptionAPI {
 }
 
 func (op *subscriptionOp) ListPlans(ctx context.Context) ([]v1.Plan, error) {
-	res, err := errorFromDecodedResponse[v1.GetPlansOK]("Subscription.ListPlans", func() (any, error) { return op.client.GetPlans(ctx) })
+	res, err := errorFromDecodedResponse[v1.ListPlansOK]("Subscription.ListPlans", func() (any, error) { return op.client.ListPlans(ctx) })
 	if err != nil {
 		return nil, err
 	}
@@ -51,7 +51,7 @@ func (op *subscriptionOp) ListPlans(ctx context.Context) ([]v1.Plan, error) {
 }
 
 func (op *subscriptionOp) List(ctx context.Context) ([]v1.Subscription, error) {
-	res, err := errorFromDecodedResponse[v1.GetSubscriptionsOK]("Subscription.List", func() (any, error) { return op.client.GetSubscriptions(ctx) })
+	res, err := errorFromDecodedResponse[v1.ListSubscriptionsOK]("Subscription.List", func() (any, error) { return op.client.ListSubscriptions(ctx) })
 	if err != nil {
 		return nil, err
 	}
@@ -60,14 +60,14 @@ func (op *subscriptionOp) List(ctx context.Context) ([]v1.Subscription, error) {
 }
 
 func (op *subscriptionOp) Create(ctx context.Context, id uuid.UUID, name string) error {
-	return errorFromDecodedResponseE[v1.SubscribeNoContent]("Subscription.Create", func() (any, error) {
-		return op.client.Subscribe(ctx, &v1.SubscriptionCreate{PlanId: id, Name: name})
+	return errorFromDecodedResponseE[v1.CreateSubscriptionNoContent]("Subscription.Create", func() (any, error) {
+		return op.client.CreateSubscription(ctx, &v1.SubscriptionCreate{PlanId: id, Name: name})
 	})
 }
 
 func (op *subscriptionOp) Read(ctx context.Context, id uuid.UUID) (*v1.SubscriptionDetailResponse, error) {
-	res, err := errorFromDecodedResponse[v1.GetSubscriptionByIdOK]("Subscription.Read", func() (any, error) {
-		return op.client.GetSubscriptionById(ctx, v1.GetSubscriptionByIdParams{SubscriptionId: id})
+	res, err := errorFromDecodedResponse[v1.ReadSubscriptionOK]("Subscription.Read", func() (any, error) {
+		return op.client.ReadSubscription(ctx, v1.ReadSubscriptionParams{SubscriptionId: id})
 	})
 	if err != nil {
 		return nil, err
@@ -88,7 +88,7 @@ func (op *subscriptionOp) Update(ctx context.Context, id uuid.UUID, name string)
 }
 
 func (op *subscriptionOp) Delete(ctx context.Context, id uuid.UUID) error {
-	return errorFromDecodedResponseE[v1.UnsubscribeNoContent]("Subscription.Delete", func() (any, error) {
-		return op.client.Unsubscribe(ctx, v1.UnsubscribeParams{SubscriptionId: id})
+	return errorFromDecodedResponseE[v1.DeleteSubscriptionNoContent]("Subscription.Delete", func() (any, error) {
+		return op.client.DeleteSubscription(ctx, v1.DeleteSubscriptionParams{SubscriptionId: id})
 	})
 }

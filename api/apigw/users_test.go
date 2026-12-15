@@ -32,7 +32,7 @@ func fakeUserDetail() *v1.UserDetail {
 	item.Tags = v1.Tags{"tag1", "tag2"}
 	item.Groups = []v1.Group{}
 	item.IpRestrictionConfig = v1.NewOptIpRestrictionConfig(v1.IpRestrictionConfig{
-		Protocols:    v1.IpRestrictionConfigProtocolsHTTPHTTPS,
+		Protocols:    v1.IpRestrictionConfigProtocolsHTTPS,
 		RestrictedBy: v1.IpRestrictionConfigRestrictedByAllowIps,
 		Ips:          []string{"192.0.2.1"},
 	})
@@ -44,7 +44,7 @@ func TestUserList(t *testing.T) {
 		var user v1.User
 		user.SetFake()
 		user.Tags = v1.Tags{"tag1", "tag2"}
-		resBody := v1.GetUsersOK{Apigw: v1.GetUsersOKApigw{Users: []v1.User{user}}}
+		resBody := v1.ListUsersOK{Apigw: v1.ListUsersOKApigw{Users: []v1.User{user}}}
 		expected := jsonify(t, resBody.Apigw.Users)
 
 		res, err := userOp(t, &resBody).List(t.Context())
@@ -67,7 +67,7 @@ func TestUserCreate(t *testing.T) {
 	t.Run("201", func(t *testing.T) {
 		var user v1.UserDetail
 		user = *fakeUserDetail()
-		resBody := v1.AddUserCreated{Apigw: v1.AddUserCreatedApigw{User: v1.NewOptUserDetail(user)}}
+		resBody := v1.CreateUserCreated{Apigw: v1.CreateUserCreatedApigw{User: v1.NewOptUserDetail(user)}}
 		expected := jsonify(t, resBody.Apigw.User.Value)
 
 		actual, err := userOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.UserDetail{Name: "testuser"})
@@ -90,7 +90,7 @@ func TestUserRead(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
 		var user v1.UserDetail
 		user = *fakeUserDetail()
-		resBody := v1.GetUserOK{Apigw: v1.GetUserOKApigw{User: v1.NewOptUserDetail(user)}}
+		resBody := v1.ReadUserOK{Apigw: v1.ReadUserOKApigw{User: v1.NewOptUserDetail(user)}}
 		expected := jsonify(t, resBody.Apigw.User.Value)
 
 		actual, err := userOp(t, &resBody).Read(t.Context(), uuid.New())
@@ -156,7 +156,7 @@ func TestUserExtraListGroup(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
 		var groupDetail v1.UserGroupDetail
 		groupDetail.SetFake()
-		resBody := v1.GetUserGroupOK{Apigw: v1.GetUserGroupOKApigw{Groups: []v1.UserGroupDetail{groupDetail}}}
+		resBody := v1.ListUserGroupsOK{Apigw: v1.ListUserGroupsOKApigw{Groups: []v1.UserGroupDetail{groupDetail}}}
 		expected := jsonify(t, resBody.Apigw.Groups)
 
 		res, err := userExtraOp(t, &resBody).ListGroup(t.Context())
@@ -193,7 +193,7 @@ func TestUserExtraUpdateGroup(t *testing.T) {
 
 func TestUserExtraReadAuth(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetUserAuthenticationOK
+		var resBody v1.ReadUserAuthenticationOK
 		resBody.SetFake()
 		expected := jsonify(t, resBody.Apigw.UserAuthentication.Value)
 
@@ -215,7 +215,7 @@ func TestUserExtraReadAuth(t *testing.T) {
 
 func TestUserExtraUpdateAuth(t *testing.T) {
 	req := v1.UserAuthentication{
-		BasicAuth: v1.NewOptBasicAuth(v1.BasicAuth{UserName: "test-user", Password: "test-password"}),
+		BasicAuth: v1.NewOptBasicAuth(v1.BasicAuth{UserName: "test-user", Password: v1.NewOptString("test-password")}),
 	}
 
 	t.Run("204", func(t *testing.T) {
@@ -284,7 +284,7 @@ func TestUserExtraAPI(t *testing.T) {
 
 	groupOp := apigw.NewGroupOp(client)
 	createdGroup, err := groupOp.Create(ctx, &v1.Group{
-		Name: v1.NewOptName("test-group"), Tags: []string{"Test"}})
+		Name: v1.Name("test-group"), Tags: []string{"Test"}})
 	require.NoError(t, err)
 	testutil.Cleanup(t, func(ctx context.Context) {
 		err = groupOp.Delete(ctx, createdGroup.ID.Value)
@@ -301,13 +301,13 @@ func TestUserExtraAPI(t *testing.T) {
 	   assert.Equal(t, 0, len(groups))
 	*/
 
-	err = userExtraOp.UpdateGroup(ctx, string(createdGroup.Name.Value), true)
+	err = userExtraOp.UpdateGroup(ctx, string(createdGroup.Name), true)
 	assert.NoError(t, err)
 	err = userExtraOp.UpdateGroup(ctx, createdGroup.ID.Value.String(), false)
 	assert.NoError(t, err)
 
 	err = userExtraOp.UpdateAuth(ctx, v1.UserAuthentication{
-		BasicAuth: v1.NewOptBasicAuth(v1.BasicAuth{UserName: "test-user", Password: "test-password"}),
+		BasicAuth: v1.NewOptBasicAuth(v1.BasicAuth{UserName: "test-user", Password: v1.NewOptString("test-password")}),
 	})
 	assert.NoError(t, err)
 

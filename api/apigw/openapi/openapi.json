@@ -1,15 +1,15 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "version": "2.0.1",
-    "title": "API Gateway APIドキュメント",
+    "version": "2.2.0+patched@sdk",
+    "title": "API Gateway 正式版 APIドキュメント",
     "contact": {
       "name": "SAKURA internet Inc."
     },
     "license": {
       "name": "Copyright(C) SAKURA internet Inc. all rights reserved."
     },
-    "description": "---\n「API Gateway」が提供するAPIの利用方法とサンプルを公開しております。\n# 基本的な使い方\n## APIキーの発行\nAPIを利用するためには、認証のための「APIキー」が必要です。事前にキーを発行しておきます。\nAPIキーは「ユーザーID」「パスワード」に相当する「トークン」と呼ばれる認証情報で構成されています。\n|   項目名   | APIキー発行時の項目名        | このドキュメント内での例             |\n|------------|------------------------------|--------------------------------------|\n| ユーザーID | アクセストークン(UUID)       | 01234567-89ab-cdef-0123-456789abcdef |\n| パスワード | アクセストークンシークレット | SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM |\n<div class=\"warning\">\n  <b>操作マニュアル</b><br />\n  <ul><li><a href=\"https://manual.sakura.ad.jp/cloud/api/apikey.html\">APIキー | さくらのクラウド ドキュメント</a></li></ul>\n</div>\n\n---\n# 利用例\n\nAPI Gatewayの利用を開始するには最低限、以下の登録が必要です。\n\n- 契約\n- アップストリーム（以下サービス）\n- エントリポイント（以下ルート）\n\n## 1.契約登録\n\n契約するプランによってサービス作成数等の制限とご利用料金に違いがあります。ご利用用途に合わせたプランをご選択ください。\n\n現在利用可能なプランを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/plans\n```\n\n取得できたプランのidを使用して、\n契約の登録をする場合は以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"planId\": \"{plan_id}\",\n               \"name\": \"example-subscription-1\"\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions\n```\n\n契約が完了すると、\n\n- サービス、ルートの作成、更新、削除\n- ユーザー、グループの作成、更新、削除\n- ルート認可の設定\n- リクエスト・レスポンス変換の設定\n- グループの所属設定\n- ユーザー認証情報の設定\n- 独自ドメイン・証明書の登録、更新、削除\n\nなどの操作が可能になります。\n\nまた、ご利用中のさくらクラウドアカウントの契約状況を確認するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions\n```\n\nご利用中の契約を解約する場合は以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X DELETE \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions/{subscription_id}\n```\n\n## 2.サービスの作成、取得\n\nサービスとはリクエストの転送先に関する情報です。\n選択したプランによって作成可能数が異なります。\n\nサービスを作成するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"name\": \"example-service-1\",\n               \"tags\": [\n                  \"tag1\",\n                  \"tag2\"\n               ],\n               \"protocol\": \"https\",\n               \"host\": \"xxx.example.jp\",\n               \"path\": \"/base\",\n               \"port\": 80,\n               \"retries\": 5,\n               \"connectTimeout\": 60000,\n               \"writeTimeout\": 60000,\n               \"readTimeout\": 60000,\n               \"authentication\": \"basic\",\n               \"subscription\": {\n                  \"id\": \"01234567-89ab-cdef-0123-456789abcdef\"\n               }\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services\n```\n\n上記で作成したサービスを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}\n```\n\n## 3.ルートの作成、取得\n\nルートとは作成したサービスに対するエントリポイントです。\n必ず、紐づくサービスが必要になります。\n\nルートを作成するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"name\": \"example-route-1\",\n               \"tags\": [\n                    \"tag1\",\n                    \"tag2\"\n               ],\n               \"protocols\": \"http,https\",\n               \"path\": \"/\",\n               \"methods\": [\n                    \"GET\",\n                    \"POST\"\n               ],\n               \"httpsRedirectStatusCode\": 426,\n               \"regexPriority\": 0,\n               \"stripPath\": false,\n               \"preserveHost\": true,\n               \"requestBuffering\": false,\n               \"responseBuffering\": false\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}/routes\n```\n\n上記で作成したルートを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}/routes/{route_id}\n```\n---\n"
+    "description": "---\n「API Gateway」が提供するAPIの利用方法とサンプルを公開しております。\n# 基本的な使い方\n## APIキーの発行\nAPIを利用するためには、認証のための「APIキー」が必要です。事前にキーを発行しておきます。\nAPIキーは「ユーザーID」「パスワード」に相当する「トークン」と呼ばれる認証情報で構成されています。\n|   項目名   | APIキー発行時の項目名        | このドキュメント内での例             |\n|------------|------------------------------|--------------------------------------|\n| ユーザーID | アクセストークン(UUID)       | 01234567-89ab-cdef-0123-456789abcdef |\n| パスワード | アクセストークンシークレット | SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM |\n<div class=\"warning\">\n  <b>操作マニュアル</b><br />\n  <ul><li><a href=\"https://manual.sakura.ad.jp/cloud/api/apikey.html\">APIキー | さくらのクラウド ドキュメント</a></li></ul>\n</div>\n\n---\n# 利用例\n\nAPI Gatewayの利用を開始するには最低限、以下の登録が必要です。\n\n- 契約\n- アップストリーム（以下サービス）\n- エントリポイント（以下ルート）\n\n## 1.契約登録\n\n契約するプランによってサービス作成数等の制限とご利用料金に違いがあります。ご利用用途に合わせたプランをご選択ください。\n\n現在利用可能なプランを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/plans\n```\n\n取得できたプランのidを使用して、\n契約の登録をする場合は以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"planId\": \"{plan_id}\",\n               \"name\": \"example-subscription-1\"\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions\n```\n\n契約が完了すると、\n\n- サービス、ルートの作成、更新、削除\n- ユーザー、グループの作成、更新、削除\n- ルート認可の設定\n- リクエスト・レスポンス変換の設定\n- グループの所属設定\n- ユーザー認証情報の設定\n- 独自ドメイン・証明書の登録、更新、削除\n\nなどの操作が可能になります。\n\nまた、ご利用中のさくらクラウドアカウントの契約状況を確認するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions\n```\n\nご利用中の契約を解約する場合は以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X DELETE \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/subscriptions/{subscription_id}\n```\n\n## 2.サービスの作成、取得\n\nサービスとはリクエストの転送先に関する情報です。\n選択したプランによって作成可能数が異なります。\n\nサービスを作成するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"name\": \"example-service-1\",\n               \"tags\": [\n                  \"tag1\",\n                  \"tag2\"\n               ],\n               \"protocol\": \"https\",\n               \"host\": \"xxx.example.jp\",\n               \"path\": \"/base\",\n               \"port\": 80,\n               \"retries\": 5,\n               \"connectTimeout\": 60000,\n               \"writeTimeout\": 60000,\n               \"readTimeout\": 60000,\n               \"authentication\": \"basic\",\n               \"subscription\": {\n                  \"id\": \"01234567-89ab-cdef-0123-456789abcdef\"\n               }\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services\n```\n\n上記で作成したサービスを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}\n```\n\n## 3.ルートの作成、取得\n\nルートとは作成したサービスに対するエントリポイントです。\n必ず、紐づくサービスが必要になります。\n\nルートを作成するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X POST \\\n     -d '{\n               \"name\": \"example-route-1\",\n               \"tags\": [\n                    \"tag1\",\n                    \"tag2\"\n               ],\n               \"protocols\": \"https\",\n               \"path\": \"/\",\n               \"methods\": [\n                    \"GET\",\n                    \"POST\"\n               ],\n               \"httpsRedirectStatusCode\": 426,\n               \"regexPriority\": 0,\n               \"stripPath\": false,\n               \"preserveHost\": true,\n               \"requestBuffering\": false,\n               \"responseBuffering\": false\n          }' \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}/routes\n```\n\n上記で作成したルートを取得するには以下のような入力を行います。\n\n```sh\n# 入力サンプル\ncurl -u '01234567-89ab-cdef-0123-456789abcdef:SAMPLETOKENSAMPLETOKENSAMPLETOKENSAM' \\\n     -X GET \\\n     https://secure.sakura.ad.jp/cloud/api/apigw/1.0/services/{service_id}/routes/{route_id}\n```\n---\n"
   },
   "servers": [
     {
@@ -24,7 +24,7 @@
         ],
         "summary": "Service登録API",
         "description": "アップストリームのエンドポイント情報である Service を登録します。",
-        "operationId": "addService",
+        "operationId": "createService",
         "requestBody": {
           "content": {
             "application/json": {
@@ -85,7 +85,7 @@
         ],
         "summary": "Service一覧照会API",
         "description": "登録した Service の一覧を取得します。",
-        "operationId": "getServices",
+        "operationId": "listServices",
         "responses": {
           "200": {
             "description": "成功時のレスポンス",
@@ -132,7 +132,7 @@
         ],
         "summary": "Service詳細照会API",
         "description": "登録した Service の詳細情報を取得します。",
-        "operationId": "getServiceById",
+        "operationId": "readService",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -254,7 +254,7 @@
         ],
         "summary": "Route登録API",
         "description": "登録した Service に対して、公開するエンドポイントとして Route を登録します。<br> 各 Route の認証設定は全て Service の設定に準じます。",
-        "operationId": "addRoute",
+        "operationId": "createRoute",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -318,7 +318,7 @@
         ],
         "summary": "Service Route一覧照会API",
         "description": "Service に登録した Route の一覧を取得します。",
-        "operationId": "getServiceRoutes",
+        "operationId": "listRoutes",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -373,7 +373,7 @@
         ],
         "summary": "Route詳細照会API",
         "description": "Service に登録した Route の詳細情報を取得します。",
-        "operationId": "getRoute",
+        "operationId": "readRoute",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -508,7 +508,7 @@
         ],
         "summary": "Route認可情報更新API",
         "description": "登録した Route に対してアクセス可能な Group を登録します。<br> 登録しない場合は全てのUserがアクセス可能になります。",
-        "operationId": "upsertRouteAuthorization",
+        "operationId": "updateRouteAuthorization",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -550,7 +550,7 @@
         ],
         "summary": "Route認可情報取得API",
         "description": "Route に登録した認可情報を取得します。",
-        "operationId": "getRouteAuthorization",
+        "operationId": "readRouteAuthorization",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -605,7 +605,7 @@
         ],
         "summary": "Route Request変換情報更新API",
         "description": "Route から Service へ転送する際にリクエスト内容を変換する設定を登録します。\n- **httpMethod**: 設定したHTTPメソッドへ変換します。\n- **allow**: 設定した Key 以外をリクエストから取り除きます。\n- **remove**: 設定した Key をリクエストから取り除きます。\n- **rename**: 設定した From-To に従い、リクエストの Key を変更します。\n- **replace**: 設定した Key と同名の Key がリクエストに存在する場合、Value の値を置換します。\n- **add**: 設定した値をリクエストに追加します。同名の Key がリクエストに存在しない場合に機能します。\n- **append**: 設定した値をリクエストに追加します。同名の Key がリクエストに存在する場合は Value に追記します。\n",
-        "operationId": "upsertRequestTransformation",
+        "operationId": "updateRequestTransformation",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -644,7 +644,7 @@
         ],
         "summary": "Route Request変換情報取得API",
         "description": "Route に登録したリクエスト変換情報を取得します。",
-        "operationId": "getRequestTransformation",
+        "operationId": "readRequestTransformation",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -699,7 +699,7 @@
         ],
         "summary": "Route Response変換情報更新API",
         "description": "Route から Service へ転送する際にレスポンス内容を変換する設定を登録します。\n- **allow**: 設定した Key 以外をレスポンスから取り除きます。\n- **remove**: 設定した Key をレスポンスから取り除きます。\n- **rename**: 設定した From-To に従い、レスポンスの Key を変更します。\n- **replace**: 設定した Key と同名の Key がレスポンスに存在する場合、Value の値を置換します。\n- **add**: 設定した値をレスポンスに追加します。同名の Key がレスポンスに存在しない場合に機能します。\n- **append**: 設定した値をレスポンスに追加します。同名の Key がレスポンスに存在する場合は Value に追記します。\n- **ifStatusCode**: 設定した場合、アップストリームからのレスポンスコードが設定した値と一致する場合に、各種変換が機能します。\n",
-        "operationId": "upsertResponseTransformation",
+        "operationId": "updateResponseTransformation",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -741,7 +741,7 @@
         ],
         "summary": "Route Response変換情報取得API",
         "description": "Route に登録したレスポンス変換情報を取得します。",
-        "operationId": "getResponseTransformation",
+        "operationId": "readResponseTransformation",
         "parameters": [
           {
             "$ref": "#/components/parameters/ServiceID"
@@ -796,7 +796,7 @@
         ],
         "summary": "User登録API",
         "description": "認証情報を設定する User を登録します。<br> User のIP制限設定は、Route にIP制限が設定されていない場合に機能します。",
-        "operationId": "addUser",
+        "operationId": "createUser",
         "requestBody": {
           "description": "Create a User",
           "content": {
@@ -849,7 +849,7 @@
         ],
         "summary": "User一覧照会API",
         "description": "登録した User の一覧を取得します。",
-        "operationId": "getUsers",
+        "operationId": "listUsers",
         "responses": {
           "200": {
             "description": "成功時のレスポンス",
@@ -896,7 +896,7 @@
         ],
         "summary": "User詳細照会API",
         "description": "登録した User の詳細情報を取得します。",
-        "operationId": "getUser",
+        "operationId": "readUser",
         "parameters": [
           {
             "$ref": "#/components/parameters/UserID"
@@ -1019,7 +1019,7 @@
         ],
         "summary": "User所属Group照会API",
         "description": "登録した Group の一覧を取得します。<br> 指定した User が各 Group に所属しているかどうかの情報も含めて返却します。",
-        "operationId": "getUserGroup",
+        "operationId": "listUserGroups",
         "parameters": [
           {
             "$ref": "#/components/parameters/UserID"
@@ -1080,6 +1080,7 @@
           "content": {
             "application/json": {
               "schema": {
+                "type": "array",
                 "items": {
                   "$ref": "#/components/schemas/UserGroupDetailUpdate"
                 }
@@ -1095,11 +1096,11 @@
           "400": {
             "$ref": "#/components/responses/BadRequestResponse"
           },
-          "401": {
-            "$ref": "#/components/responses/UnauthorizedResponse"
-          },
           "404": {
             "$ref": "#/components/responses/NotFoundResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
           },
           "500": {
             "$ref": "#/components/responses/ServerErrorResponse"
@@ -1114,7 +1115,7 @@
         ],
         "summary": "User認証情報取得API",
         "description": "User に登録された認証情報を取得します。<br> なお、パスワード、シークレットなどの機密情報は取得できません。",
-        "operationId": "getUserAuthentication",
+        "operationId": "readUserAuthentication",
         "parameters": [
           {
             "$ref": "#/components/parameters/UserID"
@@ -1164,7 +1165,7 @@
         ],
         "summary": "User認証情報更新API",
         "description": "User に認証情報を登録します。",
-        "operationId": "upsertUserAuthentication",
+        "operationId": "updateUserAuthentication",
         "parameters": [
           {
             "$ref": "#/components/parameters/UserID"
@@ -1205,7 +1206,7 @@
         ],
         "summary": "Group一覧照会API",
         "description": "登録した Group の一覧を取得します。",
-        "operationId": "getGroups",
+        "operationId": "listGroups",
         "responses": {
           "200": {
             "description": "成功時のレスポンス",
@@ -1250,7 +1251,7 @@
         ],
         "summary": "Group登録API",
         "description": "新しい Group を登録します。<br> Group は User を分類し、アクセス制御を管理するために使用されます。",
-        "operationId": "addGroup",
+        "operationId": "createGroup",
         "requestBody": {
           "description": "Create a Group",
           "content": {
@@ -1308,7 +1309,7 @@
         ],
         "summary": "Group詳細照会API",
         "description": "登録した Group の詳細情報を取得します。",
-        "operationId": "getGroup",
+        "operationId": "readGroup",
         "parameters": [
           {
             "$ref": "#/components/parameters/GroupID"
@@ -1430,7 +1431,7 @@
         ],
         "summary": "Domain登録API",
         "description": "route の host で使用するドメインを登録します。",
-        "operationId": "addDomain",
+        "operationId": "createDomain",
         "requestBody": {
           "description": "Create a Domain",
           "content": {
@@ -1486,7 +1487,7 @@
         ],
         "summary": "Domain一覧照会API",
         "description": "登録した Domain の一覧を取得します。",
-        "operationId": "getDomains",
+        "operationId": "listDomains",
         "responses": {
           "200": {
             "description": "成功時のレスポンス",
@@ -1600,7 +1601,7 @@
         ],
         "summary": "Certificate登録API",
         "description": "SSL証明書を登録します。",
-        "operationId": "addCertificate",
+        "operationId": "createCertificate",
         "requestBody": {
           "description": "Create a Certificate",
           "content": {
@@ -1642,11 +1643,8 @@
           "401": {
             "$ref": "#/components/responses/UnauthorizedResponse"
           },
-          "409": {
-            "$ref": "#/components/responses/ConflictResponse"
-          },
-          "422": {
-            "$ref": "#/components/responses/UnprocessableEntityResponse"
+          "404": {
+            "$ref": "#/components/responses/NotFoundResponse"
           },
           "500": {
             "$ref": "#/components/responses/ServerErrorResponse"
@@ -1659,7 +1657,7 @@
         ],
         "summary": "Certificate一覧照会API",
         "description": "登録した Certificate の一覧を取得します。",
-        "operationId": "getCertificates",
+        "operationId": "listCertificates",
         "responses": {
           "200": {
             "description": "成功時のレスポンス",
@@ -1672,12 +1670,47 @@
                   ],
                   "properties": {
                     "apigw": {
-                      "$ref": "#/components/schemas/CertificateDTO"
+                      "$ref": "#/components/schemas/GetCertificates"
                     }
                   }
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerErrorResponse"
+          }
+        }
+      }
+    },
+    "/certificates/acme": {
+      "post": {
+        "tags": [
+          "証明書"
+        ],
+        "summary": "AutoCertificate発行 API",
+        "description": "証明書を自動発行します。",
+        "operationId": "createAcmeCertificate",
+        "requestBody": {
+          "description": "証明書情報",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificatesAcme"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "成功時の返却値はありません。"
           },
           "400": {
             "$ref": "#/components/responses/BadRequestResponse"
@@ -1769,6 +1802,84 @@
         }
       }
     },
+    "/certificates/{certificateId}/acme/renew": {
+      "post": {
+        "tags": [
+          "証明書"
+        ],
+        "summary": "AutoCertificate有効期限更新 API",
+        "description": "自動発行の証明書有効期限を更新します。",
+        "operationId": "renewAcmeCertificate",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CertificateID"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "成功時の返却値はありません。"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerErrorResponse"
+          }
+        }
+      }
+    },
+    "/certificates/{certificateId}/acme/reissue": {
+      "post": {
+        "tags": [
+          "証明書"
+        ],
+        "summary": "AutoCertificate再発行 API",
+        "description": "証明書の識別名または証明書のSANに含めるドメインを更新します。",
+        "operationId": "reissueAcmeCertificate",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CertificateID"
+          }
+        ],
+        "requestBody": {
+          "description": "証明書情報",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificatesAcme"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "成功時の返却値はありません。"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequestResponse"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResponse"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundResponse"
+          },
+          "409": {
+            "$ref": "#/components/responses/ConflictResponse"
+          },
+          "500": {
+            "$ref": "#/components/responses/ServerErrorResponse"
+          }
+        }
+      }
+    },
     "/plans": {
       "get": {
         "tags": [
@@ -1776,7 +1887,7 @@
         ],
         "summary": "プラン一覧照会API",
         "description": "現在契約可能な API Gateway の料金プランの一覧を取得します。",
-        "operationId": "getPlans",
+        "operationId": "listPlans",
         "responses": {
           "200": {
             "description": "成功時のレスポンス",
@@ -1817,7 +1928,7 @@
         ],
         "summary": "契約API",
         "description": "選択したプランで API Gateway の利用契約を行います。",
-        "operationId": "subscribe",
+        "operationId": "createSubscription",
         "requestBody": {
           "description": "契約情報",
           "content": {
@@ -1850,7 +1961,7 @@
         ],
         "summary": "契約一覧照会API",
         "description": "お客様の API Gateway 契約情報の一覧を取得します。",
-        "operationId": "getSubscriptions",
+        "operationId": "listSubscriptions",
         "responses": {
           "200": {
             "description": "成功時のレスポンス",
@@ -1863,7 +1974,6 @@
                   ],
                   "properties": {
                     "apigw": {
-                      "type": "object",
                       "$ref": "#/components/schemas/SubscriptionList"
                     }
                   }
@@ -1887,7 +1997,7 @@
         ],
         "summary": "契約詳細照会API",
         "description": "お客様の API Gateway 契約情報を取得します。<br> 契約が存在する場合は、契約情報と利用中のプラン情報を返却します。",
-        "operationId": "getSubscriptionById",
+        "operationId": "readSubscription",
         "parameters": [
           {
             "$ref": "#/components/parameters/SubscriptionID"
@@ -1969,7 +2079,7 @@
         ],
         "summary": "契約解約API",
         "description": "登録した契約を解約します。",
-        "operationId": "unsubscribe",
+        "operationId": "deleteSubscription",
         "parameters": [
           {
             "$ref": "#/components/parameters/SubscriptionID"
@@ -1998,7 +2108,7 @@
         ],
         "summary": "OIDC認証登録API",
         "description": "OIDC認証の設定値を登録します。",
-        "operationId": "addOidc",
+        "operationId": "createOidc",
         "requestBody": {
           "content": {
             "application/json": {
@@ -2059,7 +2169,7 @@
         ],
         "summary": "OIDC認証一覧照会API",
         "description": "登録した OIDC認証 の一覧を取得します。",
-        "operationId": "getOidc",
+        "operationId": "listOidc",
         "responses": {
           "200": {
             "description": "成功時のレスポンス",
@@ -2109,7 +2219,7 @@
         ],
         "summary": "OIDC認証詳細照会API",
         "description": "登録した OIDC認証 の詳細を取得します。",
-        "operationId": "getOidcById",
+        "operationId": "readOidc",
         "parameters": [
           {
             "$ref": "#/components/parameters/OidcID"
@@ -2302,9 +2412,13 @@
           {
             "properties": {
               "name": {
-                "$ref": "#/components/schemas/Name",
                 "description": "認証名<br>認証名は半角英数字およびアンダースコアのみを許可",
-                "example": "name"
+                "example": "name",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
               },
               "authenticationMethods": {
                 "$ref": "#/components/schemas/AuthenticationMethods"
@@ -2396,6 +2510,8 @@
       "OidcSummary": {
         "description": "OIDC認証要約情報",
         "type": "object",
+        "allOf": [
+          {
             "properties": {
               "id": {
                 "type": "string",
@@ -2410,6 +2526,8 @@
                 "readOnly": true
               }
             }
+          }
+        ]
       },
       "Service": {
         "description": "Service情報",
@@ -2421,13 +2539,21 @@
           {
             "properties": {
               "name": {
-                "$ref": "#/components/schemas/Name",
                 "description": "Service名<br>Service名は半角英数字およびアンダースコアのみを許可",
-                "example": "serviceName"
+                "example": "serviceName",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
               },
               "tags": {
-                "$ref": "#/components/schemas/Tags",
-                "description": "Serviceを検索するためのタグ"
+                "description": "Serviceを検索するためのタグ",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Tags"
+                  }
+                ]
               },
               "protocol": {
                 "type": "string",
@@ -2472,21 +2598,21 @@
                 "minimum": 1,
                 "maximum": 2147483646,
                 "default": 60000,
-                "description": "接続タイムアウト秒数"
+                "description": "接続タイムアウト秒数（ms）"
               },
               "writeTimeout": {
                 "type": "integer",
                 "minimum": 1,
                 "maximum": 2147483646,
                 "default": 60000,
-                "description": "書き込みタイムアウト秒数"
+                "description": "書き込みタイムアウト秒数（ms）"
               },
               "readTimeout": {
                 "minimum": 1,
                 "maximum": 2147483646,
                 "type": "integer",
                 "default": 60000,
-                "description": "読み込みタイムアウト秒数"
+                "description": "読み込みタイムアウト秒数（ms）"
               },
               "authentication": {
                 "type": "string",
@@ -2613,24 +2739,34 @@
       "ServiceSummary": {
         "description": "Service要約情報",
         "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid",
-            "readOnly": true,
-            "description": "Entityを識別するためのID",
-            "example": "b69f7bfe-1d8f-48bb-8b85-b47359366e48"
-          },
-          "name": {
-            "$ref": "#/components/schemas/Name",
-            "description": "Service名<br>Service名は半角英数字およびアンダースコアのみを許可",
-             "example": "serviceName"
+        "allOf": [
+          {
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "readOnly": true,
+                "description": "Entityを識別するためのID",
+                "example": "b69f7bfe-1d8f-48bb-8b85-b47359366e48"
+              },
+              "name": {
+                "description": "Service名<br>Service名は半角英数字およびアンダースコアのみを許可",
+                "example": "serviceName",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              }
+            }
           }
-        }
+        ]
       },
       "CorsConfig": {
         "description": "CORS設定",
         "type": "object",
+        "allOf": [
+          {
             "properties": {
               "credentials": {
                 "type": "boolean",
@@ -2672,6 +2808,17 @@
                   "CONNECT",
                   "TRACE"
                 ],
+                "default": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "DELETE",
+                  "PATCH",
+                  "OPTIONS",
+                  "HEAD",
+                  "CONNECT",
+                  "TRACE"
+                ],
                 "description": "CORS許可メソッド<br>未指定の場合は全メソッドを許可"
               },
               "accessControlAllowOrigins": {
@@ -2691,10 +2838,14 @@
                 "example": false
               }
             }
+          }
+        ]
       },
       "ObjectStorageConfig": {
         "description": "Object Storage設定",
         "type": "object",
+        "allOf": [
+          {
             "properties": {
               "bucketName": {
                 "type": "string",
@@ -2746,23 +2897,23 @@
               "bucketName",
               "endpoint",
               "region",
-              "accessKeyID",
-              "secretAccessKey",
               "useDocumentIndex"
             ]
+          }
+        ]
       },
       "IpRestrictionConfig": {
         "type": "object",
         "description": "IP制限",
+        "allOf": [
+          {
             "properties": {
               "protocols": {
                 "type": "string",
                 "enum": [
-                  "http,https",
-                  "http",
                   "https"
                 ],
-                "example": "http,https",
+                "example": "https",
                 "description": "IP制限を設定するプロトコル"
               },
               "restrictedBy": {
@@ -2793,6 +2944,8 @@
               "restrictedBy",
               "ips"
             ]
+          }
+        ]
       },
       "Route": {
         "type": "object",
@@ -2809,21 +2962,27 @@
                 "example": "04c6abbd-0c12-42e5-8d90-7eea021028d9"
               },
               "name": {
-                "$ref": "#/components/schemas/Name",
-                "example": "routeName"
+                "example": "routeName",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
               },
               "tags": {
-                "$ref": "#/components/schemas/Tags",
-                "description": "Routeを検索するためのタグ"
+                "description": "Routeを検索するためのタグ",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Tags"
+                  }
+                ]
               },
               "protocols": {
                 "type": "string",
                 "enum": [
-                  "http,https",
-                  "http",
                   "https"
                 ],
-                "example": "http,https",
+                "example": "https",
                 "description": "Routeにアクセスするためのプロトコル"
               },
               "path": {
@@ -2863,6 +3022,17 @@
                 "example": [
                   "GET",
                   "POST"
+                ],
+                "default": [
+                  "GET",
+                  "POST",
+                  "PUT",
+                  "DELETE",
+                  "PATCH",
+                  "OPTIONS",
+                  "HEAD",
+                  "CONNECT",
+                  "TRACE"
                 ],
                 "description": "RouteにアクセスするためのHTTPメソッド<br>未指定の場合は全メソッドを許可<br>オブジェクトストレージ形式のサービスに紐づく場合は、GET・HEAD・OPTIONSメソッドのみを許可"
               },
@@ -2946,9 +3116,13 @@
             "example": "1183b70d-70af-4e49-8af5-2a629b5c1b30"
           },
           "name": {
-            "$ref": "#/components/schemas/Name",
             "description": "Group名 <br> Group名はUnicode文字、数字、ハイフン、アンダースコア、ピリオド、チルダのみ許可",
-            "example": "group1"
+            "example": "group1",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Name"
+              }
+            ]
           },
           "enabled": {
             "type": "boolean",
@@ -2983,8 +3157,7 @@
           },
           {
             "required": [
-              "userName",
-              "password"
+              "userName"
             ]
           }
         ]
@@ -3029,7 +3202,6 @@
           {
             "required": [
               "key",
-              "secret",
               "algorithm"
             ]
           }
@@ -3061,8 +3233,7 @@
           },
           {
             "required": [
-              "userName",
-              "secret"
+              "userName"
             ]
           }
         ]
@@ -3076,8 +3247,12 @@
           {
             "properties": {
               "name": {
-                "$ref": "#/components/schemas/Name",
-                "example": "user"
+                "example": "user",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
               },
               "customID": {
                 "type": "string",
@@ -3093,8 +3268,12 @@
                 }
               },
               "tags": {
-                "$ref": "#/components/schemas/Tags",
-                "description": "Userを検索するためのタグ"
+                "description": "Userを検索するためのタグ",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Tags"
+                  }
+                ]
               }
             },
             "required": [
@@ -3127,12 +3306,20 @@
           {
             "properties": {
               "name": {
-                "$ref": "#/components/schemas/Name",
-                "example": "group1"
+                "example": "group1",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
               },
               "tags": {
-                "$ref": "#/components/schemas/Tags",
-                "description": "Groupを検索するためのタグ"
+                "description": "Groupを検索するためのタグ",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Tags"
+                  }
+                ]
               }
             }
           }
@@ -3196,24 +3383,36 @@
           {
             "properties": {
               "name": {
-                "$ref": "#/components/schemas/Name",
                 "description": "証明書の識別名<br>証明書名はUnicode文字、数字、ハイフン、アンダースコア、ピリオドのみ許可",
-                "example": "certificateName"
-              },
-              "rsa": {
-                "type": "object",
-                "description": "RSA証明書情報",
+                "example": "certificateName",
                 "allOf": [
                   {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
+              },
+              "rsa": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  {
+                    "type": "object",
+                    "description": "RSA証明書情報",
                     "$ref": "#/components/schemas/CertificateDetails"
                   }
                 ]
               },
               "ecdsa": {
-                "type": "object",
-                "description": "ECDSA証明書情報",
-                "allOf": [
+                "oneOf": [
                   {
+                    "type": "array",
+                    "maxItems": 0
+                  },
+                  {
+                    "type": "object",
+                    "description": "ECDSA証明書情報",
                     "$ref": "#/components/schemas/CertificateDetails"
                   }
                 ]
@@ -3221,6 +3420,16 @@
             }
           }
         ]
+      },
+      "CertificateAutoIssueLimit": {
+        "type": "object",
+        "properties": {
+          "autoIssueLimit": {
+            "type": "integer",
+            "description": "自動発行可能な証明書の上限数",
+            "example": 5
+          }
+        }
       },
       "CertificateDetails": {
         "type": "object",
@@ -3253,9 +3462,106 @@
           }
         }
       },
+      "CertificatesAcme": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "証明書の識別名<br>証明書名はUnicode文字、数字、ハイフン、アンダースコア、ピリオドのみ許可",
+            "example": "name"
+          },
+          "sans": {
+            "type": "array",
+            "description": "証明書の Subject Alternative Name (SAN) に設定するドメイン一覧 ワイルドカードドメイン（*.example.com）は指定不可\n",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            },
+            "example": [
+              "example1.com",
+              "example2.com"
+            ]
+          }
+        }
+      },
+      "GetCertificates": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CertificateAutoIssueLimit"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "txtRecord": {
+                "type": "string",
+                "description": "DNS TXTレコード検証用の値",
+                "example": "sakura_apigw_1234567890123456789012abcdefghij"
+              },
+              "certificates": {
+                "type": "array",
+                "items": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Certificate"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "description": "証明書のタイプ",
+                          "enum": [
+                            "auto",
+                            "manual"
+                          ],
+                          "example": "auto"
+                        },
+                        "status": {
+                          "type": "string",
+                          "description": "証明書の状態",
+                          "enum": [
+                            "valid",
+                            "expired",
+                            "issuing",
+                            "renewing",
+                            "issuance_failed",
+                            "renewal_failed"
+                          ],
+                          "example": "valid"
+                        },
+                        "statusMessage": {
+                          "type": "string",
+                          "description": "status が issuance_failed・renewal_failed の場合、詳細なステータスメッセージが返却される。\n"
+                        },
+                        "sans": {
+                          "type": "array",
+                          "description": "証明書の Subject Alternative Name (SAN) に設定するドメイン一覧 ワイルドカードドメイン（*.example.com）は指定不可\n",
+                          "uniqueItems": true,
+                          "items": {
+                            "type": "string"
+                          },
+                          "example": [
+                            "example1.com",
+                            "example2.com"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
       "DomainDTO": {
         "type": "object",
         "properties": {
+          "txtRecord": {
+            "type": "string",
+            "description": "DNS TXTレコード検証用の値",
+            "example": "sakura_apigw_1234567890123456789012abcdefghij"
+          },
           "domains": {
             "type": "array",
             "items": {
@@ -3293,6 +3599,7 @@
           {
             "oneOf": [
               {
+                "type": "object",
                 "properties": {
                   "id": {
                     "type": "string",
@@ -3306,10 +3613,15 @@
                 ]
               },
               {
+                "type": "object",
                 "properties": {
                   "name": {
-                    "$ref": "#/components/schemas/Name",
-                    "example": "groupName"
+                    "example": "groupName",
+                    "allOf": [
+                      {
+                        "$ref": "#/components/schemas/Name"
+                      }
+                    ]
                   }
                 },
                 "required": [
@@ -3330,9 +3642,13 @@
             "description": "GroupのID"
           },
           "name": {
-            "$ref": "#/components/schemas/Name",
+            "description": "Group名",
             "example": "groupname",
-            "description": "Group名"
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Name"
+              }
+            ]
           },
           "isAssigned": {
             "type": "boolean",
@@ -3347,46 +3663,23 @@
         ]
       },
       "RouteAuthorizationDetail": {
-        "oneOf": [
-          {
-            "type": "object",
-            "properties": {
-              "isACLEnabled": {
-                "type": "boolean",
-                "enum": [
-                  false
-                ],
-                "description": "認可設定を無効にする"
-              }
-            },
-            "required": [
-              "isACLEnabled"
-            ]
+        "type": "object",
+        "properties": {
+          "isACLEnabled": {
+            "type": "boolean",
+            "description": "認可設定を有効にするかどうか"
           },
-          {
-            "type": "object",
-            "properties": {
-              "isACLEnabled": {
-                "type": "boolean",
-                "enum": [
-                  true
-                ],
-                "description": "認可設定を有効にする"
-              },
-              "groups": {
-                "type": "array",
-                "description": "認可するGroupのリスト",
-                "items": {
-                  "$ref": "#/components/schemas/RouteAuthorization"
-                },
-                "minItems": 1
-              }
+          "groups": {
+            "type": "array",
+            "description": "認可するGroupのリスト",
+            "items": {
+              "$ref": "#/components/schemas/RouteAuthorization"
             },
-            "required": [
-              "isACLEnabled",
-              "groups"
-            ]
+            "minItems": 1
           }
+        },
+        "required": [
+          "isACLEnabled"
         ]
       },
       "RouteAuthorizationDetailResponse": {
@@ -3511,12 +3804,20 @@
               "type": "object",
               "properties": {
                 "from": {
-                  "$ref": "#/components/schemas/QueryParamKey",
-                  "description": "リネームするクエリパラメータのキー"
+                  "description": "リネームするクエリパラメータのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/QueryParamKey"
+                    }
+                  ]
                 },
                 "to": {
-                  "$ref": "#/components/schemas/QueryParamKey",
-                  "description": "リネーム後のクエリパラメータのキー"
+                  "description": "リネーム後のクエリパラメータのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/QueryParamKey"
+                    }
+                  ]
                 }
               }
             }
@@ -3527,12 +3828,20 @@
               "type": "object",
               "properties": {
                 "from": {
-                  "$ref": "#/components/schemas/JSONKey",
-                  "description": "リネームするボディのキー"
+                  "description": "リネームするボディのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JSONKey"
+                    }
+                  ]
                 },
                 "to": {
-                  "$ref": "#/components/schemas/JSONKey",
-                  "description": "リネーム後のボディのキー"
+                  "description": "リネーム後のボディのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JSONKey"
+                    }
+                  ]
                 }
               }
             }
@@ -3548,12 +3857,20 @@
               "type": "object",
               "properties": {
                 "key": {
-                  "$ref": "#/components/schemas/RequestHeaderKey",
-                  "description": "追加するヘッダのキー"
+                  "description": "追加するヘッダのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/RequestHeaderKey"
+                    }
+                  ]
                 },
                 "value": {
-                  "$ref": "#/components/schemas/RequestHeaderValue",
-                  "description": "追加するヘッダの値"
+                  "description": "追加するヘッダの値",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/RequestHeaderValue"
+                    }
+                  ]
                 }
               }
             }
@@ -3564,12 +3881,20 @@
               "type": "object",
               "properties": {
                 "key": {
-                  "$ref": "#/components/schemas/QueryParamKey",
-                  "description": "追加するクエリパラメータのキー"
+                  "description": "追加するクエリパラメータのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/QueryParamKey"
+                    }
+                  ]
                 },
                 "value": {
-                  "$ref": "#/components/schemas/QueryParamValue",
-                  "description": "追加するクエリパラメータの値"
+                  "description": "追加するクエリパラメータの値",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/QueryParamValue"
+                    }
+                  ]
                 }
               }
             }
@@ -3580,8 +3905,12 @@
               "type": "object",
               "properties": {
                 "key": {
-                  "$ref": "#/components/schemas/JSONKey",
-                  "description": "追加するボディのキー"
+                  "description": "追加するボディのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JSONKey"
+                    }
+                  ]
                 },
                 "value": {
                   "type": "string",
@@ -3681,22 +4010,6 @@
                 }
               }
             }
-          },
-          "json": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "from": {
-                  "$ref": "#/components/schemas/JSONKey",
-                  "description": "リネームするJSONのキー"
-                },
-                "to": {
-                  "$ref": "#/components/schemas/JSONKey",
-                  "description": "リネーム後のJSONのキー"
-                }
-              }
-            }
           }
         }
       },
@@ -3718,12 +4031,20 @@
               "type": "object",
               "properties": {
                 "key": {
-                  "$ref": "#/components/schemas/ResponseHeaderKey",
-                  "description": "置換するヘッダーのキー"
+                  "description": "置換するヘッダーのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ResponseHeaderKey"
+                    }
+                  ]
                 },
                 "value": {
-                  "$ref": "#/components/schemas/RequestHeaderValue",
-                  "description": "置換後のヘッダーの値"
+                  "description": "置換後のヘッダーの値",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/RequestHeaderValue"
+                    }
+                  ]
                 }
               }
             }
@@ -3734,8 +4055,12 @@
               "type": "object",
               "properties": {
                 "key": {
-                  "$ref": "#/components/schemas/JSONKey",
-                  "description": "置換するJSONのキー"
+                  "description": "置換するJSONのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JSONKey"
+                    }
+                  ]
                 },
                 "value": {
                   "type": "string",
@@ -3768,12 +4093,20 @@
               "type": "object",
               "properties": {
                 "key": {
-                  "$ref": "#/components/schemas/ResponseHeaderKey",
-                  "description": "追加するヘッダーのキー"
+                  "description": "追加するヘッダーのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ResponseHeaderKey"
+                    }
+                  ]
                 },
                 "value": {
-                  "$ref": "#/components/schemas/RequestHeaderValue",
-                  "description": "追加するヘッダーの値"
+                  "description": "追加するヘッダーの値",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/RequestHeaderValue"
+                    }
+                  ]
                 }
               }
             }
@@ -3784,8 +4117,12 @@
               "type": "object",
               "properties": {
                 "key": {
-                  "$ref": "#/components/schemas/JSONKey",
-                  "description": "追加するJSONのキー"
+                  "description": "追加するJSONのキー",
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/JSONKey"
+                    }
+                  ]
                 },
                 "value": {
                   "type": "string",
@@ -3928,9 +4265,13 @@
           {
             "properties": {
               "name": {
-                "$ref": "#/components/schemas/Name",
+                "description": "ユーザ識別用契約名",
                 "example": "契約1",
-                "description": "ユーザ識別用契約名"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
               },
               "resourceId": {
                 "type": "integer",
@@ -3945,8 +4286,12 @@
               },
               "service": {
                 "type": "object",
-                "$ref": "#/components/schemas/SubscriptionService",
-                "description": "契約に紐づくServiceの情報"
+                "description": "契約に紐づくServiceの情報",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SubscriptionService"
+                  }
+                ]
               }
             }
           }
@@ -3955,6 +4300,8 @@
       "SubscriptionPlanResponse": {
         "description": "料金プラン",
         "type": "object",
+        "allOf": [
+          {
             "properties": {
               "planID": {
                 "type": "string",
@@ -4001,6 +4348,8 @@
                 "$ref": "#/components/schemas/Overage"
               }
             }
+          }
+        ]
       },
       "SubscriptionList": {
         "type": "object",
@@ -4027,9 +4376,13 @@
           {
             "properties": {
               "name": {
-                "$ref": "#/components/schemas/Name",
+                "description": "ユーザ識別用契約名",
                 "example": "契約1",
-                "description": "ユーザ識別用契約名"
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/Name"
+                  }
+                ]
               },
               "planId": {
                 "type": "string",
@@ -4050,8 +4403,12 @@
               },
               "service": {
                 "type": "object",
-                "$ref": "#/components/schemas/SubscriptionService",
-                "description": "契約に紐づくServiceの情報"
+                "description": "契約に紐づくServiceの情報",
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SubscriptionService"
+                  }
+                ]
               }
             }
           }
@@ -4299,3 +4656,4 @@
     }
   }
 }
+

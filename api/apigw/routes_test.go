@@ -36,7 +36,7 @@ func fakeRouteDetail() *v1.RouteDetail {
 	item.Hosts = []string{"example.com"}
 	item.Methods = []v1.HTTPMethod{v1.HTTPMethodGET, v1.HTTPMethodPOST}
 	item.IpRestrictionConfig = v1.NewOptIpRestrictionConfig(v1.IpRestrictionConfig{
-		Protocols:    v1.IpRestrictionConfigProtocolsHTTPHTTPS,
+		Protocols:    v1.IpRestrictionConfigProtocolsHTTPS,
 		RestrictedBy: v1.IpRestrictionConfigRestrictedByAllowIps,
 		Ips:          []string{"192.0.2.1"},
 	})
@@ -52,7 +52,7 @@ func TestRouteList(t *testing.T) {
 		route.Host = v1.NewOptString("example.com")
 		route.Hosts = []string{"example.com"}
 		route.Methods = []v1.HTTPMethod{v1.HTTPMethodGET, v1.HTTPMethodPOST}
-		resBody := v1.GetServiceRoutesOK{Apigw: v1.GetServiceRoutesOKApigw{Routes: []v1.Route{route}}}
+		resBody := v1.ListRoutesOK{Apigw: v1.ListRoutesOKApigw{Routes: []v1.Route{route}}}
 		expected := jsonify(t, resBody.Apigw.Routes)
 
 		res, err := routeOp(t, &resBody).List(t.Context())
@@ -75,7 +75,7 @@ func TestRouteCreate(t *testing.T) {
 	t.Run("201", func(t *testing.T) {
 		var route v1.RouteDetail
 		route = *fakeRouteDetail()
-		resBody := v1.AddRouteCreated{Apigw: v1.AddRouteCreatedApigw{Route: v1.NewOptRouteDetail(route)}}
+		resBody := v1.CreateRouteCreated{Apigw: v1.CreateRouteCreatedApigw{Route: v1.NewOptRouteDetail(route)}}
 		expected := jsonify(t, resBody.Apigw.Route.Value)
 
 		actual, err := routeOp(t, &resBody, http.StatusCreated).Create(t.Context(), fakeRouteDetail())
@@ -98,7 +98,7 @@ func TestRouteRead(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
 		var route v1.RouteDetail
 		route = *fakeRouteDetail()
-		resBody := v1.GetRouteOK{Apigw: v1.GetRouteOKApigw{Route: v1.NewOptRouteDetail(route)}}
+		resBody := v1.ReadRouteOK{Apigw: v1.ReadRouteOKApigw{Route: v1.NewOptRouteDetail(route)}}
 		expected := jsonify(t, resBody.Apigw.Route.Value)
 
 		actual, err := routeOp(t, &resBody).Read(t.Context(), uuid.New())
@@ -162,7 +162,7 @@ func routeExtraOp(t *testing.T, v any, s ...int) apigw.RouteExtraAPI {
 
 func TestRouteExtraReadAuthorization(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetRouteAuthorizationOK
+		var resBody v1.ReadRouteAuthorizationOK
 		resBody.SetFake()
 		expected := jsonify(t, resBody.Apigw.RouteAuthorization.Value)
 
@@ -171,6 +171,25 @@ func TestRouteExtraReadAuthorization(t *testing.T) {
 		require.NoError(t, err)
 		require.NotNil(t, actual)
 		assert.Equal(t, &expected, actual)
+	})
+
+	t.Run("isACLEnabled = false", func(t *testing.T) {
+		var resBody v1.ReadRouteAuthorizationOK
+		var ra v1.RouteAuthorizationDetailResponse
+		var g []v1.RouteAuthorization
+		g = make([]v1.RouteAuthorization, 1)
+		g[0].SetFake()
+		ra.SetIsACLEnabled(false)
+		ra.SetGroups(g)
+		resBody.SetFake()
+		resBody.Apigw.SetRouteAuthorization(v1.NewOptRouteAuthorizationDetailResponse(ra))
+
+		actual, err := routeExtraOp(t, &resBody).ReadAuthorization(t.Context())
+
+		require.NoError(t, err)
+		require.NotNil(t, actual)
+		assert.False(t, actual.IsACLEnabled)
+		assert.Len(t, actual.Groups, 1)
 	})
 
 	t.Run("404", func(t *testing.T) {
@@ -222,7 +241,7 @@ func TestRouteExtraDisableAuthorization(t *testing.T) {
 
 func TestRouteExtraReadRequestTransformation(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetRequestTransformationOK
+		var resBody v1.ReadRequestTransformationOK
 		resBody.SetFake()
 		expected := jsonify(t, resBody.Apigw.RequestTransformation.Value)
 
@@ -270,7 +289,7 @@ func TestRouteExtraUpdateRequestTransformation(t *testing.T) {
 
 func TestRouteExtraReadResponseTransformation(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetResponseTransformationOK
+		var resBody v1.ReadResponseTransformationOK
 		resBody.SetFake()
 		expected := jsonify(t, resBody.Apigw.ResponseTransformation.Value)
 
@@ -351,7 +370,7 @@ func TestRouteAPI(t *testing.T) {
 		Name:      v1.NewOptName("test-route"),
 		Methods:   []v1.HTTPMethod{v1.HTTPMethodGET, v1.HTTPMethodPOST},
 		Hosts:     []string{service.RouteHost.Value},
-		Protocols: v1.NewOptRouteDetailProtocols(v1.RouteDetailProtocolsHTTPHTTPS),
+		Protocols: v1.NewOptRouteDetailProtocols(v1.RouteDetailProtocolsHTTPS),
 		Tags:      []string{"Test"},
 	}
 	createdRoute, err := routeOp.Create(ctx, &routeReq)
@@ -399,7 +418,7 @@ func TestRouteExtraAPI(t *testing.T) {
 		Name:      v1.NewOptName("test-route"),
 		Methods:   []v1.HTTPMethod{v1.HTTPMethodGET, v1.HTTPMethodPOST},
 		Hosts:     []string{service.RouteHost.Value},
-		Protocols: v1.NewOptRouteDetailProtocols(v1.RouteDetailProtocolsHTTPHTTPS),
+		Protocols: v1.NewOptRouteDetailProtocols(v1.RouteDetailProtocolsHTTPS),
 		Tags:      []string{"Test"},
 	})
 	require.NoError(t, err)
@@ -409,7 +428,7 @@ func TestRouteExtraAPI(t *testing.T) {
 	})
 
 	groupOp := apigw.NewGroupOp(client)
-	group, err := groupOp.Create(ctx, &v1.Group{Name: v1.NewOptName("test-group"), Tags: []string{"Test"}})
+	group, err := groupOp.Create(ctx, &v1.Group{Name: v1.Name("test-group"), Tags: []string{"Test"}})
 	require.NoError(t, err)
 	testutil.Cleanup(t, func(ctx context.Context) {
 		err = groupOp.Delete(ctx, group.ID.Value)
@@ -420,7 +439,7 @@ func TestRouteExtraAPI(t *testing.T) {
 
 	err = routeExtraOp.EnableAuthorization(ctx, []v1.RouteAuthorization{{
 		ID:      group.ID,
-		Name:    group.Name,
+		Name:    v1.NewOptName(group.Name),
 		Enabled: v1.NewOptBool(true),
 	}})
 	assert.NoError(t, err)
