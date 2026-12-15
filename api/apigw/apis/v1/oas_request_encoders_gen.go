@@ -10,7 +10,21 @@ import (
 	ht "github.com/ogen-go/ogen/http"
 )
 
-func encodeAddCertificateRequest(
+func encodeCreateAcmeCertificateRequest(
+	req *CertificatesAcme,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeCreateCertificateRequest(
 	req *Certificate,
 	r *http.Request,
 ) error {
@@ -24,7 +38,7 @@ func encodeAddCertificateRequest(
 	return nil
 }
 
-func encodeAddDomainRequest(
+func encodeCreateDomainRequest(
 	req *Domain,
 	r *http.Request,
 ) error {
@@ -38,7 +52,7 @@ func encodeAddDomainRequest(
 	return nil
 }
 
-func encodeAddGroupRequest(
+func encodeCreateGroupRequest(
 	req *Group,
 	r *http.Request,
 ) error {
@@ -52,7 +66,7 @@ func encodeAddGroupRequest(
 	return nil
 }
 
-func encodeAddOidcRequest(
+func encodeCreateOidcRequest(
 	req *Oidc,
 	r *http.Request,
 ) error {
@@ -66,7 +80,7 @@ func encodeAddOidcRequest(
 	return nil
 }
 
-func encodeAddRouteRequest(
+func encodeCreateRouteRequest(
 	req *RouteDetail,
 	r *http.Request,
 ) error {
@@ -80,7 +94,7 @@ func encodeAddRouteRequest(
 	return nil
 }
 
-func encodeAddServiceRequest(
+func encodeCreateServiceRequest(
 	req *ServiceDetailRequest,
 	r *http.Request,
 ) error {
@@ -94,7 +108,21 @@ func encodeAddServiceRequest(
 	return nil
 }
 
-func encodeAddUserRequest(
+func encodeCreateSubscriptionRequest(
+	req *SubscriptionCreate,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeCreateUserRequest(
 	req *UserDetail,
 	r *http.Request,
 ) error {
@@ -108,36 +136,8 @@ func encodeAddUserRequest(
 	return nil
 }
 
-func encodeCertificatesAcmeReissueRequest(
+func encodeReissueAcmeCertificateRequest(
 	req *CertificatesAcme,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
-func encodePostCertificatesAcmeRequest(
-	req *CertificatesAcme,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		req.Encode(e)
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
-func encodeSubscribeRequest(
-	req *SubscriptionCreate,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"
@@ -206,6 +206,46 @@ func encodeUpdateOidcRequest(
 	return nil
 }
 
+func encodeUpdateRequestTransformationRequest(
+	req OptRequestTransformation,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	if !req.Set {
+		// Keep request with empty body if value is not set.
+		return nil
+	}
+	e := new(jx.Encoder)
+	{
+		if req.Set {
+			req.Encode(e)
+		}
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeUpdateResponseTransformationRequest(
+	req OptResponseTransformation,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	if !req.Set {
+		// Keep request with empty body if value is not set.
+		return nil
+	}
+	e := new(jx.Encoder)
+	{
+		if req.Set {
+			req.Encode(e)
+		}
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
 func encodeUpdateRouteRequest(
 	req *RouteDetail,
 	r *http.Request,
@@ -214,6 +254,26 @@ func encodeUpdateRouteRequest(
 	e := new(jx.Encoder)
 	{
 		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeUpdateRouteAuthorizationRequest(
+	req OptRouteAuthorizationDetail,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	if !req.Set {
+		// Keep request with empty body if value is not set.
+		return nil
+	}
+	e := new(jx.Encoder)
+	{
+		if req.Set {
+			req.Encode(e)
+		}
 	}
 	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)
@@ -262,85 +322,7 @@ func encodeUpdateUserRequest(
 	return nil
 }
 
-func encodeUpdateUserGroupRequest(
-	req []UserGroupDetailUpdate,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	e := new(jx.Encoder)
-	{
-		e.ArrStart()
-		for _, elem := range req {
-			elem.Encode(e)
-		}
-		e.ArrEnd()
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
-func encodeUpsertRequestTransformationRequest(
-	req OptRequestTransformation,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	if !req.Set {
-		// Keep request with empty body if value is not set.
-		return nil
-	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
-func encodeUpsertResponseTransformationRequest(
-	req OptResponseTransformation,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	if !req.Set {
-		// Keep request with empty body if value is not set.
-		return nil
-	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
-func encodeUpsertRouteAuthorizationRequest(
-	req OptRouteAuthorizationDetail,
-	r *http.Request,
-) error {
-	const contentType = "application/json"
-	if !req.Set {
-		// Keep request with empty body if value is not set.
-		return nil
-	}
-	e := new(jx.Encoder)
-	{
-		if req.Set {
-			req.Encode(e)
-		}
-	}
-	encoded := e.Bytes()
-	ht.SetBody(r, bytes.NewReader(encoded), contentType)
-	return nil
-}
-
-func encodeUpsertUserAuthenticationRequest(
+func encodeUpdateUserAuthenticationRequest(
 	req OptUserAuthentication,
 	r *http.Request,
 ) error {
@@ -354,6 +336,24 @@ func encodeUpsertUserAuthenticationRequest(
 		if req.Set {
 			req.Encode(e)
 		}
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeUpdateUserGroupRequest(
+	req []UserGroupDetailUpdate,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		e.ArrStart()
+		for _, elem := range req {
+			elem.Encode(e)
+		}
+		e.ArrEnd()
 	}
 	encoded := e.Bytes()
 	ht.SetBody(r, bytes.NewReader(encoded), contentType)

@@ -40,7 +40,7 @@ func NewCertificateOp(client *v1.Client) CertificateAPI {
 }
 
 func (op *certificateOp) List(ctx context.Context) ([]v1.GetCertificatesCertificatesItem, error) {
-	res, err := errorFromDecodedResponse[v1.GetCertificatesOK]("Certificate.List", func() (any, error) { return op.client.GetCertificates(ctx) })
+	res, err := errorFromDecodedResponse[v1.ListCertificatesOK]("Certificate.List", func() (any, error) { return op.client.ListCertificates(ctx) })
 	if err != nil {
 		return nil, err
 	}
@@ -49,7 +49,7 @@ func (op *certificateOp) List(ctx context.Context) ([]v1.GetCertificatesCertific
 }
 
 func (op *certificateOp) Create(ctx context.Context, request *v1.Certificate) (*v1.Certificate, error) {
-	res, err := errorFromDecodedResponse[v1.AddCertificateCreated]("Certificate.Create", func() (any, error) { return op.client.AddCertificate(ctx, request) })
+	res, err := errorFromDecodedResponse[v1.CreateCertificateCreated]("Certificate.Create", func() (any, error) { return op.client.CreateCertificate(ctx, request) })
 	if err != nil {
 		return nil, err
 	}

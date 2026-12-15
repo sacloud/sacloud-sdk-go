@@ -18,88 +18,82 @@ func asErrorSchema(p any) (*v1.ErrorSchema, int, bool) {
 		return nil, 0, false
 	}
 	switch p := p.(type) {
-	case *v1.AddCertificateBadRequest:
+	case *v1.CreateAcmeCertificateBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.AddCertificateInternalServerError:
+	case *v1.CreateAcmeCertificateInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.AddCertificateNotFound:
+	case *v1.CreateAcmeCertificateUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.CreateCertificateBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.CreateCertificateInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.CreateCertificateNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.AddCertificateUnauthorized:
+	case *v1.CreateCertificateUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.AddDomainBadRequest:
+	case *v1.CreateDomainBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.AddDomainConflict:
+	case *v1.CreateDomainConflict:
 		return (*v1.ErrorSchema)(p), http.StatusConflict, true
-	case *v1.AddDomainInternalServerError:
+	case *v1.CreateDomainInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.AddDomainUnauthorized:
+	case *v1.CreateDomainUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.AddGroupBadRequest:
+	case *v1.CreateGroupBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.AddGroupConflict:
+	case *v1.CreateGroupConflict:
 		return (*v1.ErrorSchema)(p), http.StatusConflict, true
-	case *v1.AddGroupInternalServerError:
+	case *v1.CreateGroupInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.AddGroupUnauthorized:
+	case *v1.CreateGroupUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.AddOidcBadRequest:
+	case *v1.CreateOidcBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.AddOidcConflict:
+	case *v1.CreateOidcConflict:
 		return (*v1.ErrorSchema)(p), http.StatusConflict, true
-	case *v1.AddOidcInternalServerError:
+	case *v1.CreateOidcInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.AddOidcNotFound:
+	case *v1.CreateOidcNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.AddOidcUnauthorized:
+	case *v1.CreateOidcUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.AddOidcUnprocessableEntity:
+	case *v1.CreateOidcUnprocessableEntity:
 		return (*v1.ErrorSchema)(p), http.StatusUnprocessableEntity, true
-	case *v1.AddRouteBadRequest:
+	case *v1.CreateRouteBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.AddRouteConflict:
+	case *v1.CreateRouteConflict:
 		return (*v1.ErrorSchema)(p), http.StatusConflict, true
-	case *v1.AddRouteInternalServerError:
+	case *v1.CreateRouteInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.AddRouteNotFound:
+	case *v1.CreateRouteNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.AddRouteUnauthorized:
+	case *v1.CreateRouteUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.AddServiceBadRequest:
+	case *v1.CreateServiceBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.AddServiceConflict:
+	case *v1.CreateServiceConflict:
 		return (*v1.ErrorSchema)(p), http.StatusConflict, true
-	case *v1.AddServiceInternalServerError:
+	case *v1.CreateServiceInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.AddServiceNotFound:
+	case *v1.CreateServiceNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.AddServiceUnauthorized:
+	case *v1.CreateServiceUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.AddServiceUnprocessableEntity:
+	case *v1.CreateServiceUnprocessableEntity:
 		return (*v1.ErrorSchema)(p), http.StatusUnprocessableEntity, true
-	case *v1.AddUserBadRequest:
+	case *v1.CreateSubscriptionBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.AddUserConflict:
-		return (*v1.ErrorSchema)(p), http.StatusConflict, true
-	case *v1.AddUserInternalServerError:
+	case *v1.CreateSubscriptionInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.CertificatesAcmeReissueBadRequest:
+	case *v1.CreateSubscriptionUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.CreateUserBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.CertificatesAcmeReissueConflict:
+	case *v1.CreateUserConflict:
 		return (*v1.ErrorSchema)(p), http.StatusConflict, true
-	case *v1.CertificatesAcmeReissueInternalServerError:
+	case *v1.CreateUserInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.CertificatesAcmeReissueNotFound:
-		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.CertificatesAcmeReissueUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.CertificatesAcmeRenewConflict:
-		return (*v1.ErrorSchema)(p), http.StatusConflict, true
-	case *v1.CertificatesAcmeRenewInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.CertificatesAcmeRenewNotFound:
-		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.CertificatesAcmeRenewUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
 	case *v1.DeleteCertificateBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
 	case *v1.DeleteCertificateInternalServerError:
@@ -150,158 +144,164 @@ func asErrorSchema(p any) (*v1.ErrorSchema, int, bool) {
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
 	case *v1.DeleteServiceUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.DeleteSubscriptionBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.DeleteSubscriptionInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.DeleteSubscriptionNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
 	case *v1.DeleteUserBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
 	case *v1.DeleteUserInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
 	case *v1.DeleteUserNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetCertificatesBadRequest:
+	case *v1.ListCertificatesBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetCertificatesInternalServerError:
+	case *v1.ListCertificatesInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetCertificatesUnauthorized:
+	case *v1.ListCertificatesUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetDomainsBadRequest:
+	case *v1.ListDomainsBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetDomainsInternalServerError:
+	case *v1.ListDomainsInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetDomainsUnauthorized:
+	case *v1.ListDomainsUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetGroupBadRequest:
+	case *v1.ListGroupsBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetGroupInternalServerError:
+	case *v1.ListGroupsInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetGroupNotFound:
+	case *v1.ListGroupsUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.ListOidcBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.ListOidcInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.ListOidcNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetGroupsBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetGroupsInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetGroupsUnauthorized:
+	case *v1.ListOidcUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetOidcBadRequest:
+	case *v1.ListRoutesBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetOidcByIdBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetOidcByIdInternalServerError:
+	case *v1.ListRoutesInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetOidcByIdNotFound:
+	case *v1.ListRoutesNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetOidcByIdUnauthorized:
+	case *v1.ListRoutesUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetOidcInternalServerError:
+	case *v1.ListServicesBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.ListServicesInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetOidcNotFound:
+	case *v1.ListServicesUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.ListSubscriptionsInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.ListSubscriptionsUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.ListUserGroupsBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.ListUserGroupsInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.ListUserGroupsNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetOidcUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetRequestTransformationBadRequest:
+	case *v1.ListUsersBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetRequestTransformationInternalServerError:
+	case *v1.ListUsersInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetRequestTransformationNotFound:
+	case *v1.ListUsersUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.ReadGroupBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.ReadGroupInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.ReadGroupNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetRequestTransformationUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetResponseTransformationBadRequest:
+	case *v1.ReadOidcBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetResponseTransformationInternalServerError:
+	case *v1.ReadOidcInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetResponseTransformationNotFound:
+	case *v1.ReadOidcNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetResponseTransformationUnauthorized:
+	case *v1.ReadOidcUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetRouteAuthorizationBadRequest:
+	case *v1.ReadRequestTransformationBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetRouteAuthorizationInternalServerError:
+	case *v1.ReadRequestTransformationInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetRouteAuthorizationNotFound:
+	case *v1.ReadRequestTransformationNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetRouteAuthorizationUnauthorized:
+	case *v1.ReadRequestTransformationUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetRouteBadRequest:
+	case *v1.ReadResponseTransformationBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetRouteInternalServerError:
+	case *v1.ReadResponseTransformationInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetRouteNotFound:
+	case *v1.ReadResponseTransformationNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetRouteUnauthorized:
+	case *v1.ReadResponseTransformationUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetServiceByIdBadRequest:
+	case *v1.ReadRouteAuthorizationBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetServiceByIdInternalServerError:
+	case *v1.ReadRouteAuthorizationInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetServiceByIdNotFound:
+	case *v1.ReadRouteAuthorizationNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetServiceRoutesBadRequest:
+	case *v1.ReadRouteAuthorizationUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.ReadRouteBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetServiceRoutesInternalServerError:
+	case *v1.ReadRouteInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetServiceRoutesNotFound:
+	case *v1.ReadRouteNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetServiceRoutesUnauthorized:
+	case *v1.ReadRouteUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetServicesBadRequest:
+	case *v1.ReadServiceBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetServicesInternalServerError:
+	case *v1.ReadServiceInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetServicesUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetSubscriptionByIdInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetSubscriptionByIdNotFound:
+	case *v1.ReadServiceNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetSubscriptionsInternalServerError:
+	case *v1.ReadSubscriptionInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetSubscriptionsUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetUserAuthenticationBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetUserAuthenticationInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetUserAuthenticationNotFound:
+	case *v1.ReadSubscriptionNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetUserAuthenticationUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetUserBadRequest:
+	case *v1.ReadUserAuthenticationBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetUserGroupBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetUserGroupInternalServerError:
+	case *v1.ReadUserAuthenticationInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetUserGroupNotFound:
+	case *v1.ReadUserAuthenticationNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetUserInternalServerError:
+	case *v1.ReadUserAuthenticationUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.ReadUserBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.ReadUserInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetUserNotFound:
+	case *v1.ReadUserNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.GetUserUnauthorized:
+	case *v1.ReadUserUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.GetUsersBadRequest:
+	case *v1.ReissueAcmeCertificateBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.GetUsersInternalServerError:
+	case *v1.ReissueAcmeCertificateConflict:
+		return (*v1.ErrorSchema)(p), http.StatusConflict, true
+	case *v1.ReissueAcmeCertificateInternalServerError:
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.GetUsersUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.PostCertificatesAcmeBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.PostCertificatesAcmeInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.PostCertificatesAcmeUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.SubscribeBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.SubscribeInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.SubscribeUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.UnsubscribeBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.UnsubscribeInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.UnsubscribeNotFound:
+	case *v1.ReissueAcmeCertificateNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
+	case *v1.ReissueAcmeCertificateUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.RenewAcmeCertificateConflict:
+		return (*v1.ErrorSchema)(p), http.StatusConflict, true
+	case *v1.RenewAcmeCertificateInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.RenewAcmeCertificateNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
+	case *v1.RenewAcmeCertificateUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
 	case *v1.UpdateCertificateBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
 	case *v1.UpdateCertificateConflict:
@@ -344,6 +344,28 @@ func asErrorSchema(p any) (*v1.ErrorSchema, int, bool) {
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
 	case *v1.UpdateOidcUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.UpdateRequestTransformationBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.UpdateRequestTransformationInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.UpdateRequestTransformationNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
+	case *v1.UpdateResponseTransformationBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.UpdateResponseTransformationInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.UpdateResponseTransformationNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
+	case *v1.UpdateResponseTransformationUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.UpdateRouteAuthorizationBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.UpdateRouteAuthorizationInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.UpdateRouteAuthorizationNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
+	case *v1.UpdateRouteAuthorizationUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
 	case *v1.UpdateRouteBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
 	case *v1.UpdateRouteConflict:
@@ -370,6 +392,14 @@ func asErrorSchema(p any) (*v1.ErrorSchema, int, bool) {
 		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
 	case *v1.UpdateSubscriptionUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
+	case *v1.UpdateUserAuthenticationBadRequest:
+		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
+	case *v1.UpdateUserAuthenticationInternalServerError:
+		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
+	case *v1.UpdateUserAuthenticationNotFound:
+		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
+	case *v1.UpdateUserAuthenticationUnauthorized:
+		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
 	case *v1.UpdateUserBadRequest:
 		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
 	case *v1.UpdateUserConflict:
@@ -387,36 +417,6 @@ func asErrorSchema(p any) (*v1.ErrorSchema, int, bool) {
 	case *v1.UpdateUserNotFound:
 		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
 	case *v1.UpdateUserUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.UpsertRequestTransformationBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.UpsertRequestTransformationInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.UpsertRequestTransformationNotFound:
-		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.UpsertResponseTransformationBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.UpsertResponseTransformationInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.UpsertResponseTransformationNotFound:
-		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.UpsertResponseTransformationUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.UpsertRouteAuthorizationBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.UpsertRouteAuthorizationInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.UpsertRouteAuthorizationNotFound:
-		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.UpsertRouteAuthorizationUnauthorized:
-		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
-	case *v1.UpsertUserAuthenticationBadRequest:
-		return (*v1.ErrorSchema)(p), http.StatusBadRequest, true
-	case *v1.UpsertUserAuthenticationInternalServerError:
-		return (*v1.ErrorSchema)(p), http.StatusInternalServerError, true
-	case *v1.UpsertUserAuthenticationNotFound:
-		return (*v1.ErrorSchema)(p), http.StatusNotFound, true
-	case *v1.UpsertUserAuthenticationUnauthorized:
 		return (*v1.ErrorSchema)(p), http.StatusUnauthorized, true
 	default:
 		return nil, 0, false

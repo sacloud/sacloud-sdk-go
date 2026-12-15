@@ -6,22 +6,10 @@ import (
 	"github.com/google/uuid"
 )
 
-// AddRouteParams is parameters of addRoute operation.
-type AddRouteParams struct {
+// CreateRouteParams is parameters of createRoute operation.
+type CreateRouteParams struct {
 	// ServiceID.
 	ServiceId uuid.UUID
-}
-
-// CertificatesAcmeReissueParams is parameters of certificatesAcmeReissue operation.
-type CertificatesAcmeReissueParams struct {
-	// CertificateID.
-	CertificateId uuid.UUID
-}
-
-// CertificatesAcmeRenewParams is parameters of certificatesAcmeRenew operation.
-type CertificatesAcmeRenewParams struct {
-	// CertificateID.
-	CertificateId uuid.UUID
 }
 
 // DeleteCertificateParams is parameters of deleteCertificate operation.
@@ -62,96 +50,108 @@ type DeleteServiceParams struct {
 	ServiceId uuid.UUID
 }
 
+// DeleteSubscriptionParams is parameters of deleteSubscription operation.
+type DeleteSubscriptionParams struct {
+	// SubscriptionID.
+	SubscriptionId uuid.UUID
+}
+
 // DeleteUserParams is parameters of deleteUser operation.
 type DeleteUserParams struct {
 	// UserID.
 	UserId uuid.UUID
 }
 
-// GetGroupParams is parameters of getGroup operation.
-type GetGroupParams struct {
+// ListRoutesParams is parameters of listRoutes operation.
+type ListRoutesParams struct {
+	// ServiceID.
+	ServiceId uuid.UUID
+}
+
+// ListUserGroupsParams is parameters of listUserGroups operation.
+type ListUserGroupsParams struct {
+	// UserID.
+	UserId uuid.UUID
+}
+
+// ReadGroupParams is parameters of readGroup operation.
+type ReadGroupParams struct {
 	// GroupID.
 	GroupId uuid.UUID
 }
 
-// GetOidcByIdParams is parameters of getOidcById operation.
-type GetOidcByIdParams struct {
+// ReadOidcParams is parameters of readOidc operation.
+type ReadOidcParams struct {
 	// OidcID.
 	OidcId uuid.UUID
 }
 
-// GetRequestTransformationParams is parameters of getRequestTransformation operation.
-type GetRequestTransformationParams struct {
+// ReadRequestTransformationParams is parameters of readRequestTransformation operation.
+type ReadRequestTransformationParams struct {
 	// ServiceID.
 	ServiceId uuid.UUID
 	// RouteID.
 	RouteId uuid.UUID
 }
 
-// GetResponseTransformationParams is parameters of getResponseTransformation operation.
-type GetResponseTransformationParams struct {
+// ReadResponseTransformationParams is parameters of readResponseTransformation operation.
+type ReadResponseTransformationParams struct {
 	// ServiceID.
 	ServiceId uuid.UUID
 	// RouteID.
 	RouteId uuid.UUID
 }
 
-// GetRouteParams is parameters of getRoute operation.
-type GetRouteParams struct {
+// ReadRouteParams is parameters of readRoute operation.
+type ReadRouteParams struct {
 	// ServiceID.
 	ServiceId uuid.UUID
 	// RouteID.
 	RouteId uuid.UUID
 }
 
-// GetRouteAuthorizationParams is parameters of getRouteAuthorization operation.
-type GetRouteAuthorizationParams struct {
+// ReadRouteAuthorizationParams is parameters of readRouteAuthorization operation.
+type ReadRouteAuthorizationParams struct {
 	// ServiceID.
 	ServiceId uuid.UUID
 	// RouteID.
 	RouteId uuid.UUID
 }
 
-// GetServiceByIdParams is parameters of getServiceById operation.
-type GetServiceByIdParams struct {
+// ReadServiceParams is parameters of readService operation.
+type ReadServiceParams struct {
 	// ServiceID.
 	ServiceId uuid.UUID
 }
 
-// GetServiceRoutesParams is parameters of getServiceRoutes operation.
-type GetServiceRoutesParams struct {
-	// ServiceID.
-	ServiceId uuid.UUID
-}
-
-// GetSubscriptionByIdParams is parameters of getSubscriptionById operation.
-type GetSubscriptionByIdParams struct {
+// ReadSubscriptionParams is parameters of readSubscription operation.
+type ReadSubscriptionParams struct {
 	// SubscriptionID.
 	SubscriptionId uuid.UUID
 }
 
-// GetUserParams is parameters of getUser operation.
-type GetUserParams struct {
+// ReadUserParams is parameters of readUser operation.
+type ReadUserParams struct {
 	// UserID.
 	UserId uuid.UUID
 }
 
-// GetUserAuthenticationParams is parameters of getUserAuthentication operation.
-type GetUserAuthenticationParams struct {
+// ReadUserAuthenticationParams is parameters of readUserAuthentication operation.
+type ReadUserAuthenticationParams struct {
 	// UserID.
 	UserId uuid.UUID
 }
 
-// GetUserGroupParams is parameters of getUserGroup operation.
-type GetUserGroupParams struct {
-	// UserID.
-	UserId uuid.UUID
+// ReissueAcmeCertificateParams is parameters of reissueAcmeCertificate operation.
+type ReissueAcmeCertificateParams struct {
+	// CertificateID.
+	CertificateId uuid.UUID
 }
 
-// UnsubscribeParams is parameters of unsubscribe operation.
-type UnsubscribeParams struct {
-	// SubscriptionID.
-	SubscriptionId uuid.UUID
+// RenewAcmeCertificateParams is parameters of renewAcmeCertificate operation.
+type RenewAcmeCertificateParams struct {
+	// CertificateID.
+	CertificateId uuid.UUID
 }
 
 // UpdateCertificateParams is parameters of updateCertificate operation.
@@ -178,8 +178,32 @@ type UpdateOidcParams struct {
 	OidcId uuid.UUID
 }
 
+// UpdateRequestTransformationParams is parameters of updateRequestTransformation operation.
+type UpdateRequestTransformationParams struct {
+	// ServiceID.
+	ServiceId uuid.UUID
+	// RouteID.
+	RouteId uuid.UUID
+}
+
+// UpdateResponseTransformationParams is parameters of updateResponseTransformation operation.
+type UpdateResponseTransformationParams struct {
+	// ServiceID.
+	ServiceId uuid.UUID
+	// RouteID.
+	RouteId uuid.UUID
+}
+
 // UpdateRouteParams is parameters of updateRoute operation.
 type UpdateRouteParams struct {
+	// ServiceID.
+	ServiceId uuid.UUID
+	// RouteID.
+	RouteId uuid.UUID
+}
+
+// UpdateRouteAuthorizationParams is parameters of updateRouteAuthorization operation.
+type UpdateRouteAuthorizationParams struct {
 	// ServiceID.
 	ServiceId uuid.UUID
 	// RouteID.
@@ -204,38 +228,14 @@ type UpdateUserParams struct {
 	UserId uuid.UUID
 }
 
-// UpdateUserGroupParams is parameters of updateUserGroup operation.
-type UpdateUserGroupParams struct {
+// UpdateUserAuthenticationParams is parameters of updateUserAuthentication operation.
+type UpdateUserAuthenticationParams struct {
 	// UserID.
 	UserId uuid.UUID
 }
 
-// UpsertRequestTransformationParams is parameters of upsertRequestTransformation operation.
-type UpsertRequestTransformationParams struct {
-	// ServiceID.
-	ServiceId uuid.UUID
-	// RouteID.
-	RouteId uuid.UUID
-}
-
-// UpsertResponseTransformationParams is parameters of upsertResponseTransformation operation.
-type UpsertResponseTransformationParams struct {
-	// ServiceID.
-	ServiceId uuid.UUID
-	// RouteID.
-	RouteId uuid.UUID
-}
-
-// UpsertRouteAuthorizationParams is parameters of upsertRouteAuthorization operation.
-type UpsertRouteAuthorizationParams struct {
-	// ServiceID.
-	ServiceId uuid.UUID
-	// RouteID.
-	RouteId uuid.UUID
-}
-
-// UpsertUserAuthenticationParams is parameters of upsertUserAuthentication operation.
-type UpsertUserAuthenticationParams struct {
+// UpdateUserGroupParams is parameters of updateUserGroup operation.
+type UpdateUserGroupParams struct {
 	// UserID.
 	UserId uuid.UUID
 }

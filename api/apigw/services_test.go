@@ -73,7 +73,7 @@ func fakeServiceDetailResponse() *v1.ServiceDetailResponse {
 
 func TestServiceList(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetServicesOK
+		var resBody v1.ListServicesOK
 		resBody.SetFake()
 		resBody.Apigw.Services = []v1.ServiceDetailResponse{*fakeServiceDetailResponse()}
 		expected := jsonify(t, resBody.Apigw.Services)
@@ -98,7 +98,7 @@ func TestServiceCreate(t *testing.T) {
 	t.Run("201", func(t *testing.T) {
 		var service v1.ServiceDetailRequest
 		service = *fakeServiceDetailRequest()
-		resBody := v1.AddServiceCreated{Apigw: v1.AddServiceCreatedApigw{Service: v1.NewOptServiceDetailRequest(service)}}
+		resBody := v1.CreateServiceCreated{Apigw: v1.CreateServiceCreatedApigw{Service: v1.NewOptServiceDetailRequest(service)}}
 		expected := jsonify(t, resBody.Apigw.Service.Value)
 
 		actual, err := svcOp(t, &resBody, http.StatusCreated).Create(t.Context(), fakeServiceDetailRequest())
@@ -121,7 +121,7 @@ func TestServiceRead(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
 		var service v1.ServiceDetailResponse
 		service = *fakeServiceDetailResponse()
-		resBody := v1.GetServiceByIdOK{Apigw: v1.GetServiceByIdOKApigw{Service: v1.NewOptServiceDetailResponse(service)}}
+		resBody := v1.ReadServiceOK{Apigw: v1.ReadServiceOKApigw{Service: v1.NewOptServiceDetailResponse(service)}}
 		expected := jsonify(t, resBody.Apigw.Service.Value)
 
 		actual, err := svcOp(t, &resBody).Read(t.Context(), uuid.New())
