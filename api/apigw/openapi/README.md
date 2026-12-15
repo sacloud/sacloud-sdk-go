@@ -12,15 +12,15 @@ APIゲートウェイのOpenAPI定義は単体としては正しく記述され�
 
 ```patch
 diff --git a/api/apigw/openapi/openapi.json b/api/apigw/openapi/openapi.json
-index 1f797949..90efefee 100644
+index d060b048..6fa7c4dc 100644
 --- a/api/apigw/openapi/openapi.json
 +++ b/api/apigw/openapi/openapi.json
 @@ -1,7 +1,7 @@
  {
    "openapi": "3.0.3",
    "info": {
--    "version": "2.1.0",
-+    "version": "2.1.0+patched@sdk",
+-    "version": "2.2.0",
++    "version": "2.2.0+patched@sdk",
      "title": "API Gateway 正式版 APIドキュメント",
      "contact": {
        "name": "SAKURA internet Inc."
@@ -112,15 +112,7 @@ index 1f797949..90efefee 100644
                  "items": {
                    "$ref": "#/components/schemas/UserGroupDetailUpdate"
                  }
-@@ -1489,7 +1501,6 @@
-                   "properties": {
-                     "apigw": {
-                       "type": "object",
--                      "properties": null,
-                       "$ref": "#/components/schemas/DomainDTO"
-                     }
-                   }
-@@ -1890,6 +1901,7 @@
+@@ -1888,6 +1900,7 @@
                    ],
                    "properties": {
                      "apigw": {
@@ -128,7 +120,7 @@ index 1f797949..90efefee 100644
                        "properties": {
                          "plans": {
                            "type": "array",
-@@ -2166,11 +2178,13 @@
+@@ -2163,11 +2176,13 @@
              "content": {
                "application/json": {
                  "schema": {
@@ -142,7 +134,7 @@ index 1f797949..90efefee 100644
                        "properties": {
                          "oidcs": {
                            "type": "array",
-@@ -2219,11 +2233,13 @@
+@@ -2216,11 +2231,13 @@
              "content": {
                "application/json": {
                  "schema": {
@@ -156,7 +148,7 @@ index 1f797949..90efefee 100644
                        "properties": {
                          "oidc": {
                            "$ref": "#/components/schemas/OidcDetail"
-@@ -2867,8 +2883,6 @@
+@@ -2880,8 +2897,6 @@
                "bucketName",
                "endpoint",
                "region",
@@ -165,7 +157,7 @@ index 1f797949..90efefee 100644
                "useDocumentIndex"
              ]
            }
-@@ -3117,8 +3131,7 @@
+@@ -3142,8 +3157,7 @@
            },
            {
              "required": [
@@ -175,7 +167,7 @@ index 1f797949..90efefee 100644
              ]
            }
          ]
-@@ -3163,7 +3176,6 @@
+@@ -3188,7 +3202,6 @@
            {
              "required": [
                "key",
@@ -183,7 +175,7 @@ index 1f797949..90efefee 100644
                "algorithm"
              ]
            }
-@@ -3195,8 +3207,7 @@
+@@ -3220,8 +3233,7 @@
            },
            {
              "required": [
@@ -193,8 +185,8 @@ index 1f797949..90efefee 100644
              ]
            }
          ]
-@@ -3335,50 +3346,32 @@
-                 "example": "certificateName"
+@@ -3380,50 +3392,32 @@
+                 ]
                },
                "rsa": {
 -                "type": "object",
@@ -258,7 +250,7 @@ index 1f797949..90efefee 100644
            }
          ]
        },
-@@ -3550,6 +3543,7 @@
+@@ -3605,6 +3599,7 @@
            {
              "oneOf": [
                {
@@ -266,15 +258,15 @@ index 1f797949..90efefee 100644
                  "properties": {
                    "id": {
                      "type": "string",
-@@ -3563,6 +3557,7 @@
+@@ -3618,6 +3613,7 @@
                  ]
                },
                {
 +                "type": "object",
                  "properties": {
                    "name": {
-                     "$ref": "#/components/schemas/Name",
-@@ -3605,46 +3600,22 @@
+                     "example": "groupName",
+@@ -3668,46 +3664,22 @@
        },
        "RouteAuthorizationDetail": {
          "type": "object",
@@ -334,7 +326,7 @@ index 1f797949..90efefee 100644
          ]
        },
        "RouteAuthorizationDetailResponse": {
-@@ -3652,9 +3623,6 @@
+@@ -3715,9 +3687,6 @@
          "properties": {
            "isACLEnabled": {
              "type": "boolean",
@@ -344,7 +336,7 @@ index 1f797949..90efefee 100644
              "description": "認可設定が有効かどうか"
            },
            "groups": {
-@@ -4268,6 +4236,7 @@
+@@ -4383,6 +4352,7 @@
          ]
        },
        "SubscriptionList": {
