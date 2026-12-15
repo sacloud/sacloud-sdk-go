@@ -48,7 +48,7 @@ func fakeDomain() *v1.Domain {
 
 func TestDomainList(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetDomainsOK
+		var resBody v1.ListDomainsOK
 		resBody.SetFake()
 		resBody.Apigw.Domains = []v1.Domain{*fakeDomain()}
 		expected := jsonify(t, resBody.Apigw.Domains)
@@ -73,7 +73,7 @@ func TestDomainCreate(t *testing.T) {
 	t.Run("201", func(t *testing.T) {
 		var domain v1.Domain
 		domain = *fakeDomain()
-		resBody := v1.AddDomainCreated{Apigw: v1.AddDomainCreatedApigw{Domain: v1.NewOptDomain(domain)}}
+		resBody := v1.CreateDomainCreated{Apigw: v1.CreateDomainCreatedApigw{Domain: v1.NewOptDomain(domain)}}
 		expected := jsonify(t, resBody.Apigw.Domain.Value)
 
 		actual, err := domOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Domain{DomainName: "example.com"})

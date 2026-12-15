@@ -47,7 +47,7 @@ func fakeGroup() *v1.Group {
 
 func TestGroupList(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetGroupsOK
+		var resBody v1.ListGroupsOK
 		resBody.SetFake()
 		resBody.Apigw.Groups = []v1.Group{*fakeGroup()}
 		expected := jsonify(t, resBody.Apigw.Groups)
@@ -72,7 +72,7 @@ func TestGroupCreate(t *testing.T) {
 	t.Run("201", func(t *testing.T) {
 		var group v1.Group
 		group = *fakeGroup()
-		resBody := v1.AddGroupCreated{Apigw: v1.AddGroupCreatedApigw{Group: v1.NewOptGroup(group)}}
+		resBody := v1.CreateGroupCreated{Apigw: v1.CreateGroupCreatedApigw{Group: v1.NewOptGroup(group)}}
 		expected := jsonify(t, resBody.Apigw.Group.Value)
 
 		actual, err := grpOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Group{Name: v1.Name("test-group")})
@@ -95,7 +95,7 @@ func TestGroupRead(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
 		var group v1.Group
 		group = *fakeGroup()
-		resBody := v1.GetGroupOK{Apigw: v1.GetGroupOKApigw{Group: v1.NewOptGroup(group)}}
+		resBody := v1.ReadGroupOK{Apigw: v1.ReadGroupOKApigw{Group: v1.NewOptGroup(group)}}
 		expected := jsonify(t, resBody.Apigw.Group.Value)
 
 		actual, err := grpOp(t, &resBody).Read(t.Context(), uuid.New())

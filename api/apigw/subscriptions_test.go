@@ -61,7 +61,7 @@ func subOp(t *testing.T, v any, s ...int) apigw.SubscriptionAPI {
 
 func TestSubscriptionListPlans(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetPlansOK
+		var resBody v1.ListPlansOK
 		resBody.SetFake()
 		var plan v1.Plan
 		plan.SetFake()
@@ -86,7 +86,7 @@ func TestSubscriptionListPlans(t *testing.T) {
 
 func TestSubscriptionList(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetSubscriptionsOK
+		var resBody v1.ListSubscriptionsOK
 		resBody.SetFake()
 		var sub v1.Subscription
 		sub.SetFake()
@@ -127,7 +127,7 @@ func TestSubscriptionCreate(t *testing.T) {
 
 func TestSubscriptionRead(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetSubscriptionByIdOK
+		var resBody v1.ReadSubscriptionOK
 		resBody.SetFake()
 		expected := jsonify(t, resBody.Apigw.Subscription.Value)
 

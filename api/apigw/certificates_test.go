@@ -65,7 +65,7 @@ func fakeCertificate() *v1.Certificate {
 
 func TestCertificateList(t *testing.T) {
 	t.Run("200", func(t *testing.T) {
-		var resBody v1.GetCertificatesOK
+		var resBody v1.ListCertificatesOK
 		resBody.SetFake()
 		var item v1.GetCertificatesCertificatesItem
 		item.SetFake()
@@ -100,7 +100,7 @@ func TestCertificateCreate(t *testing.T) {
 	t.Run("201", func(t *testing.T) {
 		var cert v1.Certificate
 		cert = *fakeCertificate()
-		resBody := v1.AddCertificateCreated{Apigw: v1.AddCertificateCreatedApigw{Certificate: v1.NewOptCertificate(cert)}}
+		resBody := v1.CreateCertificateCreated{Apigw: v1.CreateCertificateCreatedApigw{Certificate: v1.NewOptCertificate(cert)}}
 		expected := jsonify(t, resBody.Apigw.Certificate.Value)
 
 		actual, err := certOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Certificate{Name: v1.NewOptName("test-cert")})
@@ -116,7 +116,7 @@ func TestCertificateCreate(t *testing.T) {
 		var e v1.CertificateEcdsa
 		e.SetAnyArray(make([]jx.Raw, 0))
 		cert.SetEcdsa(v1.NewOptCertificateEcdsa(e))
-		resBody := v1.AddCertificateCreated{Apigw: v1.AddCertificateCreatedApigw{Certificate: v1.NewOptCertificate(cert)}}
+		resBody := v1.CreateCertificateCreated{Apigw: v1.CreateCertificateCreatedApigw{Certificate: v1.NewOptCertificate(cert)}}
 
 		actual, err := certOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Certificate{Name: v1.NewOptName("test-cert")})
 
@@ -138,7 +138,7 @@ func TestCertificateCreate(t *testing.T) {
 		var r v1.CertificateRsa
 		r.SetAnyArray(make([]jx.Raw, 0))
 		cert.SetRsa(v1.NewOptCertificateRsa(r))
-		resBody := v1.AddCertificateCreated{Apigw: v1.AddCertificateCreatedApigw{Certificate: v1.NewOptCertificate(cert)}}
+		resBody := v1.CreateCertificateCreated{Apigw: v1.CreateCertificateCreatedApigw{Certificate: v1.NewOptCertificate(cert)}}
 
 		actual, err := certOp(t, &resBody, http.StatusCreated).Create(t.Context(), &v1.Certificate{Name: v1.NewOptName("test-cert")})
 

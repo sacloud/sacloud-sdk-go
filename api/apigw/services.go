@@ -41,7 +41,7 @@ func NewServiceOp(client *v1.Client) ServiceAPI {
 }
 
 func (op *serviceOp) List(ctx context.Context) ([]v1.ServiceDetailResponse, error) {
-	res, err := errorFromDecodedResponse[v1.GetServicesOK]("Service.List", func() (any, error) { return op.client.GetServices(ctx) })
+	res, err := errorFromDecodedResponse[v1.ListServicesOK]("Service.List", func() (any, error) { return op.client.ListServices(ctx) })
 	if err != nil {
 		return nil, err
 	}
@@ -50,7 +50,7 @@ func (op *serviceOp) List(ctx context.Context) ([]v1.ServiceDetailResponse, erro
 }
 
 func (op *serviceOp) Create(ctx context.Context, request *v1.ServiceDetailRequest) (*v1.ServiceDetailRequest, error) {
-	res, err := errorFromDecodedResponse[v1.AddServiceCreated]("Service.Create", func() (any, error) { return op.client.AddService(ctx, request) })
+	res, err := errorFromDecodedResponse[v1.CreateServiceCreated]("Service.Create", func() (any, error) { return op.client.CreateService(ctx, request) })
 	if err != nil {
 		return nil, err
 	}
@@ -64,7 +64,7 @@ func (op *serviceOp) Create(ctx context.Context, request *v1.ServiceDetailReques
 }
 
 func (op *serviceOp) Read(ctx context.Context, id uuid.UUID) (*v1.ServiceDetailResponse, error) {
-	res, err := errorFromDecodedResponse[v1.GetServiceByIdOK]("Service.Read", func() (any, error) { return op.client.GetServiceById(ctx, v1.GetServiceByIdParams{ServiceId: id}) })
+	res, err := errorFromDecodedResponse[v1.ReadServiceOK]("Service.Read", func() (any, error) { return op.client.ReadService(ctx, v1.ReadServiceParams{ServiceId: id}) })
 	if err != nil {
 		return nil, err
 	}

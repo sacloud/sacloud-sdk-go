@@ -40,7 +40,7 @@ func NewDomainOp(client *v1.Client) DomainAPI {
 }
 
 func (op *domainOp) List(ctx context.Context) ([]v1.Domain, error) {
-	res, err := errorFromDecodedResponse[v1.GetDomainsOK]("Domain.List", func() (any, error) { return op.client.GetDomains(ctx) })
+	res, err := errorFromDecodedResponse[v1.ListDomainsOK]("Domain.List", func() (any, error) { return op.client.ListDomains(ctx) })
 	if err != nil {
 		return nil, err
 	}
@@ -49,7 +49,7 @@ func (op *domainOp) List(ctx context.Context) ([]v1.Domain, error) {
 }
 
 func (op *domainOp) Create(ctx context.Context, request *v1.Domain) (*v1.Domain, error) {
-	res, err := errorFromDecodedResponse[v1.AddDomainCreated]("Domain.Create", func() (any, error) { return op.client.AddDomain(ctx, request) })
+	res, err := errorFromDecodedResponse[v1.CreateDomainCreated]("Domain.Create", func() (any, error) { return op.client.CreateDomain(ctx, request) })
 	if err != nil {
 		return nil, err
 	}

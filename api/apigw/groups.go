@@ -41,7 +41,7 @@ func NewGroupOp(client *v1.Client) GroupAPI {
 }
 
 func (op *groupOp) List(ctx context.Context) ([]v1.Group, error) {
-	res, err := errorFromDecodedResponse[v1.GetGroupsOK]("Group.List", func() (any, error) { return op.client.GetGroups(ctx) })
+	res, err := errorFromDecodedResponse[v1.ListGroupsOK]("Group.List", func() (any, error) { return op.client.ListGroups(ctx) })
 	if err != nil {
 		return nil, err
 	}
@@ -50,7 +50,7 @@ func (op *groupOp) List(ctx context.Context) ([]v1.Group, error) {
 }
 
 func (op *groupOp) Create(ctx context.Context, request *v1.Group) (*v1.Group, error) {
-	res, err := errorFromDecodedResponse[v1.AddGroupCreated]("Group.Create", func() (any, error) { return op.client.AddGroup(ctx, request) })
+	res, err := errorFromDecodedResponse[v1.CreateGroupCreated]("Group.Create", func() (any, error) { return op.client.CreateGroup(ctx, request) })
 	if err != nil {
 		return nil, err
 	}
@@ -64,7 +64,7 @@ func (op *groupOp) Create(ctx context.Context, request *v1.Group) (*v1.Group, er
 }
 
 func (op *groupOp) Read(ctx context.Context, id uuid.UUID) (*v1.Group, error) {
-	res, err := errorFromDecodedResponse[v1.GetGroupOK]("Group.Read", func() (any, error) { return op.client.GetGroup(ctx, v1.GetGroupParams{GroupId: id}) })
+	res, err := errorFromDecodedResponse[v1.ReadGroupOK]("Group.Read", func() (any, error) { return op.client.ReadGroup(ctx, v1.ReadGroupParams{GroupId: id}) })
 	if err != nil {
 		return nil, err
 	}
