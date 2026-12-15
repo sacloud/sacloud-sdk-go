@@ -1,5 +1,20 @@
 # Changelog
 
+## [v0.10.0](https://github.com/sacloud/sacloud-sdk-go/compare/v0.9.1...v0.10.0) - 2026-12-15
+
+### 🚀 New Features
+- api/simple-ai: Add Simple AI APIs support by @repeatedly in https://github.com/sacloud/sacloud-sdk-go/pull/396
+### ✨ Ordinary Updates
+- golangci-lint version 2.16.0 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/387
+- go.mod: toolchain go1.27.5 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/390
+- more tests by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/377
+- エラーハンドリング統一機構 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/372
+- api/apprun: [chore] fix test by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/393
+### 📦 Dependency Updates
+- go: bump github.com/sacloud/sacloud-sdk-go from 0.8.0 to 0.9.0 in /api/iaas/trace/otel by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/386
+- go: bump golang.org/x/crypto from 0.59.0 to 0.60.0 by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/395
+- go: bump the otel group across 1 directory with 7 updates by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/400
+
 ## [v0.9.1](https://github.com/sacloud/sacloud-sdk-go/compare/v0.9.0...v0.9.1) - 2026-12-10
 
 ### ✨ Ordinary Updates
