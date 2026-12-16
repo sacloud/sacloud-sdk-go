@@ -20,7 +20,6 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"os"
 	"testing"
 	"time"
@@ -183,7 +182,7 @@ func WithNotificationTarget(t *testing.T, cli *v1.Client, ctx context.Context, p
 	op := NewNotificationTargetOp(cli)
 	id := fmt.Sprintf("%d", pid)
 
-	url, _ := url.Parse("https://example.com/-/c/a/n/-/y/o/u/-/h/e/a/r/-/m/e/-/?")
+	url := new("https://example.com/-/c/a/n/-/y/o/u/-/h/e/a/r/-/m/e/-/?")
 	createParams := NotificationTargetCreateParams{
 		ServiceType: v1.NotificationTargetServiceTypeSAKURASIMPLENOTICE,
 		URL:         url,
