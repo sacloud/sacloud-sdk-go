@@ -20,3 +20,4 @@ go.work.sum    text -binary eol=lf linguist-generated merge=union
 .gitignore     export-ignore
 AUTHORS        linguist-generated merge=union
 oas_*_gen.go   linguist-generated
+mise.lock      linguist-generated

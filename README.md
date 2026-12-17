@@ -181,6 +181,9 @@ export SAKURA_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----...
 
 - Go 1.26 以上
 - Make
+- mise（開発ツールの導入用）
+
+mise をインストールし、シェルで mise の有効化を設定したうえで、リポジトリルートで `mise install --locked` を実行してください。各モジュールの `make tools`（または `make dev-tools`）からも、ロックファイルに記録された開発ツールを導入できます。ツールのバージョンを更新するときは `mise.toml` を変更して `mise lock` を実行し、両方のファイルをコミットしてください。
 
 ### ビルドとテスト
 

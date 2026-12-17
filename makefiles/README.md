@@ -10,6 +10,8 @@
 各モジュールのMakefileから、リポジトリルートを基準にインクルードします。
 `SACLOUD_SDK_GO_ROOT` の相対パスは、モジュールの階層に応じて調整してください。
 
+開発ツールはリポジトリルートの `mise.toml` と `mise.lock` で管理します。miseをインストールしてシェルで有効化し、リポジトリルートで `mise install --locked` を実行してください。各モジュールの `make tools` / `make dev-tools` も同じロック済みツールを導入します。バージョンを更新する場合は `mise.toml` を変更して `mise lock` を実行し、両ファイルをコミットしてください。
+
 ```makefile
 # 必要に応じて変数定義
 AUTHOR         ?= The sacloud/example Authors
