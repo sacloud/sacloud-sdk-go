@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.11.0](https://github.com/sacloud/sacloud-sdk-go/compare/v0.10.0...v0.11.0) - 2026-12-18
+
+### 🚀 New Features
+- api/apigw: openapi.json version 2.2.0 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/383
+- bump github.com/ogen-go/ogen to 1.27.0 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/397
+- api/monitoring-suite: NotificationTargetCreateParams.URL is *string by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/399
+### ✨ Ordinary Updates
+- [chore] delete unused files by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/402
+- [chore] add `mise.toml` to lock tools by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/404
+### 📦 Dependency Updates
+- ci: bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/403
+
 ## [v0.10.0](https://github.com/sacloud/sacloud-sdk-go/compare/v0.9.1...v0.10.0) - 2026-12-15
 
 ### 🚀 New Features
