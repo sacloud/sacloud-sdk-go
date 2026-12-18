@@ -1,0 +1,24 @@
+# Copyright 2026- The sacloud/sacloud-sdk-go Authors
+# SPDX-License-Identifier: Apache-2.0
+
+[settings]
+lockfile = true
+lockfile_platforms = [
+  "linux-x64",
+  "linux-x64-musl",
+  "linux-arm64",
+  "linux-arm64-musl",
+  "macos-x64",
+  "macos-arm64",
+  "windows-x64",
+]
+
+[tools]
+"go:github.com/rinchsan/gosimports/cmd/gosimports" = "latest"
+"go:golang.org/x/tools/cmd/stringer" = "latest"
+"go:github.com/sacloud/addlicense" = "latest"
+"go:github.com/client9/misspell/cmd/misspell" = "latest"
+"go:github.com/google/go-licenses" = "v1.0.0"
+"aqua:rhysd/actionlint" = "latest"
+"go:golang.org/x/vuln/cmd/govulncheck" = "latest"
+"aqua:golangci-lint" = "latest"
