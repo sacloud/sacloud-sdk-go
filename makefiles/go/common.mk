@@ -40,7 +40,7 @@ dev-tools:
 .PHONY: goimports
 goimports: fmt
 	@echo "running gosimports..."
-	@gosimports -l -w .
+	@mise exec -- gosimports -l -w .
 
 .PHONY: fmt
 fmt:
@@ -57,7 +57,7 @@ lint: lint-go lint-text lint-action
 .PHONY: lint-go
 lint-go:
 	@echo "running golanci-lint..."
-	@golangci-lint run --fix ./...
+	@mise exec -- golangci-lint run --fix ./...
 
 .PHONY: textlint lint-text
 textlint: lint-text
@@ -68,18 +68,18 @@ lint-text:
 .PHONY: lint-action
 lint-action:
 	@echo "running rhysd/actionlint..."
-	@actionlint
+	@mise exec -- actionlint
 
 .PHONY: set-license
 set-license:
-	@addlicense -c "$(AUTHOR)" -y "$(COPYRIGHT_YEAR)" $(COPYRIGHT_FILES)
+	@mise exec -- addlicense -c "$(AUTHOR)" -y "$(COPYRIGHT_YEAR)" $(COPYRIGHT_FILES)
 
 .PHONY: go-licenses-check
 go-licenses-check:
 	@echo "running go-licenses..."
-	@go-licenses check .
+	@mise exec -- go-licenses check .
 
 .PHONY: vulncheck
 vulncheck:
 	@echo "running govulncheck..."
-	@govulncheck ./...
+	@mise exec -- govulncheck ./...
