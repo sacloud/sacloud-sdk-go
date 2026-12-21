@@ -30,6 +30,7 @@ sacloud-sdk-goは、[さくらのクラウド](https://cloud.sakura.ad.jp/)の�
 | `api/apprun` | AppRun API | `github.com/sacloud/sacloud-sdk-go/api/apprun` |
 | `api/apprun-dedicated` | AppRun Dedicated API | `github.com/sacloud/sacloud-sdk-go/api/apprun-dedicated` |
 | `api/cloudhsm` | CloudHSM API | `github.com/sacloud/sacloud-sdk-go/api/cloudhsm` |
+| `api/database-suite-mysql` | データベーススイート for MySQL API | `github.com/sacloud/sacloud-sdk-go/api/database-suite-mysql` |
 | `api/dedicated-storage` | 専用ストレージ API | `github.com/sacloud/sacloud-sdk-go/api/dedicated-storage` |
 | `api/eventbus` | EventBus API | `github.com/sacloud/sacloud-sdk-go/api/eventbus` |
 | `api/kms` | Key Management Service API | `github.com/sacloud/sacloud-sdk-go/api/kms` |
