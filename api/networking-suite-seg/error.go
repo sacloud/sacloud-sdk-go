@@ -1,0 +1,84 @@
+// Copyright 2026- The sacloud/sacloud-sdk-go Authors
+// SPDX-License-Identifier: Apache-2.0
+
+package networkingsuiteseg
+
+import (
+	"errors"
+	"fmt"
+	"net/http"
+	"strings"
+
+	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite-seg/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/saclient"
+)
+
+type Error struct {
+	msg string
+	err error
+}
+
+func (e *Error) Error() string {
+	var buf strings.Builder
+
+	buf.WriteString("networking-suite-seg")
+
+	if e.msg != "" {
+		buf.WriteString(": ")
+		buf.WriteString(e.msg)
+	}
+
+	if e.err != nil {
+		buf.WriteString(": ")
+		buf.WriteString(e.err.Error())
+	}
+
+	return buf.String()
+}
+
+func (e *Error) Unwrap() error { return e.err }
+
+func NewError(msg string, err error) *Error {
+	return &Error{msg: msg, err: err}
+}
+
+func NewAPIError(method string, code int, err error) *Error {
+	return NewError(method, saclient.NewError(code, "", err))
+}
+
+func newGeneratedAPIError(method string, response any) error {
+	problem := func(status int, code, title, detail string, fields []v1.ApiErrorDetail) error {
+		msg := fmt.Sprintf("%s: %s: %s", code, title, detail)
+		if len(fields) > 0 {
+			details := make([]string, 0, len(fields))
+			for _, field := range fields {
+				details = append(details, fmt.Sprintf("%s: %s", field.Field, field.Reason))
+			}
+			msg += fmt.Sprintf(": errors: [%s]", strings.Join(details, ", "))
+		}
+		return NewAPIError(method, status, errors.New(msg))
+	}
+
+	switch r := response.(type) {
+	case *v1.BadRequestProblemDetails:
+		return problem(http.StatusBadRequest, string(r.Code), r.Title, r.Detail, r.Errors)
+	case *v1.UnauthorizedProblemDetails:
+		return problem(http.StatusUnauthorized, string(r.Code), r.Title, r.Detail, nil)
+	case *v1.ForbiddenProblemDetails:
+		return problem(http.StatusForbidden, string(r.Code), r.Title, r.Detail, nil)
+	case *v1.NotFoundProblemDetails:
+		return problem(http.StatusNotFound, string(r.Code), r.Title, r.Detail, nil)
+	case *v1.ConflictProblemDetails:
+		return problem(http.StatusConflict, string(r.Code), r.Title, r.Detail, nil)
+	case *v1.RequestCanceledProblemDetails:
+		return problem(499, string(r.Code), r.Title, r.Detail, nil)
+	case *v1.InternalServerErrorProblemDetails:
+		return problem(http.StatusInternalServerError, string(r.Code), r.Title, r.Detail, nil)
+	case *v1.ServiceUnavailableProblemDetails:
+		return problem(http.StatusServiceUnavailable, string(r.Code), r.Title, r.Detail, nil)
+	case *v1.GatewayTimeoutProblemDetails:
+		return problem(http.StatusGatewayTimeout, string(r.Code), r.Title, r.Detail, nil)
+	default:
+		return NewAPIError(method, 0, fmt.Errorf("unexpected response type %T", response))
+	}
+}

@@ -57,6 +57,10 @@
       "url": "https://manual.sakura.ad.jp/api/cloud/portal/openapis/networking-suite-api.yaml"
     },
     {
+      "id": "networking-suite-seg",
+      "url": "https://manual.sakura.ad.jp/api/cloud/portal/openapis/networking-suite-seg-api.yaml"
+    },
+    {
       "id": "workflows",
       "url": "https://manual.sakura.ad.jp/api/cloud/portal/openapis/workflows-api.yaml"
     },
@@ -158,6 +162,11 @@
       "name": "Networking Suite",
       "local": "api/networking-suite/openapi/openapi.yaml",
       "source": "networking-suite"
+    },
+    {
+      "name": "Networking Suite SEG",
+      "local": "api/networking-suite-seg/openapi/openapi.yaml",
+      "source": "networking-suite-seg"
     },
     {
       "name": "Workflows",
