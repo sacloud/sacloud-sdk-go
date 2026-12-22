@@ -43,6 +43,12 @@ func NewError(msg string, err error) *Error {
 }
 
 func NewAPIError(method string, code int, err error) *Error {
+	if code == 0 {
+		var res *v1.HTTPErrorStatusCode
+		if errors.As(err, &res) && res != nil {
+			code = res.StatusCode
+		}
+	}
 	return NewError(method, saclient.NewError(code, "", err))
 }
 
