@@ -87,5 +87,9 @@ func newGeneratedAPIError(method string, response any) error {
 	if code != "" && details.ErrorMsg != "" {
 		code += ": "
 	}
-	return NewAPIError(method, status, errors.New(code+details.ErrorMsg))
+	msg := code + details.ErrorMsg
+	if details.Serial != "" {
+		msg += " (serial: " + details.Serial + ")"
+	}
+	return NewAPIError(method, status, errors.New(msg))
 }
