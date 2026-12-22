@@ -9,7 +9,9 @@ import (
 	"net/http"
 	"strings"
 
+	ogen "github.com/ogen-go/ogen/validate"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite-seg/apis/v1"
+	"github.com/sacloud/sacloud-sdk-go/common/packages/httperror"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 )
 
@@ -43,6 +45,11 @@ func NewError(msg string, err error) *Error {
 }
 
 func NewAPIError(method string, code int, err error) *Error {
+	if code == 0 {
+		if unexpected, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok && unexpected != nil {
+			return NewError(method, httperror.NewError(method, err))
+		}
+	}
 	return NewError(method, saclient.NewError(code, "", err))
 }
 

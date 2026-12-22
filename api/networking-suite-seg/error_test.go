@@ -5,8 +5,11 @@ package networkingsuiteseg
 
 import (
 	"errors"
+	"fmt"
+	"net/http"
 	"testing"
 
+	ogen "github.com/ogen-go/ogen/validate"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
 	"github.com/stretchr/testify/require"
 )
@@ -65,4 +68,17 @@ func TestNewAPIError(t *testing.T) {
 	err = NewAPIError("msg", 503, nil)
 	require.Equal(t, "msg", err.msg)
 	require.False(t, saclient.IsNotFoundError(err))
+}
+
+func TestNewAPIErrorUnexpectedStatus(t *testing.T) {
+	cause := &ogen.UnexpectedStatusCodeError{StatusCode: http.StatusNotImplemented}
+	wrapped := fmt.Errorf("decode response: %w", cause)
+
+	err := NewAPIError("Gateway.Delete", 0, wrapped)
+	require.Equal(t, http.StatusNotImplemented, saclient.StatusCodeOf(err))
+	require.ErrorIs(t, err, cause)
+
+	err = NewAPIError("Gateway.Delete", http.StatusBadRequest, wrapped)
+	require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
+	require.ErrorIs(t, err, cause)
 }

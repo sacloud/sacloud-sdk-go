@@ -4,7 +4,6 @@
 package networkingsuiteseg_test
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -18,12 +17,6 @@ import (
 )
 
 var theClient saclient.Client
-
-type dummySecuritySource struct{}
-
-func (dummySecuritySource) BearerAuth(context.Context, v1.OperationName) (v1.BearerAuth, error) {
-	return v1.BearerAuth{}, nil
-}
 
 func mocker(t *testing.T, v any, status int) http.HandlerFunc {
 	return func(w http.ResponseWriter, _ *http.Request) {

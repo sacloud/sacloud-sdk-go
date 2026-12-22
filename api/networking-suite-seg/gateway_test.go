@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"testing"
 
+	ogen "github.com/ogen-go/ogen/validate"
 	seg "github.com/sacloud/sacloud-sdk-go/api/networking-suite-seg"
 	v1 "github.com/sacloud/sacloud-sdk-go/api/networking-suite-seg/apis/v1"
 	"github.com/sacloud/sacloud-sdk-go/common/saclient"
@@ -152,6 +153,17 @@ func TestGatewayDelete(t *testing.T) {
 		require.Error(t, err)
 		require.Equal(t, http.StatusBadRequest, saclient.StatusCodeOf(err))
 		assert.ErrorContains(t, err, "Gateway.Delete")
+	})
+
+	t.Run("501", func(t *testing.T) {
+		err := gatewayOp(t, fakeBadRequest, http.StatusNotImplemented).Delete(t.Context(), fakeGatewaySRN())
+
+		require.Error(t, err)
+		assert.Equal(t, http.StatusNotImplemented, saclient.StatusCodeOf(err))
+		assert.ErrorContains(t, err, "Gateway.Delete")
+		var unexpected *ogen.UnexpectedStatusCodeError
+		require.ErrorAs(t, err, &unexpected)
+		assert.Equal(t, http.StatusNotImplemented, unexpected.StatusCode)
 	})
 }
 
