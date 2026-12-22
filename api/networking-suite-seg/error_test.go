@@ -70,6 +70,16 @@ func TestNewAPIError(t *testing.T) {
 	require.False(t, saclient.IsNotFoundError(err))
 }
 
+func TestNewAPIErrorZeroCode(t *testing.T) {
+	notFound := &ogen.UnexpectedStatusCodeError{StatusCode: http.StatusNotFound}
+	err := NewAPIError("Gateway.Delete", 0, fmt.Errorf("decode response: %w", notFound))
+	require.True(t, saclient.IsNotFoundError(err))
+
+	conflict := &ogen.UnexpectedStatusCodeError{StatusCode: http.StatusConflict}
+	err = NewAPIError("Gateway.Delete", 0, fmt.Errorf("decode response: %w", conflict))
+	require.True(t, saclient.IsConflictError(err))
+}
+
 func TestNewAPIErrorUnexpectedStatus(t *testing.T) {
 	cause := &ogen.UnexpectedStatusCodeError{StatusCode: http.StatusNotImplemented}
 	wrapped := fmt.Errorf("decode response: %w", cause)

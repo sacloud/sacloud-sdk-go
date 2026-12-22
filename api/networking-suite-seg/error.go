@@ -53,17 +53,33 @@ func NewAPIError(method string, code int, err error) *Error {
 	return NewError(method, saclient.NewError(code, "", err))
 }
 
+type ProblemError struct {
+	Code   string
+	Title  string
+	Detail string
+	Errors []v1.ApiErrorDetail
+}
+
+func (e *ProblemError) Error() string {
+	msg := fmt.Sprintf("%s: %s: %s", e.Code, e.Title, e.Detail)
+	if len(e.Errors) > 0 {
+		details := make([]string, 0, len(e.Errors))
+		for _, field := range e.Errors {
+			details = append(details, fmt.Sprintf("%s: %s", field.Field, field.Reason))
+		}
+		msg += fmt.Sprintf(": errors: [%s]", strings.Join(details, ", "))
+	}
+	return msg
+}
+
 func newGeneratedAPIError(method string, response any) error {
 	problem := func(status int, code, title, detail string, fields []v1.ApiErrorDetail) error {
-		msg := fmt.Sprintf("%s: %s: %s", code, title, detail)
-		if len(fields) > 0 {
-			details := make([]string, 0, len(fields))
-			for _, field := range fields {
-				details = append(details, fmt.Sprintf("%s: %s", field.Field, field.Reason))
-			}
-			msg += fmt.Sprintf(": errors: [%s]", strings.Join(details, ", "))
-		}
-		return NewAPIError(method, status, errors.New(msg))
+		return NewAPIError(method, status, &ProblemError{
+			Code:   code,
+			Title:  title,
+			Detail: detail,
+			Errors: fields,
+		})
 	}
 
 	switch r := response.(type) {
