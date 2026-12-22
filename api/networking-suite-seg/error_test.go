@@ -78,6 +78,11 @@ func TestNewAPIErrorZeroCode(t *testing.T) {
 	conflict := &ogen.UnexpectedStatusCodeError{StatusCode: http.StatusConflict}
 	err = NewAPIError("Gateway.Delete", 0, fmt.Errorf("decode response: %w", conflict))
 	require.True(t, saclient.IsConflictError(err))
+
+	var nilStatus *ogen.UnexpectedStatusCodeError
+	err = NewAPIError("Gateway.Delete", 0, errors.Join(nilStatus, notFound))
+	require.True(t, saclient.IsNotFoundError(err))
+	require.ErrorIs(t, err, notFound)
 }
 
 func TestNewAPIErrorUnexpectedStatus(t *testing.T) {

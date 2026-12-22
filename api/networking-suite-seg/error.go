@@ -46,7 +46,7 @@ func NewError(msg string, err error) *Error {
 
 func NewAPIError(method string, code int, err error) *Error {
 	if code == 0 {
-		if unexpected, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok && unexpected != nil {
+		if _, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok {
 			return NewError(method, httperror.NewError(method, err))
 		}
 	}

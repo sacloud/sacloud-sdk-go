@@ -66,10 +66,6 @@ func NewError(method string, err error) error {
 	if !ok {
 		return fmt.Errorf("unexpected error type %T", err)
 	}
-	if unexpected == nil {
-		return errors.New("unexpected nil status code error")
-	}
-
 	errs := make([]error, 0)
 	var ret Error
 	ptr := unexpected
@@ -77,15 +73,20 @@ func NewError(method string, err error) error {
 	if j, ok := err.(joinError); ok {
 		ptr = nil
 		for _, e := range j.Unwrap() {
-			if u, ok := e.(*ogen.UnexpectedStatusCodeError); ok && u != nil {
-				ptr = u
-			} else {
-				errs = append(errs, e)
+			if u, ok := e.(*ogen.UnexpectedStatusCodeError); ok {
+				if u != nil {
+					ptr = u
+				}
+				continue
 			}
+			errs = append(errs, e)
 		}
-		if ptr == nil {
+		if ptr == nil && unexpected != nil {
 			return saclient.NewError(unexpected.StatusCode, method, err)
 		}
+	}
+	if ptr == nil {
+		return errors.New("unexpected nil status code error")
 	}
 
 	code := ptr.StatusCode

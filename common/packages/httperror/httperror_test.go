@@ -25,3 +25,18 @@ func TestNewErrorJoinedWrappedStatus(t *testing.T) {
 	require.ErrorIs(t, err, wrapped)
 	require.ErrorIs(t, err, other)
 }
+
+func TestNewErrorJoinedTypedNilStatus(t *testing.T) {
+	var nilStatus *ogen.UnexpectedStatusCodeError
+	cause := &ogen.UnexpectedStatusCodeError{StatusCode: http.StatusNotFound}
+	other := errors.New("other error")
+
+	err := NewError("API.Delete", errors.Join(nilStatus, cause, other))
+	require.True(t, saclient.IsNotFoundError(err))
+	require.ErrorIs(t, err, cause)
+	require.ErrorIs(t, err, other)
+	require.NotErrorIs(t, err, nilStatus)
+
+	err = NewError("API.Delete", errors.Join(nilStatus, other))
+	require.EqualError(t, err, "unexpected nil status code error")
+}
