@@ -54,37 +54,39 @@ type joinError interface {
 
 // NewError converts an `ogen.UnexpectedStatusCodeError` into a `saclient.Error`.
 // `method` is the method name used for the request.
-// `err` is either `ogen.UnexpectedStatusCodeError`, or an `error.Join` return value that contains one.
+// `err` may wrap an `ogen.UnexpectedStatusCodeError` or join it with other errors.
 //
 // the complicated error handling is due to a pull request in ogen
 // that was invented by yours truly: https://github.com/ogen-go/ogen/pull/1616
 func NewError(method string, err error) error {
-	if err == nil {
+	if err == nil || IsTypedNil(err) {
 		return errors.New("unexpected nil status code error")
-	} else if IsTypedNil(err) {
-		return errors.New("unexpected nil status code error")
-	} else if _, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); !ok {
+	}
+	unexpected, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err)
+	if !ok {
 		return fmt.Errorf("unexpected error type %T", err)
 	}
-
 	errs := make([]error, 0)
 	var ret Error
-	var ptr *ogen.UnexpectedStatusCodeError
+	ptr := unexpected
 
 	if j, ok := err.(joinError); ok {
+		ptr = nil
 		for _, e := range j.Unwrap() {
 			if u, ok := e.(*ogen.UnexpectedStatusCodeError); ok {
-				ptr = u
-			} else {
-				errs = append(errs, e)
+				if u != nil {
+					ptr = u
+				}
+				continue
 			}
+			errs = append(errs, e)
 		}
-	} else if u, ok := errors.AsType[*ogen.UnexpectedStatusCodeError](err); ok {
-		ptr = u
-	} else {
-		// this is checked a priori though.
-		// just providing a better error message than SEGV.
-		panic(fmt.Errorf("unexpected error type %T", err))
+		if ptr == nil && unexpected != nil {
+			return saclient.NewError(unexpected.StatusCode, method, err)
+		}
+	}
+	if ptr == nil {
+		return errors.New("unexpected nil status code error")
 	}
 
 	code := ptr.StatusCode
