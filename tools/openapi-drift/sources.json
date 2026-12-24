@@ -75,6 +75,10 @@
     {
       "id": "simple-ai",
       "url": "https://manual.sakura.ad.jp/api/cloud/portal/openapis/simple-ai-api.yaml"
+    },
+    {
+      "id": "database-suite-mysql",
+      "url": "https://manual.sakura.ad.jp/api/cloud/portal/openapis/database-suite-mysql-api.yaml"
     }
   ],
   "packages": [
@@ -183,6 +187,11 @@
       "name": "Simple AI",
       "local": "api/simple-ai/openapi/openapi.yaml",
       "source": "simple-ai"
+    },
+    {
+      "name": "Database Suite MySQL",
+      "local": "api/database-suite-mysql/openapi/openapi.yaml",
+      "source": "database-suite-mysql"
     }
   ]
 }
