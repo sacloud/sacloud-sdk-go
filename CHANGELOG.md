@@ -1,5 +1,24 @@
 # Changelog
 
+## [v0.11.0](https://github.com/sacloud/sacloud-sdk-go/compare/v0.10.0...v0.11.0) - 2026-12-24
+
+### 🚀 New Features
+- api/apigw: openapi.json version 2.2.0 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/383
+- bump github.com/ogen-go/ogen to 1.27.0 by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/397
+- api/monitoring-suite: NotificationTargetCreateParams.URL is *string by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/399
+- Add Database Suite MySQL API by @repeatedly in https://github.com/sacloud/sacloud-sdk-go/pull/408
+- Add Networking Suite SEG API by @repeatedly in https://github.com/sacloud/sacloud-sdk-go/pull/409
+### ✨ Ordinary Updates
+- [chore] delete unused files by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/402
+- [chore] add `mise.toml` to lock tools by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/404
+- [chore] fix: run managed tools through mise by @shyouhei in https://github.com/sacloud/sacloud-sdk-go/pull/407
+### 📦 Dependency Updates
+- ci: bump github/codeql-action/upload-sarif from 4.39.5 to 4.39.6 by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/403
+- ci: bump github/codeql-action/upload-sarif from 4.39.6 to 4.39.7 by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/410
+- go: bump github.com/hashicorp/hc-install from 0.10.0 to 0.10.1 by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/382
+- go: bump github.com/sacloud/sacloud-sdk-go from 0.9.0 to 0.10.0 in /api/iaas/trace/otel by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/411
+- go: bump golang.org/x/crypto from 0.60.0 to 0.62.0 by @dependabot[bot] in https://github.com/sacloud/sacloud-sdk-go/pull/412
+
 ## [v0.10.0](https://github.com/sacloud/sacloud-sdk-go/compare/v0.9.1...v0.10.0) - 2026-12-15
 
 ### 🚀 New Features
